@@ -24,7 +24,7 @@ links in [`00_source_data/README.md`](00_source_data/README.md).
 
 | | stored here? | |
 |---|---|---|
-| Wyscout-derived season files (`Combined Data_2026-09-01`, 2,044 league-season CSVs) | no — external | the performance records |
+| Professional match-performance data (`Combined Data_2026-09-01`, 2,044 league-season CSVs) | no — external | the performance records |
 | Transfermarkt-derived `transfers.csv`, `injuries.csv` | no — external | market valuations and transfer histories |
 | `reference/` | **yes** | league tiers, youth tiers, season-window mapping, population-scope gate — constructed by us |
 
