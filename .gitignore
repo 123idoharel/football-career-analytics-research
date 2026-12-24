@@ -1,0 +1,47 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- OS / cloud-sync litter ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.tmp
+*.temp
+
+# ---- editors ----
+.vscode/
+.idea/
+
+# ---- credentials: never commit ----
+.env
+.env.*
+*.key
+*.pem
+*.p12
+credentials*.json
+secrets*.json
+*_api_key*
+*apikey*
+
+# ---------------------------------------------------------------------------
+# NOTE ON EXCLUDED RESEARCH MATERIAL
+#
+# Abandoned runs, mock runs, agent-memory files, superseded datasets, redundant
+# backups and execution logs were excluded when this repository was staged, by
+# the curation rules recorded in PIPELINE.md -- NOT by ignore rules here.
+#
+# They are deliberately not listed as patterns above. Patterns such as `logs/`,
+# `runs/`, `*.pkl` or `checkpoints/` would also match legitimate staged
+# artefacts (for example the fitted-model run logs under
+# 01_first_paper_career_classification/P5_final_models/), and would silently
+# drop approved research outputs from the commit.
+#
+# If you add material to this repository, curate it before staging rather than
+# relying on ignore rules to filter it.
+# ---------------------------------------------------------------------------

@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Byte-exact storage for research data.
+#
+# All end-of-line normalisation is disabled repository-wide. Research datasets
+# and evidence tables must round-trip byte-for-byte so that recorded checksums
+# and reproduced measurements continue to agree. Do not add `text=auto`.
+# ---------------------------------------------------------------------------
+* -text
+
+# ---------------------------------------------------------------------------
+# Git LFS. These rules must be committed BEFORE any matching file is added,
+# or the file enters git history as a blob and the 100 MiB push limit applies.
+# ---------------------------------------------------------------------------
+*.parquet  filter=lfs diff=lfs merge=lfs -text
+*.joblib   filter=lfs diff=lfs merge=lfs -text
+*.npz      filter=lfs diff=lfs merge=lfs -text
+*.zip      filter=lfs diff=lfs merge=lfs -text
+*.xlsx     filter=lfs diff=lfs merge=lfs -text
+
+# The rule for 00_source_data/transfers_injuries/*.csv was removed on 2026-12-24
+# together with the raw source data itself. Objects already pushed under that rule
+# remain in LFS storage until the history is rewritten; see the repository README.
+# Restore the rule before re-adding any raw provider CSV.
+
+# ---------------------------------------------------------------------------
+# Linguist: keep the language statistics meaningful.
+# ---------------------------------------------------------------------------
+00_source_data/**             linguist-vendored
+*.csv                         linguist-detectable=false
+**/outputs/**                 linguist-generated
+**/evidence/**                linguist-generated
