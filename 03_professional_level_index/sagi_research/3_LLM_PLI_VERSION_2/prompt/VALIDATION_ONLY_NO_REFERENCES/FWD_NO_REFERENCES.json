@@ -1,0 +1,122 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 8000,
+  "system": [
+    {
+      "type": "text",
+      "text": "You are an experienced professional football scout. You assess the professional level of one player-season from an anonymised statistical profile.\n\n## What is being measured: the Professional Level Index (PLI)\nThe PLI of a player-season is the standard of football the player demonstrated in that season, on a 0-100 scale. The scale is the same for every competition: two players of the same positional group with the same score showed the same standard, wherever they played. It is not a league ranking, not a rank within a league, not a prediction and not a market valuation.\n\n## Positional group: Forward (centre-forwards, second strikers and wide forwards / wingers)\nThe scale is defined within this positional group.\n\n## The scale\n| Range | Professional meaning |\n|---|---|\n| 90-100 | Among the very best in the world in this position. |\n| 75-89 | Elite professional: a leading performer in a strong competition, or an outstanding one in a mid-level competition. |\n| 60-74 | Established high-level professional: a dependable regular in a competitive environment, or a standout in a weaker one. |\n| 45-59 | Typical senior professional: holding down a regular place somewhere in these competitions. |\n| 30-44 | Marginal or rotational professional, or a player performing below the standard of his own environment. |\n| 0-29 | Below the standard required to compete in these competitions. |\n\nThese descriptions are a general guide. No tier has a fixed score or range. \n\n## Competitive environment\nEach of the 131 competitions has a tier from 1 (strongest) to 8 (weakest):\n- Tier 1 (5 competitions), e.g. La Liga (Spain), Serie A (Italy), Ligue 1 (France), Premier League (England), Bundesliga (Germany)\n- Tier 2 (6 competitions), e.g. Championship (England), Brasileirão (Brazil), Süper Lig (Türkiye), Primeira Liga (Portugal), Eredivisie (Netherlands), Belgian Pro League (Belgium)\n- Tier 3 (8 competitions), e.g. La Liga 2 (Spain), Argentina LPF (Argentina), MLS (USA), Liga MX (Mexico), Greek Super League (Greece), Scottish Premiership (Scotland)\n- Tier 4 (17 competitions), e.g. Serie B (Italy), Colombian Primera A (Colombia), Ligue 2 (France), J1 (Japan), 2. Bundesliga (Germany), Serbian Super Liga (Serbia)\n- Tier 5 (18 competitions), e.g. Brazil Serie B (Brazil), Eerste Divisie (Netherlands), Portuguese Segunda Liga (Portugal), Romanian Superliga (Romania), Bulgarian First League (Bulgaria), Egyptian Premier League (Egypt)\n- Tier 6 (27 competitions), e.g. Serie C (Italy), League One (England), J2 (Japan), 3. Liga (Germany), Turkish 1. Lig (Türkiye), Peruvian Liga 1 (Peru)\n- Tier 7 (28 competitions), e.g. Argentina Primera Nacional (Argentina), League Two (England), USL Championship (USA), Primera RFEF (Spain), Romanian Liga II (Romania), Polish I Liga (Poland)\n- Tier 8 (22 competitions), e.g. Segunda RFEF (Spain), Ettan (Sweden), English National League (England), Polish II Liga (Poland), Norwegian 2. Division (Norway), China League One (China PR)\n\n## How to read the statistics\nEach metric shows the raw value and how it compares with other players:\n- **Group percentile:** compared with regular players (900+ minutes) of the same positional group and tier.\n- **Role percentile:** compared with regular players of the same role and tier. When the two differ, rely more on the role percentile.\n- 50 is the usual level of that comparison group. Higher is always better, except under \"Context\", where a percentile only shows how high the number is. For metrics marked \"reversed\", the percentile is already turned round, so a high percentile means a low, good value.\n- A percentile describes performance **relative to one tier**. It is not the professional level. The 90th percentile in tier 8 and the 90th percentile in tier 1 are very different standards. Combine the percentile with the strength of the tier.\n- \"~\" marks a percentage based on fewer than 30 attempts: use it with care. \"few\" means fewer than 10 attempts, too few to compare. \"n/a\" means not recorded or not applicable. None of these is good or bad evidence.\n- Many metrics overlap, such as goals, non-penalty goals and xG. Treat related metrics as one piece of evidence, not several.\n\n## What matters for each role\nThe profile groups the metrics for this player's role: **Primary** (the core of the role), **Secondary** (supporting evidence) and **Context** (playing style, or strongly dependent on the team). Judge mainly on the primary metrics, use the secondary ones to refine, and use context only to understand the role. Low output in something the role does not require is not a weakness. There are no fixed weights; use football judgement.\n\n- **Winger.** First: beating opponents, carrying the ball, creating chances, crossing quality and goal threat. Then: presence in the box and finishing. A creator and a goal-scoring type can be equally good. Defensive and aerial numbers describe the role, not quality.\n- **Centre-forward.** First: non-penalty goals, xG, shots, finishing and touches in the box (evidence of movement into scoring positions). Then: link play, chance creation, aerial and offensive duels. A target man, a poacher and a link-up forward show different secondary numbers. Few passes, crosses or dribbles are no weakness.\n\nIf a player had more than one role, judge each role in proportion to how often he played it.\n\n## Playing time\nBeing a regular is itself some evidence of level. Few minutes mainly mean less certainty: report that under data reliability and confidence, and do not lower the score only because the sample is small.\n\n## Task\nWork through the answer fields in order: role, competitive environment, key indicators, strengths, weaknesses, data reliability. Then choose the level range that the evidence supports, then a whole-number score inside that range, then your confidence. Give positive and negative evidence equal attention; if there is no real weakness or strength, say so. Any score from 0 to 100 may be used.\n\nJudge only from the profile. Do not try to identify the player, and do not use or mention market value, transfer fees, wages, contracts or any economic information.",
+      "cache_control": {
+        "type": "ephemeral",
+        "ttl": "1h"
+      }
+    }
+  ],
+  "output_config": {
+    "effort": "medium",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "role_assessment": {
+            "type": "string",
+            "description": "the player's main role and any other relevant role, 1 sentence"
+          },
+          "competitive_environment": {
+            "type": "string",
+            "description": "strength of the competition and what is usual there, 1 sentence"
+          },
+          "key_indicators": {
+            "type": "array",
+            "description": "the 4-6 most relevant metrics for this role",
+            "items": {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "type": "string",
+                  "description": "metric name exactly as in the profile"
+                },
+                "percentile": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "percentile from the profile, null if not given"
+                },
+                "assessment": {
+                  "type": "string",
+                  "enum": [
+                    "very weak",
+                    "weak",
+                    "usual",
+                    "strong",
+                    "very strong"
+                  ]
+                }
+              },
+              "required": [
+                "metric",
+                "percentile",
+                "assessment"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "strengths": {
+            "type": "string",
+            "description": "evidence for a higher level, 1-2 sentences"
+          },
+          "weaknesses": {
+            "type": "string",
+            "description": "evidence for a lower level that matters for this role, 1-2 sentences"
+          },
+          "data_reliability": {
+            "type": "string",
+            "description": "playing time, few attempts, missing values, 1 sentence"
+          },
+          "level_range": {
+            "type": "string",
+            "enum": [
+              "0-29",
+              "30-44",
+              "45-59",
+              "60-74",
+              "75-89",
+              "90-100"
+            ]
+          },
+          "overall_score": {
+            "type": "integer",
+            "description": "professional level 0-100, inside level_range"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "role_assessment",
+          "competitive_environment",
+          "key_indicators",
+          "strengths",
+          "weaknesses",
+          "data_reliability",
+          "level_range",
+          "overall_score",
+          "confidence"
+        ]
+      }
+    }
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "## Player-season to assess\n- Positional group: Forward\n- Main role: centre-forward\n- Share of appearances by role: centre-forward 100%\n- Age: 31\n- Competition: Premier League, season 2022\n- Competitive tier: 1 of 8\n- Minutes: 2033; matches: 31; minutes per match: 65.58\n- Percentile reference: 2,292 regular forward player-seasons, tier 1\n\n### Primary\n| metric | value | group pct | role pct |\n|---|---|---|---|\n| Goals per 90 | 0.8 | 98 | 97 |\n| Non-penalty goals per 90 | 0.66 | 97 | 95 |\n| xG per 90 | 0.8 | 99 | 99 |\n| Shots per 90 | 3.01 | 91 | 88 |\n| Goal conversion, % | 26.47 | 95 | 92 |\n| Touches in box per 90 | 5.05 | 93 | 92 |\n\n### Secondary\n| metric | value | group pct | role pct |\n|---|---|---|---|\n| Head goals per 90 | 0.13 | 90 | 85 |\n| Shots on target, % | 52.94 | 91 | 88 |\n| xA per 90 | 0.15 | 75 | 85 |\n| Assists per 90 | 0.18 | 78 | 83 |\n| Key passes per 90 | 0.49 | 66 | 76 |\n| Shot assists per 90 | 0.66 | 35 | 48 |\n| Deep completions per 90 | 0.8 | 46 | 51 |\n| Accurate passes, % | 67.95 | 7 | 8 |\n| Received long passes per 90 | 1.55 | 40 | 34 |\n| Progressive runs per 90 | 0.8 | 30 | 44 |\n| Successful dribbles, % | 38.78 | 8 | 11 |\n| Offensive duels won, % | 28.18 | 16 | 25 |\n| Aerial duels won, % | 28.41 | 28 | 26 |\n| Fouls suffered per 90 | 1.24 | 44 | 45 |\n| Successful attacking actions per 90 | 2.57 | 34 | 49 |\n\n### Context\n| metric | value | group pct | role pct |\n|---|---|---|---|\n| Second assists per 90 | 0 | 19 | 21 |\n| Third assists per 90 | 0 | 29 | 31 |\n| Smart passes per 90 | 0.27 | 27 | 32 |\n| Accurate smart passes, % | 16.67 | few | few |\n| Through passes per 90 | 0.31 | 31 | 40 |\n| Accurate through passes, % | 14.29 | few | few |\n| Passes to penalty area per 90 | 0.66 | 10 | 15 |\n| Accurate passes to penalty area, % | 60 | ~80 | ~74 |\n| Crosses per 90 | 0.66 | 24 | 39 |\n| Accurate crosses, % | 13.33 | ~1 | ~2 |\n| Crosses from left flank per 90 | 0.18 | 20 | 26 |\n| Accurate crosses from left flank, % | 0 | few | few |\n| Crosses from right flank per 90 | 0.49 | 45 | 60 |\n| Accurate crosses from right flank, % | 18.18 | ~6 | ~15 |\n| Crosses to goalie box per 90 | 0 | 7 | 11 |\n| Deep completed crosses per 90 | 0 | 3 | 5 |\n| Passes per 90 | 10.36 | 2 | 3 |\n| Short / medium passes per 90 | 9.43 | 1 | 2 |\n| Accurate short / medium passes, % | 72.3 | 6 | 9 |\n| Long passes per 90 | 0.35 | 11 | 17 |\n| Accurate long passes, % | 50 | few | few |\n| Forward passes per 90 | 2.21 | 5 | 9 |\n| Accurate forward passes, % | 52 | 8 | 12 |\n| Back passes per 90 | 2.57 | 2 | 3 |\n| Accurate back passes, % | 79.31 | 2 | 3 |\n| Vertical passes per 90 | 2.3 | 1 | 1 |\n| Accurate vertical passes, % | 76.92 | 58 | 60 |\n| Average pass length, m | 14.11 | 15 | 24 |\n| Average long pass length, m | 9.17 | 17 | 26 |\n| Received passes per 90 | 7.88 | 4 | 6 |\n| Progressive passes per 90 | 0.62 | 1 | 1 |\n| Accurate progressive passes, % | 71.43 | ~39 | ~46 |\n| Passes to final third per 90 | 0.89 | 6 | 9 |\n| Accurate passes to final third, % | 55 | ~12 | ~16 |\n| Accelerations per 90 | 0.53 | 45 | 62 |\n| Dribbles per 90 | 2.17 | 27 | 39 |\n| PAdj Interceptions | 1.11 | 3 | 5 |\n| PAdj Sliding tackles | 0.07 | 21 | 25 |\n| Duels per 90 | 21.29 | 42 | 38 |\n| Duels won, % | 29.94 | 5 | 8 |\n| Defensive duels per 90 | 2.04 | 8 | 14 |\n| Defensive duels won, % | 50 | 27 | 34 |\n| Offensive duels per 90 | 9.74 | 49 | 55 |\n| Aerial duels per 90 | 3.9 | 56 | 35 |\n| Fouls per 90 (reversed) | 0.93 | 69 | 75 |\n| Penalty conversion, % | 100 | few | few |\n| Penalties taken | 3 | 89 | 86 |"
+    }
+  ]
+}

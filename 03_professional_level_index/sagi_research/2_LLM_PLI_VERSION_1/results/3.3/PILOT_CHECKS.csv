@@ -1,0 +1,9 @@
+check,result,criterion,pass
+"2 schema-valid JSON, first attempt","100.0% of 2080 calls (refusals 0, max_tokens 0)",>= 95%,True
+3 scale use (baseline pass 1),"P5 33, P25 38, median 40, P75 46, P95 52; IQR 8",descriptive; IQR < 10 is a diagnostic trigger,False
+4 repeatability (60 x 5),"MAD 1.41, mean pairwise Spearman 0.874, ICC 0.864, share span > 10 pts 3%",MAD <= 4.0 and Spearman >= 0.90,False
+5 economic reasoning in output (keyword scan),0 of 2080,0 (plus manual review of 50),True
+6 Haiku 5.5 vs Sonnet 5.5 (300),Spearman 0.701; mean Haiku 41.6 vs Sonnet 47.5; ICC 0.541,Spearman >= 0.90,False
+7 tokens and cost,"total $1.096 for 2080 calls; per Haiku baseline call $0.00014, output 279 tokens",measured,True
+8 reference block: 24 vs 8 profiles (200 x 2),"24 refs: valid 100.0%, SD 7.2, IQR 8, 2-pass ICC 0.941, MAD 0.82; 8 refs: valid 100.0%, SD 7.4, IQR 9, 2-pass ICC 0.926, MAD 0.93",keep 24 unless measurably worse,True
+9 two-pass ICC (400 baseline),"ICC(2,1) 0.885; Spearman-Brown for 2 passes 0.939",>= 0.95 -> single pass,False
