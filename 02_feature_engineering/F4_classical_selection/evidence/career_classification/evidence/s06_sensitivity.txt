@@ -1,0 +1,156 @@
+====================================================================================================
+s06 -- threshold sensitivity, 2-of-3 rule held fixed
+====================================================================================================
+
+Null: 50 restricted block permutations per dataset. Each player's whole label block is
+permuted among players with the same number of rows, so the class multiset, the within-player
+label pattern and the cluster sizes are all preserved exactly.
+
+1. HEADLINE COUNTS AND NULL BEHAVIOUR BY CONFIGURATION
+
+   configuration         eta2   rho/d  relevant   selected    null %   FDP est   vs prop
+   ------------------------------------------------------------------------------------------
+   proposal             0.010 0.10/0.147       820        698       6.0%       6.5%        --
+   eta2 0.005           0.005 0.10/0.147       946        813      13.3%      11.5%      +115
+   eta2 0.015           0.015 0.10/0.147       769        652       3.9%       4.7%       -46
+   rho 0.05             0.010 0.05/0.147       964        830      12.4%      10.1%      +132
+   rho 0.15             0.010 0.15/0.147       785        666       5.2%       6.1%       -32
+   delta 0.10           0.010 0.10/0.100       843        719       7.0%       7.3%       +21
+   delta 0.20           0.010 0.10/0.200       790        673       5.1%       5.8%       -25
+   all permissive       0.005 0.05/0.100      1136        981      23.7%      14.1%      +283
+   all restrictive      0.015 0.15/0.200       639        532       2.1%       3.4%      -166
+
+   `null %` is the share of PERMUTED feature-cells the rule passes. `FDP est` is a different
+   quantity -- the estimated share of the features it actually SELECTS that are false, using
+   pi0 = (1 - observed) / (1 - null) for the fraction of candidates that are truly null.
+   The two differ because most candidates are not null: a 6% null pass rate applied to a
+   roughly half-null pool yields a false-discovery proportion of a similar order, but the
+   figures are not interchangeable and the paper should quote the second.
+
+2. SMALL POPULATIONS -- THE FOUR GOALKEEPER DATASETS SEPARATELY
+
+   configuration          GK sel  GK null %   other sel other null %
+   ------------------------------------------------------------------
+   proposal                  113      26.7%         585        3.2%
+   eta2 0.005                117      32.8%         696       10.7%
+   eta2 0.015                106      21.5%         546        1.5%
+   rho 0.05                  125      37.1%         705        9.0%
+   rho 0.15                  106      21.9%         560        2.9%
+   delta 0.10                118      32.3%         601        3.6%
+   delta 0.20                111      22.3%         562        2.7%
+   all permissive            144      54.3%         837       19.6%
+   all restrictive            92      11.9%         440        0.8%
+
+   The goalkeeper cells carry a HIGHER null pass rate at every configuration: fewer players
+   means noisier effect-size estimates, so more of them cross a fixed threshold by chance.
+   This is the cost of keeping the small populations in, and it is a limitation to report,
+   not something a threshold can remove.
+
+3. RETENTION BY FEATURE KIND
+
+   configuration           raw   engin.    hist.  raw kept %  eng kept % hist kept %
+   ----------------------------------------------------------------------------------
+   proposal                520      112       66       47.7%       71.8%       16.3%
+   eta2 0.005              602      119       92       55.2%       76.3%       22.7%
+   eta2 0.015              487      107       58       44.7%       68.6%       14.3%
+   rho 0.05                606      126       98       55.6%       80.8%       24.1%
+   rho 0.15                504      105       57       46.2%       67.3%       14.0%
+   delta 0.10              529      115       75       48.5%       73.7%       18.5%
+   delta 0.20              505      105       63       46.3%       67.3%       15.5%
+   all permissive          696      131      154       63.9%       84.0%       37.9%
+   all restrictive         404       95       33       37.1%       60.9%        8.1%
+
+   The ordering is the same at every configuration, and it is not the one a sceptic would
+   predict. The 156 approved ENGINEERED current-season constructions are retained at the
+   highest rate of any kind -- 71.8% at the proposal, against 47.7% for the raw metrics they
+   are built from. The historical constructions are retained lowest, at 16.3%.
+
+   Two things follow. The engineered single-season definitions earn their place -- they are
+   the strongest part of the candidate pool, not an embellishment on the raw metrics. And the
+   historical constructions are the MARGINAL ones, so a looser threshold admits
+   disproportionately more of them: 37.9% at the most permissive configuration against 8.1%
+   at the most restrictive, a 4.7-fold swing against 1.7-fold for the raw metrics. That
+   asymmetry is what the next table localises.
+
+4. HISTORICAL RETENTION BY BLOCK (the 8 multi-season datasets)
+
+   configuration        A econ   B prof    C lge   D time   E wind     total
+   ------------------------------------------------------------------------
+   proposal                 41       21        3        1        0        66
+   eta2 0.005               42       43        5        1        1        92
+   eta2 0.015               40       14        3        1        0        58
+   rho 0.05                 44       48        3        2        1        98
+   rho 0.15                 39       15        2        1        0        57
+   delta 0.10               44       27        3        1        0        75
+   delta 0.20               40       19        3        1        0        63
+   all permissive           46       91       10        2        5       154
+   all restrictive          29        1        2        1        0        33
+
+   Block A (economic history) is stable across the whole range. Block B (professional
+   history) is where permissiveness acts: it is the large, uniformly weak block, so it
+   absorbs most of what a looser threshold admits.
+
+5. OVERLAP WITH THE PROPOSAL
+
+   configuration          shared     gained       lost    Jaccard
+   ----------------------------------------------------------------
+   eta2 0.005                698        115          0      0.859
+   eta2 0.015                652          0         46      0.934
+   rho 0.05                  698        132          0      0.841
+   rho 0.15                  666          0         32      0.954
+   delta 0.10                698         21          0      0.971
+   delta 0.20                673          0         25      0.964
+   all permissive            698        283          0      0.712
+   all restrictive           532          0        166      0.762
+
+6. WHICH FEATURES ARE GAINED OR LOST
+
+   --- all permissive
+       gained most often: Average long pass length, m (7x), Crosses to goalie box per 90 (7x), Received long passes per 90 (7x), F046 (6x), Accurate back passes, % (6x), Duels won, % (5x)
+   --- all restrictive
+       lost most often:   F042 (7x), height (4x), Defensive duels won, % (4x), Goal conversion, % (4x), Duels won, % (4x), A1_mv_vs_peak (4x)
+   --- eta2 0.005
+       gained most often: Received long passes per 90 (5x), Average long pass length, m (5x), Accurate vertical passes, % (4x), Duels per 90 (4x), PAdj Sliding tackles (4x), F046 (4x)
+   --- rho 0.15
+       lost most often:   F042 (5x), Goal conversion, % (2x), F046 (2x), Sliding tackles per 90 (2x), BA_xg_slope (2x), Received long passes per 90 (2x)
+
+
+7. AN OPTION PRESENTED FOR APPROVAL, NOT ADOPTED: PER-DATASET NULL CALIBRATION
+
+   Section 2 is the one result that a fixed threshold cannot answer. At the proposal the
+   goalkeeper cells run a 26.7% null pass rate against 3.2% elsewhere, because a 110-player
+   cell estimates every effect size far more noisily than a 1,880-row one, so more estimates
+   cross a fixed line by chance. No single fixed threshold removes this.
+
+   One remedy exists that adds a single parameter rather than a procedure: scale all three
+   thresholds in a dataset by the smallest factor from a short grid that brings ITS OWN null
+   pass rate to 5% or below. Measured:
+
+   dataset                  factor     null % selected now   calibrated
+   --------------------------------------------------------------------
+   clsA_GK_single             2.00       2.8%           20           11
+   clsA_DEF_single            1.00       4.3%           24           24
+   clsA_MID_single            1.25       3.2%           23           18
+   clsA_FWD_single            1.50       4.4%           53           51
+   clsB_GK_single             2.50       2.5%           26           10
+   clsB_DEF_single            1.00       0.2%           36           36
+   clsB_MID_single            1.00       1.0%           43           43
+   clsB_FWD_single            1.00       2.8%           56           56
+   clsA_GK_multi              1.50       4.0%           31           25
+   clsA_DEF_multi             1.00       0.8%           49           49
+   clsA_MID_multi             1.00       1.8%           64           64
+   clsA_FWD_multi             1.00       3.5%           63           63
+   clsB_GK_multi              2.50       2.0%           36           19
+   clsB_DEF_multi             1.00       0.3%           51           51
+   clsB_MID_multi             1.00       1.4%           62           62
+   clsB_FWD_multi             1.25       2.5%           61           56
+
+   Total selected: 638 against 698 at the fixed thresholds.
+
+   It equalises the error rate across populations, which a fixed threshold does not, at the
+   cost of a data-dependent threshold: the same feature could be selected for defenders and
+   rejected for goalkeepers on a weaker standard, and the thresholds would no longer be
+   quotable as three fixed numbers. It is NOT adopted in the recommendation below. It is
+   recorded here because the disparity is real and the paper has to say something about it;
+   whether to adopt it is a decision for approval, not one to take unilaterally.
+

@@ -1,0 +1,60 @@
+   clsA_GK_multi          65 features collapsed to 110 players
+   clsA_DEF_multi         149 features collapsed to 685 players
+   clsA_MID_multi         151 features collapsed to 608 players
+   clsA_FWD_multi         150 features collapsed to 470 players
+   clsB_GK_multi          65 features collapsed to 160 players
+   clsB_DEF_multi         149 features collapsed to 906 players
+   clsB_MID_multi         151 features collapsed to 750 players
+   clsB_FWD_multi         150 features collapsed to 607 players
+========================================================================================================
+s16b -- does the variance-allocation explanation survive its own test?
+========================================================================================================
+
+   Panel statistics against player-collapsed statistics, eight multi-season datasets.
+   The collapse removes within-player variance from BOTH the feature and the label.
+
+   block                           n |     eta^2 eta^2 col   ratio |     sel % sel % col  change
+   --------------------------------------------------------------------------------------------
+   economic development           48 |    0.0204    0.0237    1.16 |     85.4%     77.1%   -8.3
+   economic information           16 |    0.3593    0.4878    1.36 |    100.0%    100.0%   +0.0
+   engineered current             78 |    0.0372    0.0515    1.39 |     85.9%     88.5%   +2.6
+   other current context          70 |    0.0309    0.0423    1.37 |     70.0%     72.9%   +2.9
+   other historical               46 |    0.0034    0.0105    3.06 |      8.7%     45.7%  +37.0
+   professional development      312 |    0.0023    0.0039    1.66 |      7.7%     22.1%  +14.4
+   raw professional              460 |    0.0149    0.0203    1.36 |     62.0%     67.4%   +5.4
+
+   THE PREDICTION: professional development should gain MORE than raw professional.
+      professional development eta^2 ratio  1.66
+      raw professional         eta^2 ratio  1.36
+      -> the prediction is CONFIRMED
+
+   By version (version A has class constant within player, so the mechanism should be
+   strongest there):
+
+   version    block                          eta^2 eta^2 col   ratio
+   ------------------------------------------------------------------
+   clsA       professional development      0.0025    0.0053    2.14
+   clsA       raw professional              0.0135    0.0198    1.47
+   clsB       professional development      0.0022    0.0029    1.32
+   clsB       raw professional              0.0171    0.0217    1.27
+
+   Professional-development features that the collapse would newly select:
+      50 of 288 currently rejected
+      clsA_FWD_multi         BA_box_touches_vs_mean_prior   eta^2 0.0120 -> 0.0282
+      clsA_MID_multi         BA_xa_vs_mean_prior            eta^2 0.0083 -> 0.0251
+      clsA_GK_multi          BA_save_pct_vs_peak            eta^2 0.0097 -> 0.0248
+      clsA_GK_multi          BA_prevented_slope             eta^2 0.0122 -> 0.0226
+      clsA_MID_multi         BA_xa_slope                    eta^2 0.0099 -> 0.0222
+      clsA_FWD_multi         BB_dribbles_vs_mean_prior      eta^2 0.0108 -> 0.0219
+      clsA_MID_multi         BB_pass_pct_vs_peak            eta^2 0.0096 -> 0.0218
+      clsA_MID_multi         BA_key_passes_vs_prev          eta^2 0.0056 -> 0.0217
+      clsA_GK_multi          BA_save_pct_vs_mean_prior      eta^2 0.0067 -> 0.0209
+      clsA_FWD_multi         BA_shots_vs_mean_prior         eta^2 0.0078 -> 0.0203
+
+   NOTE. The collapse is a DIAGNOSTIC, not a proposal. Collapsing the panel would discard the
+   history-depth structure that the multi-season representation exists to provide, would change
+   the approved populations, and in version B would destroy the within-player label variation
+   that distinguishes that version from version A. It is run here only to establish whether the
+   variance-allocation explanation predicts the right thing.
+
+written: s16b_variance.csv, s16b_variance.txt

@@ -1,0 +1,64 @@
+{
+ "unit": "destination_performance/DEF/multi",
+ "method": "score",
+ "repetition": 2,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 12,
+ "n_scored": 12,
+ "errors": [],
+ "scores": {
+  "tier_d": {
+   "score": 0.55,
+   "reasoning": "The destination league tier indicates the level of competition and typical playing intensity, which plausibly affects defensive duel volume, aerial duel frequency, and pass accuracy or progression after a move. It is known on the day of the move and applies to all outcome metrics, though it describes the environment rather than the player's own ability, so its predictive power is moderate rather than strong."
+  },
+  "height": {
+   "score": 0.45,
+   "reasoning": "Height is a stable physical attribute that plausibly relates to aerial duel volume and win rate for defenders, and taller centre-backs may make more defensive headers and fewer sliding tackles. For passing, tackling and interception metrics its influence is weak, so across the full outcome set it is a moderately useful but narrow signal."
+  },
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A defender's dominant foot has little plausible bearing on aerial duel win rate, defensive duel success, interception volume, or sliding tackles, and only weakly relates to pass accuracy or progression at most through a marginal positional/tactical effect. Its predictive value across this metric set is very low, though not zero since it could slightly affect pass directionality and distribution."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.45,
+   "reasoning": "Market value before the move is a broad summary of a player's perceived quality and reputation, which correlates with the level of football played and hence with passing and defensive output. However, it is a noisy, indirect proxy: it reflects reputation and age more than the specific per-90 and percentage metrics, and it carries little direct information about a defender's accuracy or duel success within a given team context."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Accelerations with the ball reflect ball-carrying dynamism and progression tendency, which carry some signal for progressive and forward passing volume in a defender's pre-move season. However, it is a weak proxy for the defensive outcomes (duels, aerials, interceptions, tackles) and for pass accuracy, and it is a single-season measure that may be noisy for defenders with low ball-carrying volume."
+  },
+  "club_tier_d": {
+   "score": 0.55,
+   "reasoning": "Destination club strength is a meaningful contextual predictor: stronger clubs tend to dominate possession and play higher-quality passing and defensive structures, which plausibly shifts pass accuracy, progression and defensive volume for defenders. However, the tier window is centred on the destination season and so partly encodes the outcome period itself, creating leakage-like retrospective information, and it is coarse (four tiers) and says nothing about the player's own ability. Its value is real but tempered by the look-ahead concern and limited granularity."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Back-pass completion in the season before the move reflects a defender's comfort and technical security on the ball, which correlates with overall passing accuracy and possession style, so it carries some signal for accurate passes % and passes per 90. It says little about duels, aerial success, interceptions or sliding tackles, and it is a narrow passing sub-metric that overlaps heavily with the broader accuracy and passing-volume features likely already in the set."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "Left-flank crossing accuracy from the season before the move is a narrow attacking-crossing skill that is weakly related to the defensive and aerial metrics in the outcome set, and it is only a partial proxy for passing quality. For defenders it carries some signal about passing accuracy and progression, but it is noisy, side-specific, and of limited use across the full set."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "Right-flank crossing accuracy from the prior season is a narrow crossing-specific skill that is only weakly related to the ten outcome metrics for defenders, which are mainly about passing volume, duels, interceptions and tackles. It may loosely proxy for a full-back's technical quality and passing accuracy, but the signal is limited and partly confounded by playing position and style."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.3,
+   "reasoning": "Crossing accuracy from the prior season reflects a defender's passing execution and style, which carries some signal for accurate passes % and progressive/forward passing, since defenders who cross accurately tend to be comfortable distributing the ball. However, it says little about defensive duels, aerial duels, interceptions or sliding tackles, and crossing volume is a weak proxy for pass-related outcomes overall, so its usefulness across the full metric set is modest."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Long-pass completion in the season before the move is a reasonable proxy for a defender's passing quality and style, which plausibly carries over to passing accuracy and forward passing in the new club. It says less about defensive duels, aerial duels and tackling, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.6,
+   "reasoning": "Forward-pass completion in the season before the move is a persistent measure of a defender's passing quality and technical security, which plausibly carries over to the destination spell and informs accurate passes % and progressive/forward pass volume. It says little directly about duels, aerials, or interceptions, so its usefulness across the full outcome set is moderate rather than high."
+  }
+ },
+ "elapsed_s": 2.75,
+ "workers": 8,
+ "sec_per_call_wall": 0.229,
+ "written_at": "2026-12-23T23:52:57"
+}

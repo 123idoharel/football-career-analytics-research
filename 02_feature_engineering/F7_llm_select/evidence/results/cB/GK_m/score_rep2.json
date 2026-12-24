@@ -1,0 +1,392 @@
+{
+ "unit": "classification_B/GK/multi",
+ "method": "score",
+ "repetition": 2,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 94,
+ "n_scored": 94,
+ "errors": [],
+ "scores": {
+  "foot": {
+   "score": 0.03,
+   "reasoning": "A goalkeeper's dominant foot has essentially no bearing on shot-stopping, positioning, distribution quality or career trajectory, so it carries almost no predictive signal for eventual career level. Any apparent correlation would be incidental rather than causal."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "For goalkeepers, long-pass completion in the cutoff season reflects distribution quality, which is a meaningful skill in modern goalkeeping and can signal technical ability and coaching trust. However, it is a single-season, partly style- and team-dependent metric, so it is only a moderate predictor of whether a keeper reaches regular, elite, or superstar status over a later window."
+  },
+  "height": {
+   "score": 0.3,
+   "reasoning": "Height is a static physical attribute that is relevant to goalkeeping (aerial presence, shot-stopping reach), so it carries some genuine signal about goalkeeper quality, but it is a weak and noisy predictor of career tier compared with performance statistics and history. Many elite goalkeepers are of modest height, so its discriminative power for Regular versus Elite versus Superstar is limited."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duels won percentage is a goalkeeper stat tied mainly to high-cross command, which matters somewhat for goalkeeper quality, but it is a narrow, context-dependent measure heavily influenced by team style and sample size. As a single-season signal for predicting a future Regular/Elite/Superstar tier it is weakly informative compared with shot-stopping or distribution metrics."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Vertical-pass completion percentage for a goalkeeper reflects distribution quality and ability to play long, progressive passes, which is a plausible marker of technical level and modern goalkeeping profile. However, it is a single-season rate that is noisy, sensitive to playing style and team role, and likely only weakly tied to whether a keeper becomes Regular, Elite or Superstar compared with overall shot-stopping or age-related measures."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duels per 90 for a goalkeeper reflects how often they come out to claim crosses and contest high balls, which is a meaningful but partial indicator of command of the box and playing style; it is a single-season volume measure that is more about team context (how often opponents cross) than individual quality, so its predictive value for long-run career tier is modest."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.45,
+   "reasoning": "For goalkeepers, pass completion in the cutoff season reflects distribution quality and modern ball-playing ability, which is a meaningful signal of technical development and a club's trust in a keeper. It is a single-season, somewhat noisy measure that is confounded by team style and the number of passes attempted, so it is informative but not decisive for predicting Regular versus Elite versus Superstar outcomes."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Short and medium pass completion is a meaningful indicator of a modern goalkeeper's distribution and build-up ability, a skill increasingly valued at higher levels, so it plausibly separates Regular from Elite or Superstar. However, it is a single-season rate that is partly driven by team style and tactical role, and it is one of many correlated passing metrics, so its standalone predictive power for long-run career tier is moderate rather than dominant."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, average long pass length in the cutoff season reflects distribution style and range, which is a plausible but modest signal of quality and role within a top team. It is a single-season, style-dependent measure rather than a direct indicator of elite performance, so its predictive value for long-run career tier is moderate at best."
+  },
+  "Exits per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Exits per 90 measures sweeping and claiming outside the box, a goalkeeper skill tied to positioning, aggression and modern ball-playing demands that scouts value. It is measured only in the cutoff season, so it captures a single season's snapshot and is noisy, but it still carries real signal about a keeper's technical profile and likely trajectory toward elite level."
+  },
+  "Conceded goals per 90_s1": {
+   "score": 0.35,
+   "reasoning": "For goalkeepers, goals conceded per 90 in the cutoff season largely reflects team defensive quality as much as the keeper's own shot-stopping, so it is a noisy signal of individual talent. It still carries some information about current performance level and team context that correlates with future career tier, but it is weaker than save-based or post-shot metrics that isolate the keeper's contribution."
+  },
+  "Back passes received as GK per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Back passes received per 90 reflect how often a goalkeeper's team-mates pass back to them, which is mainly a function of team style and possession tendencies rather than individual quality. It carries some weak signal about ball-playing involvement, but it is a team-context-dependent volume metric and unlikely to strongly separate Regular, Elite and Superstar goalkeepers beyond shot-stopping and distribution measures."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, forward passing volume in the cutoff season reflects distribution style and modern build-up involvement, which clubs at elite levels increasingly demand, so it carries some signal about a keeper's perceived quality and trajectory. However, it is confounded by team style and possession dominance, and it is a single-season, goalkeeper-specific volume metric that likely adds less than shot-stopping or overall-performance measures."
+  },
+  "Passes per 90_s1": {
+   "score": 0.38,
+   "reasoning": "For goalkeepers, passes per 90 in the cutoff season reflects distribution and build-up involvement, which modern elite keepers increasingly need, so it carries some signal about ability and playing style at a top level. However, it is heavily confounded by team style and possession dominance, and it is a single-season volume measure with limited discriminating power for Regular versus Elite versus Superstar outcomes compared with accuracy or performance-quality metrics."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.5,
+   "reasoning": "For goalkeepers, long passes per 90 reflects distribution range and playing style (launching the ball, switching play), which is a genuine skill and modern-game demand indicator that often separates top keepers in build-up-heavy systems. However, it is partly driven by team style and tactical role rather than pure quality, and it is measured only in the cutoff season, so its predictive power for eventual tier is moderate."
+  },
+  "Prevented goals per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Post-shot-expected goals prevented per 90 is a strong, skill-based measure of goalkeeper quality that is less noisy than raw save percentage, so it should correlate well with sustained elite status. However, it is a single season's value (noisy with small samples) and the outcome window is future-looking, so its predictive power is substantial but not dominant compared with multi-season history features."
+  },
+  "Save rate, %_s1": {
+   "score": 0.72,
+   "reasoning": "Save rate on shots on target is a core goalkeeper performance metric, strongly tied to quality and reputation, and so should carry meaningful signal about whether a keeper becomes a regular starter, elite, or superstar. It is noisy in a single season and heavily influenced by defensive quality and shot difficulty, so it is informative but not decisive on its own."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "For goalkeepers, short and medium passing volume in the cutoff season reflects playing style, team possession role and distribution ability, which are plausibly tied to modern goalkeeper quality and to clubs that trust them. It is a single-season, volume-based measure, so it is noisier and more team-context dependent than accuracy or multi-season measures, but it still carries meaningful signal about future career tier."
+  },
+  "Shots against per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Shots against per 90 measures how much defensive workload a goalkeeper faces in the cutoff season, which reflects team quality and the club's standing rather than the keeper's own skill. Elite or superstar keepers often play for strong sides that concede fewer shots, so the signal is ambiguous, though it does carry some information about the level of club a keeper is trusted with. Its usefulness for predicting future career tier is moderate at best, and it is confounded with team context."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Vertical passes per 90 for a goalkeeper reflects distribution style and willingness to play forward quickly, which can signal modern, ball-playing keeper profiles valued at top clubs. However, it is a volume-style measure heavily shaped by team tactics and playing time, and it is a single-season snapshot, so its predictive power for long-run career tier is modest relative to stronger indicators like history depth or shot-stopping outputs."
+  },
+  "clean_sheet_rate_s1": {
+   "score": 0.45,
+   "reasoning": "Clean sheet rate in the cutoff season is a goalkeeper performance indicator partly driven by team defence, so it is noisy, but it still reflects keeper quality and playing-time context that plausibly signals future career level. It is a single-season, outcome-adjacent measure rather than a strong standalone predictor, so its usefulness is moderate."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For goalkeepers, successful defensive actions per 90 (likely counting tackles, interceptions, and similar events) reflect a outfield-style skill set and mostly capture how often a keeper is involved as a sweeper-keeper or how much the team is under pressure, rather than core goalkeeping quality. It is measured only in the cutoff season, so it is a noisy single-season snapshot, and it carries limited signal about eventual elite or superstar status compared with shot-stopping or distribution metrics."
+  },
+  "age_s1": {
+   "score": 0.8,
+   "reasoning": "Age in the cutoff season is strongly tied to career trajectory: younger goalkeepers have more years of the rolling post-cutoff window ahead and can still develop, while older ones have less remaining career to reach Elite or Superstar status. Since the outcome window starts right after each player's cutoff, age at cutoff directly constrains how much future career remains, making it a highly informative and plausible predictor, though goalkeepers peak later so the relationship is nuanced."
+  },
+  "xG against per 90_s1": {
+   "score": 0.35,
+   "reasoning": "xG against per 90 measures the quality of shots a goalkeeper faces, which reflects the defensive context of their team rather than their own shot-stopping. It is a single-season, per-90 rate, so it is noisy and confounded by team quality, though it does carry some signal about how strong a side the keeper plays for and thus career trajectory. Its usefulness for predicting future Regular/Elite/Superstar tier is moderate at best, since post-save performance metrics (PSxG-GA) or long-run goals prevented would be far more informative."
+  },
+  "minutes_s1": {
+   "score": 0.8,
+   "reasoning": "Minutes played in the cutoff season is a strong proxy for whether a goalkeeper is a first-choice starter at a top level, which is closely tied to future career tier. Playing time is a well-known signal of perceived quality and selection by clubs, though it is a single-season snapshot and can be confounded by injury or rotation."
+  },
+  "matches_s1": {
+   "score": 0.8,
+   "reasoning": "Number of league appearances in the cutoff season is a direct proxy for playing time and first-team status, which strongly signals whether a goalkeeper is an established starter and likely to progress to a higher career tier. It is measured at the cutoff, so it is legitimately available, though it captures only one season and is partly confounded by injuries and squad rotation."
+  },
+  "mv_start_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the start of the cutoff season is a direct, widely used proxy for current perceived quality and scouting consensus, so it should strongly predict which tier a goalkeeper reaches later. It is measured at the cutoff, so it carries no leakage from the rolling outcome window, though it is a single-season snapshot and somewhat noisy for goalkeepers, whose valuations tend to be lower and less volatile than outfield players."
+  },
+  "tier_s1": {
+   "score": 0.72,
+   "reasoning": "League tier in the cutoff season is a strong proxy for the level of football a goalkeeper currently plays at, and players at tier 1 clubs are far more likely to progress to Elite or Superstar status than those at lower tiers. It is measured at the cutoff, so it is known in advance, though it captures only one season and may be partly confounded with club prestige rather than individual ability."
+  },
+  "mv_end_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the end of the cutoff season is a strong, current proxy for a player's perceived quality and league standing, which is closely tied to whether they become Regular, Elite or Superstar. Its main limitation for goalkeepers is that market values are known to undervalue keepers relative to outfield players and reflect only one season's snapshot, but it remains highly informative for the outcome."
+  },
+  "club_tier_s1": {
+   "score": 0.72,
+   "reasoning": "Club strength tier in the cutoff season is a strong proxy for a player's current standing and access to high-level competition, which correlates well with future career level (Regular/Elite/Superstar). For goalkeepers, playing for a top-tier club is a meaningful signal of quality, though it is a coarse, single-season measure that does not capture individual performance or playing time, and so is less informative than direct performance metrics."
+  },
+  "inj_count_s1": {
+   "score": 0.4,
+   "reasoning": "Injury frequency in the cutoff season is a meaningful signal of durability and availability, which affects a goalkeeper's ability to secure and hold a starting role and thus long-term career level. However, it is a single-season count that is noisy, partly driven by exposure and luck, and is likely less informative than multi-season playing time, quality metrics, or age."
+  },
+  "inj_days_out_s1": {
+   "score": 0.35,
+   "reasoning": "Days lost to injury in the cutoff season is a meaningful signal of durability and workload, which affects whether a goalkeeper sustains a long career at a high level. However, it is a single-season, noisy measure that mostly reflects availability rather than quality, so its predictive value for Regular versus Elite versus Superstar tier is moderate at best."
+  },
+  "inj_max_days_s1": {
+   "score": 0.4,
+   "reasoning": "The longest injury spell in the cutoff season reflects injury severity and durability, which matter for whether a goalkeeper sustains a long career and reaches elite or superstar status, and it is measured at the cutoff so it is legitimately known in advance. However, it is a single-season snapshot that is noisy and only moderately related to ultimate career level compared with performance or playing-time indicators, and it is only one of several injury-related signals."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.4,
+   "reasoning": "Number of club moves before cutoff is a career-mobility signal: frequent moves can indicate a player being sought after by bigger clubs, or conversely instability and lack of a settled starting role. For goalkeepers, transfer history often tracks reputation and selection, so it carries some information about future level. However, the feature is measured only in the cutoff season yet described as cumulative, which makes it partly ambiguous, and move count is a noisy proxy compared with playing time or quality metrics."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.6,
+   "reasoning": "The highest prior transfer fee paid for a goalkeeper is a strong market signal of past perceived quality and potential, which tends to correlate with later career level (Regular, Elite, Superstar). However, it is measured in the cutoff season and is a market-driven proxy that can be distorted by club finances and agent deals, and goalkeeper fees are generally lower and sparser than outfield fees, limiting its discriminative power somewhat."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.3,
+   "reasoning": "The date of the highest prior transfer fee is a timestamp that mainly reflects when a player last moved for big money, which weakly signals past market valuation and recency of a major move. It carries some information about past perceived quality, but it is a date rather than a performance measure, so its direct predictive value for future goalkeeper career tier is modest and largely overlaps with the fee amount itself."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.45,
+   "reasoning": "The feature counts paid transfers before the cutoff, measured in the cutoff season, which is a proxy for market valuation and demand for the goalkeeper. Clubs paying fees for a keeper signals perceived quality, so it plausibly correlates with future career tier. However, the count is cumulative and the name says 'prior' yet the suffix _s1 restricts it to the cutoff season, making it a narrow and partly redundant signal relative to fuller history; it also conflates loan-to-permanent and minor moves. Moderately useful but not a strong standalone predictor."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.6,
+   "reasoning": "The most recent paid transfer fee is a strong market signal of how clubs valued a goalkeeper at the cutoff, which tends to reflect scouting consensus on current and projected quality, and is therefore a meaningful predictor of whether a keeper becomes a regular starter, elite, or superstar. Its main limitations are that it is sparse (many keepers have no recent paid transfer, often loans or free transfers) and is partly confounded by club wealth and reputation rather than purely by ability."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.22,
+   "reasoning": "The date of the most recent paid transfer carries some signal about a club's valuation of the player and recency of a move, which can loosely reflect perceived quality, but it is a timing artefact rather than a performance measure. For goalkeepers, transfer history is a weak proxy for eventual level compared with playing minutes or fee magnitude, and the date itself has limited direct meaning."
+  },
+  "shots_against_workload_slope": {
+   "score": 0.45,
+   "reasoning": "Shots against per 90 reflects how much a goalkeeper is exposed, which correlates with team quality and role size; a rising trend signals a growing starting role, a plausible precursor to becoming a regular or elite keeper. However, shots faced is heavily driven by team strength and tactics rather than individual quality, and the slope over two to five noisy seasons is unstable and null for short histories, so its predictive power for long-run tier is moderate rather than strong."
+  },
+  "tm_paid_move_share_s1": {
+   "score": 0.45,
+   "reasoning": "Clubs paying transfer fees for a goalkeeper is a market signal of perceived quality, which plausibly correlates with future career level. However, the feature is a ratio of paid moves to all moves, so it captures transfer-route mix rather than volume of investment, and it is null for players with no recorded moves, limiting its discriminative power relative to fee magnitude or market value measures."
+  },
+  "minutes_trend_slope": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, playing-time trajectory is a strong signal of whether a keeper is securing the first-choice role, which closely tracks future career level (Regular vs Elite vs Superstar). A rising minutes slope indicates status gains that likely precede elite outcomes, though it is noisy with only 2-5 seasons and is partly captured by current minutes levels."
+  },
+  "injury_mean_spell_days_s1": {
+   "score": 0.3,
+   "reasoning": "Average injury spell length in the cutoff season distinguishes serious single injuries from recurrent knocks, which plausibly relates to durability and career trajectory for goalkeepers. However, the effect on eventual tier is likely modest and confounded by playing time and age, and the feature is null for injury-free players, limiting its signal."
+  },
+  "shots_against_workload_cv_obs": {
+   "score": 0.3,
+   "reasoning": "Coefficient of variation of shots-against per 90 measures volatility of defensive workload, which is a weak proxy for career level; elite keepers often face high, stable workloads, and CV conflates team quality and tactics with player quality. It may carry some signal about role stability and club changes, but it is scale-free and noisy over only 2-5 seasons, so its predictive contribution to Regular/Elite/Superstar is likely modest."
+  },
+  "career_moves_per_year_of_age_s1": {
+   "score": 0.22,
+   "reasoning": "Career level (Regular/Elite/Superstar) is driven largely by quality, playing time and age trajectory; club mobility per year of age is a weak, ambiguous signal since moves can reflect either being sought after or struggling, and dividing by age adds noise with little direct link to ability. It may carry some information about status trajectory, but it is a secondary proxy rather than a core driver."
+  },
+  "gk_prevented_goals_mean_observed": {
+   "score": 0.82,
+   "reasoning": "Goals prevented versus xG is a direct, well-established measure of goalkeeper shot-stopping above expectation, and averaging across seasons reduces single-season noise, making it a strong signal of sustained elite performance. Its main limitations are that it is a per-90 rate that can be noisy with few seasons and ignores non-shot-stopping skills like distribution, and it is only one dimension of career level, but it should be highly informative for predicting Regular versus Elite versus Superstar goalkeepers."
+  },
+  "long_pass_distance_volume_s1": {
+   "score": 0.35,
+   "reasoning": "Long-range distribution volume in the cutoff season captures a keeper's style and territorial reach, which relates to modern sweeper-keeper demands and can signal top-level profile, though it is partly a function of team tactics and is a single-season, somewhat noisy measure. It is plausibly moderately informative about eventual career tier for goalkeepers, but likely weaker than longer-run quality indicators such as save metrics or minutes history."
+  },
+  "gk_save_rate_slope_per_year_of_age": {
+   "score": 0.55,
+   "reasoning": "Save rate trajectory against age is a genuine football signal: goalkeepers often peak later than outfield players, and a rising save-rate slope with age can indicate a late bloomer likely to become elite, while a declining slope flags a player past peak. However, save rate is noisy with small samples over two to five seasons, the slope is fitted on very few points, and it is only one aspect of the shot-stopping profile, so its incremental predictive value is moderate rather than dominant."
+  },
+  "gk_sweeping_propensity_per_shot_faced": {
+   "score": 0.4,
+   "reasoning": "Goalkeeper sweeping activity relative to shots faced is a plausible tactical-profile signal tied to modern goalkeeping quality and league transferability, so it has real predictive relevance for future level. However, it is a single-season ratio that is noisy at low sample sizes and is only one of many factors (shot-stopping, distribution, age, league), so its incremental value is moderate rather than high."
+  },
+  "gk_successful_long_pass_volume": {
+   "score": 0.4,
+   "reasoning": "Completed long passes per 90 is a meaningful ball-playing indicator for goalkeepers, and modern elite keepers are valued partly for distribution, so it plausibly separates career tiers. However, it is a single-season (cutoff-year) measure, is a product of volume and accuracy that largely duplicates its two inputs, and long-pass volume is heavily style- and team-dependent, so its predictive lift over shot-stopping and history-based features is likely modest."
+  },
+  "gk_clean_sheet_rate_mean_observed": {
+   "score": 0.55,
+   "reasoning": "Clean sheet rate is a reasonable proxy for goalkeeper quality and sustained team defensive success, and averaging over observed seasons reduces noise. However, it is heavily confounded by team strength and defensive quality rather than keeper ability alone, so its predictive value for individual career tier is moderate rather than high."
+  },
+  "gk_log_market_value_to_peak_fee_ratio": {
+   "score": 0.55,
+   "reasoning": "The feature compares current market value to the player's highest historical transfer fee, a log-ratio that captures whether the keeper's market standing is rising or falling relative to peak. Falling below peak can signal decline or injury, which is informative about whether a keeper will reach elite or superstar status, though it is a noisy signal dependent on transfer fee history and may be confounded by club-level pricing. It is a reasonable but not dominant predictor relative to direct performance or age measures."
+  },
+  "gk_aerial_duels_won_per_90_observed": {
+   "score": 0.45,
+   "reasoning": "Aerial duels won per 90 for goalkeepers reflects command of crosses and high balls, a genuine technical trait that scouts associate with top keepers, so it plausibly differentiates career tiers. However, it is a rate-of-contest quantity that may be heavily driven by team style and defensive structure (teams facing more crosses), and it is only a partial view of goalkeeping quality compared with shot-stopping metrics, so its predictive power is moderate rather than dominant."
+  },
+  "gk_club_tier_gain_since_oldest_observed": {
+   "score": 0.62,
+   "reasoning": "The feature measures the change in club quartile tier from the oldest observed season to the cutoff season, a direct trajectory signal of rising or falling standing among clubs. For goalkeepers, moving to stronger clubs over time is a meaningful indicator of promising development and likely career ascent, so it carries real predictive signal for Regular/Elite/Superstar outcomes. It is somewhat noisy, since club moves depend on transfers, loans and selection, and it is bounded by the short observed window."
+  },
+  "gk_paid_transfers_per_career_year": {
+   "score": 0.45,
+   "reasoning": "Paid transfer frequency per career year is a plausible marker of market valuation and demand, which correlates with future career level for goalkeepers. However, the feature is normalised by age minus 16 rather than actual career length, and it is computed from the cutoff season and prior transfers, so it is a moderately informative proxy rather than a strong direct signal; it may also be confounded by club churn and loan/transfer patterns unrelated to quality."
+  },
+  "gk_shot_danger_per_shot_faced_s1": {
+   "score": 0.35,
+   "reasoning": "Average xG per shot faced measures how dangerous the shots a keeper faces are, which is largely a function of the defence in front, not the keeper's own quality, so it contextualises conceding figures but says little directly about a keeper's ability. Its single-season measurement is noisy and it is a ratio with a shots-faced denominator, so its predictive value for long-run career tier is modest but not negligible."
+  },
+  "gk_market_value_in_season_revaluation_s1": {
+   "score": 0.35,
+   "reasoning": "In-season market value change captures short-term momentum in the cutoff season, which the market prices partly on current form and transfer hype; it is a plausible but noisy signal of future career tier. It is one season of information and largely overlaps with the level and multi-season growth features, so its incremental predictive value for a long-horizon Regular/Elite/Superstar label is modest."
+  },
+  "gk_pooled_save_rate_weighted_by_shots_faced_obs": {
+   "score": 0.72,
+   "reasoning": "Save rate weighted by shots faced is a sound, workload-corrected measure of goalkeeper shot-stopping quality, a core performance indicator for predicting whether a keeper becomes a regular, elite, or superstar. Its main limitation is that it reflects the team's defensive context and shot quality, and it summarises history only up to the cutoff, so it is informative but not decisive for a long-horizon career-level outcome."
+  },
+  "gk_competitive_standing_index_s1": {
+   "score": 0.72,
+   "reasoning": "Playing for a top league and a top-quartile club in the cutoff season is a strong, direct signal of the competitive level a goalkeeper operates at, and such standing tends to persist and predict later career tier. It compresses two relevant dimensions into one ordinal, though it captures only the single cutoff season and loses information about performance and history, so it is useful but not decisive."
+  },
+  "gk_vertical_pass_share_of_passes_s1": {
+   "score": 0.35,
+   "reasoning": "Goalkeeper distribution style, particularly the directness of passing, is a recognised modern tactical attribute that can signal a keeper suited to possession-based systems, which relates to level of play. However, vertical pass share in one season is a style marker rather than a quality measure, so its predictive power for eventual Regular/Elite/Superstar status is likely modest and partly confounded by team tactics and the rolling outcome window."
+  },
+  "gk_log_mv_relative_to_tier_peers_s1": {
+   "score": 0.78,
+   "reasoning": "Market valuation at the cutoff is a strong, direct proxy for how the football world already rates a keeper, which should predict whether they become Regular, Elite or Superstar. Normalising within tier removes league-strength confounding, leaving a standing signal. The dataset-wide tier mean could carry minor leakage risk if it draws on post-cutoff rows, which trims the score slightly."
+  },
+  "save_rate_consistency_obs": {
+   "score": 0.4,
+   "reasoning": "Season-to-season save rate volatility captures repeatability of shot-stopping, which plausibly separates players who sustain high-level careers from those who fluctuate or fade. However, it is a dispersion measure that ignores level, so a consistently mediocre keeper scores as well as a consistently elite one, and it is noisy with only two to five seasons. It is useful but should be paired with the mean save rate and volume measures to be informative."
+  },
+  "prevented_per_xg_faced_obs": {
+   "score": 0.72,
+   "reasoning": "Goals prevented relative to expected goals faced is a well-established measure of keeper shot-stopping quality, normalised for shot difficulty, so it should carry real signal about whether a goalkeeper will sustain a Regular, Elite or Superstar career. It is a rate rather than a volume, so it may partly reflect team defensive quality and may be noisy over few seasons, which limits it somewhat."
+  },
+  "minutes_per_match_cv_obs": {
+   "score": 0.5,
+   "reasoning": "Goalkeeper career level is strongly tied to being a reliably selected first-choice keeper, and minutes-per-match stability captures whether a keeper is a consistent starter versus rotated or fringe. Its scale-free CV design adds a stability signal distinct from raw minutes, though it is noisy with only 2-5 seasons and may be confounded by injuries or rotation for elite keepers who still get rotated."
+  },
+  "conceded_minus_xg_against_obs": {
+   "score": 0.6,
+   "reasoning": "Goals conceded minus xG against isolates goalkeeper shot-stopping above expectation, a recognized skill indicator that tends to persist across seasons and distinguishes high-quality keepers. However, it is averaged over up to five seasons and is noisy at the season level, and it measures only one dimension of a keeper's career value, so it is a useful but not dominant predictor of Regular versus Elite versus Superstar outcomes."
+  },
+  "long_pass_accuracy_slope_obs": {
+   "score": 0.45,
+   "reasoning": "Long-pass accuracy trajectory for goalkeepers is a plausible signal of technical development and career trajectory, and the slope captures improvement over the observed seasons rather than a single snapshot. However, it is a noisy slope over at most a few seasons, and distribution accuracy is only one component of keeper quality, so its predictive power for Regular/Elite/Superstar is likely moderate rather than strong."
+  },
+  "observed_seasons_count": {
+   "score": 0.3,
+   "reasoning": "The feature counts how many seasons of save-rate data exist, which is a measure of data availability rather than footballing quality. Since the population is constrained to two to five prior seasons, it has limited variance and is only weakly related to eventual level; at most it helps the model calibrate reliability of other features, and it may partly reflect longevity in the league, which has some relationship to career status."
+  },
+  "exits_per_conceded_goal_obs": {
+   "score": 0.4,
+   "reasoning": "Exits per 90 divided by conceded goals per 90 is a ratio whose denominator is the number of goals conceded, so it mixes a style measure with team defensive quality; it is also unstable when conceded goals are low. It captures sweeping activity, which is a plausible but secondary signal for a keeper's eventual level, and the ratio construction makes it less interpretable than raw exits or save metrics. Moderate usefulness."
+  },
+  "vertical_pass_share_of_passes_obs": {
+   "score": 0.3,
+   "reasoning": "Vertical pass share captures a distribution style for goalkeepers, which may weakly relate to modern, possession-oriented play and tactical value, but it is a style descriptor rather than a quality signal. Its predictive power for eventual Regular/Elite/Superstar level is likely modest, and it overlaps with other passing-volume features, though it could add some incremental information about playing style."
+  },
+  "exit_activity_slope_obs": {
+   "score": 0.45,
+   "reasoning": "Rising sweeping/claiming activity over seasons is a plausible development signal for goalkeepers, since sweeper-keeper traits are increasingly valued at elite level and trajectory captures improvement beyond the cutoff snapshot. However, it is a single action-count slope over at most five seasons, likely confounded by team style and playing time, and the t = 6 - k coding reverses time direction in a way that is correct only if k counts seasons back, so its signal is moderate rather than strong."
+  },
+  "minutes_per_match_career": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, minutes per league appearance is a strong proxy for being the first-choice keeper, since backups and rotation keepers play few full matches. Clubs trust regular starters, and that sustained selection is a plausible precursor to later elite or superstar status. The feature is noisy across few seasons and partly captures team quality rather than individual ability, but it is a clear, relevant workload signal."
+  },
+  "conceded_goals_volatility": {
+   "score": 0.3,
+   "reasoning": "Goals conceded per 90 volatility across seasons reflects team quality dependence and form swings, and is only loosely tied to a keeper's underlying ability. Its mean level would be far more informative about career tier than its variability, and it is partly confounded by team context, so its predictive value for Regular/Elite/Superstar is modest. It also has missing values for players with only one season, which reduces its usefulness."
+  },
+  "log_market_value_growth_observed": {
+   "score": 0.7,
+   "reasoning": "Market value growth over the observed window captures momentum and developmental trajectory, which is a strong signal of whether a goalkeeper is heading toward elite or superstar status. It is a legitimate pre-cutoff feature, though it is noisy for goalkeepers (whose valuations are generally lower and less volatile) and depends on observation availability, so it is useful but not decisive."
+  },
+  "pass_completion_volume_weighted_observed": {
+   "score": 0.6,
+   "reasoning": "Pass completion weighted by passing volume captures a goalkeeper's distribution security at realistic workload, a recognised modern quality marker that correlates with top-level play and sustained career progression. It is a meaningful signal but not decisive, as career level also depends on shot-stopping, age, club and league context, which this feature does not capture."
+  },
+  "conceded_per_shot_faced_pooled_obs": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, goals conceded per shot faced is essentially the inverse of save percentage, a widely used measure of shot-stopping skill. Pooling across seasons weights larger samples and reduces noise, though it still partly reflects defensive quality in front of the keeper."
+  },
+  "aerial_duels_won_weighted_observed": {
+   "score": 0.45,
+   "reasoning": "Aerial duel success weighted by how often a keeper contests high balls is a meaningful goalkeeper skill (command of the box), and it is a per-90-normalised, workload-aware rate that is available from the history. It is a reasonable but not dominant signal for eventual career tier, which likely depends more on shot-stopping, distribution, age and playing time."
+  },
+  "clean_sheet_rate_trend_slope_observed": {
+   "score": 0.4,
+   "reasoning": "A clean-sheet-rate slope captures the direction of a keeper's results over his observed seasons, which can signal improving form and trajectory relevant to later elite status. However, clean sheets depend heavily on team quality and defence rather than the keeper alone, and the slope over only 2-5 noisy seasons is unstable, so its predictive value for career tier is modest."
+  },
+  "conceded_goals_trend_slope_observed": {
+   "score": 0.45,
+   "reasoning": "A goalkeeper's trajectory in goals conceded per 90 over his observed seasons is a plausible signal of development or decline, which relates to whether he later becomes Regular, Elite or Superstar. However, conceded goals per 90 is heavily dependent on team quality and defensive context, so the slope may mostly reflect club changes rather than individual ability, and it is noisy with only two to five seasons."
+  },
+  "avg_long_pass_length_mean_observed": {
+   "score": 0.45,
+   "reasoning": "Average long pass length reflects a goalkeeper's distribution range and modern build-up play, which are genuinely valued traits for elite keepers at top clubs, so it carries real signal about career level. However, it is a single style-related metric averaged across seasons, and its predictive power for eventual tier is likely modest compared with shot-stopping or overall performance measures, and it may partly reflect playing style and team context rather than quality alone."
+  },
+  "defensive_actions_per_shot_faced_pooled_obs": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, defensive actions (sweeper clearances, claims, pressure-driven interventions) relative to shot workload capture a distinct, partly team-dependent signal that is plausibly informative about sustained quality, but it is a noisy, ratio-based proxy that mixes team defensive structure with keeper ability and may be weaker than save performance measures. Its pooled-over-history construction adds stability, so it has moderate predictive value for future career tier."
+  },
+  "exits_per_shot_faced_pooled_obs": {
+   "score": 0.42,
+   "reasoning": "Exits per shot faced captures a goalkeeper's proactive sweeping and claiming relative to defensive workload, a recognised modern-keeper trait that can distinguish elite ball-playing or sweeper keepers from purely shot-stopping ones. However, it is a ratio normalised by shot volume, so it may not strongly separate career tiers on its own, and the pooled construction gives a stable but somewhat indirect signal of quality."
+  },
+  "prevented_goals_tier_weighted_obs": {
+   "score": 0.8,
+   "reasoning": "Prevented goals per 90 (post-shot expected goals minus goals allowed) is a well-established measure of goalkeeper shot-stopping quality, and weighting by league tier sensibly accounts for the stronger competition at higher tiers, making it a strong signal for predicting future career level. It is pooled across seasons, which reduces noise, though it only captures one dimension of goalkeeping and tier weighting is a crude adjustment for league strength."
+  },
+  "long_vs_short_pass_accuracy_gap_obs": {
+   "score": 0.3,
+   "reasoning": "The gap between short and long pass accuracy captures a keeper's distribution style, which is a plausible but weak signal of career level; modern elite keepers are often both secure short and accurate long, so the gap mainly reflects style rather than quality. Its predictive value for Regular versus Elite versus Superstar is likely modest, and it is noisy because it is a difference of two percentages that can be confounded by team playing style."
+  },
+  "long_pass_share_of_distribution_obs": {
+   "score": 0.3,
+   "reasoning": "Long-pass share describes a goalkeeper's distribution style, which is tactically informative but only weakly linked to career level; elite keepers exist across both long and short passing profiles, so it likely carries modest predictive signal compared with performance or quality-of-club measures. It may still serve as a contextual proxy for tactical fit and team style, which could correlate with the level of club a keeper plays for."
+  },
+  "prevented_goals_trend_slope_obs": {
+   "score": 0.55,
+   "reasoning": "A slope of goals prevented per 90 over recent seasons captures whether a keeper's shot-stopping above expectation is improving, which plausibly signals development trajectory and future elite status for a rolling future window. However, it is noisy with only 2-5 seasons, depends on the time-index construction, and is likely less predictive than the level of sustained shot-stopping itself, so its marginal value is moderate."
+  },
+  "club_tier_mean_observed": {
+   "score": 0.72,
+   "reasoning": "Playing for consistently top-tier clubs is a strong signal of future career level, since clubs with better resources tend to employ players who go on to higher achievement. The multi-season mean makes it more stable than a single-season value. The description is slightly ambiguous about whether it measures club quality or standing within the club, which lowers the score a little."
+  },
+  "regular_starter_seasons_count_obs": {
+   "score": 0.8,
+   "reasoning": "Counting seasons of genuine first-choice league selection (20+ matches, 1500+ minutes) directly captures sustained trust and availability, which are strong precursors of a keeper's later tier as Regular, Elite or Superstar. Its main limitation is that it is capped by the two-to-five season history and saturates for long-established starters, so it cannot distinguish Elite from Superstar well on its own."
+  },
+  "xg_against_per_shot_faced_obs": {
+   "score": 0.3,
+   "reasoning": "For goalkeepers, xG against per shot faced reflects the quality of chances conceded, which is largely a function of the defence in front and shot location, so it is a weak signal of individual keeper ability. Better keepers tend to post higher save performance relative to xG, but this per-shot chance-quality measure itself mostly describes the team context rather than the keeper, so its predictive value for eventual Regular/Elite/Superstar tier is modest. It is still a sensible, workload-independent context control that may help separate keeper performance from situation."
+  },
+  "passes_per_90_trend_slope_obs": {
+   "score": 0.4,
+   "reasoning": "Passes per 90 trend for goalkeepers reflects distribution role growth, which is a plausible signal of modern goalkeeper quality and sustained playing time, and the rolling-window outcome benefits from trajectory information. However, passes per 90 is a style/team-system metric heavily confounded by team tactics and may be weakly predictive of elite status compared with save or shot-stopping metrics, and the slope from only 2-5 noisy seasons is unstable."
+  },
+  "competition_tier_ascent_oldest_to_s1": {
+   "score": 0.6,
+   "reasoning": "Moving into a stronger league over the observed window is a plausible signal of rising career level, since top clubs recruit players who are already performing well. The sign convention is ambiguous, though: tier 1 is strongest, so the stated computation (tier_s1 minus tier_oldest) would make ascent negative, and the description contradicts itself. The feature is also coarse, using only two endpoints and ignoring the path in between."
+  },
+  "save_rate_tier_gap_s1": {
+   "score": 0.6,
+   "reasoning": "Save rate relative to competition-tier average directly adjusts raw shot-stopping for league context, a sensible signal of genuine goalkeeping quality that should help separate Regular, Elite and Superstar outcomes. It uses only the cutoff season, so it is available at prediction time, though single-season save rates are noisy and tier-mean adjustment is coarse."
+  },
+  "best_club_tier_observed": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, the quality of clubs they have played for is a strong signal of career trajectory, and peak club tier captures the ceiling that a mean would dilute. The min-of-tiers computation correctly picks the best observed standing, and it uses only pre-cutoff history, so it is a legitimate predictor. Its information overlaps with the mean-tier feature, which limits its marginal value somewhat."
+  },
+  "competition_tier_ascent_per_career_year_obs": {
+   "score": 0.65,
+   "reasoning": "Rapid climbing through competition tiers is a plausible indicator of a goalkeeper's underlying quality and of clubs' confidence in them, so a per-year rate should help separate fast-tracked future elite keepers from slow risers. It is partly redundant with the current tier level and may be noisy with only two seasons of history, which limits its value."
+  },
+  "save_rate_recent_vs_career_gap": {
+   "score": 0.22,
+   "reasoning": "Save rate is a noisy, team-dependent metric, and the deviation from the keeper's own average is a weak form signal. The mean includes the cutoff season itself, which shrinks the contrast, and it is exactly zero when only one season is observed. It may add a little information beyond the level of save rate, but it is unlikely to be a strong predictor of eventual career tier."
+  }
+ },
+ "elapsed_s": 17.6,
+ "workers": 8,
+ "sec_per_call_wall": 0.187,
+ "written_at": "2026-12-22T21:54:23"
+}

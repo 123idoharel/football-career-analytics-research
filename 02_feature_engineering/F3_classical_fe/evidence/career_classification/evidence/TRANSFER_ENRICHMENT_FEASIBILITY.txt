@@ -1,0 +1,65 @@
+====================================================================================================
+HISTORICAL TRANSFER ENRICHMENT - FEASIBILITY PROBE (read-only)
+====================================================================================================
+
+1. eight-league spell layer: 47539 spells, 88 files, 13990 players
+2. season-window map: 88 of the 88 files resolved
+   columns: ['file', 'raw_league', 'fmt', 'year', 'season_start', 'season_end', 'transfer_history_cutoff', 'mv_start_window', 'mv_end_window', 'window_source']
+
+3. pulled 47572 source rows from 88 files
+   files missing at least one requested column: 0
+   duplicate (file, Wyscout id) source rows in scope: 8 rows / 4 keys; keys whose transfer columns DISAGREE: 0
+
+4. spell-level join: 47539 spells, 47539 matched a source row (1.0000)
+
+5. the zero vs null convention, measured on the joined spells
+   tm_prior_paid_sale                 null 0.0000   ==0 0.3984   >0 0.6016   max 1
+   tm_prior_paid_transfer_count       null 0.0000   ==0 0.3984   >0 0.6016   max 8
+   tm_prior_max_fee_eur               null 0.0000   ==0 0.3984   >0 0.6016   max 222000000
+   tm_prior_max_fee_date              null 0.3984   non-null 28601 (date)
+   tm_prior_last_paid_fee_eur         null 0.0000   ==0 0.3984   >0 0.6016   max 222000000
+   tm_prior_last_paid_date            null 0.3984   non-null 28601 (date)
+   tm_prior_move_count                null 0.0000   ==0 0.0155   >0 0.9845   max 31
+
+6. player-seasons built from more than one in-scope spell: 1274 of 46264 (0.0275)
+   of those, spells DISAGREE on tm_prior_paid_transfer_count: 0 (0.0000)
+   highest-minutes rule returns a SMALLER count than max(spells): 0 player-seasons
+
+7. consolidated to 46264 (pid, season) rows
+
+8. coverage over the classification cells
+   a slot is COVERED when its (pid, slot season) has a consolidated transfer record
+
+          family setting position  obs  slots  slot_cov  s1_cov
+classification_A  single       GK  135    135       1.0     1.0
+classification_A  single      DEF  795    795       1.0     1.0
+classification_A  single      MID  681    681       1.0     1.0
+classification_A  single      FWD  490    490       1.0     1.0
+classification_A   multi       GK  405   1350       1.0     1.0
+classification_A   multi      DEF 2417   8071       1.0     1.0
+classification_A   multi      MID 1977   6577       1.0     1.0
+classification_A   multi      FWD 1504   5012       1.0     1.0
+classification_B  single       GK  255    255       1.0     1.0
+classification_B  single      DEF 1431   1431       1.0     1.0
+classification_B  single      MID 1156   1156       1.0     1.0
+classification_B  single      FWD  912    912       1.0     1.0
+classification_B   multi       GK  395   1123       1.0     1.0
+classification_B   multi      DEF 2293   6581       1.0     1.0
+classification_B   multi      MID 1826   5246       1.0     1.0
+classification_B   multi      FWD 1444   4160       1.0     1.0
+
+9. the distribution the cells would receive (slot 1, Version A)
+   single GK   n=135    prior_paid_sale=1: 0.593 | median paid count 1.0 | max fee > 0: 0.593 | median max fee (EUR, where >0): 2 400 000
+   single DEF  n=795    prior_paid_sale=1: 0.508 | median paid count 1.0 | max fee > 0: 0.508 | median max fee (EUR, where >0): 2 800 000
+   single MID  n=681    prior_paid_sale=1: 0.549 | median paid count 1.0 | max fee > 0: 0.549 | median max fee (EUR, where >0): 4 365 000
+   single FWD  n=490    prior_paid_sale=1: 0.586 | median paid count 1.0 | max fee > 0: 0.586 | median max fee (EUR, where >0): 4 000 000
+   multi  GK   n=405    prior_paid_sale=1: 0.709 | median paid count 1.0 | max fee > 0: 0.709 | median max fee (EUR, where >0): 3 600 000
+   multi  DEF  n=2417   prior_paid_sale=1: 0.696 | median paid count 1.0 | max fee > 0: 0.696 | median max fee (EUR, where >0): 4 700 000
+   multi  MID  n=1977   prior_paid_sale=1: 0.729 | median paid count 1.0 | max fee > 0: 0.729 | median max fee (EUR, where >0): 7 100 000
+   multi  FWD  n=1504   prior_paid_sale=1: 0.804 | median paid count 1.0 | max fee > 0: 0.804 | median max fee (EUR, where >0): 8 000 000
+
+10. cutoff alignment
+   transfer_history_cutoff - season_start : min 62, median 62, max 62 days
+   cutoff strictly before that season end  : 88 of 88 files
+   -> the slot-k transfer record is as at slot-k season start + ~2 months, which is
+      strictly earlier than any classification prediction cutoff (end of the input window).

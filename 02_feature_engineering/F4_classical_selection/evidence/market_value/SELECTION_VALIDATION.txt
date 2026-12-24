@@ -1,0 +1,87 @@
+g08 -- validation of the statistical feature-selection stage
+================================================================================================
+
+A  deliverables
+   PASS  A1.data      all eight files present
+   PASS  A1.registry  all eight files present
+   PASS  A1.inputs    all eight files present
+   PASS  A1.decisions all eight files present
+   PASS  A1.encoding  all eight files present
+   PASS  A2  METHODOLOGY.md exists and is non-trivial
+   PASS  A2  SENSITIVITY_FULL.md exists and is non-trivial
+   PASS  A2  SELECTION_COMPARISON.md exists and is non-trivial
+   PASS  A2  THRESHOLD_SENSITIVITY.md exists and is non-trivial
+   PASS  A3  the summary covers all eight datasets
+   PASS  A4  no unexplained count mismatch
+
+B  the selection rule holds on the delivered sets
+   PASS  B1  the registry and the input list agree in every dataset
+   PASS  B2  every selected variable was measured
+   PASS  B3  every selected variable clears 0.050 on at least one measure
+   PASS  B4  the delivered total matches the recomputed relevance-and-redundancy total
+   PASS  B5  relevance is a superset of selection in every dataset
+   PASS  B6  removal accounting adds up
+   PASS  B7  the correlation-ratio arm is load-bearing (variables retained on eta alone)
+
+C  the pre-selection stage is unchanged, and shared structure preserved
+   PASS  C1  row counts identical to the pre-selection datasets
+   PASS  C2  every metadata, identifier and target column is carried through
+   PASS  C3  no unselected candidate leaked into a delivered dataset
+   PASS  C4  every selected variable is present as a column
+   PASS  C5  the approved pre-selection dimensions still hold (f03 re-read)
+   PASS  C6  one representation serves all three horizons (no per-horizon feature sets)
+
+D  development-only derivation
+   PASS  D1  the test split is carried through, not dropped
+   PASS  D2  development row counts match the pre-selection stage exactly
+   PASS  D3  recorded statistics reproduce on DEVELOPMENT rows (recomputed, not grepped)
+   PASS  D3b the same statistics do NOT reproduce on all rows, so the restriction is real
+   PASS  D4  no script filters on split == 'test'
+
+E  categorical treatment
+   PASS  E1  support is recorded as DISTINCT PLAYERS, not rows
+   PASS  E2  no level falls below the 10-player support floor, so nothing is pooled
+   PASS  E3  both categoricals appear in the encoding record for every dataset where they exist
+   PASS  E4  encoded columns exceed selected variables by exactly the one-hot expansion
+   PASS  E5  categoricals are stored unexpanded in the delivered datasets
+   PASS  E6  no Spearman is claimed for an unordered categorical
+   PASS  E7  every unordered categorical does have a correlation ratio
+
+F  redundancy decisions
+   PASS  F1  every decision is above the redundancy threshold
+   PASS  F2  every dropped variable was relevant (redundancy acts only on relevant variables)
+   PASS  F3  no dropped variable appears in any delivered input list
+   PASS  F4  every retained side of a decision is in the delivered list or was itself dropped later
+   PASS  F5  no decision fell through to the lexicographic tie-break
+   PASS  F6  the removal count matches the decision count per dataset
+
+G  the sensitivity record
+   PASS  G1  all four thresholds are recorded for every dataset
+   PASS  G2  relevance sets are nested across thresholds
+   PASS  G3  no variable is final without being relevant, at any threshold
+   PASS  G4  the adopted column equals the delivered sets exactly
+   PASS  G5  every candidate is classified into a feature category
+   PASS  G6  the candidate pool equals the approved pre-selection dimensions
+
+H  documents consistent with the evidence
+   PASS  H1  the methodology states the delivered total
+   PASS  H2  the methodology states the encoded-column total
+   PASS  H3  the methodology names both adopted measures
+   PASS  H4  the literature basis is attributed and dated
+   PASS  H5  literature values are distinguished from this study's adaptations
+   PASS  H6  no claim of universal optimality
+   PASS  H7  no claim that every retained association is genuine
+   PASS  H8  no claim of established predictive improvement
+   PASS  H9  the per-dataset record distinguishes screening from redundancy
+   PASS  H10 the grouping correction is disclosed in the methodology
+   PASS  H11 no placeholder value leaked into a table cell
+
+I  scope boundary
+   PASS  I1  no script fits, tunes, scales, imputes or predicts
+   PASS  I2  no permutation or significance test is used as a criterion
+   PASS  I3  the target is never discretized
+   PASS  I4  thresholds are uniform across positions (no position-specific threshold)
+   PASS  I5  the adopted threshold is the approved one
+
+================================================================================================
+64 checks, 64 passed, 0 failed

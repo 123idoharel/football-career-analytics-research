@@ -1,0 +1,150 @@
+
+========================================================================================================
+X02 -- CANDIDATE CLUB-STRENGTH SIGNALS
+========================================================================================================
+
+========================================================================================================
+2.1 A VALIDITY GATE FOR THE DEFENSIVE FIELDS
+========================================================================================================
+   The defensive fields are NON-NULL AND WRONG in some league-seasons, so a null check cannot
+   protect against them. Two independent gates are tested at the COMPETITION-SEASON level:
+     GATE A (league identity) -- total goals scored must equal total goals conceded, since
+              every goal has both a scorer and a conceder. Pass if |conceded/scored - 1| <= 0.10.
+     GATE B (plausibility)    -- a goalkeeper faces far more than a handful of shots. Pass if
+              the median shots-against per goalkeeper MATCH is at least 2.0.
+
+   competition-seasons              : 1,287
+   pass GATE A (league identity)    : 1,111  (0.8632)
+   pass GATE B (shots plausibility) : 1,245  (0.9674)
+   pass BOTH                        : 1,111  (0.8632)
+   agreement between the two gates  : 0.8959
+
+   The two gates are INDEPENDENT constructions and agree on 89.6% of competition-seasons,
+   which is what makes the defect real rather than an artefact of one test.
+
+   Share of competition-seasons passing both, by league tier:
+      tier 1.0     55 comp-seasons, 0.9455 valid
+      tier 2.0     66 comp-seasons, 0.9697 valid
+      tier 3.0     87 comp-seasons, 0.9310 valid
+      tier 4.0    185 comp-seasons, 0.9297 valid
+      tier 5.0    189 comp-seasons, 0.8624 valid
+      tier 6.0    271 comp-seasons, 0.8376 valid
+      tier 7.0    261 comp-seasons, 0.8276 valid
+      tier 8.0    173 comp-seasons, 0.7861 valid
+
+========================================================================================================
+2.2 CANDIDATE SIGNALS, BUILT STRICTLY FROM SEASONS <= S-1
+========================================================================================================
+   A club tier for season S must be knowable before S begins, because the destination side of
+   a transfer observation is evaluated at a cutoff that can precede the destination season.
+   Every signal below is therefore computed on the club's season S-1 (or on seasons < S), and
+   carries the reference date "start of season S".
+
+
+========================================================================================================
+2.3 COVERAGE OF EACH SIGNAL
+========================================================================================================
+   signal                                       coverage coverage by league tier 1..8
+--------------------------------------------------------------------------------------------------------
+   prior squad market value                       0.7820 0.91 0.91 0.87 0.86 0.81 0.76 0.75 0.62
+   prior goals scored per match                   0.8058 0.91 0.91 0.88 0.86 0.82 0.78 0.77 0.70
+   prior goal difference per match (gated)        0.6959 0.85 0.88 0.81 0.79 0.70 0.66 0.64 0.54
+   squad pedigree (prior best league tier)        0.7520 0.82 0.82 0.81 0.79 0.75 0.72 0.74 0.69
+   prior league tier                              0.8058 0.91 0.91 0.88 0.86 0.82 0.78 0.77 0.70
+
+   club-seasons with at least one signal : 17,494  (0.8058)
+   club-seasons with ALL five signals    : 14,186  (0.6534)
+   club-seasons with NO signal           : 4,217  (0.1942)   <- these need an explicit rule
+
+========================================================================================================
+2.4 DO THE SIGNALS AGREE WITH EACH OTHER?
+========================================================================================================
+   Spearman correlation between signals, computed WITHIN competition-season and then averaged
+   over competition-seasons with at least 8 clubs carrying both signals.
+
+                                 value     attack         gd   pedigree prev_leagu
+   value                          1.000      0.269      0.256      0.570      0.532
+   attack                         0.269      1.000      0.739      0.132     -0.254
+   gd                             0.256      0.739      1.000      0.119     -0.399
+   pedigree                       0.570      0.132      0.119      1.000      0.489
+   prev_league                    0.532     -0.254     -0.399      0.489      1.000
+
+========================================================================================================
+2.5 OUT-OF-SAMPLE VALIDATION -- does a prior-season signal predict season S itself?
+========================================================================================================
+   Every signal correlates with itself in-sample, so the honest test is whether a signal built
+   from seasons <= S-1 orders clubs by what they actually DO in season S. The target is the
+   club's own within-league rank in season S on two outcomes it was not built from:
+      ATTACK  -- goals scored per match in season S
+      DEFENCE -- goal difference per match in season S (gated competition-seasons only)
+
+   signal (built from <= S-1)                   vs ATTACK in S       vs GD in S    n cells
+--------------------------------------------------------------------------------------------------------
+   prior squad market value                             0.4366           0.4656       1087
+   prior goals scored per match                         0.3640           0.3224       1125
+   prior goal difference per match (gated)              0.3440           0.3849        955
+   squad pedigree (prior best league tier)              0.2983           0.3194       1043
+   prior league tier                                    0.1673           0.1885        754
+   MEAN of value and pedigree ranks                     0.4032           0.4300       1122
+
+========================================================================================================
+2.6 ARE NEWLY PROMOTED CLUBS THE WEAKEST?
+========================================================================================================
+   A professional prior worth testing rather than assuming, because it is the natural rule for
+   a club with no usable prior-season signal in its new competition.
+
+   group                        cells    mean attack   mean GD rank mean value rank
+--------------------------------------------------------------------------------------------------------
+   promoted into S              1,047         0.4034         0.3814         0.1636
+   relegated into S             1,191         0.6266         0.6434         0.8745
+   continuing                  15,256         0.5441         0.5441         0.5334
+   new to the universe          4,217         0.4814         0.4668            nan
+
+   Within-league rank of promoted clubs in their FIRST season in the new competition
+   (0.0 = weakest in the league, 1.0 = strongest):
+      quantile 0.10 of attack rank: 0.0981
+      quantile 0.25 of attack rank: 0.1875
+      quantile 0.50 of attack rank: 0.3636
+      quantile 0.75 of attack rank: 0.5858
+      quantile 0.90 of attack rank: 0.7904
+      share finishing in the bottom third on attack: 0.4804
+      share finishing in the top third on attack   : 0.1882
+
+========================================================================================================
+2.7 LEAGUE SIZE AND THE SHAPE OF WITHIN-LEAGUE STRENGTH
+========================================================================================================
+   Equal-sized tiers should not be imposed if the evidence does not support them.
+
+   clubs per competition-season: min 6 | q25 12 | median 16 | q75 19 | max 92
+   competition-seasons with fewer than 12 clubs: 208 (0.1616)  <- four tiers mean <3 clubs each
+   competition-seasons with fewer than 8 clubs : 2 (0.0016)
+
+   Is within-league squad value CONCENTRATED or EVEN? Measured as the ratio of the top club's
+   squad value to the league median, and the share of total league value held by the top 2.
+   top club / league median squad value: q25 1.96 | median 2.84 | q75 4.78 | q95 16.51
+   share of league squad value held by the top 2 clubs: median 0.3066 | q95 0.6210
+
+   by league tier:
+   tier       cells     med top/median    med top-2 share
+   1.0           50               6.02             0.3459
+   2.0           60               5.58             0.3156
+   3.0           79               4.73             0.3833
+   4.0          167               3.87             0.3343
+   5.0          162               2.93             0.3281
+   6.0          227               2.38             0.2777
+   7.0          221               2.07             0.3004
+   8.0          121               2.04             0.2835
+
+   The most concentrated competition-seasons (a few clubs far above the rest):
+      Argentina Primera Nacional           2025  top/median  274.9  top-2 share 0.899  (33 clubs)
+      Argentina Primera Nacional           2024  top/median  207.7  top-2 share 0.870  (35 clubs)
+      Uruguay Primera División             2020  top/median  134.2  top-2 share 0.920  (13 clubs)
+      Uruguay Primera División             2021  top/median  133.3  top-2 share 0.925  (13 clubs)
+      Honduran Liga Nacional               2020  top/median  106.5  top-2 share 0.956  (8 clubs)
+      Uruguay Primera División             2022  top/median   96.8  top-2 share 0.893  (13 clubs)
+      Honduran Liga Nacional               2023  top/median   89.0  top-2 share 0.930  (9 clubs)
+      Uruguay Primera División             2019  top/median   86.0  top-2 share 0.877  (13 clubs)
+
+========================================================================================================
+END OF X02 -- measurement only; no club tier has been assigned.
+========================================================================================================

@@ -1,0 +1,728 @@
+{
+ "unit": "destination_performance/DEF/multi",
+ "method": "score",
+ "repetition": 3,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 178,
+ "n_scored": 178,
+ "errors": [],
+ "scores": {
+  "height": {
+   "score": 0.45,
+   "reasoning": "Height is a stable physical attribute that plausibly relates to aerial duel volume and win rate for defenders, and is a modest proxy for defensive style, but it says little about passing accuracy, progression, or tackling and is weakly predictive of the other outcome metrics. It is a useful but secondary feature for this multi-metric set."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.55,
+   "reasoning": "Market value before the transfer is a strong proxy for a player's overall quality, reputation and the level of club they come from, which tends to correlate with pass accuracy, progression and duel performance. However, it is a noisy, indirect signal for a defender's specific per-90 metrics and does not capture playing style or role, so its usefulness across the full set of outcome metrics is moderate rather than high."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Back-pass completion in the prior season reflects a defender's composure and ball-security under pressure, which plausibly correlates with overall pass accuracy and possibly with progressive/forward passing tendencies. It says little directly about defensive duels, aerial duels, interceptions or tackles, so its usefulness across the full outcome set is moderate-to-limited, and it overlaps heavily with the general accurate-pass and pass-volume features."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Accelerations with the ball are a ball-carrying, progression-style trait that captures a defender's comfort moving the ball forward, which relates to progressive and forward passing volume. It says little about aerial duels, interception or sliding-tackle output, and defenders' accelerations are a weaker, noisier signal than direct passing or defensive-action history from the prior season. Its usefulness across the full outcome set is modest."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.12,
+   "reasoning": "Left-flank crossing accuracy from the season before the move is a narrow attacking-crossing skill that reflects a wing-back or full-back role rather than central defending. It has little bearing on the defensive duels, aerial duels, interceptions, or tackling metrics, and only weakly signals passing accuracy or progression for defenders, so its usefulness across the whole outcome set is low."
+  },
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A defender's dominant foot has little plausible causal link to pass accuracy, duel success, aerial ability, interceptions or tackling volume across this metric set. It might marginally affect passing distribution or progressive passing tendencies (e.g., left-footed centre-backs playing on one side), but the effect is weak and inconsistent."
+  },
+  "tier_d": {
+   "score": 0.55,
+   "reasoning": "The destination league tier is known at the move and captures the competitive level a defender steps up or down into, which plausibly shapes volume and intensity of defensive actions, duels, and pass completion. However it says nothing about the player's individual ability or role, so its predictive power across this metric set is moderate rather than strong, and it works mainly as context alongside the player's own history."
+  },
+  "club_tier_d": {
+   "score": 0.55,
+   "reasoning": "Destination club strength is a meaningful contextual predictor: stronger clubs tend to dominate possession and face different defensive demands, which shifts passing volume, progressive passing, and defensive action rates for defenders. However, the tier window is centred on the destination season and so partly reflects the very period being predicted, creating leakage-like retrospective information, and it is a coarse 4-level measure that says little about the individual player's own output."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Long-pass completion in the season before the move reflects a defender's passing range and technical quality, which carries over reasonably well to destination-club passing accuracy and progression. It is a weaker signal for defensive duels, aerial duels and tackling, which depend more on physical and positional traits, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Forward-pass completion in the season before the move is a stable measure of a defender's passing quality and style, and it is a reasonable predictor of destination-club accurate passing % and progressive passes. It carries little direct signal for the defensive and aerial metrics, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.3,
+   "reasoning": "Crossing accuracy from the prior season is a reasonable proxy for a defender's technical quality and style (ball-playing, wide involvement), which may carry some signal for passing accuracy and progressive/forward passing. However, it says little about defensive duels, aerial duels, interceptions or sliding tackles, and crossing is sparse and position-dependent for centre-backs, so its usefulness across the full outcome set is limited."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.15,
+   "reasoning": "Right-flank crossing accuracy from the prior season reflects a narrow crossing skill that is mostly relevant to wide players and fullbacks; for centre-backs it is a weak proxy for passing quality, aerial or defensive output. It may loosely correlate with overall passing accuracy and style, but the signal across the full outcome set (defensive duels, aerials, interceptions, sliding tackles) is minimal, and it is also a noisy, side-specific measure."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.5,
+   "reasoning": "Final-third pass completion from the season before the move reflects a defender's progressive passing quality and ball-retention under pressure, which carries over to the destination club and is closely tied to the accurate-pass %, progressive passes and forward passes outcomes. It says little directly about defensive duels, aerial duels or sliding tackles, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.12,
+   "reasoning": "For defenders, the outcome metrics are mostly defensive and aerial/passing-volume measures. Accurate passes into the penalty area is an attacking chance-creation skill that is rarely performed by centre-backs and full-backs in volume, so it is noisy and weakly related to accurate passes overall, progressive passing, or defensive duel rates. It may carry a small signal about general passing quality for ball-playing defenders, but it adds little across the full metric set."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.62,
+   "reasoning": "Progressive-pass completion in the season before the move is a direct measure of a defender's ability to move the ball forward accurately, a stable skill that carries over to a new club and plausibly correlates with accurate passing %, progressive and forward passes per 90, and passing volume. It is less directly tied to duels, interceptions and tackles, so its usefulness across the full outcome set is moderate-to-good rather than universal."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.7,
+   "reasoning": "Prior-season pass completion is a strong persistent player-quality and style indicator, and the outcome set includes accurate passes % directly, so the same metric from the prior season should carry substantial predictive signal for the destination spell. It is less informative for the defensive and aerial metrics, but its link to a defender's ball-playing ability and general technical level still gives it broad usefulness."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.12,
+   "reasoning": "Through-pass accuracy is a chance-creation skill that is largely irrelevant to a defender's output across passing volume, defensive duels, aerial duels, interceptions and tackles. It may weakly proxy for passing quality or technical ability, which could loosely relate to accurate passes % and progressive passes, but the signal is sparse for defenders since through passes are rare in their game."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Prior-season short and medium pass completion is a strong signal of a defender's technical security and ball-playing style, which should carry over to the destination club and bear directly on accurate passes % and, indirectly, passes and progressive passes volume. It is less informative for the defensive and aerial metrics, so its usefulness across the whole outcome set is good but not dominant."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.68,
+   "reasoning": "Vertical-pass completion in the season before the move is a strong, stable indicator of a defender's passing quality and style, and it correlates with accurate passes %, progressive and forward passes per 90, and overall passing volume. It is only weakly informative for defensive duels, aerial duels and interceptions, so its usefulness across the full outcome set is good but not universal."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.72,
+   "reasoning": "The candidate is the player's aerial duel success rate in the season before the move, a strong persistent skill for defenders that correlates with the aerial duels outcome and, to a lesser degree, defensive duel win rates. It is less informative for passing and tackling metrics, so its usefulness across the full outcome set is good but not dominant."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Smart passes are attacking-oriented line-breaking passes, so their completion rate reflects chance-creation ability more than the defensive and aerial outcomes that dominate this metric set. For defenders, prior-season passing accuracy in a related sense (general accurate passes, progressive passes) carries more signal for the passing outcomes, so this feature offers only modest, indirect value, mainly for accuracy and progressive passing metrics."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.72,
+   "reasoning": "The candidate is the player's own aerial duels per 90 in the season before the move, which is a strong persistence signal for the same outcome metric (aerial duels per 90) and a reasonable proxy for role and playing style that carries over to defensive duels and interceptions. Its direct relevance to the aerial-duel-won percentage is weaker, since win rate is less stable than volume, and it says little about passing metrics, so it is useful across the set but not dominant."
+  },
+  "Assists per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Assists per 90 for defenders is a weak signal of the outcome metrics, which are dominated by passing volume/accuracy, defensive duels, aerial duels and interceptions. A defender's prior-season assist rate reflects attacking set-piece or advanced role at most, with only a modest link to progressive passing and forward passes, and essentially no link to defensive duel or aerial metrics. It may add a little information about passing style but is mostly noise for this set."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.55,
+   "reasoning": "Average long pass length in the season before the move reflects a defender's passing range and style, which is a stable trait that carries over to a new club and is informative for pass accuracy, progressive and forward passing. It says little directly about defensive duels, aerial duels or tackles, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Left-flank crossing volume from the prior season reflects a defender's attacking/wide style, which weakly relates to passing volume and progression but says little about defensive duels, aerial duels, interceptions, or tackling. It is a narrow, side-specific measure of crossing, so its usefulness across the full outcome set is limited."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.6,
+   "reasoning": "Average pass length from the season before the move captures a defender's passing style and range, which is closely tied to forward passes, progressive passes and pass accuracy, and it persists across clubs as a stable playing trait. It says less about defensive duels, aerial duels or tackles, so its usefulness is strong for the passing metrics and weaker for the defensive ones."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Crosses per 90 in the prior season reflects a defender's wide, attacking-fullback style, which carries some signal about likely passing volume and forward passing at the new club. However, it says little about defensive duels, aerial duels, interceptions or tackles, which make up much of the outcome set, so its usefulness across the full metric set is limited."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Back passes per 90 in the prior season is a passing-style and possession-recycling indicator that correlates with overall passing volume and playing style, so it carries some signal for passes per 90 and accuracy after the move. However, it is a narrow measure that adds little for defensive duels, aerial duels, interceptions or sliding tackles, and it is largely redundant with the broader passing volume features that already exist."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing volume from the season before the move is a narrow style indicator for defenders, mainly relevant to full-backs and wing-backs. It has some plausible link to passing and progressive output, but it captures only one side of the pitch and says little about the defensive duels, aerial duels, interceptions or tackles that make up most of the outcome set. Its usefulness across the full metric set is therefore limited."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Crosses into the six-yard box are a crossing-specific behaviour, mostly performed by full-backs and wide players rather than central defenders, so for a defender-only model it has limited variance and weak links to the outcome set (pass accuracy, progressive/forward passes, duels, interceptions, tackles). It may weakly proxy for playing style or wide role, which could slightly relate to forward passing and aerial duels, but overall it carries little predictive signal across the full metric set."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Deep completed crosses measure a defender's attacking delivery from advanced positions, which is a weak signal for the listed outcomes (passing accuracy, progressive/forward passes, duels, aerial and tackling metrics), which mostly reflect defensive style and general involvement. It may loosely correlate with fullbacks' overall progressive passing and forward passing volume, giving some marginal predictive value, but it is largely orthogonal to defensive duel and interception output for defenders."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Deep completions measure attacking chance creation in the final third, which is a weak signal of a defender's on-pitch output across the listed defensive, aerial, and passing metrics. Defenders rarely make deep completions, so the feature has low variance and limited relevance, though it may loosely proxy for a ball-playing style that influences pass accuracy and progression."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.8,
+   "reasoning": "The prior-season defensive duel win rate is a direct, strongly persistent measure of a defender's style and quality, so it should carry substantial predictive signal for the destination-spell defensive duel and interception/sliding tackle metrics. It is less informative for passing and aerial metrics, which is why it does not reach the top of the range."
+  },
+  "Duels per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Duels per 90 in the season before the move is a direct measure of a defender's defensive workload and style, which strongly tends to persist after a transfer. It is closely related to several outcome metrics (defensive duels per 90, aerial duels per 90, interceptions, sliding tackles), so it should carry substantial predictive signal across the target set, though it says little about passing accuracy or progression."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.82,
+   "reasoning": "The candidate is the player's own defensive duels per 90 in the season before the move, which is the same metric as one of the outcomes. Prior-season output of a defender is a strong predictor of destination-season output for the same role and style, so it should carry substantial signal for defensive duel volume, and likely for interceptions and sliding tackles too. It says less about accuracy or aerial win percentages, and it is partly a function of team context, which limits its reach across the full set."
+  },
+  "Duels won, %_s1": {
+   "score": 0.8,
+   "reasoning": "Prior-season overall duel win rate is a strong persistence signal for defensive duel and aerial duel win percentages, which are core outcome metrics, and it likely carries some information about tackling and interception style. Because the feature is a percentage from the season before the move, it captures a player's established defensive profile and should transfer reasonably well to the destination spell, though it says little about passing metrics."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Dribbles per 90 in the prior season reflects a defender's willingness and ability to carry the ball forward, which relates to progressive and forward passing and possibly ball-carrying style, giving some signal for the passing metrics. However, it has little direct bearing on defensive duels, aerial duels, interceptions or tackles, and for defenders it is a weak, low-variance indicator of overall output relative to the full metric set."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.8,
+   "reasoning": "The feature is the same metric as one of the outcomes (forward passes per 90) measured in the season before the move. Prior-season values of the same player's output are typically strongly autocorrelated, and passing volume/style for defenders is a stable trait that carries over, so it should predict several outcome metrics (passes per 90, progressive passes, forward passes, accurate passes) well, with weaker links to defensive and aerial metrics."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Fouls per 90 in the season before the move is a proxy for defensive aggression and style, which plausibly relates to defensive duels, tackles and interceptions, and to some extent to aerial duel behaviour. It is a prior-season measure of the same player's behaviour, so it carries persistence signal, though it is noisy and only indirectly tied to accurate passing and progressive passing."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Fouls suffered reflects a player being fouled while carrying or receiving, which is a trait of attacking ball-carriers rather than defenders. For defenders predicting passing, defensive duels, aerial and interception outputs in a new club, it carries little direct signal and is only weakly related to progressive passing style."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.12,
+   "reasoning": "Goal conversion is a finishing metric with little relation to defensive outputs like passing accuracy, duels, interceptions, or tackles for defenders. Its only indirect link is via shot-taking/attacking role, which weakly correlates with forward passing and progressive passing, so it has low but non-zero usefulness across the outcome set."
+  },
+  "Goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Goals per 90 for defenders is a weak signal of the defensive outcome metrics (duels, interceptions, tackles, aerial won %, passing accuracy). It carries only marginal information about playing style or role, such as a set-piece or advanced-role defender who may also be more ball-progressive, but it is largely noise for the defensive and passing targets."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 in the prior season reflects attacking set-piece and aerial scoring threat, which has little bearing on a defender's passing accuracy, progressive passing, or defensive duel output. It may weakly correlate with aerial duel ability (height, aerial physicality), giving a small signal for aerial duels per 90 and won %, but it is sparse and noisy for defenders and largely irrelevant to the other metrics."
+  },
+  "Interceptions per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Interceptions per 90 in the prior season is a direct measure of the same defensive style and volume as the target set, so it is a strong predictor of the destination-club interception rate and related defensive duel/tackle metrics for defenders. It is less informative for passing accuracy and aerial metrics, but a player's recent defensive profile carries over well across the outcome set."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.66,
+   "reasoning": "Long passes per 90 in the season before the move captures a defender's distribution range and switching style, which persists across clubs and relates to forward passing, progressive passing and pass accuracy in the destination spell. It is a strong, stable style marker for defenders, though it says little directly about duels, aerial contests or tackling, so it is useful but not comprehensive across the full outcome set."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Key passes per 90 measures chance creation, which is largely an attacking/midfield trait and is weakly related to the outcome metrics for defenders (accurate passes and progressive/forward passing have some link to a ball-playing defender's passing profile, but defensive duels, aerial duels, interceptions and tackles are essentially unrelated). Its prior-season value may carry modest signal for passing volume and style, but it is a poor proxy for defender output overall."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "For defenders, non-penalty goals per 90 in the prior season reflects attacking involvement and set-piece threat rather than defensive style, so it carries little signal for defensive duels, aerial duels, interceptions, or sliding tackles, and only weak signal for pass-based metrics. It may loosely proxy for a more advanced or attacking-minded profile, which could weakly relate to progressive and forward passing."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Offensive duels per 90 reflects a defender's attacking-phase involvement (dribbles and ball-carrying contests), which is a style and role indicator that carries some information about the player's general ball involvement and progression tendencies. However, it is only weakly related to the defensive and aerial outcomes in the target set and to the passing metrics, so its usefulness across the whole set is limited."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.22,
+   "reasoning": "Offensive duels won % measures a defender's success in attacking 1v1 situations, which is a weak proxy for the defensive and passing outcomes in the target set. It may carry some signal about overall ball-carrying or technical quality that correlates with progressive and accurate passing, but its direct relevance to defensive duels, aerial duels, interceptions and tackles is limited for defenders."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.72,
+   "reasoning": "PAdj Sliding tackles_s1 is the prior-season sliding tackle rate adjusted for opponent possession, which directly reflects a defender's tackling style and defensive workload. Since the outcome set includes sliding tackles per 90 and closely related defensive metrics (defensive duels, interceptions), last season's value of the same behaviour is a strong baseline predictor, though its adjustment for possession share and the single-season window add noise and it says little about passing or aerial metrics."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.72,
+   "reasoning": "Prior-season interceptions adjusted for opponent possession directly reflect a defender's ball-winning tendencies and game-state-normalised defensive work, a strong predictor of the same defensive outcome metrics (interceptions, defensive duels, sliding tackles) in the new spell. It is a lagged measure of the same underlying skill, though it does not speak to passing, aerial ability, or duel win rates as directly, so it is useful but not decisive across the full set."
+  },
+  "Passes per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Passes per 90 in the prior season is a strong proxy for the player's possession role and style, which tends to persist across clubs and is directly tied to the outcome metrics for passing volume and progressive/forward passing. It also carries some signal for defensive output, since defenders who receive and distribute more are often in different defensive settings, though the link is weaker there. Overall it is a highly relevant, persistent predictor of the full outcome set."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.8,
+   "reasoning": "The outcome set includes progressive passes per 90 directly, and the same player's prior-season progressive passing rate is a strong persistence predictor of the same metric in the new club, while also correlating with passes per 90 and forward passes per 90. It carries less information about defensive and aerial outcomes, so it is useful but not universal across the set."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Progressive runs per 90 in the prior season reflects a defender's on-ball ambition and carrying style, which plausibly carries over to progressive passes and forward passes after the move. It says little directly about defensive duels, aerial duels, or interceptions, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Passes into the final third in the season before the move is a direct measure of a defender's on-ball progression tendency and style, which is closely tied to the outcome metrics such as passes per 90, forward passes, progressive passes and accurate pass percentage. It carries less signal for defensive duels, aerial duels and interceptions, so it is useful but not a complete predictor across the full set."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Passes into the penalty area are an attacking, chance-creation behaviour that is largely unrelated to defenders' outputs such as defensive duels, aerial duels, interceptions and tackles. For a defender-only model it offers at most weak signal on the passing metrics (accurate pass %, progressive and forward passes), since a defender's passes into the box reflect team style and role more than the passing quality measured here. Its usefulness across the full outcome set is therefore low."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Received long passes per 90 mainly reflects a player being targeted with long balls, which is a hold-up/target-play trait more typical of forwards or possession-based teams than defenders. For defenders it gives only indirect signal about their own passing accuracy, progression, defensive duels or aerial output, though it may loosely proxy team style or centre-back role that carries over after a move."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Received passes per 90 in the prior season reflects how often a defender is on the ball from team-mates, which tracks his team's possession style and his role in build-up, so it should carry meaningful signal for passing volume and progressive passing outputs after the move. It is weaker for duel and tackling metrics, which depend more on physical and positional traits, so its usefulness is moderate across the whole set."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Second assists measure creative passing from centre-backs or defenders, a rare event with very low volume and noise; it is weakly related to the defensive and general passing outcomes (accurate passes, progressive passes, aerial and defensive duel metrics). Its predictive signal for defender on-pitch output across the full metric set is marginal, though it slightly reflects passing quality and ball-playing ability."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.06,
+   "reasoning": "Shots on target % measures finishing quality, which is largely irrelevant to a defender's passing, defensive duels, aerial duels, interceptions and tackles. Defenders take very few shots, so the metric is noisy and has little bearing on the listed outcomes, though it may weakly proxy for attacking involvement or overall quality."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Short/medium pass volume in the prior season reflects a defender's style and role (possession-oriented, ball-playing versus direct or pure defensive), which strongly relates to the destination pass volume, pass accuracy, and forward/progressive pass rates. It is less informative for defensive duels, aerial duels, and interceptions, which depend more on physical and positional traits, so it is useful but not dominant across the full outcome set."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Shot assists measure chance-creating passes in the attacking phase, which is a weak signal for a defender's output on the listed metrics (defensive duels, aerial duels, interceptions, tackles, and general passing). Prior-season passing volume and style may carry some information about passes per 90 and progressive passing, so it has modest relevance, but it is largely orthogonal to defensive actions."
+  },
+  "Shots blocked per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Shots blocked per 90 is a defensive-action metric measured in the season before the move, so it reflects the same underlying defensive style and role as the outcome metrics (defensive duels, aerial duels, interceptions, tackles). A defender who blocks many shots tends to be active in defensive situations, giving a moderately useful signal of how they will perform in the destination spell, though it is a narrower, partly overlapping measure rather than a direct predictor of pass accuracy or progression."
+  },
+  "Shots per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Shots per 90 is a finishing and attacking-volume measure that is largely unrelated to the defensive and passing outcomes in the set, such as defensive duels, aerial duels, interceptions and sliding tackles. Its only plausible link is indirect, through a player's general style or attacking role. Because the model is fitted to defenders, shot volume should carry little signal for most of the target metrics, though it may weakly proxy for forward passing and progression."
+  },
+  "Sliding tackles per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Sliding tackles per 90 in the prior season is a direct measure of the same defensive style and volume that the outcome metrics capture (defensive duels, interceptions, sliding tackles themselves), so it should carry strong persistence signal for defenders across the set. It is a single-season measure, somewhat noisy and style-dependent, so it is not the strongest possible predictor, but it is highly relevant for most of the targets."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Smart passes measure penetrative creative passing, which is a poor proxy for the outcome metrics here (accurate passes, progressive/forward passes, defensive duels, aerial duels, interceptions, sliding tackles). For defenders, it may weakly correlate with passing volume or progression, but it carries little signal for defensive actions and aerial success, and the prior season's chance-creation profile is largely a fixed style marker rather than a predictor of the destination-spell output."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Successful attacking actions per 90 in the prior season reflects a defender's on-ball attacking involvement, which correlates with passing volume and progression, giving some signal for the passing and progressive pass metrics. It says little directly about defensive duels, aerial duels, interceptions or tackles, which make up much of the outcome set, so its usefulness across the full set is moderate at best."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.82,
+   "reasoning": "Successful defensive actions per 90 in the prior season is a strong proxy for a defender's established defensive workload and style, which should carry over to the destination spell and relate closely to the defensive duels, interceptions, tackles and aerial metrics in the outcome set. It says less about passing metrics, so it is not a perfect single predictor, but it is highly relevant across most of the target set."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Through passes are a creative attacking action that defenders rarely perform, so the feature carries little information about the defensive and aerial outcome metrics that dominate the target set. Its prior-season value may weakly reflect a defender's overall passing range and ball-playing ability, which could slightly inform accurate passes and progressive passes, but the signal is sparse and noisy at the defender level."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.08,
+   "reasoning": "Third assists measure a rare, attacking chance-creation action (pass two steps before a shot/goal) that is largely irrelevant to a defender's output on the listed metrics, which are mostly defensive duels, aerial duels, interceptions, tackles and passing volume/accuracy. It is a very sparse, noisy stat for defenders, and its link to passing accuracy or progressive passing is weak, so it offers little predictive value across the full outcome set."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.08,
+   "reasoning": "Touches in the opposition box measure attacking positioning and box arrival, which is largely irrelevant to a defender's output on accurate passing, defensive duels, aerial duels, interceptions and tackles. It may weakly proxy for an attacking-minded or possession-oriented profile that correlates slightly with passing volume and progression, but as a finishing-type metric it carries little predictive signal for the defensive and passing outcomes in this set."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.22,
+   "reasoning": "For defenders, dribbling success is a weak indicator of the outcome metrics (accurate passes, defensive duels, aerial duels, interceptions, tackles), since it reflects attacking ball-carrying rather than defensive or passing output. Prior-season dribble success may carry some signal about technical ball control and progressive passing tendencies, and it is a player-level style trait that persists across clubs, but its overall predictive value across the full metric set is limited."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Vertical passes per 90 in the season before the move captures a defender's forward-passing style and ball-progression tendency, which is closely related to several outcome metrics such as progressive passes, forward passes and total passes per 90. It is a recent, player-specific style measure that should persist across the move, though it says little directly about defensive duels, aerial duels or tackling, so its usefulness across the full set is moderate rather than high."
+  },
+  "Yellow cards per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Yellow card rate reflects a defender's aggression and tackling style, which plausibly relates to sliding tackles, defensive duels and interceptions in the next spell. It is a noisy, partly referee- and team-dependent signal, so it is a moderate predictor of the broader metric set rather than a strong one, and weak for pass accuracy and progression."
+  },
+  "xA per 90_s1": {
+   "score": 0.12,
+   "reasoning": "The task predicts defender output (pass accuracy, progressive/forward passes, defensive duels, aerials, interceptions, sliding tackles). xA per 90 measures attacking chance creation, which is largely irrelevant for defenders and only weakly correlated with passing volume or progression in a few cases. It carries little signal for the defensive metrics that dominate the outcome set."
+  },
+  "xG per 90_s1": {
+   "score": 0.12,
+   "reasoning": "The outcome metrics are almost entirely defensive and passing-related (defensive duels, aerial duels, interceptions, sliding tackles, pass accuracy and progression). xG per 90 measures shot quality for finishing, which is largely irrelevant to a defender's output and carries little signal for these targets, though it may weakly proxy for attacking involvement that correlates with forward passing or overall role."
+  },
+  "matches_s1": {
+   "score": 0.3,
+   "reasoning": "League appearances in the pre-move season indicate playing time and fitness, which bears on volume metrics like passes per 90 and defensive actions, but per-90 and percentage rates are largely independent of how many matches were played. It is a weak proxy for quality or role consistency, so its usefulness across the full outcome set is modest."
+  },
+  "age_s1": {
+   "score": 0.6,
+   "reasoning": "Age in the season before the move is a meaningful predictor of defender output: aerial and defensive duel volume and success, sliding tackles and interception rates tend to shift with age through peak and decline, and passing profiles change as well. It is a single, widely available, low-noise covariate that should help across the whole metric set, though it is not highly informative on its own compared with direct performance history."
+  },
+  "minutes_s1": {
+   "score": 0.55,
+   "reasoning": "Minutes played in the season before the move indicates how much the player was trusted and fit, which helps gauge sample reliability and the player's established role. Per-90 rates are fairly stable regardless of minutes, but minutes also signal whether the per-90 history is well estimated and whether the player was a regular starter, giving moderate predictive value across the defensive, passing and aerial metrics."
+  },
+  "tier_s1": {
+   "score": 0.55,
+   "reasoning": "League tier in the season before the move captures the competitive intensity a defender faced, which shapes defensive duel volume, aerial duel rates, and pass completion against different quality opponents. It is a moderately informative proxy for playing style and level, though it says nothing about the destination club's tier or the player's individual ability, so its usefulness across the full metric set is limited but real."
+  },
+  "club_tier_s1": {
+   "score": 0.55,
+   "reasoning": "The strength tier of the player's origin club in the season before the move is a meaningful proxy for the quality of teammates, the level of opposition faced, and the player's own standard, all of which shape passing volume, accuracy, and defensive workload. Its link to the specific metrics is indirect, though, and it is coarse (four tiers), so it will carry only moderate predictive signal for the full set of defensive and passing outcomes."
+  },
+  "inj_count_s1": {
+   "score": 0.22,
+   "reasoning": "Number of injury spells in the season before the move is a proxy for fitness and availability, which plausibly affects total minutes and hence per-90 rates only weakly, since per-90 metrics normalise for playing time. It carries little direct information about passing accuracy, duel success or tackling style, so its usefulness across the metric set is modest, though a recurrent-injury player may show slightly different workload-related output."
+  },
+  "inj_days_out_s1": {
+   "score": 0.3,
+   "reasoning": "Days out injured in the prior season signals fitness and availability, which may modestly affect how many duels or passes a defender completes at the new club, but it says little about per-90 technical or defensive quality and is only weakly related to the outcome metrics. Injury history is a plausible but indirect and noisy predictor for this set of per-90 and percentage metrics."
+  },
+  "mv_season_start_eur_s1": {
+   "score": 0.4,
+   "reasoning": "Market value at season start reflects the player's perceived quality, league level and reputation, which correlate with the general level of on-pitch output and playing style within the prior season. It is only a coarse proxy, though: it says little about the specific per-90 and percentage metrics, and it is driven partly by hype and age rather than defensive or passing behaviour. It is a plausible but moderate predictor across the full metric set."
+  },
+  "inj_max_days_s1": {
+   "score": 0.3,
+   "reasoning": "The longest injury spell in the prior season captures recent fitness and availability, which bears on how many minutes and matches a defender will log at the new club and possibly on physical output. However, it says little directly about the technical and defensive quality behind passing accuracy, duel rates, or interceptions, so its usefulness across the whole metric set is modest rather than strong."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.15,
+   "reasoning": "Number of prior club moves is a career-mobility indicator with little direct link to a defender's on-pitch passing, duelling, or interception output; at most it weakly proxies for age, experience, or squad status, which may modestly influence performance levels. Its relevance across the full metric set is low."
+  },
+  "pos_primary_s1": {
+   "score": 0.3,
+   "reasoning": "The population is defenders only, so the primary position label (e.g., centre-back vs full-back) is nearly constant across rows and carries little variance to explain differences in the outcome metrics. Within defenders, sub-position like centre-back versus full-back could modestly shift defensive duels, progressive and forward passing, and aerial duels, so it retains some signal, but it is coarse and largely redundant with the player's historical per-90 profile."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.22,
+   "reasoning": "The count of prior paid transfers reflects a player's market history and transfer value, which may weakly proxy for quality or reputation, but it says little about the player's actual on-pitch passing, duelling or interception output in the new spell. Its link to the per-90 defensive and passing metrics is indirect and likely weak, and it is confounded with career length and club-hopping rather than playing style."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.3,
+   "reasoning": "The highest prior transfer fee is a market-valuation proxy reflecting reputation, past hype, and club-level prestige rather than direct on-pitch behaviour. It may weakly correlate with playing time, role quality, and league level, which relate to passing and defensive volume, but it says little about the player's actual per-90 output or duel success in the destination spell. Its usefulness is modest and indirect."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.12,
+   "reasoning": "The date of the highest prior transfer fee is a transaction-history timestamp, not a measure of the player's on-pitch behaviour; it mainly reflects how long ago a big move happened and weakly proxies career stage or reputation. It has little direct link to pass accuracy, duels, interceptions or tackling, though it could loosely correlate with squad status and playing time. Its usefulness across the metric set is low."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.08,
+   "reasoning": "The date of the player's most recent paid transfer before the cutoff is a contract-and-market timing artifact rather than a measure of playing ability or style, so it carries little information about the defensive and passing metrics. At most it may weakly proxy for how recently a player was valued or moved, which has only indirect links to on-pitch output."
+  },
+  "pass_accuracy_mean_observed": {
+   "score": 0.72,
+   "reasoning": "Mean historical pass accuracy is a strong, stable indicator of a defender's technical level and distribution quality, which directly relates to the accurate passes % outcome and correlates with passes per 90 and progressive passes. It carries less information on duels, aerial, and tackling metrics, so its value across the full outcome set is good but not complete."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.3,
+   "reasoning": "The last paid transfer fee reflects the player's market valuation and the club's prior investment, which correlates loosely with quality and playing level, and thus with on-pitch volume and defensive output. However, it is a noisy, indirect proxy for the specific per-90 and percentage metrics, is measured before the move rather than reflecting current form, and says little about style (aerial strength, tackling tendency) that drives most of these outcomes."
+  },
+  "padj_interceptions_mean_observed": {
+   "score": 0.8,
+   "reasoning": "Possession-adjusted interceptions averaged over prior seasons is a direct, stable measure of a defender's reading-the-game level, which is closely tied to future interceptions per 90 and defensive duel behaviour. Averaging over multiple seasons reduces noise, making it a strong baseline predictor for the defensive outcome metrics, though it says less about passing accuracy or aerial success."
+  },
+  "succ_def_actions_trend_slope": {
+   "score": 0.55,
+   "reasoning": "The slope of successful defensive actions per 90 over prior seasons captures whether a defender's defensive workload is rising or falling, which plausibly carries information about role continuity and likely future defensive volume (duels, interceptions, tackles). It is only defined with at least two seasons, which limits coverage, and it reflects a trend in a single composite rather than the specific accuracy and aerial metrics, so its usefulness is moderate rather than high."
+  },
+  "minutes_per_appearance_s1": {
+   "score": 0.6,
+   "reasoning": "Minutes per appearance in the prior season indicates whether a defender was a regular full-match starter or rotated, which relates to workload and role security and plausibly carries information about per-90 rates and involvement in duels and passing volume after the move. It is a role-quality proxy rather than a direct performance measure, so its predictive value for accuracy percentages and duel win rates is moderate, but it should help across the set since it captures playing-time stability in the most recent season."
+  },
+  "inj_days_out_log_cumulative": {
+   "score": 0.35,
+   "reasoning": "Cumulative days out injured over the pre-move window is a plausible proxy for fitness and durability, which can affect a defender's volume of defensive duels, aerial duels and tackles after the move. However, it is a coarse, log-compressed sum that mixes seasons and says nothing directly about playing style or quality, so its predictive signal for the per-90 and percentage outcomes is likely modest."
+  },
+  "aerial_duels_per90_mean_observed": {
+   "score": 0.72,
+   "reasoning": "Average historical aerial duel volume per 90 captures the defender's role and system exposure, which tends to persist after a transfer and informs the expected output on passes, defensive duels, aerial duels and interceptions. It is a strong, role-based proxy for future workload across the target metric set, though it does not directly measure success rates or the destination club's system."
+  },
+  "tier_best_observed": {
+   "score": 0.45,
+   "reasoning": "The feature gives the best league tier the defender reached in the pre-move window, a proxy for quality and competition level that plausibly relates to passing volume, duel rates and win percentages. However, it is a coarse career-level summary, not a direct measure of the player's own output, and it says little about defensive style, aerial profile or sliding tackles, so its usefulness across the full metric set is moderate."
+  },
+  "age_distance_from_defender_peak": {
+   "score": 0.45,
+   "reasoning": "Age is a genuine predictor of defender output, and a squared-distance-from-peak term captures non-linearity, but it is a monotone-ish transform of age_s1 and carries less information than age itself on its own; a tree or spline model could recover this shape. Its usefulness across the diverse outcome set (passing, duels, aerial, tackles) is moderate, since age affects physical duels and pace more than passing accuracy, and the squared form loses the direction of deviation (young vs old)."
+  },
+  "fouls_per_90_mean_observed": {
+   "score": 0.42,
+   "reasoning": "Average historical foul rate reflects a defender's disciplinary style and aggression, which plausibly relates to tackling volume (sliding tackles, defensive duels) and duel intensity, and it is a stable player trait that carries across clubs. However, it says little directly about passing accuracy, progressive passing, or aerial success, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "succ_def_actions_mean_observed": {
+   "score": 0.72,
+   "reasoning": "The feature averages a player's successful defensive actions per 90 across prior seasons, a direct measure of established defensive workload and quality that should carry strong signal for predicting defensive duels, interceptions, tackles and related per-90 outcomes after a move. It is a historical level rather than a direction, so it captures baseline style well, though it is a summary of counts that overlaps with the targets and says nothing about the new club's context or the percentage-based metrics directly."
+  },
+  "shots_blocked_mean_observed": {
+   "score": 0.6,
+   "reasoning": "Shots blocked per 90 is a defender-specific defensive action closely related to the outcome set: it reflects the same defensive engagement level that drives defensive duels, interceptions and sliding tackles, and it is a stable player-style trait that carries over across clubs. It is averaged over multiple prior seasons, which reduces noise, though it does not directly measure passing or aerial outcomes, so its usefulness is substantial but not dominant."
+  },
+  "average_pass_length_mean_observed": {
+   "score": 0.6,
+   "reasoning": "Average pass length over the history captures a defender's passing style (short build-up versus long direct play), which plausibly relates to pass accuracy, progressive and forward pass volume, and total passes. It says little directly about duel or tackle metrics, so its usefulness is moderate and concentrated on the passing outcomes."
+  },
+  "long_pass_accuracy_mean_observed": {
+   "score": 0.55,
+   "reasoning": "Long-pass accuracy is a genuine style/quality signal for defenders and correlates with passing outcomes (accurate passes %, forward and progressive passes), so it carries real predictive information about the player's passing profile after the move. However, it says little about the defensive, aerial, and interception metrics that make up roughly half the outcome set, and it is a historical average that may not transfer cleanly to a new club's system."
+  },
+  "vertical_pass_accuracy_x_club_tier_d": {
+   "score": 0.42,
+   "reasoning": "The feature combines the player's latest vertical-pass accuracy with destination club tier, which is a plausible signal for passing outcomes like accurate passes % and progressive passes, since better-passing defenders often keep their output at stronger clubs. However, the product mixes a player skill measure with a club-level context variable, the multiplication is somewhat arbitrary, and it says little about the defensive metrics (duels, aerials, interceptions, sliding tackles) that make up much of the target set, and club tier alone is only a partial proxy for role change."
+  },
+  "successful_attacking_trend_slope_normalised": {
+   "score": 0.3,
+   "reasoning": "The feature measures the trend in a defender's successful attacking actions, which is a proxy for attacking role rather than defensive output. The outcome set is dominated by defensive and passing metrics (duels, aerial, interceptions, sliding tackles, pass accuracy), so attacking involvement trend offers only weak, indirect signal for most targets, though it may loosely track passing style and progression. The normalisation and slope over 2-5 seasons add noise, and it is null for thin histories."
+  },
+  "log1p_crosses_per90_mean_observed": {
+   "score": 0.45,
+   "reasoning": "Average crossing workload from prior seasons is a role indicator for defenders, separating full-backs and wide centre-backs from central defenders. That role information plausibly carries over to the destination spell and relates to forward passes, progressive passes, and pass volume, though it says little about aerial or defensive duel metrics, which are central to the set. It is a moderately useful, role-based summary feature rather than a direct predictor of most outcomes."
+  },
+  "padj_interceptions_trend_over_observed": {
+   "score": 0.42,
+   "reasoning": "The feature is a normalised trend in possession-adjusted interceptions across prior seasons, a developmental signal for a defender's defensive reading of the game. It plausibly carries some information about future interceptions and defensive duel output, which are among the targets, but it covers only one metric's pre-move trajectory and is noisy with only 2-5 seasons, and it says little about passing, aerial duels, or accuracy. Its usefulness across the full multi-metric set is moderate at best."
+  },
+  "league_step_adjusted_duel_success_s1": {
+   "score": 0.45,
+   "reasoning": "The feature combines the league-tier step (tier_s1 - tier_d, positive when moving up) with the prior-season defensive duel win rate, so it encodes both competitive environment change and proven defensive ability. Prior duel success is a plausible predictor of future duel and interception metrics, but the multiplicative tier term is a crude proxy, and the sign convention means the step direction may dominate in ways that do not map cleanly onto per-90 outputs like passes or aerial duels."
+  },
+  "foul_rate_per_defensive_duel_s1": {
+   "score": 0.3,
+   "reasoning": "The feature captures the player's foul-to-duel tendency in the prior season, which relates to defensive style and could carry some signal about future duel involvement and success rates. However, it is a ratio of discipline to involvement that says little directly about accurate passing, progressive passing, or aerial duel win rates, so its usefulness across the full multi-metric outcome set is modest."
+  },
+  "aerial_duels_won_per_90_s1": {
+   "score": 0.6,
+   "reasoning": "Aerial duels won per 90 in the prior season is a direct, pre-move measure of a defender's aerial competence and volume, and it is strongly persistent across clubs, so it should carry real predictive signal for aerial duels metrics and likely correlates with defensive duel volume and interceptions. Its usefulness for accurate passing or progressive passing is weaker, so it is not a universal predictor across the whole outcome set."
+  },
+  "pass_accuracy_s1_x_tier_step": {
+   "score": 0.3,
+   "reasoning": "Latest pass accuracy is a plausible predictor of destination pass accuracy and some passing volume metrics, but multiplying it by the tier step zeroes out the signal for lateral moves and mixes level with direction. It says little about the defensive and aerial metrics, which are the bulk of the outcome set, and the step's effect on those is not captured by this product."
+  },
+  "defensive_duel_win_consistency": {
+   "score": 0.35,
+   "reasoning": "The feature measures season-to-season stability of defensive duel win rate, which captures role uncertainty and consistency before the move, a plausible signal for how stable the player's future defensive output will be across the outcome set. However, it describes dispersion rather than level, so it says little about the expected mean of the outcome metrics (passing, aerial, progressive metrics) and is only indirectly informative; it also is null for players with fewer than two seasons of history."
+  },
+  "availability_adjusted_minutes_s1": {
+   "score": 0.45,
+   "reasoning": "Minutes played in the prior season indicate match fitness, regular starting status and coach trust, which plausibly relate to a defender's volume of passes, duels, and interceptions after the move. Weighting by injury days adds an availability signal, though it mostly re-expresses minutes and injury information already in the data, so its incremental value over plain minutes is modest. It says nothing about playing style or quality, which the metrics also depend on."
+  },
+  "completed_progressive_passes_per_90_s1": {
+   "score": 0.62,
+   "reasoning": "The feature is the prior-season product of progressive passes per 90 and their accuracy, a strong proxy for a defender's ball-playing quality and style, which plausibly carries over to passing volume, forward passing and accuracy in the new spell. It is less informative for defensive duels, aerial duels and tackles, so its usefulness across the full metric set is moderate-to-good rather than complete, and it overlaps heavily with the raw progressive pass and accuracy inputs it is built from."
+  },
+  "completed_final_third_passes_per_90_s1": {
+   "score": 0.55,
+   "reasoning": "Completed final third passes per 90 in the prior season captures a defender's forward distribution and ball-progression style, which is closely tied to the outcome metrics for passes, forward passes, progressive passes and accurate passes. It carries little direct information about defensive duels, aerial duels, interceptions or tackles, so its usefulness across the full outcome set is partial rather than broad."
+  },
+  "interception_to_duel_ratio_s1": {
+   "score": 0.6,
+   "reasoning": "The ratio captures a defender's style (anticipation versus duel engagement) from the prior season, which is a strong persistent trait likely to carry over to the new club and inform several outcome metrics such as interceptions, defensive duels, and duel win rates. Its main limitations are that it is a derived ratio with a null-handling issue when duels are zero, and it only reads s1 so it ignores multi-season stability; it also overlaps partly with the raw duel and interception inputs the model already has."
+  },
+  "minutes_trend_slope_normalised": {
+   "score": 0.4,
+   "reasoning": "Playing-time trajectory captures whether a defender was becoming a first-choice player or being squeezed out, which plausibly relates to workload and role intensity that affect defensive duels, interceptions, and tackling volume at the new club. However, it is a relative trend in minutes rather than a direct measure of defensive quality or style, and the effect on accuracy and aerial percentages is likely weak, so its usefulness across the full metric set is moderate."
+  },
+  "destination_club_uplift": {
+   "score": 0.45,
+   "reasoning": "Moving to a stronger league or higher-ranked club plausibly shifts defensive workload and success rates, such as duels, interceptions and passing accuracy, so the feature carries real signal. It is a crude sum of two tier changes, though, and it says nothing about the player's own quality or role, so its usefulness is moderate."
+  },
+  "vertical_accuracy_trend_normalised": {
+   "score": 0.35,
+   "reasoning": "The feature captures the trajectory of vertical-pass accuracy for defenders, which relates mainly to passing quality (progressive and forward passes, accurate passes %). It says little about defensive duels, aerial duels, interceptions or sliding tackles, which form half the outcome set. It also requires at least two observed seasons, limiting coverage, and normalisation by mean adds noise for a trend measure. Useful for the passing outcomes but narrow across the full metric set."
+  },
+  "completed_vertical_passes_per_90_s1": {
+   "score": 0.6,
+   "reasoning": "The feature combines vertical pass volume with accuracy in the season before the move, which is a strong indicator of a defender's passing style and likely carries over to the destination club, informing progressive, forward, and accurate passing metrics. It says little directly about defensive duels, aerial duels, or tackles, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "injury_days_per_1000_minutes_observed": {
+   "score": 0.22,
+   "reasoning": "Injury burden per minute played captures fragility, which affects how many minutes a defender will get at the new club and thus volume metrics like passes, duels and interceptions per 90 are less directly affected; per-90 rates and percentages are mostly skill and style driven, so injury proneness has only a weak link to the outcome metrics. It may modestly signal reduced match sharpness or role changes, but it is not a direct predictor of accuracy or duel success."
+  },
+  "attacking_share_of_successful_actions_s1": {
+   "score": 0.6,
+   "reasoning": "The feature captures a defender's role profile (stopper versus attacking defender) from the season before the move, which plausibly predicts passing volume, progressive passing, and forward passing in the new spell. It is less informative for defensive duel and aerial metrics, which the profile only partly reflects, and it is a ratio of composite action counts rather than a direct measure of the outcome metrics, so its usefulness across the full set is moderate."
+  },
+  "deep_completion_share_of_crosses_s1": {
+   "score": 0.22,
+   "reasoning": "The feature measures crossing quality for wide defenders, which relates mainly to attacking deliveries and has little bearing on the listed outcomes (accurate passes, defensive duels, aerial duels, interceptions, sliding tackles). It might weakly proxy for a full-back's overall passing style and forward passing, but for a defender-only model covering mostly central defensive metrics its value across the whole set is limited."
+  },
+  "vertical_accuracy_x_destination_club_strength": {
+   "score": 0.35,
+   "reasoning": "The feature combines the player's prior-season vertical pass accuracy with destination club tier, which is a reasonable proxy for both passing quality and environment. However, it is a product of two signals, mixing a player-skill measure with a move-context measure, and it only uses one season and one pass-type metric, so it is unlikely to explain defensive duels, aerial duels, or interceptions well. Its usefulness across the full outcome set is moderate at best."
+  },
+  "vertical_accuracy_mean_observed": {
+   "score": 0.4,
+   "reasoning": "Vertical-pass accuracy is a pass-quality skill that plausibly relates to progressive and forward passing volume and accuracy, so it carries real signal for several outcome metrics. However, the outcomes are destination-club output, and the feature is a career-window average of a single pass-type accuracy, which says little about defensive duels, aerial duels, interceptions, or sliding tackles. Its usefulness is therefore moderate and concentrated on a few passing metrics."
+  },
+  "defensive_output_recent_vs_history": {
+   "score": 0.45,
+   "reasoning": "The feature captures recent defensive activity relative to the player's own history, which is a meaningful signal of current form and role for defender outputs like defensive duels and interceptions. However, it is a ratio built on a single 'successful defensive actions' measure, is noisy, uses a potentially unstable denominator, and says nothing about the destination club's style or role, so its predictive value for post-transfer outputs is moderate rather than strong."
+  },
+  "overall_duel_win_mean_observed": {
+   "score": 0.62,
+   "reasoning": "Averaging observed overall duel win percentages across prior seasons gives a stable estimate of a defender's physical contest ability, which directly relates to defensive duels won %, aerial duels won %, and to some degree defensive duels and interceptions. It is less informative for pass-based metrics like accurate passes or progressive passes, and it carries no information about the destination club's context, so its usefulness across the full outcome set is moderate-to-good."
+  },
+  "progressive_pass_accuracy_trend": {
+   "score": 0.4,
+   "reasoning": "The feature measures the trend in progressive-pass completion across prior seasons, which is a reasonable indicator of a defender's ball-progression trajectory and bears on the progressive and forward pass outcomes. However, it captures only one narrow dimension, is not directly about accuracy in general, and is computed from a noisy slope over 2-5 seasons, offering little for defensive duels, aerial duels, or interceptions."
+  },
+  "defensive_workload_trend_slope_observed": {
+   "score": 0.55,
+   "reasoning": "The slope of defensive duels per 90 over prior seasons captures the trajectory of a defender's defensive exposure, which plausibly carries forward into the destination spell and informs defensive duel volume and interceptions/tackles. It is less informative for accuracy, passing and aerial win percentages, and the normalisation by mean and the sparse 2-slot minimum add noise, so its usefulness is moderate rather than high."
+  },
+  "interception_consistency_cv": {
+   "score": 0.4,
+   "reasoning": "The feature measures season-to-season volatility of a defender's opponent-adjusted interception rate, which captures role stability and consistency of reading-the-game output. Since the outcome set includes interceptions per 90 and defensive duel metrics, a stable interceptor is likely to keep similar output after the move, so this has moderate relevance. However, it is a dispersion measure of one metric only, says little about passing, aerial, or tackling outcomes, and depends on at least two seasons of data, limiting its breadth across the full target set."
+  },
+  "foul_per_defensive_duel_mean_observed": {
+   "score": 0.4,
+   "reasoning": "The feature captures a defender's foul rate relative to defensive involvement, a discipline trait that plausibly relates to defensive duel success and tackling style, so it carries some signal for the defensive outcome metrics. However, it is a historical average of pre-move behaviour and does not directly measure the outcomes (passing accuracy, progression, aerial success), and its predictive power for the destination-club output is likely modest."
+  },
+  "deep_completions_per_90_mean_observed": {
+   "score": 0.2,
+   "reasoning": "Deep completions and deep completed crosses measure attacking delivery into the box, which is largely irrelevant to defensive-player outputs like defensive duels, aerial duels, interceptions and sliding tackles. It does correlate loosely with passing involvement and forward/progressive passing for defenders, so it carries some signal for the passing metrics, but it is a weak, indirect predictor across the full metric set."
+  },
+  "attacking_action_share_of_passing_s1": {
+   "score": 0.35,
+   "reasoning": "The feature is a ratio of successful attacking actions to passes in the prior season, capturing how purposeful a defender's passing is. It relates to progressive and forward passing outcomes and some passing-quality signal, but the target set is dominated by defensive duels, aerial duels and tackles, which this ratio does not directly inform. It also relies on an attacking-actions measure that is somewhat ill-defined for defenders, and it is a single-season, derived ratio that may be noisy."
+  },
+  "vertical_pass_accuracy_recent_vs_history": {
+   "score": 0.35,
+   "reasoning": "The feature captures recent change in vertical-pass accuracy relative to the player's own history, which is a genuine signal of form and trajectory in distribution. However, the targets are a broad set of metrics (aerial, defensive duels, interceptions, tackles) where vertical-pass accuracy change says little, and the feature only partially overlaps with passing-related outcomes like accurate passes % and progressive passes. It also requires at least two observed seasons, limiting coverage, and the movement from a different club context adds noise."
+  },
+  "aerial_win_rate_volume_weighted": {
+   "score": 0.68,
+   "reasoning": "Aerial win rate weighted by aerial volume gives a stable, player-specific estimate of aerial ability, which directly predicts future aerial duels won % and is informative for defensive duels and interceptions in a defender. It is a pre-move historical summary, so it is valid, though it says nothing about passing metrics and is somewhat narrow across the full outcome set."
+  },
+  "successful_crosses_per_90_s1": {
+   "score": 0.3,
+   "reasoning": "Successful crosses per 90 from the prior season reflects a defender's wide-delivery style, which is a proxy for full-back role and possibly progressive/forward passing tendency. It carries some signal for forward passes and progressive passes in the destination, but is weak for the defensive metrics (duels, aerials, interceptions, sliding tackles) that make up much of the outcome set, and it is a narrow, role-specific measure."
+  },
+  "prog_pass_trend_slope": {
+   "score": 0.55,
+   "reasoning": "The slope of a defender's progressive pass volume over prior seasons captures trajectory in a skill that is directly tied to one of the outcome metrics (progressive passes per 90) and correlates with passing volume and accuracy. It is a sensible predictor of future ball-playing output, though it says little about defensive duels or aerial metrics, and it is noisy with only two to five seasons and a mostly-missing first slot."
+  },
+  "mean_minutes_observed": {
+   "score": 0.6,
+   "reasoning": "Average league minutes over the pre-move history is a strong proxy for sustained starting role and playing time, which plausibly drives per-90 volume and defensive action rates for defenders. It is less direct for percentage metrics like accurate passes or duel win rates, which depend more on quality and style, so its usefulness is substantial but not dominant."
+  },
+  "def_duel_volume_cv": {
+   "score": 0.55,
+   "reasoning": "Coefficient of variation of defensive duel workload across prior seasons captures role stability; a stable, high-volume defensive role is a reasonable signal of how consistently a defender will perform defensive metrics like duels, interceptions and tackles after the move. It is computed from the player's own history, is available at transfer time, and relates directly to several targets, though it is a single dispersion measure and only indirectly informs passing and aerial outcomes."
+  },
+  "def_duel_win_trend_slope": {
+   "score": 0.62,
+   "reasoning": "The slope of defensive duel win rate over recent seasons captures the trajectory of a defender's ground 1v1 ability, which is directly relevant to predicting future defensive duels won percentage and, by extension, defensive duel volume, interceptions and sliding tackles. It is less informative for passing and aerial metrics, and the trend is noisy with only two to five seasons and requires at least two observed slots, but it is still a meaningful, well-motivated predictor across the outcome set."
+  },
+  "defensive_duel_volume_slope": {
+   "score": 0.45,
+   "reasoning": "The slope of defensive duels per 90 across prior seasons captures workload trajectory and role changes, which plausibly relate to the defensive-volume outcome (defensive duels, interceptions, sliding tackles) after the move. It says little about the success-rate metrics (won %, aerial, accurate passes), and its signal is limited to a few seasons and noisy with only 2-5 slots, so it is a moderately useful but narrow feature."
+  },
+  "yellow_card_rate_mean_observed": {
+   "score": 0.22,
+   "reasoning": "Average yellow card rate reflects disciplinary tendency, which has little direct link to the on-pitch output metrics listed (pass accuracy, progressive passes, duels, aerial, interceptions, sliding tackles). It may weakly correlate with defensive aggression (duels, sliding tackles), so it has some marginal signal, but it is mostly an indirect proxy and the description's disruption rationale is speculative for these outcomes."
+  },
+  "fouls_suffered_minus_committed_s1": {
+   "score": 0.4,
+   "reasoning": "The net foul balance is a prior-season aggressiveness and contact-drawing proxy that plausibly relates to defensive duel rate, tackling and win percentage, and possession composure relevant to pass accuracy. However, it is a noisy composite of two fouling rates, is only measured in one season, and is only weakly tied to the passing and aerial metrics, so its usefulness across the full outcome set is moderate rather than strong."
+  },
+  "vertical_accuracy_peak_ratio_s1": {
+   "score": 0.3,
+   "reasoning": "The feature captures the player's recent vertical-pass accuracy relative to their own peak, a form-and-decline signal that plausibly relates to passing outcomes like accurate passes % and progressive passes. It says little about defensive metrics (duels, aerials, interceptions, sliding tackles), which make up half the target set, and it is a ratio of a single passing sub-metric, so its usefulness across the full multi-output set is moderate-to-low."
+  },
+  "aerial_minus_ground_duel_skew_s1": {
+   "score": 0.55,
+   "reasoning": "The feature captures a defender's stylistic profile (aerial versus ground duel success) in the season before the move, which plausibly persists and helps predict future aerial duel and defensive duel metrics for the same player. Its usefulness is limited because it is a difference of two win percentages that are already partly represented in the targets, and it ignores volume and the destination club's style, but it still gives a meaningful signal across the set."
+  },
+  "club_position_step": {
+   "score": 0.45,
+   "reasoning": "A move to a higher-tier club plausibly shifts a defender's passing volume, accuracy and progression upward, and can change defensive workload, since stronger teams usually have more possession. The effect likely varies across the metric set, and the feature is a coarse quartile-based difference, so it carries moderate rather than strong predictive signal."
+  },
+  "step_adjusted_vertical_completions_s1": {
+   "score": 0.3,
+   "reasoning": "The feature combines a move-level competitive step with the defender's prior-season vertical passing volume and accuracy, which is a plausible signal for progressive and forward passing outcomes. However, it is a multiplicative composite that mixes move context with a single-season passing style, and it says little about defensive duels, aerial duels, interceptions or sliding tackles, which make up much of the outcome set. Its scale is also dominated by the tier difference and may be noisy or null-heavy."
+  },
+  "club_tier_step_vertical_accuracy_s1": {
+   "score": 0.22,
+   "reasoning": "The feature combines club tier movement with the player's prior vertical-pass accuracy, a constructed interaction that mainly reflects technical distribution quality. It could carry some signal for passing and progression metrics after the move, but it is a noisy, indirect proxy: tier change is a crude move descriptor, and the interaction is hard to justify for defensive metrics like duels, aerials, and tackles, which dominate the outcome set. Its s1 vertical-accuracy input also overlaps with existing passing features, so its marginal value is limited."
+  },
+  "box_pass_completions_per_90_s1": {
+   "score": 0.3,
+   "reasoning": "The feature measures a defender's successful passes into the box in the prior season, a chance-creation trait that is only loosely related to the target metrics, which are mostly defensive (duels, aerials, interceptions, tackles) and general passing volume and accuracy. It has some value for predicting passing-related outputs such as progressive and forward passes, since it reflects a defender's attacking passing profile, but it adds little for defensive outcomes and overlaps with existing progression features the description itself mentions."
+  },
+  "vertical_accuracy_cv_observed": {
+   "score": 0.3,
+   "reasoning": "The feature measures season-to-season consistency of vertical-pass accuracy, a stability signal that plausibly indicates reliable distributional quality, which could carry some information about passing metrics like accurate passes and progressive passes. However, it is a single-dimension volatility measure of one pass type, not a level, and it is computed from only 2+ seasons, so its predictive reach across defensive duels, aerial, and tackling outcomes is weak."
+  },
+  "progressive_passing_mean_observed": {
+   "score": 0.8,
+   "reasoning": "The feature is a multi-season average of progressive passes per 90, a player-specific style trait that persists across clubs and directly relates to the outcome metric 'Progressive passes per 90' and correlates with forward and total passing volume. It is less informative for defensive duels, aerial duels and tackles, but averaging over seasons gives a stable baseline that should carry over well to the destination spell."
+  },
+  "def_duel_win_mean_observed": {
+   "score": 0.72,
+   "reasoning": "The feature is the player's averaged historical defensive duel win rate, a direct measure of the same skill as the outcome 'Defensive duels won, %' and a plausible predictor of carryover for defensive duels and related defensive metrics like interceptions and tackles. Averaging over multiple prior seasons gives a stable baseline, though it says little about passing or aerial ability and may be less informative after a team change."
+  },
+  "market_value_momentum_log_ratio": {
+   "score": 0.3,
+   "reasoning": "Market value momentum captures perceived development and form during the last season, which may weakly correlate with a defender's on-pitch level and role, but it is a market-driven signal that does not directly measure the per-90 and percentage output metrics. It is also noisy and partly reflects club prestige or hype rather than the defensive and passing traits being predicted, so its usefulness across the full metric set is modest."
+  },
+  "interception_consistency_cv__agent42_e6fc0186": {
+   "score": 0.4,
+   "reasoning": "The feature is a coefficient of variation of the player's historical opponent-adjusted interception rates, capturing how steady their interception output has been across seasons. Stability of a defender's reading-the-game output is a plausible predictor of how consistently they will perform in the new spell across the outcome set, but it measures only one behaviour (interceptions) and says nothing directly about passing, aerial or tackling outcomes, and it is noisy with only two to five seasons and requires at least two slots."
+  },
+  "defensive_share_of_duels_s1": {
+   "score": 0.6,
+   "reasoning": "The ratio captures how much of a defender's duel load is defensive versus attacking (dribbles, offensive duels), a role signal that plausibly persists across clubs and helps predict defensive duel and interception rates in the new spell. It is less informative for passing metrics and aerial-specific outcomes, and it is a single-season ratio that may be noisy, so it is useful but not central."
+  },
+  "division_step_change": {
+   "score": 0.6,
+   "reasoning": "Moving up or down a division changes the level of opposition and the intensity of duels, which plausibly shifts defensive duel win rates, aerial success, interceptions and pass accuracy. It is a context signal rather than a direct skill measure, and it is only available when the player has a season immediately before the move, so its value is moderate."
+  },
+  "recent_defensive_load_vs_baseline": {
+   "score": 0.55,
+   "reasoning": "The feature captures the player's recent defensive workload relative to their own history, which signals role and minutes stability that likely carry over to defensive duel and tackle volumes in the new club. However, it is a ratio built on one outcome-related metric (defensive duels per 90) and says little about win rates, aerial ability, or passing, so its usefulness across the full output set is moderate rather than high."
+  },
+  "injury_days_mean_observed": {
+   "score": 0.3,
+   "reasoning": "Mean injury days across prior seasons captures a defender's availability burden, which plausibly relates to minutes played and thus volume metrics like passes per 90 and progressive passes, though per-90 rates are largely normalised for minutes and the feature says little about the skill or style behind duel and passing percentages. It is a modest, indirect signal for the full metric set, and it is a history summary rather than a direct performance measure."
+  },
+  "vertical_pass_accuracy_recent_delta": {
+   "score": 0.3,
+   "reasoning": "The feature captures recent deviation of vertical-pass accuracy from the player's own history, a form-trend signal. It relates to forward passing, which overlaps with progressive and forward passes per 90 and accurate passes %, but it says nothing about defensive duels, aerial duels, interceptions, or sliding tackles, and it is a delta against the player's own mean, so its level information for the destination spell is weak. Useful for part of the outcome set only."
+  },
+  "pass_accuracy_dispersion_observed": {
+   "score": 0.35,
+   "reasoning": "The feature measures season-to-season stability of a defender's pass completion, a plausible signal of consistent ball-security and role stability that could transfer to the new club, relevant to the accurate passes and pass-volume outcomes. However, it only captures one metric's variability, is noisy with 2-5 seasons, and says little about defensive duels, aerial or tackling outputs, so its value across the full outcome set is moderate at best."
+  },
+  "succ_def_actions_recent_percentile": {
+   "score": 0.4,
+   "reasoning": "The feature captures whether the player's latest pre-move season is at or near their peak defensive output, a form-and-trajectory signal that plausibly relates to near-term defensive volume (duels, interceptions, tackles) after the move. However, it is a rank of successful actions only, carries no information on accuracy, aerial win rates, or passing metrics, and it is partly redundant with raw recent per-90 output, so its usefulness across the full multi-metric outcome set is moderate-to-limited."
+  },
+  "pass_accuracy_recent_delta": {
+   "score": 0.4,
+   "reasoning": "The feature measures the season-before-move pass completion relative to the player's own multi-season average, which captures recent form deviation in passing security. Since the outcome set includes accurate passes %, and recent trends often persist, this is a relevant signal for that metric; for the defensive and aerial metrics it is only weakly related. Its min_slots_required of 1 and the mean-reversion construction (s1 minus history mean, which is partly tied to s1 itself) limit how much independent information it adds beyond the level features."
+  },
+  "pass_length_trend_slope_observed": {
+   "score": 0.3,
+   "reasoning": "Pass length trend captures some stylistic trajectory that could loosely relate to forward and progressive passing, but the slope is noisy with only 2 to 5 seasons, and the level of pass length or current passing volume would likely be more informative. It says little about defensive duels, aerial duels, interceptions, or tackles, so its usefulness across the full outcome set is modest."
+  },
+  "log1p_crosses_per_90_s1": {
+   "score": 0.3,
+   "reasoning": "Prior-season crossing volume indicates a defender's wide, attacking role (full-backs and wing-backs), which plausibly predicts their progressive passes, forward passes and possibly pass volume after the move. However, the outcome set is mostly about defensive and aerial actions and pass accuracy, which crossing volume says little about, and the log transform only changes scale, not information. For a defender-only model this is a narrow, partly redundant signal."
+  },
+  "padj_interceptions_peak_ratio": {
+   "score": 0.42,
+   "reasoning": "The feature captures the defender's recent anticipation output relative to their own historical peak, signalling whether they are in decline, which plausibly carries forward into destination-club interceptions and defensive duel metrics. However, it is only one ball-winning indicator, mostly informs the interceptions and sliding tackles outcomes, and says little about passing accuracy, progression, or aerial duels, so its usefulness across the full outcome set is moderate."
+  },
+  "def_actions_per90_cv": {
+   "score": 0.5,
+   "reasoning": "The coefficient of variation of defensive actions per 90 across prior seasons captures role stability and rotation risk, which plausibly signals how consistently a defender will keep producing defensive and passing output after a move. It is a stability measure over the player's own history, so it adds information beyond level and trend, though it is a second-order signal for metrics like pass accuracy and aerial win rate, and it is defined only with at least two seasons and a nonzero mean."
+  },
+  "starter_season_share": {
+   "score": 0.25,
+   "reasoning": "Outcome metrics are per-90 and percentage rates of on-pitch actions, which depend on playing style and quality rather than how often a player starts. Starter share mainly indicates playing time reliability, so it could weakly inform volume metrics like passes and duels per 90, but offers little for accuracy or win percentages, and per-90 rates are largely normalised for minutes anyway."
+  },
+  "yellow_cards_per_foul_s1": {
+   "score": 0.22,
+   "reasoning": "The feature captures disciplinary style (booking rate per foul) for the prior season, which weakly relates to defensive aggression and tackling style, so it may modestly inform sliding tackles and defensive duel behaviour. However, it does not directly measure passing, aerial ability or duel success, and as a ratio of noisy counts it is likely to carry limited signal across the full set of outcome metrics."
+  },
+  "def_duel_won_peak_ratio_s1": {
+   "score": 0.4,
+   "reasoning": "The feature normalises the latest defensive duel win rate against the player's own peak, capturing recent form relative to career high. It relates directly to the defensive duel outcome metrics and plausibly to interceptions and tackles, but it is a ratio built from a single metric and says little about passing, aerial duels, or progressive output, and it is a noisy quantity with a limited number of seasons and a zero-or-missing edge case."
+  },
+  "shots_blocked_anomaly_s1": {
+   "score": 0.12,
+   "reasoning": "The feature is a z-score of the latest season's shot-blocking against the player's own older history, so it captures short-term deviation from personal baseline rather than player quality or style level. Predicting destination-club per-90 outcomes (passing accuracy, duels, aerial, interceptions) would mainly depend on the player's general level and the new context, and this anomaly signal is noisy, requires three observed seasons, and only touches one narrow behaviour. It may weakly indicate a role change or form shift relevant to defensive duels and interceptions, but adds little across the f"
+  },
+  "interception_share_of_defensive_output_s1": {
+   "score": 0.62,
+   "reasoning": "The feature captures a defender's style (anticipation-led versus duel-led) from the prior season, which plausibly carries over to the destination spell and informs interceptions, duel rates and duel win percentages across the outcome set. It is a ratio, so it is partly redundant with raw interceptions and defensive volume, and it only covers one season, but it adds a distinct stylistic signal that is useful for a multi-output prediction."
+  },
+  "carry_to_pass_progression_mix_s1": {
+   "score": 0.3,
+   "reasoning": "The feature captures a defender's carrying-versus-passing style in the prior season, which relates to ball-progression tendencies that may carry over to the destination club. However, it is a ratio built from two progression measures, so it only indirectly informs the outcome set (accurate passes, aerial and defensive duel metrics, interceptions, sliding tackles), and it says little about defensive output or aerial ability, which dominate much of the target list."
+  },
+  "vertical_pass_accuracy_anomaly_s1": {
+   "score": 0.22,
+   "reasoning": "The feature is a z-score of the latest season's vertical-pass accuracy against the player's own older seasons, so it captures short-term form deviation in one distribution sub-skill rather than the player's level. The task needs predictions of a broad set of defensive and passing metrics in a new club, where a single unusual season is a weak signal and the feature requires at least three observed seasons, limiting coverage. It may weakly relate to accurate passes % and progressive passes, but offers little for duels, aerials, or tackles."
+  },
+  "pass_accuracy_recent_vs_history_gap": {
+   "score": 0.35,
+   "reasoning": "The feature captures recent form change in pass accuracy, a defender's own passing secureness, which is a plausible signal of current ball-playing level and could carry over to the accurate passes metric and partly to passes and progressive passes. However, it measures only pass accuracy trend and says nothing about defensive duels, aerial duels, interceptions or tackles, so its usefulness across the full outcome set is limited, and regression-to-mean noise in a difference of two averages reduces its predictive value."
+  },
+  "vertical_pass_share_of_passing_s1": {
+   "score": 0.55,
+   "reasoning": "The feature captures a defender's distributional style (share of passing that is vertical), which plausibly carries over to forward passes, progressive passes and accurate passing percentage in the new club. It is a ratio, so it partly normalises for volume, but it says little about defensive duels, aerial duels, or interceptions, and it is only a single-season read. Moderately useful across the full outcome set."
+  },
+  "club_tier_step_x_pass_accuracy_s1": {
+   "score": 0.35,
+   "reasoning": "Prior-season pass accuracy is a plausible predictor of post-move accurate passing, and the club-tier step may hint at a change in role or possession demands. However, the product mixes a contextual variable with a single-skill measure, so it mainly helps the passing metrics and says little about aerial, defensive, or tackling outputs."
+  }
+ },
+ "elapsed_s": 34.24,
+ "workers": 8,
+ "sec_per_call_wall": 0.192,
+ "written_at": "2026-12-23T23:55:53"
+}

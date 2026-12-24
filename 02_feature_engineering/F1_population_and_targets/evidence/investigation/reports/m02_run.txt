@@ -1,0 +1,220 @@
+=== 0. the split assignment ===
+  (group, player) rows carrying a split assignment                         79,066  
+    distinct split groups                                                       2  classification serving
+    classification           players                                        3,754  development 3,036 / test 718
+    serving                  players                                       75,312  development 60,284 / test 15,028
+
+=== 1. every cell: observations, players, development and test ===
+                 family pos setting  observations  players  dev_obs  dev_players  test_obs  test_players  obs_per_player  n_inputs  dev_obs_per_input  dev_players_per_input
+           market_value DEF   multi         76634    23029    61241        18390     15393          4639            3.33       404             151.59                  45.52
+           market_value DEF  single         20546    20546    16420        16420      4126          4126            1.00        84             195.48                 195.48
+           market_value FWD   multi         50426    18394    40442        14758      9984          3636            2.74       389             103.96                  37.94
+           market_value FWD  single         15294    15294    12249        12249      3045          3045            1.00        81             151.22                 151.22
+           market_value  GK   multi         15432     4638    12264         3708      3168           930            3.33       154              79.64                  24.08
+           market_value  GK  single          4978     4978     3993         3993       985           985            1.00        34             117.44                 117.44
+           market_value MID   multi         61194    21530    49067        17218     12127          4312            2.84       404             121.45                  42.62
+           market_value MID  single         17239    17239    13815        13815      3424          3424            1.00        84             164.46                 164.46
+destination_performance DEF   multi         27337    15464    21763        12365      5574          3099            1.77       403              54.00                  30.68
+destination_performance DEF  single          7274     7199     5807         5749      1467          1450            1.01        93              62.44                  61.82
+destination_performance FWD   multi         19798    11637    15842         9345      3956          2292            1.70       388              40.83                  24.09
+destination_performance FWD  single          5671     5604     4507         4453      1164          1151            1.01        90              50.08                  49.48
+destination_performance  GK   multi          4364     2616     3461         2082       903           534            1.67       153              22.62                  13.61
+destination_performance  GK  single          1416     1391     1150         1127       266           264            1.02        43              26.74                  26.21
+destination_performance MID   multi         21312    13105    17006        10467      4306          2638            1.63       403              42.20                  25.97
+destination_performance MID  single          5730     5677     4546         4503      1184          1174            1.01        93              48.88                  48.42
+       classification_A DEF   multi          2417      837     1981          685       436           152            2.89       400               4.95                   1.71
+       classification_A DEF  single           795      795      653          653       142           142            1.00        82               7.96                   7.96
+       classification_A FWD   multi          1504      578     1227          470       277           108            2.60       385               3.19                   1.22
+       classification_A FWD  single           490      490      398          398        92            92            1.00        79               5.04                   5.04
+       classification_A  GK   multi           405      135      330          110        75            25            3.00       150               2.20                   0.73
+       classification_A  GK  single           135      135      110          110        25            25            1.00        32               3.44                   3.44
+       classification_A MID   multi          1977      750     1604          608       373           142            2.64       400               4.01                   1.52
+       classification_A MID  single           681      681      553          553       128           128            1.00        82               6.74                   6.74
+       classification_B DEF   multi          2293     1116     1880          906       413           210            2.05       400               4.70                   2.27
+       classification_B DEF  single          1431     1431     1154         1154       277           277            1.00        82              14.07                  14.07
+       classification_B FWD   multi          1444      750     1172          607       272           143            1.93       385               3.04                   1.58
+       classification_B FWD  single           912      912      733          733       179           179            1.00        79               9.28                   9.28
+       classification_B  GK   multi           395      194      319          160        76            34            2.04       150               2.13                   1.07
+       classification_B  GK  single           255      255      211          211        44            44            1.00        32               6.59                   6.59
+       classification_B MID   multi          1826      925     1480          750       346           175            1.97       400               3.70                   1.88
+       classification_B MID  single          1156     1156      938          938       218           218            1.00        82              11.44                  11.44
+
+=== 2. market value: each position, setting and horizon ===
+pos setting horizon  observations  with_target  coverage_pct  players_with_target  dev_with_target  dev_players_with_target  test_with_target  target_sd  target_p05  target_p50  target_p95
+DEF   multi     y_1         76634        71756         93.63                22146            57351                    17680             14405     0.4978     -0.8362      0.0000      0.6931
+DEF   multi     y_2         76634        55758         72.76                18618            44593                    14890             11165     0.7254     -1.3863     -0.1823      1.0704
+DEF   multi     y_3         76634        42267         55.15                15449            33818                    12343              8449     0.8945     -1.7636     -0.2877      1.2040
+DEF  single     y_1         20546        18103         88.11                18103            14460                    14460              3643     0.6268     -0.6931      0.0000      1.3218
+DEF  single     y_2         20546        15068         73.34                15068            12013                    12013              3055     0.8620     -0.9163      0.1823      1.7918
+DEF  single     y_3         20546        12764         62.12                12764            10211                    10211              2553     1.0051     -1.0986      0.2231      2.0794
+FWD   multi     y_1         50426        47300         93.80                17579            37955                    14107              9345     0.5355     -0.8755     -0.1178      0.8473
+FWD   multi     y_2         50426        37193         73.76                14751            29806                    11825              7387     0.7823     -1.3863     -0.2231      1.1527
+FWD   multi     y_3         50426        28604         56.72                12294            22904                     9863              5700     0.9602     -1.7918     -0.3285      1.3218
+FWD  single     y_1         15294        13365         87.39                13365            10689                    10689              2676     0.6457     -0.6931      0.0000      1.3863
+FWD  single     y_2         15294        11322         74.03                11322             9067                     9067              2255     0.9016     -1.0986      0.1178      1.8560
+FWD  single     y_3         15294         9609         62.83                 9609             7675                     7675              1934     1.0573     -1.2528      0.1823      2.1972
+ GK   multi     y_1         15432        13955         90.43                 4397            11084                     3507              2871     0.5162     -0.8938      0.0000      0.7340
+ GK   multi     y_2         15432        10855         70.34                 3731             8611                     2980              2244     0.7466     -1.3863     -0.2231      1.0986
+ GK   multi     y_3         15432         8313         53.87                 3143             6606                     2491              1707     0.9092     -1.7749     -0.3285      1.2321
+ GK  single     y_1          4978         4133         83.03                 4133             3311                     3311               822     0.6039     -0.6931      0.0000      1.2040
+ GK  single     y_2          4978         3478         69.87                 3478             2761                     2761               717     0.8522     -1.0498      0.0000      1.7918
+ GK  single     y_3          4978         2944         59.14                 2944             2343                     2343               601     0.9932     -1.3184      0.0953      1.9459
+MID   multi     y_1         61194        57432         93.85                20626            46083                    16501             11349     0.5056     -0.8473     -0.0870      0.7732
+MID   multi     y_2         61194        44917         73.40                17216            36072                    13756              8845     0.7457     -1.3863     -0.2007      1.0986
+MID   multi     y_3         61194        34467         56.32                14263            27682                    11402              6785     0.9204     -1.7918     -0.2877      1.2379
+MID  single     y_1         17239        15257         88.50                15257            12258                    12258              2999     0.6310     -0.6931      0.0000      1.3218
+MID  single     y_2         17239        12700         73.67                12700            10165                    10165              2535     0.8801     -1.0217      0.1335      1.8326
+MID  single     y_3         17239        10863         63.01                10863             8700                     8700              2163     1.0501     -1.2528      0.1823      2.1484
+  market-value position x setting x horizon cells                              24  
+    with fewer than 500 observations carrying the target                        0  
+    with fewer than 500 DEVELOPMENT observations carrying the target            0  
+    with fewer than 1,000 development observations                              0  
+    whose development observations are fewer than the input columns             0  
+
+=== 3. destination performance: each position, setting and individual target ===
+             targets    obs  min_with_target  max_with_target  min_dev  min_dev_players  min_test
+pos setting                                                                                      
+DEF multi         10  27337            27337            27337    21763            12365      5574
+    single        10   7274             7273             7274     5806             5748      1467
+FWD multi         10  19798            19793            19798    15837             9344      3956
+    single        10   5671             5666             5671     4504             4450      1162
+GK  multi          6   4364             4357             4364     3454             2080       903
+    single         6   1416             1416             1416     1150             1127       266
+MID multi         10  21312            21311            21312    17005            10466      4306
+    single        10   5730             5730             5730     4546             4503      1184
+  destination position x setting x target cells                                72  
+    with fewer than 500 observations carrying the target                        0  
+    with fewer than 500 DEVELOPMENT observations                                0  
+    with fewer than 1,000 development observations                              0  
+    with fewer than 2,000 development observations                              6  
+    whose development UPWARD transitions number fewer than 500                  6  
+    whose development upward transitions number fewer than 200                  0  
+
+  the directional development population per cell, taking the sparsest target:
+             dev_upward  dev_same  dev_downward
+pos setting                                    
+DEF multi          3732     13237          4794
+    single         1051      3815           940
+FWD multi          2825      9255          3757
+    single          841      2820           843
+GK  multi           644      2018           792
+    single          222       735           193
+MID multi          2991     10102          3912
+    single          821      2969           756
+
+=== 4. the single setting against the multi setting, side by side ===
+
+  market_value:
+        dev_obs        dev_players        n_inputs        observations        test_obs       
+setting   multi single       multi single    multi single        multi single    multi single
+pos                                                                                          
+DEF       61241  16420       18390  16420      404     84        76634  20546    15393   4126
+FWD       40442  12249       14758  12249      389     81        50426  15294     9984   3045
+GK        12264   3993        3708   3993      154     34        15432   4978     3168    985
+MID       49067  13815       17218  13815      404     84        61194  17239    12127   3424
+  market_value single-setting observations                                 58,057  22.2% of the family
+  market_value multi-setting observations                                 203,686  
+    unified, the family would hold                                        261,743  in 4 datasets instead of 8
+
+  destination_performance:
+        dev_obs        dev_players        n_inputs        observations        test_obs       
+setting   multi single       multi single    multi single        multi single    multi single
+pos                                                                                          
+DEF       21763   5807       12365   5749      403     93        27337   7274     5574   1467
+FWD       15842   4507        9345   4453      388     90        19798   5671     3956   1164
+GK         3461   1150        2082   1127      153     43         4364   1416      903    266
+MID       17006   4546       10467   4503      403     93        21312   5730     4306   1184
+  destination_performance single-setting observations                      20,091  21.6% of the family
+  destination_performance multi-setting observations                       72,811  
+    unified, the family would hold                                         92,902  in 4 datasets instead of 8
+
+=== 5. the effective population under repeated observations ===
+                 family pos setting  observations  players  max_obs_one_player  median_obs_per_player  effective_n_kish  effective_pct_of_obs
+       classification_A DEF   multi          2417      837                   3                    3.0             819.2                  33.9
+       classification_A DEF  single           795      795                   1                    1.0             795.0                 100.0
+       classification_A FWD   multi          1504      578                   3                    3.0             538.3                  35.8
+       classification_A FWD  single           490      490                   1                    1.0             490.0                 100.0
+       classification_A  GK   multi           405      135                   3                    3.0             135.0                  33.3
+       classification_A  GK  single           135      135                   1                    1.0             135.0                 100.0
+       classification_A MID   multi          1977      750                   3                    3.0             702.1                  35.5
+       classification_A MID  single           681      681                   1                    1.0             681.0                 100.0
+       classification_B DEF   multi          2293     1116                   3                    2.0             970.6                  42.3
+       classification_B DEF  single          1431     1431                   1                    1.0            1431.0                 100.0
+       classification_B FWD   multi          1444      750                   3                    2.0             642.4                  44.5
+       classification_B FWD  single           912      912                   1                    1.0             912.0                 100.0
+       classification_B  GK   multi           395      194                   3                    2.0             167.9                  42.5
+       classification_B  GK  single           255      255                   1                    1.0             255.0                 100.0
+       classification_B MID   multi          1826      925                   3                    2.0             800.7                  43.9
+       classification_B MID  single          1156     1156                   1                    1.0            1156.0                 100.0
+destination_performance DEF   multi         27337    15464                   9                    1.0           11414.0                  41.8
+destination_performance DEF  single          7274     7199                   3                    1.0            7125.1                  98.0
+destination_performance FWD   multi         19798    11637                   8                    1.0            8431.1                  42.6
+destination_performance FWD  single          5671     5604                   2                    1.0            5540.1                  97.7
+destination_performance  GK   multi          4364     2616                   7                    1.0            1973.9                  45.2
+destination_performance  GK  single          1416     1391                   3                    1.0            1365.8                  96.5
+destination_performance MID   multi         21312    13105                  10                    1.0            9708.1                  45.6
+destination_performance MID  single          5730     5677                   2                    1.0            5625.9                  98.2
+           market_value DEF   multi         76634    23029                   9                    3.0           15755.8                  20.6
+           market_value DEF  single         20546    20546                   1                    1.0           20546.0                 100.0
+           market_value FWD   multi         50426    18394                   9                    2.0           12218.8                  24.2
+           market_value FWD  single         15294    15294                   1                    1.0           15294.0                 100.0
+           market_value  GK   multi         15432     4638                   9                    3.0            3291.7                  21.3
+           market_value  GK  single          4978     4978                   1                    1.0            4978.0                 100.0
+           market_value MID   multi         61194    21530                   9                    2.0           14131.0                  23.1
+           market_value MID  single         17239    17239                   1                    1.0           17239.0                 100.0
+
+  the Kish effective n treats repeated observations of one player as partially redundant;
+  it is a structural measure of the population, not a statement about any model.
+
+=== 6. section 5 - could the two settings be unified later? ===
+                 family pos  single_cols  multi_cols  shared  only_single  only_multi  only_multi_that_is_slot_or_gap_structure  only_multi_other  type_mismatches_on_shared_columns
+           market_value DEF          197         819      51          146         768                                       616               152                                  1
+           market_value FWD          191         789      51          140         738                                       592               146                                  1
+           market_value  GK           97         319      51           46         268                                       216                52                                  1
+           market_value MID          197         819      51          146         768                                       616               152                                  1
+destination_performance DEF          322         940     170          152         770                                       618               152                                  0
+destination_performance FWD          316         910     170          146         740                                       594               146                                  0
+destination_performance  GK          214         432     162           52         270                                       218                52                                  0
+destination_performance MID          322         940     170          152         770                                       618               152                                  0
+       classification_A DEF          193         809      40          153         769                                       616               153                                  1
+       classification_A FWD          187         779      40          147         739                                       592               147                                  1
+       classification_A  GK           93         309      40           53         269                                       216                53                                  1
+       classification_A MID          193         809      40          153         769                                       616               153                                  1
+       classification_B DEF          184         806      31          153         775                                       622               153                                  0
+       classification_B FWD          178         776      31          147         745                                       598               147                                  0
+       classification_B  GK           84         306      31           53         275                                       222                53                                  0
+       classification_B MID          184         806      31          153         775                                       622               153                                  0
+  family x position pairs compared                                             16  
+    where a column exists ONLY in the single dataset                           16  
+    where the extra multi columns are not slot or gap structure                16  
+    with a type mismatch on a shared column                                     8  
+    market_value             DEF  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    market_value             FWD  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    market_value             GK   only_single=[Accurate long passes, %|Accurate passes, %|Accurate short / medium passes, %|Accurate vertical passes, %|Aerial duels per 90|Aerial duels won, %|Average long pass length, m|Back passes received as GK per 90|Conceded goals per 90|Exits per 90|Forward passes per 90|Long passes per 90|Passes per 90|Pre] only_multi_other=[Accurate long passes, %_s1|Accurate passes, %_s1|Accurate short / medium passes, %_s1|Accurate vertical passes, %_s1|Aerial duels per 90_s1|Aerial duels won, %_s1|Average long pass length, m_s1|Back passes received as GK per 90_s1|Conceded goals per 90_s1|Exits per 90_s1|Forward passes per 90_s1|Lon] type_mismatch=[n_gap_years]
+    market_value             MID  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    destination_performance  DEF  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+    destination_performance  FWD  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+    destination_performance  GK   only_single=[Accurate long passes, %|Accurate passes, %|Accurate short / medium passes, %|Accurate vertical passes, %|Aerial duels per 90|Aerial duels won, %|Average long pass length, m|Back passes received as GK per 90|Conceded goals per 90|Exits per 90|Forward passes per 90|Long passes per 90|Passes per 90|Pre] only_multi_other=[Accurate long passes, %_s1|Accurate passes, %_s1|Accurate short / medium passes, %_s1|Accurate vertical passes, %_s1|Aerial duels per 90_s1|Aerial duels won, %_s1|Average long pass length, m_s1|Back passes received as GK per 90_s1|Conceded goals per 90_s1|Exits per 90_s1|Forward passes per 90_s1|Lon] type_mismatch=[]
+    destination_performance  MID  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+    classification_A         DEF  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    classification_A         FWD  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    classification_A         GK   only_single=[Accurate long passes, %|Accurate passes, %|Accurate short / medium passes, %|Accurate vertical passes, %|Aerial duels per 90|Aerial duels won, %|Average long pass length, m|Back passes received as GK per 90|Conceded goals per 90|Exits per 90|Forward passes per 90|Long passes per 90|Passes per 90|Pre] only_multi_other=[Accurate long passes, %_s1|Accurate passes, %_s1|Accurate short / medium passes, %_s1|Accurate vertical passes, %_s1|Aerial duels per 90_s1|Aerial duels won, %_s1|Average long pass length, m_s1|Back passes received as GK per 90_s1|Conceded goals per 90_s1|Exits per 90_s1|Forward passes per 90_s1|Lon] type_mismatch=[n_gap_years]
+    classification_A         MID  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[n_gap_years]
+    classification_B         DEF  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+    classification_B         FWD  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+    classification_B         GK   only_single=[Accurate long passes, %|Accurate passes, %|Accurate short / medium passes, %|Accurate vertical passes, %|Aerial duels per 90|Aerial duels won, %|Average long pass length, m|Back passes received as GK per 90|Conceded goals per 90|Exits per 90|Forward passes per 90|Long passes per 90|Passes per 90|Pre] only_multi_other=[Accurate long passes, %_s1|Accurate passes, %_s1|Accurate short / medium passes, %_s1|Accurate vertical passes, %_s1|Aerial duels per 90_s1|Aerial duels won, %_s1|Average long pass length, m_s1|Back passes received as GK per 90_s1|Conceded goals per 90_s1|Exits per 90_s1|Forward passes per 90_s1|Lon] type_mismatch=[]
+    classification_B         MID  only_single=[Accelerations per 90|Accurate back passes, %|Accurate crosses from left flank, %|Accurate crosses from right flank, %|Accurate crosses, %|Accurate forward passes, %|Accurate long passes, %|Accurate passes to final third, %|Accurate passes to penalty area, %|Accurate passes, %|Accurate progressive pa] only_multi_other=[Accelerations per 90_s1|Accurate back passes, %_s1|Accurate crosses from left flank, %_s1|Accurate crosses from right flank, %_s1|Accurate crosses, %_s1|Accurate forward passes, %_s1|Accurate long passes, %_s1|Accurate passes to final third, %_s1|Accurate passes to penalty area, %_s1|Accurate passes] type_mismatch=[]
+
+  would the split assignment survive a merge?
+  distinct (split group, player) pairs across all 32 datasets             121,072  
+    pairs assigned to two different splits                                      0  must be 0 - the split is a pure function of the group and the player key, so merging the two settings of one objective cannot move a single player across the boundary
+
+  do the single and multi datasets of one cell ever share a player?
+  market_value players appearing in both settings                          40,203  one player can hold a depth-1 season and a depth-2+ season
+  destination_performance players appearing in both settings               10,000  one player can hold a depth-1 season and a depth-2+ season
+
+  observation-id overlap, which would decide whether a merge double-counts anything:
+  market_value observation ids across its 8 datasets                      261,743  261,743 distinct, 0 appearing in more than one dataset
+  destination_performance observation ids across its 8 datasets            92,902  92,902 distinct, 0 appearing in more than one dataset
+
+wrote m02_checks.csv and the supporting tables

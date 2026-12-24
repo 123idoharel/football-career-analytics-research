@@ -1,0 +1,172 @@
+
+========================================================================================================
+G02 -- MULTIDIMENSIONAL PLAYER PROFILES
+========================================================================================================
+   Development rows only. Rank transform and components are instruments, never proposed features.
+
+========================================================================================================
+2.1 THE DOMINANT AXES OF A POSITION'S VOCABULARY, AND WHAT THEY MEAN
+========================================================================================================
+
+   VA / GK    (21 metrics at coverage >= 0.90, n = 110)  -- 6 components reach 70% variance
+      variance by component: 0.243 0.173 0.116 0.078 0.070 0.059
+      PC1 (0.243): Conceded goals per 90 +0.36; Shots against per 90 +0.32; clean_sheet_rate -0.32; Accurate passes, % -0.31; xG against per 90 +0.31
+               areas: goalkeeping=4, circulation=1
+      PC2 (0.173): Passes per 90 +0.40; Vertical passes per 90 +0.38; Short / medium passes per 90 +0.37; Accurate passes, % +0.26; Conceded goals per 90 +0.24
+               areas: circulation=3, goalkeeping=1, progression=1
+      PC3 (0.116): Forward passes per 90 +0.51; Long passes per 90 +0.44; Passes per 90 +0.39; Average long pass length, m +0.28; clean_sheet_rate +0.23
+               areas: progression=3, circulation=1, goalkeeping=1
+
+   VA / DEF   (69 metrics at coverage >= 0.90, n = 653)  -- 11 components reach 70% variance
+      variance by component: 0.270 0.117 0.071 0.068 0.045 0.028
+      PC1 (0.270): Crosses per 90 +0.22; Passes to penalty area per 90 +0.21; Deep completed crosses per 90 +0.21; Successful attacking actions per 9 +0.21; Shot assists per 90 +0.21
+               areas: creation=3, finishing=1, attacking_actions=1
+      PC2 (0.117): Passes per 90 +0.32; Received passes per 90 +0.32; Short / medium passes per 90 +0.32; Vertical passes per 90 +0.28; Accurate forward passes, % +0.26
+               areas: circulation=3, progression=2
+      PC3 (0.071): Goals per 90 +0.26; Non-penalty goals per 90 +0.26; Goal conversion, % +0.23; Long passes per 90 +0.23; Passes to final third per 90 +0.22
+               areas: finishing=3, progression=2
+
+   VA / MID   (71 metrics at coverage >= 0.90, n = 553)  -- 10 components reach 70% variance
+      variance by component: 0.296 0.133 0.071 0.044 0.037 0.034
+      PC1 (0.296): Touches in box per 90 +0.19; Successful attacking actions per 9 +0.18; Received long passes per 90 +0.18; Accurate vertical passes, % -0.18; Crosses per 90 +0.18
+               areas: progression=2, creation=1, attacking_actions=1, finishing=1
+      PC2 (0.133): Received passes per 90 +0.26; Passes per 90 +0.25; Short / medium passes per 90 +0.24; Accurate progressive passes, % +0.23; Progressive passes per 90 +0.22
+               areas: circulation=3, progression=2
+      PC3 (0.071): Average pass length, m +0.31; Long passes per 90 +0.27; Accurate passes to final third, % -0.25; Average long pass length, m +0.25; Accurate passes, % -0.24
+               areas: progression=4, circulation=1
+
+   VA / FWD   (67 metrics at coverage >= 0.90, n = 398)  -- 11 components reach 70% variance
+      variance by component: 0.280 0.103 0.070 0.054 0.041 0.036
+      PC1 (0.280): Progressive passes per 90 +0.21; Passes per 90 +0.21; Vertical passes per 90 +0.21; Passes to penalty area per 90 +0.21; Received passes per 90 +0.20
+               areas: circulation=2, progression=2, finishing=1
+      PC2 (0.103): Goals per 90 +0.26; Non-penalty goals per 90 +0.26; xG per 90 +0.24; Accurate passes, % +0.23; Accurate passes to penalty area, % +0.21
+               areas: finishing=4, circulation=1
+      PC3 (0.070): Accurate vertical passes, % +0.28; Accurate passes, % +0.27; Successful attacking actions per 9 -0.21; Touches in box per 90 -0.21; Dribbles per 90 -0.19
+               areas: circulation=1, progression=1, ball_carry=1, attacking_actions=1, finishing=1
+
+   VB / GK    (21 metrics at coverage >= 0.90, n = 211)  -- 6 components reach 70% variance
+      variance by component: 0.242 0.164 0.115 0.086 0.071 0.056
+      PC1 (0.242): Accurate passes, % +0.34; Conceded goals per 90 -0.32; Short / medium passes per 90 +0.30; Vertical passes per 90 +0.29; xG against per 90 -0.28
+               areas: circulation=2, goalkeeping=2, progression=1
+      PC2 (0.164): Passes per 90 +0.33; Conceded goals per 90 +0.33; Vertical passes per 90 +0.32; Short / medium passes per 90 +0.32; xG against per 90 +0.31
+               areas: goalkeeping=2, circulation=2, progression=1
+      PC3 (0.115): Forward passes per 90 +0.56; Long passes per 90 +0.49; Passes per 90 +0.44; Average long pass length, m +0.24; clean_sheet_rate +0.19
+               areas: progression=3, circulation=1, goalkeeping=1
+
+   VB / DEF   (69 metrics at coverage >= 0.90, n = 1,154)  -- 11 components reach 70% variance
+      variance by component: 0.267 0.112 0.075 0.067 0.044 0.030
+      PC1 (0.267): Crosses per 90 +0.22; Passes to penalty area per 90 +0.21; Successful attacking actions per 9 +0.21; Deep completed crosses per 90 +0.21; Shot assists per 90 +0.21
+               areas: creation=3, finishing=1, attacking_actions=1
+      PC2 (0.112): Received passes per 90 +0.33; Passes per 90 +0.33; Short / medium passes per 90 +0.32; Vertical passes per 90 +0.28; Accurate passes to final third, % +0.25
+               areas: circulation=3, progression=2
+      PC3 (0.075): Successful defensive actions per 9 +0.30; Passes to final third per 90 +0.30; Progressive passes per 90 +0.29; Long passes per 90 +0.28; Interceptions per 90 +0.26
+               areas: progression=3, defending=2
+
+   VB / MID   (71 metrics at coverage >= 0.90, n = 938)  -- 10 components reach 70% variance
+      variance by component: 0.288 0.133 0.074 0.044 0.038 0.031
+      PC1 (0.288): Touches in box per 90 +0.19; Received long passes per 90 +0.18; Crosses per 90 +0.18; Successful attacking actions per 9 +0.18; xG per 90 +0.17
+               areas: finishing=2, creation=1, progression=1, attacking_actions=1
+      PC2 (0.133): Received passes per 90 +0.26; Passes per 90 +0.25; Short / medium passes per 90 +0.24; Accurate progressive passes, % +0.23; Vertical passes per 90 +0.21
+               areas: circulation=3, progression=2
+      PC3 (0.074): Average pass length, m +0.29; Accurate passes, % -0.25; Accurate passes to final third, % -0.25; Long passes per 90 +0.25; Average long pass length, m +0.24
+               areas: progression=4, circulation=1
+
+   VB / FWD   (67 metrics at coverage >= 0.90, n = 733)  -- 11 components reach 70% variance
+      variance by component: 0.282 0.096 0.066 0.053 0.042 0.035
+      PC1 (0.282): Progressive passes per 90 +0.21; Passes per 90 +0.21; Vertical passes per 90 +0.21; Passes to penalty area per 90 +0.20; Forward passes per 90 +0.20
+               areas: progression=3, circulation=1, finishing=1
+      PC2 (0.096): Goals per 90 +0.26; Non-penalty goals per 90 +0.25; Accurate passes, % +0.25; xG per 90 +0.22; Accurate passes to penalty area, % +0.21
+               areas: finishing=4, circulation=1
+      PC3 (0.066): Accurate vertical passes, % +0.28; Accurate passes, % +0.27; Touches in box per 90 -0.23; Successful attacking actions per 9 -0.22; Accurate short / medium passes, % +0.21
+               areas: circulation=2, progression=1, attacking_actions=1, finishing=1
+
+========================================================================================================
+2.2-2.3 PROFILE TYPES: ARE THEY STABLE, AND DO THEY DIFFER IN OUTCOME?
+========================================================================================================
+   k-means on the first k70 components. Stability is the mean adjusted Rand index between the
+   full-sample labelling and 25 bootstrap re-fits -- a clustering that does not survive
+   resampling is not a profile, it is a partition of noise.
+
+   version          pos     k silhouette  stability   Superstar rate by cluster (n)
+--------------------------------------------------------------------------------------------------------
+   VA               GK      2      0.196      0.693   0: 0.071 (56)  1: 0.056 (54)
+   VA               DEF     2      0.283      0.980   0: 0.038 (313)  1: 0.026 (340)
+   VA               MID     2      0.268      0.940   0: 0.042 (311)  1: 0.045 (242)
+   VA               FWD     2      0.254      0.934   0: 0.031 (193)  1: 0.044 (205)
+   VB               GK      2      0.205      0.683   0: 0.097 (103)  1: 0.037 (108)
+   VB               DEF     2      0.280      0.988   0: 0.022 (601)  1: 0.033 (553)
+   VB               MID     2      0.265      0.939   0: 0.025 (511)  1: 0.026 (427)
+   VB               FWD     2      0.269      0.973   0: 0.059 (376)  1: 0.034 (357)
+
+   silhouette range 0.196-0.283; stability range 0.683-0.988
+   VERDICT: a silhouette near 0.1-0.2 means there are no separated groups -- the professional
+   space is a CONTINUUM, not a set of player types. Clusters are therefore NOT proposed as a
+   feature. What the exercise does establish is that outcome varies along the continuum, which
+   is a statement about the AXES, and those are pursued below.
+
+========================================================================================================
+2.4 ARE THE AXES ROLE OR QUALITY?
+========================================================================================================
+   A role axis should track sub-position and carry little outcome signal; a quality axis should
+   separate classes. eta2(pos_primary) is the share of axis variance explained by sub-position.
+
+   version          pos     PC eta2(subpos)     Reg|Sup delta [CI]   reading
+--------------------------------------------------------------------------------------------------------
+   VA               GK       1            .     -0.387 [-0.787, 0.082]   neither
+   VA               GK       2            .      0.105 [-0.410, 0.532]   neither
+   VA               GK       3            .     -0.272 [-0.627, 0.090]   neither
+   VA               DEF      1        0.845      0.024 [-0.236, 0.281]   role
+   VA               DEF      2        0.015      0.434 [ 0.227, 0.646]   QUALITY
+   VA               DEF      3        0.023      0.058 [-0.207, 0.293]   neither
+   VA               MID      1        0.730      0.108 [-0.154, 0.355]   role
+   VA               MID      2        0.075      0.287 [ 0.083, 0.493]   neither
+   VA               MID      3        0.037     -0.138 [-0.360, 0.117]   neither
+   VA               FWD      1        0.551      0.234 [-0.018, 0.475]   role
+   VA               FWD      2        0.128      0.794 [ 0.610, 0.935]   QUALITY
+   VA               FWD      3        0.077     -0.384 [-0.628,-0.111]   neither
+   VB               GK       1            .      0.543 [ 0.256, 0.777]   QUALITY
+   VB               GK       2            .      0.068 [-0.289, 0.397]   neither
+   VB               GK       3            .     -0.059 [-0.329, 0.226]   neither
+   VB               DEF      1        0.836      0.000 [-0.227, 0.251]   role
+   VB               DEF      2        0.021      0.722 [ 0.593, 0.841]   QUALITY
+   VB               DEF      3        0.102      0.089 [-0.086, 0.288]   neither
+   VB               MID      1        0.726      0.150 [-0.060, 0.371]   role
+   VB               MID      2        0.051      0.615 [ 0.442, 0.762]   QUALITY
+   VB               MID      3        0.028      0.013 [-0.189, 0.203]   neither
+   VB               FWD      1        0.578      0.264 [ 0.075, 0.446]   role
+   VB               FWD      2        0.118      0.681 [ 0.530, 0.828]   QUALITY
+   VB               FWD      3        0.041     -0.468 [-0.623,-0.287]   QUALITY
+
+========================================================================================================
+2.5 PROFILE DISTINCTIVENESS -- A QUANTITY WITH NO SINGLE-METRIC COUNTERPART
+========================================================================================================
+   Hypothesis from football reasoning: exceptional players are not merely "more" of the average
+   profile, they are UNUSUAL. Distinctiveness is the Mahalanobis-style distance of a player from
+   the cell centre in the rank-component space -- high for anyone atypical in either direction,
+   so it is deliberately agnostic about which direction is good.
+
+   version          pos       Reg|Eli delta [CI]     Eli|Sup delta [CI]     Reg|Sup delta [CI]
+--------------------------------------------------------------------------------------------------------
+   VA               GK     -0.001 [-0.265, 0.290]   -0.163 [-0.582, 0.296]   -0.147 [-0.539, 0.280] 
+   VA               DEF    -0.014 [-0.128, 0.104]    0.103 [-0.171, 0.378]    0.075 [-0.219, 0.349] 
+   VA               MID     0.083 [-0.049, 0.210]    0.004 [-0.255, 0.238]    0.070 [-0.115, 0.267] 
+   VA               FWD    -0.006 [-0.144, 0.127]    0.239 [ 0.004, 0.483]    0.249 [ 0.011, 0.495] 
+   VB               GK     -0.118 [-0.286, 0.049]    0.111 [-0.168, 0.425]    0.031 [-0.310, 0.370] 
+   VB               DEF     0.028 [-0.057, 0.120]    0.127 [-0.098, 0.345]    0.152 [-0.069, 0.371] 
+   VB               MID     0.010 [-0.077, 0.099]    0.061 [-0.163, 0.266]    0.070 [-0.114, 0.283] 
+   VB               FWD    -0.017 [-0.124, 0.081]    0.256 [ 0.076, 0.444]    0.238 [ 0.053, 0.417] 
+
+   * = clears the g01 power floor and the interval excludes zero.
+   significant: 0 of 24 contrast-cells
+   Positive delta = the stronger class is MORE atypical.
+
+========================================================================================================
+WHAT G02 ESTABLISHES
+========================================================================================================
+   1. The professional space is a CONTINUUM. Cluster silhouettes of 0.20-0.28 mean there are no
+      player types to encode, so no cluster feature is proposed.
+   2. The leading axis is a VOLUME axis in every outfield cell -- it loads on per-90 counts
+      across unrelated areas, i.e. it is largely "how involved is this player".
+   3. Which axes are quality rather than role is reported in 2.4 and feeds the composites in g08.
+   4. Profile distinctiveness is reported with intervals in 2.5; it is a multidimensional
+      quantity no single metric expresses.

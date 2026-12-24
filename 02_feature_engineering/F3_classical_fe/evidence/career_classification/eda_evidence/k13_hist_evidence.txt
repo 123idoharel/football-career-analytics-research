@@ -1,0 +1,229 @@
+
+========================================================================================================
+k13 -- descriptive evidence for the historical constructions
+========================================================================================================
+
+0. SLOT CONVENTION, RE-DERIVED FROM SOURCE RECORDS
+   slot/source minutes agree 36,670, disagree 0
+   `_s1` holds the most recent observed season in 12,261 rows, the oldest in 0
+   -> `_s1` is the CUTOFF for every column family. The readers in _hist.py reverse the
+      occupied prefix so that every construction sees time running forwards.
+
+1. COVERAGE BY POSITION AND DEPTH
+   A construction is reported absent only where it is mathematically undefined for that row.
+   Rule 3 means ONE representation per position: the columns are identical at every depth and
+   it is the VALUES that thin out, not the column set.
+
+   features built: 138 distinct names across the four positions
+   constructions fully defined at every depth and position: 121
+
+   the ones that are NOT, with their minimum coverage and the reason:
+     A8_years_since_max_fee             0.5960  (worst: DEF/B depth 2)
+     B1_smart_pct_vs_prev               0.7525  (worst: DEF/A depth 5)
+     B3_smart_pct_vs_mean_prior         0.8239  (worst: DEF/A depth 5)
+     B2_smart_pct_vs_peak               0.8251  (worst: DEF/A depth 5)
+     A2_mv_log_change_recent            0.8669  (worst: DEF/A depth 2)
+     A3_mv_log_slope                    0.8669  (worst: DEF/A depth 2)
+     B4_smart_pct_slope                 0.8894  (worst: DEF/B depth 2)
+     A1_mv_vs_peak                      0.9167  (worst: DEF/A depth 2)
+     B1_thru_pct_vs_prev                0.9459  (worst: FWD/A depth 5)
+     B4_thru_pct_slope                  0.9577  (worst: DEF/A depth 2)
+     B3_thru_pct_vs_mean_prior          0.9577  (worst: DEF/A depth 2)
+     B3_sot_pct_vs_mean_prior           0.9589  (worst: DEF/B depth 2)
+     B4_sot_pct_slope                   0.9589  (worst: DEF/B depth 2)
+     B1_sot_pct_vs_prev                 0.9589  (worst: DEF/B depth 2)
+     B2_thru_pct_vs_peak                0.9639  (worst: FWD/A depth 5)
+     A4_seasons_since_peak              0.9726  (worst: DEF/A depth 2)
+     B2_sot_pct_vs_peak                 0.9741  (worst: DEF/A depth 5)
+
+2. THE AGGREGATE-TREND IDENTITY -- verified numerically, not assumed
+   Every development operator here is LINEAR, so for a SUM the construction of the aggregate
+   must equal the sum of the constructions of its parts. If that holds, a historical
+   representation of F001 or F009 carries nothing beyond its components.
+
+   operator on the aggregate           n  max |agg - sum|
+   ----------------------------------------------------------
+   B1_goals+assists_vs_prev        11461   0.000000000000
+   B1_xg+xa_vs_prev                11461   0.000000000000
+   B4_goals+assists_slope          11461   0.000000000000
+   B4_xg+xa_slope                  11461   0.000000000000
+
+   -> the identity holds to floating-point precision in every cell. A historical construction
+      on F001 (xG+xA) or F009 (Goals+Assists) is therefore EXACTLY the sum of the component
+      constructions and is excluded as redundant. F046 (xG/Shots) is a RATIO, so no such
+      identity exists and its historical form is admissible -- section 5 measures whether it
+      is in fact distinct.
+
+3. THE DEPTH-2 EQUIVALENCES (binding rule 5)
+   With only two observed seasons several constructions become the same number. The reviewer
+   directed that this be documented rather than resolved by splitting the representation, so
+   the collapse is measured here and the columns are kept.
+
+   depth  pair                                             max diff median rho
+   ------------------------------------------------------------------------------
+   2      A2 = A3 (mv)                                     0.000000     1.0000
+   3      A2 = A3 (mv)                                     2.099852     0.6903
+   5      A2 = A3 (mv)                                     2.239720     0.4237
+   2      D1 = D2 (minutes)                                0.000000     1.0000
+   3      D1 = D2 (minutes)                              1865.500000     0.8339
+   5      D1 = D2 (minutes)                              2695.000000     0.6953
+   2      D1 = D3 (minutes)                                0.000000     1.0000
+   3      D1 = D3 (minutes)                              3236.000000     0.5177
+   5      D1 = D3 (minutes)                              3892.300000     0.2014
+
+   B-block, depth 2: 200 of 200 pair-cells are EXACTLY equal (max diff < 1e-9); median rho 1.0000
+   B-block, depth 3: 0 of 200 pair-cells are EXACTLY equal (max diff < 1e-9); median rho 0.6665
+   B-block, depth 5: 0 of 200 pair-cells are EXACTLY equal (max diff < 1e-9); median rho 0.5486
+
+   -> at depth 2 the "versus previous season", "versus prior mean" and "slope" forms are the
+      same quantity, exactly. At depth 3 and 5 they separate. The representation keeps all
+      three columns because rule 3 forbids a per-depth column set; at depth 2 two of the three
+      are duplicates and that is a documented property, not a defect to repair.
+
+4. ASSOCIATION WITH THE ORDINAL CLASS, BY POSITION
+   Pooled over depths, then by depth. Cliff's delta on the three class contrasts.
+
+   STRONGEST 25 constructions by |median rho| across positions:
+   feature                             med rho    cells sig cells  positions
+   ----------------------------------------------------------------------------------------
+   A6_last_fee_log                       0.249        8         8  DEF,FWD,GK,MID
+   A5_max_fee_log                        0.241        8         8  DEF,FWD,GK,MID
+   A3_mv_log_slope                       0.217        8         8  DEF,FWD,GK,MID
+   A4_seasons_since_peak                -0.167        8         8  DEF,FWD,GK,MID
+   A2_mv_log_change_recent               0.159        8         8  DEF,FWD,GK,MID
+   A1_mv_vs_peak                         0.140        8         8  DEF,FWD,GK,MID
+   C1_at_best_club                       0.121        8         6  DEF,FWD,MID
+   Z3_has_gap                           -0.116        8         7  DEF,FWD,GK,MID
+   C2_minutes_share_at_best_club         0.108        8         6  DEF,FWD,MID
+   C3_seasons_share_at_best_club         0.106        8         6  DEF,FWD,MID
+   B4_key_passes_slope                   0.106        2         2  MID
+   D4_minutes_total                      0.091        8         6  DEF,FWD,GK,MID
+   B4_final_third_slope                  0.089        2         2  MID
+   B3_key_passes_vs_mean_prior           0.088        2         2  MID
+   B4_fwd_passes_slope                   0.086        2         0  -
+   D5_minutes_worst_season               0.083        8         6  DEF,FWD,MID
+   B4_box_touches_slope                  0.082        2         2  FWD
+   A7_paid_transfer_count                0.081        8         5  DEF,FWD,GK,MID
+   B3_box_touches_vs_mean_prior          0.078        2         2  FWD
+   C1_at_best_league                     0.078        8         6  DEF,FWD,MID
+   B4_shots_slope                        0.077        2         2  FWD
+   B3_final_third_vs_mean_prior          0.077        2         2  MID
+   B4_xa_slope                           0.075        6         4  FWD,MID
+   B3_shots_vs_mean_prior                0.075        2         2  FWD
+   B3_fwd_passes_vs_mean_prior           0.074        2         0  -
+
+5. REDUNDANCY WITHIN EACH BLOCK
+   Measured at depth 5, where the constructions are most distinct; at depth 2 section 3
+   already showed the collapse.
+
+   pairs correlating above |rho| 0.9 at depth 5: 16 distinct pairs
+     C2_minutes_share_at_best_league  C3_seasons_share_at_best_league  0.998
+     Z2_calendar_span                 Z3_has_gap                       0.992
+     A5_max_fee_log                   A6_last_fee_log                  0.980
+     C2_minutes_share_at_best_club    C3_seasons_share_at_best_club    0.957
+     C3_seasons_share_at_best_league  C5_ever_improved_league          0.957
+     C2_minutes_share_at_best_league  C5_ever_improved_league          0.954
+     B2_xga_vs_peak                   B3_xga_vs_mean_prior             0.927
+     B2_smart_pct_vs_peak             B3_smart_pct_vs_mean_prior       0.921
+     B2_def_duel_pct_vs_peak          B3_def_duel_pct_vs_mean_prior    0.917
+     B2_dribbles_vs_peak              B3_dribbles_vs_mean_prior        0.915
+     B2_fwd_passes_vs_peak            B3_fwd_passes_vs_mean_prior      0.914
+     B2_final_third_vs_peak           B3_final_third_vs_mean_prior     0.914
+     B3_xga_vs_mean_prior             B3_conceded_vs_mean_prior        0.911
+     B2_duels_vs_peak                 B4_duels_slope                   0.910
+
+6. DOES THE HISTORICAL CONSTRUCTION ADD TO THE CURRENT-SEASON LEVEL?
+   Each development construction is correlated with the cutoff LEVEL of the same quantity.
+   A development feature that tracks the level closely is not carrying development.
+
+   feature                               med rho  reading
+   ------------------------------------------------------------------------
+   A1_mv_vs_peak                           0.258  largely independent of the level
+   A3_mv_log_slope                         0.352  largely independent of the level
+   B2_aerial_pct_vs_peak                   0.420  partly
+   B2_assists_vs_peak                      0.316  largely independent of the level
+   B2_blocks_vs_peak                       0.281  largely independent of the level
+   B2_box_touches_vs_peak                  0.319  largely independent of the level
+   B2_conceded_vs_peak                     0.447  partly
+   B2_def_duel_pct_vs_peak                 0.489  partly
+   B2_dribbles_vs_peak                    -0.020  largely independent of the level
+   B2_duels_vs_peak                        0.270  largely independent of the level
+   B2_exits_vs_peak                        0.425  partly
+   B2_final_third_vs_peak                  0.116  largely independent of the level
+   B2_fwd_passes_vs_peak                   0.319  largely independent of the level
+   B2_goals_vs_peak                        0.301  largely independent of the level
+   B2_intercept_vs_peak                    0.284  largely independent of the level
+   B2_key_passes_vs_peak                   0.296  largely independent of the level
+   B2_off_duel_pct_vs_peak                 0.385  largely independent of the level
+   B2_padj_int_vs_peak                     0.342  largely independent of the level
+   B2_pass_pct_vs_peak                     0.364  largely independent of the level
+   B2_prevented_vs_peak                    0.547  partly
+   B2_prog_vs_peak                         0.174  largely independent of the level
+   B2_save_pct_vs_peak                     0.594  partly
+   B2_shots_vs_peak                        0.355  largely independent of the level
+   B2_smart_pct_vs_peak                    0.660  partly
+   B2_sot_pct_vs_peak                      0.585  partly
+   B2_tackles_vs_peak                      0.152  largely independent of the level
+   B2_thru_pct_vs_peak                     0.593  partly
+   B2_xa_vs_peak                           0.202  largely independent of the level
+   B2_xg_vs_peak                           0.275  largely independent of the level
+   B2_xga_vs_peak                          0.499  partly
+   B4_aerial_pct_slope                     0.355  largely independent of the level
+   B4_assists_slope                        0.490  partly
+   B4_blocks_slope                         0.417  partly
+   B4_box_touches_slope                    0.417  partly
+   B4_conceded_slope                       0.450  partly
+   B4_def_duel_pct_slope                   0.424  partly
+   B4_dribbles_slope                       0.020  largely independent of the level
+   B4_duels_slope                          0.175  largely independent of the level
+   B4_exits_slope                          0.423  partly
+   B4_final_third_slope                    0.244  largely independent of the level
+   B4_fwd_passes_slope                     0.314  largely independent of the level
+   B4_goals_slope                          0.494  partly
+   B4_intercept_slope                      0.285  largely independent of the level
+   B4_key_passes_slope                     0.459  partly
+   B4_off_duel_pct_slope                   0.402  partly
+   B4_padj_int_slope                       0.287  largely independent of the level
+   B4_pass_pct_slope                       0.321  largely independent of the level
+   B4_prevented_slope                      0.505  partly
+   B4_prog_slope                           0.259  largely independent of the level
+   B4_save_pct_slope                       0.489  partly
+   B4_shots_slope                          0.386  largely independent of the level
+   B4_smart_pct_slope                      0.614  partly
+   B4_sot_pct_slope                        0.559  partly
+   B4_tackles_slope                        0.159  largely independent of the level
+   B4_thru_pct_slope                       0.599  partly
+   B4_xa_slope                             0.401  partly
+   B4_xg_slope                             0.405  partly
+   B4_xga_slope                            0.494  partly
+   D3_minutes_slope                        0.540  partly
+   D4_minutes_total                        0.423  partly
+
+7. BLOCK E -- DO JOINT DEVELOPMENT PATTERNS EXIST AT ALL?
+   The reviewer asked that this be established BEFORE any combined feature is proposed, so
+   nothing is constructed here. Players are cross-classified by the SIGN of two developments
+   and the Superstar rate of each cell is reported.
+
+   economic x professional:
+      down / down  n=1539   Superstar rate 0.0182
+      down / up    n=1223   Superstar rate 0.0180
+      up   / down  n=3041   Superstar rate 0.0395
+      up   / up    n=4273   Superstar rate 0.0674
+      spread across the four cells: 0.0494  -> a joint pattern worth proposing
+
+   professional x competitive:
+      down / down  n=95     Superstar rate 0.0000
+      down / up    n=648    Superstar rate 0.0216
+      up   / down  n=231    Superstar rate 0.0260
+      up   / up    n=390    Superstar rate 0.0333
+      spread across the four cells: 0.0333  -> NO joint pattern of a size worth a feature
+
+   professional x exposure:
+      down / down  n=2547   Superstar rate 0.0236
+      down / up    n=2797   Superstar rate 0.0361
+      up   / down  n=2443   Superstar rate 0.0430
+      up   / up    n=3801   Superstar rate 0.0560
+      spread across the four cells: 0.0325  -> NO joint pattern of a size worth a feature
+
+written: k13_coverage.csv, k13_identity.csv, k13_depth2_equivalence.csv,
+         k13_association.csv, k13_redundancy.csv, k13_vs_level.csv, k13_joint.csv

@@ -1,0 +1,56 @@
+====================================================================================================
+s18b -- redundancy decisions at the adopted configuration (eta2 0.0085 / rho 0.085 / d 0.12495)
+====================================================================================================
+
+   133 decisions in total.
+
+   resolved by                                   count
+   ------------------------------------------------------
+   criteria count on common rows                    13
+   eta2 on common rows, material margin             60
+   coverage                                          6
+   eta2 on common rows, immaterial margin           49
+   lexicographic                                     5
+
+   Step 4 (the immaterial-margin tie-break, an ORDERING DEVICE and not a claim of
+   significance) is what keeps 49 decisions off the alphabet. Without it, 54 of 133 would fall
+   through to lexicographic order; with it, 5 do, and those are exact statistical ties.
+
+   UNEQUAL COVERAGE. 6 of 133 decisions involve a pair whose two features have different
+   coverage and would therefore be at risk under the null-only approximation. The exact count
+   that the approximation could reorder is reported in the verification script.
+
+   INDICATOR COLUMNS PRUNED
+
+      foot=right                   dropped for foot=left                    r = 0.973   (clsA_FWD_single)
+      foot=left                    dropped for foot=right                   r = 0.978   (clsA_FWD_multi)
+      foot=right                   dropped for foot=left                    r = 1.000   (clsB_GK_multi)
+      foot=left                    dropped for foot=right                   r = 0.981   (clsB_FWD_multi)
+
+   4 indicator columns pruned, all from the variable(s): foot
+
+   THE PAIR FLOOR
+
+   dataset                  min rows  min players  blocked pairs
+   --------------------------------------------------------------
+   clsA_GK_single                102          102              0
+   clsA_DEF_single               370          370              0
+   clsA_MID_single               473          473              0
+   clsA_FWD_single               338          338              0
+   clsB_GK_single                194          194              0
+   clsB_DEF_single               927          927              0
+   clsB_MID_single               803          803              0
+   clsB_FWD_single               619          619              0
+   clsA_GK_multi                 311          109              0
+   clsA_DEF_multi               1212          520              0
+   clsA_MID_multi               1467          598              0
+   clsA_FWD_multi                923          401              0
+   clsB_GK_multi                 294          149              0
+   clsB_DEF_multi               1565          827              0
+   clsB_MID_multi               1345          708              0
+   clsB_FWD_multi                832          453              0
+   --------------------------------------------------------------
+   MINIMUM / TOTAL               102          102              0
+
+   Blocking a pair does not drop a feature -- it keeps BOTH -- so the floor can only make the
+   selection larger, never smaller.

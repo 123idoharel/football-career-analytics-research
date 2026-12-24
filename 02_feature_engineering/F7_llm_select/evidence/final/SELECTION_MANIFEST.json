@@ -1,0 +1,49 @@
+{
+  "approved": "2026-12-23",
+  "scope": "completed",
+  "objectives": [
+    "classification_A",
+    "classification_B",
+    "market_value"
+  ],
+  "rule": {
+    "score_threshold": 0.35,
+    "top_k": 15,
+    "min_reps": 4,
+    "n_reps": 5,
+    "logic": "score >= 0.35 OR top-15 in >= 4 of 5 rank reps"
+  },
+  "pool": {
+    "candidates": 2890,
+    "orig": 1764,
+    "gen": 1126
+  },
+  "selected": {
+    "total": 1619,
+    "orig": 914,
+    "gen": 705,
+    "rank_only": 7,
+    "units": 24
+  },
+  "reproduces_sensitivity_analysis": true,
+  "units": 24,
+  "rows_total": 224234,
+  "validation": {
+    "all_nan_columns": 0,
+    "constant_columns": 0,
+    "units_with_every_target_complete": 16,
+    "units_with_an_incomplete_target": 8,
+    "incomplete_targets_are_by_design": "Forward-horizon and destination targets are not observed on every row: a market-value horizon that has not elapsed, and a destination metric a player did not record, both carry NaN. Per-unit counts of OBSERVED values per target column are in FINAL_DATASET_SUMMARY.csv -> target_detail. Drop rows PER TARGET at training time, never once per unit.",
+    "targets_byte_identical_to_source": true,
+    "identity_alignment_checked": true,
+    "every_selected_feature_has_a_definition": true
+  },
+  "inputs_unmodified": [
+    "outputs/selection/llm_select/data/*/*/candidates.parquet",
+    "outputs/selection/llm_select/data/*/*/targets.parquet",
+    "outputs/selection/llm_select/results/*/*/rank_rep*.json",
+    "outputs/selection/llm_select/results/*/*/score_rep*.json",
+    "outputs/malmas/**",
+    "runs/**"
+  ]
+}

@@ -1,0 +1,126 @@
+================================================================================================
+h04 -- descriptive evidence, DEVELOPMENT POPULATION ONLY
+================================================================================================
+
+These are descriptive associations in development data. They are not evidence of
+predictive improvement and no selection decision is taken from them.
+
+rows scored per position (development only):
+   classification_A DEF   1,981 observations, 56 historical features
+   classification_A FWD   1,227 observations, 58 historical features
+   classification_A GK    330 observations, 32 historical features
+   classification_A MID   1,604 observations, 58 historical features
+   classification_B DEF   1,880 observations, 56 historical features
+   classification_B FWD   1,172 observations, 58 historical features
+   classification_B GK    319 observations, 32 historical features
+   classification_B MID   1,480 observations, 58 historical features
+
+COVERAGE -- the weakest-covered constructions
+   A6_years_since_max_fee             0.6686
+   A2_mv_log_change                   0.9074
+   A3_mv_log_slope                    0.9207
+   A1_mv_vs_peak                      0.9436
+   BB_thru_pct_vs_prev                0.9584
+   BB_thru_pct_vs_mean_prior          0.9713
+   BB_thru_pct_vs_peak                0.9764
+   BB_thru_pct_slope                  0.9798
+   constructions with full coverage everywhere: 85 of 94
+
+STRONGEST CONSTRUCTIONS BY |median Spearman| (all positions pooled)
+   feature                                 rho     d R-E     d E-S     d R-S     sig
+   ------------------------------------------------------------------------------------
+   A5_max_fee_log                        0.246     0.284     0.308     0.542    8/8
+   A3_mv_log_slope                       0.210     0.249     0.064     0.320    8/8
+   A2_mv_log_change                      0.151     0.190     0.031     0.251    8/8
+   A4_seasons_since_peak                -0.146    -0.157    -0.021    -0.189    8/8
+   A1_mv_vs_peak                         0.145     0.164     0.024     0.199    8/8
+   BA_key_passes_slope                   0.105     0.097     0.192     0.288    2/2
+   BC_fwd_passes_slope                   0.099     0.056     0.230     0.272    0/2
+   C1_league_at_best                     0.097     0.048     0.007     0.054    8/8
+   BA_key_passes_vs_mean_prior           0.089     0.073     0.200     0.274    2/2
+   BA_off_duel_pct_vs_peak               0.084     0.097     0.024     0.127    2/2
+   BA_box_touches_slope                  0.083     0.106    -0.017     0.097    2/2
+   BA_box_touches_vs_mean_prior          0.081     0.102    -0.002     0.100    2/2
+   BA_shots_slope                        0.075     0.100    -0.024     0.072    2/2
+   BA_prevented_vs_peak                  0.073     0.048     0.150     0.189    1/2
+   BA_shots_vs_mean_prior                0.073     0.092     0.005     0.091    2/2
+   BA_xa_slope                           0.072     0.054     0.180     0.201    5/6
+   BA_final_third_slope                  0.070     0.070     0.122     0.179    2/2
+   BA_off_duel_pct_slope                 0.069     0.071     0.072     0.142    2/2
+   BC_exits_slope                       -0.066    -0.107     0.103    -0.018    0/2
+   BA_goals_slope                        0.066     0.071     0.072     0.127    4/6
+
+BY BLOCK -- median |rho| and how many cells reach p < 0.05
+   historical A     features   6   median |rho| 0.153   significant cells 42 of 48
+   historical B     features  82   median |rho| 0.035   significant cells 89 of 312
+   historical C     features   3   median |rho| 0.077   significant cells 12 of 24
+   historical D     features   1   median |rho| 0.037   significant cells 2 of 8
+   historical E     features   2   median |rho| 0.038   significant cells 2 of 16
+
+THE NEWLY APPROVED PREVIOUS-SEASON COMPARISONS (Group B operators `vs_prev`)
+   24 constructions, median |rho| 0.027, 11 of 96 cells significant
+
+THE REVISED COMPETITIVE-LEVEL FEATURES (League Tier only)
+   C1_league_at_best              rho  0.097   d R-S  0.054   8/8 significant
+   C2_league_step_vs_prev         rho  0.034   d R-S -0.012   0/8 significant
+   C3_league_net_progression      rho  0.054   d R-S -0.016   4/8 significant
+
+THE COMBINED PEAK MEASURES (Group D)
+   BD_F001_vs_peak                rho  0.057   coverage 1.000   3/6 significant
+   BD_F009_vs_peak                rho  0.039   coverage 1.000   0/6 significant
+
+RELATIONSHIP TO THE CURRENT-SEASON LEVEL (does the construction carry development?)
+   constructions tracking their own level at |rho| > 0.7 : 1 of 80
+   median |rho| across all constructions                 : 0.412
+      highest: BB_thru_pct_vs_mean_prior        0.724
+      highest: BA_prevented_vs_mean_prior       0.665
+      highest: BA_save_pct_vs_mean_prior        0.637
+      highest: BB_thru_pct_vs_prev              0.636
+      highest: BB_thru_pct_slope                0.606
+
+OVERLAP AMONG OPERATORS ON THE SAME METRIC (all depths pooled)
+   mean_prior  vs  assists_slope                median |rho| 0.879  (6 metric-cells)
+   mean_prior  vs  conceded_slope               median |rho| 0.906  (2 metric-cells)
+   mean_prior  vs  dribbles_slope               median |rho| 0.903  (6 metric-cells)
+   mean_prior  vs  goals_slope                  median |rho| 0.880  (6 metric-cells)
+   mean_prior  vs  passes_slope                 median |rho| 0.904  (2 metric-cells)
+   mean_prior  vs  pct_slope                    median |rho| 0.905  (22 metric-cells)
+   mean_prior  vs  prevented_slope              median |rho| 0.883  (2 metric-cells)
+   mean_prior  vs  prog_slope                   median |rho| 0.900  (6 metric-cells)
+   mean_prior  vs  shots_slope                  median |rho| 0.897  (2 metric-cells)
+   mean_prior  vs  third_slope                  median |rho| 0.907  (2 metric-cells)
+   mean_prior  vs  touches_slope                median |rho| 0.902  (2 metric-cells)
+   mean_prior  vs  vs_peak                      median |rho| 0.872  (70 metric-cells)
+   mean_prior  vs  xa_slope                     median |rho| 0.888  (6 metric-cells)
+   mean_prior  vs  xg_slope                     median |rho| 0.893  (6 metric-cells)
+   vs_peak  vs  assists_slope                   median |rho| 0.725  (6 metric-cells)
+   vs_peak  vs  conceded_slope                  median |rho| 0.834  (2 metric-cells)
+   vs_peak  vs  dribbles_slope                  median |rho| 0.833  (6 metric-cells)
+   vs_peak  vs  goals_slope                     median |rho| 0.728  (6 metric-cells)
+   vs_peak  vs  passes_slope                    median |rho| 0.773  (2 metric-cells)
+   vs_peak  vs  pct_slope                       median |rho| 0.782  (22 metric-cells)
+   vs_peak  vs  prevented_slope                 median |rho| 0.747  (2 metric-cells)
+   vs_peak  vs  prog_slope                      median |rho| 0.798  (6 metric-cells)
+   vs_peak  vs  shots_slope                     median |rho| 0.796  (2 metric-cells)
+   vs_peak  vs  third_slope                     median |rho| 0.788  (2 metric-cells)
+   vs_peak  vs  touches_slope                   median |rho| 0.758  (2 metric-cells)
+   vs_peak  vs  xa_slope                        median |rho| 0.737  (6 metric-cells)
+   vs_peak  vs  xg_slope                        median |rho| 0.737  (6 metric-cells)
+   vs_prev  vs  assists_slope                   median |rho| 0.669  (6 metric-cells)
+   vs_prev  vs  conceded_slope                  median |rho| 0.728  (2 metric-cells)
+   vs_prev  vs  dribbles_slope                  median |rho| 0.684  (6 metric-cells)
+   vs_prev  vs  duels_slope                     median |rho| 0.691  (2 metric-cells)
+   vs_prev  vs  exits_slope                     median |rho| 0.708  (2 metric-cells)
+   vs_prev  vs  goals_slope                     median |rho| 0.666  (6 metric-cells)
+   vs_prev  vs  intercept_slope                 median |rho| 0.680  (4 metric-cells)
+   vs_prev  vs  mean_prior                      median |rho| 0.876  (70 metric-cells)
+   vs_prev  vs  passes_slope                    median |rho| 0.698  (4 metric-cells)
+   vs_prev  vs  pct_slope                       median |rho| 0.696  (22 metric-cells)
+   vs_prev  vs  prevented_slope                 median |rho| 0.642  (2 metric-cells)
+   vs_prev  vs  prog_slope                      median |rho| 0.697  (6 metric-cells)
+   vs_prev  vs  shots_slope                     median |rho| 0.693  (2 metric-cells)
+   vs_prev  vs  third_slope                     median |rho| 0.689  (2 metric-cells)
+   vs_prev  vs  touches_slope                   median |rho| 0.696  (2 metric-cells)
+   vs_prev  vs  vs_peak                         median |rho| 0.766  (70 metric-cells)
+   vs_prev  vs  xa_slope                        median |rho| 0.663  (6 metric-cells)
+   vs_prev  vs  xg_slope                        median |rho| 0.684  (6 metric-cells)

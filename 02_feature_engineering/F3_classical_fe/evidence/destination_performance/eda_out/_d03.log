@@ -1,0 +1,138 @@
+d03 -- reliability, metric structure, and the league-norm test
+============================================================================================================
+
+1. RELIABILITY -- DOES PLAYING TIME MODERATE PERSISTENCE?
+
+   A per-90 rate computed from 400 minutes is a noisier estimate of a player's true rate
+   than the same rate from 3,000 minutes. If that matters, persistence should rise with
+   source minutes. Measured per target, within quartiles of source minutes.
+
+   median persistence by source-minutes quartile (Q0 fewest minutes)
+minutes_quartile      0      1      2      3
+pos                                         
+DEF              0.4062 0.5224 0.5547 0.5906
+FWD              0.4218 0.5039 0.5729 0.6293
+GK               0.2456 0.2984 0.3854 0.4281
+MID              0.6149 0.6611 0.6958 0.7045
+
+   median source minutes in each quartile
+minutes_quartile   0    1    2    3
+pos                                
+DEF              687 1268 1928 2752
+FWD              573 1041 1639 2471
+GK               685 1351 2163 3114
+MID              622 1160 1804 2652
+
+   persistence gain from the lowest to the highest minutes quartile:
+      GK   +0.1825  (0.2456 -> 0.4281)
+      DEF  +0.1844  (0.4062 -> 0.5906)
+      MID  +0.0896  (0.6149 -> 0.7045)
+      FWD  +0.2075  (0.4218 -> 0.6293)
+
+   the eight targets where playing time matters most, and the four where it matters least:
+minutes_quartile                0      1      2      3   gain
+pos target                                                   
+FWD Goals per 90           0.1758 0.3368 0.3983 0.4956 0.3198
+GK  Exits per 90           0.2329 0.3199 0.3448 0.5477 0.3148
+FWD xG per 90              0.4458 0.5423 0.5974 0.6715 0.2257
+GK  Passes per 90          0.3754 0.5413 0.5525 0.5949 0.2195
+FWD Offensive duels won, % 0.4259 0.4994 0.5889 0.6416 0.2157
+    Shots per 90           0.3992 0.5084 0.5341 0.6076 0.2084
+MID Key passes per 90      0.3439 0.4596 0.4653 0.5523 0.2084
+FWD xA per 90              0.2542 0.3417 0.3575 0.4557 0.2016
+   ...
+minutes_quartile               0      1      2      3    gain
+pos target                                                   
+GK  Conceded goals per 90 0.1558 0.1325 0.1337 0.0854 -0.0704
+    Shots against per 90  0.1174 0.1486 0.1303 0.1266  0.0092
+    Accurate passes, %    0.2583 0.2769 0.4260 0.3085  0.0502
+MID Accurate passes, %    0.6127 0.6719 0.6933 0.6786  0.0659
+
+   35 of 36 (position, target) pairs show higher persistence in the top minutes quartile.
+
+2. STRUCTURE OF THE SOURCE BLOCK
+
+   (a) playing time against the professional metrics
+     rho_minutes  rho_min_per_match
+pos                                
+DEF       0.0668             0.1341
+FWD       0.0849             0.0893
+GK        0.0690             0.0797
+MID       0.0689             0.0972
+   (median |rho| over each position's professional metrics)
+
+   `minutes per match` separates a regular starter from a rotation player at equal total
+   minutes, and is not itself a candidate input -- `minutes` and `matches` are.
+
+   (b) how redundant is the source metric block?
+      GK    21 metrics | pairs with |Pearson r| >= 0.90:   1 | >= 0.80:   5 | median |r| 0.0786
+      DEF   71 metrics | pairs with |Pearson r| >= 0.90:   9 | >= 0.80:  22 | median |r| 0.1003
+      MID   71 metrics | pairs with |Pearson r| >= 0.90:  11 | >= 0.80:  25 | median |r| 0.1486
+      FWD   68 metrics | pairs with |Pearson r| >= 0.90:   5 | >= 0.80:  19 | median |r| 0.1173
+
+   The source block is already highly collinear. This is an argument AGAINST adding
+   further within-source transformations of the same metrics, and FOR features that
+   introduce information the block does not contain -- the environment change.
+
+3. THE LEAGUE-NORM TEST
+
+   Construction, for a target metric M:
+      norm(c, s)     = the median of M over all observed SOURCE seasons in competition c,
+                       season s, pooled across the four positions
+      rel_src        = M_source / norm(comp_s, season_s)
+      norm_d_prior   = norm(comp_d, s*) where s* is the latest season of comp_d STRICTLY
+                       BEFORE season_d -- so the destination norm is known at the cutoff
+      transplanted   = rel_src * norm_d_prior
+
+   Each is compared against the raw source value on Spearman with the destination value.
+
+   pooled norm panel: 1145 competition-seasons, median 7 source observations each
+   competition-seasons with at least 10 observations: 420 (36.7%)
+
+   per (position, target), compared ON COMMON ROWS
+pos                    target  rho_raw_common  rho_trans_common    gain  rho_dest_norm  coverage
+ GK     Conceded goals per 90          0.1319            0.1771  0.0452         0.2263    0.7322
+ GK      Shots against per 90          0.1382            0.1735  0.0353         0.2269    0.7322
+ GK              Exits per 90          0.3624            0.3171 -0.0454         0.2188    0.7322
+ GK        Accurate passes, %          0.3160            0.2979 -0.0181         0.0827    0.7443
+ GK             Passes per 90          0.5518            0.5485 -0.0033         0.0946    0.7443
+ GK     Forward passes per 90          0.5939            0.5470 -0.0469         0.1486    0.7443
+DEF        Accurate passes, %          0.6436            0.6378 -0.0058         0.2781    0.7513
+DEF Progressive passes per 90          0.4689            0.4322 -0.0367         0.1518    0.7513
+DEF             Passes per 90          0.4411            0.4214 -0.0196         0.1992    0.7513
+DEF     Forward passes per 90          0.4739            0.4415 -0.0323         0.0793    0.7513
+DEF    Defensive duels per 90          0.5547            0.5367 -0.0180         0.1245    0.7513
+DEF    Defensive duels won, %          0.3756            0.3546 -0.0210         0.1300    0.7512
+DEF       Aerial duels per 90          0.7461            0.7241 -0.0220         0.2661    0.7513
+DEF       Aerial duels won, %          0.5022            0.4844 -0.0178         0.0585    0.7501
+DEF      Interceptions per 90          0.5320            0.4939 -0.0381         0.2579    0.7513
+DEF    Sliding tackles per 90          0.6420            0.6200 -0.0220         0.3100    0.7508
+MID             Passes per 90          0.6858            0.6625 -0.0232         0.1373    0.7576
+MID        Accurate passes, %          0.6741            0.6577 -0.0164         0.2395    0.7576
+MID Progressive passes per 90          0.6853            0.6660 -0.0194         0.2011    0.7576
+MID         Key passes per 90          0.4560            0.4380 -0.0180         0.0959    0.7477
+MID       Smart passes per 90          0.7109            0.6515 -0.0594         0.4817    0.7490
+MID   Progressive runs per 90          0.6905            0.6588 -0.0316         0.2254    0.7576
+MID    Defensive duels per 90          0.6668            0.6463 -0.0205         0.1003    0.7576
+MID    Defensive duels won, %          0.2827            0.2774 -0.0054         0.1761    0.7576
+MID      Interceptions per 90          0.7049            0.6845 -0.0204         0.1512    0.7576
+MID              Duels won, %          0.5991            0.5595 -0.0397         0.0656    0.7576
+FWD                 xG per 90          0.5718            0.5301 -0.0417         0.0491    0.7160
+FWD              Goals per 90          0.3676            0.3127 -0.0549         0.0478    0.6690
+FWD              Shots per 90          0.5184            0.4669 -0.0515         0.0627    0.7160
+FWD     Touches in box per 90          0.5310            0.4791 -0.0520         0.0698    0.7160
+FWD                 xA per 90          0.3703            0.3577 -0.0127         0.1046    0.7151
+FWD         Key passes per 90          0.2761            0.2727 -0.0034         0.0896    0.7082
+FWD           Dribbles per 90          0.7875            0.7456 -0.0419         0.1139    0.7160
+FWD   Progressive runs per 90          0.7189            0.6743 -0.0446         0.2404    0.7160
+FWD    Offensive duels per 90          0.7167            0.6470 -0.0697         0.0543    0.7160
+FWD    Offensive duels won, %          0.5521            0.5453 -0.0068         0.1037    0.7160
+
+   the transplanted construction beats the raw source value on 2 of 36 pairs; median gain -0.0215
+   norm coverage: median 0.7496 of rows (a destination competition with no prior season of at least 10 observations yields no value)
+
+   the destination norm ALONE against the target: median |rho| 0.1337 -- it is informative in
+   its own right, which the tier descriptors in d02 were not to anything like this degree.
+
+============================================================================================================
+d03 complete.

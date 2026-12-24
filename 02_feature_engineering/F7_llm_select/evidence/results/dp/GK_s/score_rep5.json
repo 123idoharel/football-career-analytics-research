@@ -1,0 +1,336 @@
+{
+ "unit": "destination_performance/GK/single",
+ "method": "score",
+ "repetition": 5,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 80,
+ "n_scored": 80,
+ "errors": [],
+ "scores": {
+  "Accurate long passes, %": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, long-pass completion in the prior season is a strong indicator of distribution quality and style, which carries over to the destination club and correlates with passes per 90, forward passes per 90, and accurate passing percentage. It is less informative for conceded goals, shots against, and exits, so it is useful but not universal across the outcome set."
+  },
+  "Accurate vertical passes, %": {
+   "score": 0.6,
+   "reasoning": "Vertical-pass completion from the prior season is a fairly stable passing-quality trait for goalkeepers, so it should correlate with the destination-spell accurate passing % and forward passes per 90, which are the outcomes most directly tied to it. It says little about conceded goals, shots against or exits, so its usefulness across the full set is moderate rather than high."
+  },
+  "Aerial duels per 90": {
+   "score": 0.45,
+   "reasoning": "For goalkeepers, aerial duels per 90 reflects how often they come out for crosses and claim high balls, which plausibly relates to conceded goals, shots against and exits per 90. It says little about passing accuracy or pass volume, though, and it is measured in the prior season only, so its predictive power across the full metric set is moderate at best."
+  },
+  "Accurate passes, %": {
+   "score": 0.72,
+   "reasoning": "Pass completion percentage from the prior season is a stable, player-specific trait for goalkeepers (distribution quality) and is directly related to the outcome metric 'Accurate passes, %', so it should carry strong predictive signal for that target. It is also a reasonable proxy for the style of play that influences passing volume and forward passes, though it says little about shot-against or conceded goals."
+  },
+  "Accurate short / medium passes, %": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, pre-move short and medium pass completion reflects distribution quality and build-up style, which should carry over to destination passing accuracy, passes per 90 and forward passes per 90, the closest correlates in the outcome set. It is less informative for conceded goals or shots against, which depend more on defensive context, so it is useful but not dominant across the whole set."
+  },
+  "Aerial duels won, %": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, aerial duels won percentage reflects high-ball and cross-claiming ability, which relates to exits per 90 and possibly shots and goals conceded, so it has some plausible link to the outcome set. However, it is a pre-move season measure of a fairly narrow skill and says little about distribution (passing accuracy, passes per 90, forward passes), so its usefulness across the full set is moderate at best."
+  },
+  "Average long pass length, m": {
+   "score": 0.6,
+   "reasoning": "Average long pass length in the prior season is a goalkeeper distribution style trait that should correlate meaningfully with the destination passing metrics (passes per 90, forward passes, accurate pass percentage), since long-range distribution habits tend to persist across clubs. It is less informative for conceded goals, shots against, and exits, which depend more on team context and shot-stopping or aerial ability, so it is useful but not universal across the outcome set."
+  },
+  "Back passes received as GK per 90": {
+   "score": 0.6,
+   "reasoning": "Back passes received by a goalkeeper per 90 reflect how often the team retains possession and passes back to the keeper, a signal of the pre-move team's style and the keeper's ball-playing involvement. This is a meaningful proxy for the passing and distribution outcomes (passes per 90, forward passes, accurate passes %) and partly for shots against and exits, though it is an indirect measure that carries team-context confounding."
+  },
+  "Short / medium passes per 90": {
+   "score": 0.7,
+   "reasoning": "For goalkeepers, pre-move short/medium passing volume reflects playing style and distribution habits that tend to persist after a transfer, so it should carry real signal for the passes per 90, forward passes per 90 and accurate passes % outcomes. It is less informative for conceded goals, shots against and exits, which depend more on defensive context and team quality."
+  },
+  "Forward passes per 90": {
+   "score": 0.72,
+   "reasoning": "Forward passes per 90 measured in the pre-move season is a strong indicator of a goalkeeper's passing style and distribution tendency, which is highly persistent across clubs and directly related to the destination outcome metrics (passes per 90, forward passes per 90, accurate passes %). It is less directly tied to conceded goals or shots against, so it is useful but not universal across the set."
+  },
+  "Conceded goals per 90": {
+   "score": 0.7,
+   "reasoning": "Conceded goals per 90 in the prior season is a team-quality-laden goalkeeper statistic, and it is strongly tied to the outcome 'conceded goals per 90' after the move, plus it correlates with shots against and, partly, with the goalkeeper's overall situation. It is less informative for passing metrics, so its usefulness across the full set is moderate-to-high rather than maximal."
+  },
+  "Exits per 90": {
+   "score": 0.55,
+   "reasoning": "Exits per 90 measures a goalkeeper's pre-move sweeping activity, which reflects playing style and is a reasonable predictor of future exits and related defensive/possession behaviour, and it is a stable per-90 rate in the prior season. It is less directly tied to conceded goals, pass accuracy, or passing volume, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Passes per 90": {
+   "score": 0.78,
+   "reasoning": "For goalkeepers, pre-move passing volume is a strong proxy for playing style (ball-playing, possession-based keepers), which plausibly carries over to the destination and informs passes per 90, forward passes per 90, and accurate passes %. It is less directly tied to conceded goals or shots against, but it helps across several of the outcome metrics, so it is a fairly useful feature in the set."
+  },
+  "Save rate, %": {
+   "score": 0.6,
+   "reasoning": "Save rate from the prior season is a strong skill indicator for goalkeepers and is relevant to conceded goals and shots against at the new club, but it is noisy and partly driven by the quality of shots faced, and it says little about distribution metrics like passing accuracy, passes, or forward passes. Its usefulness is therefore substantial but limited across the full outcome set."
+  },
+  "Long passes per 90": {
+   "score": 0.8,
+   "reasoning": "For goalkeepers, long passes per 90 from the prior season is a strong proxy for distribution style and role (goal kicks, launching play), which carries over to the destination spell and relates directly to passes per 90, forward passes per 90, and accurate passes percentage. It is less directly tied to conceded goals or shots against, but the set as a whole benefits from it."
+  },
+  "Prevented goals per 90": {
+   "score": 0.45,
+   "reasoning": "Prevented goals per 90 measures a goalkeeper's shot-stopping relative to expected goals in the prior season, which is a skill signal that plausibly persists across a move and relates to conceded goals and shots against. It says little directly about distribution metrics like pass accuracy, passes, or forward passes, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Shots against per 90": {
+   "score": 0.85,
+   "reasoning": "Shots against per 90 measures the pre-move season's defensive workload for goalkeepers, which is a strong proxy for the team quality and possession context a keeper faces. Since the outcome set includes shots against and conceded goals per 90, prior-season value on the same metric is highly predictive, and it also hints at passing volume and style via team context."
+  },
+  "foot": {
+   "score": 0.1,
+   "reasoning": "Dominant foot is a physical trait with little bearing on goalkeeper outcomes such as conceded goals, shots faced, or distribution accuracy. For goalkeepers, foot preference might marginally influence passing tendencies (e.g., left-footed keepers distributing differently), but the effect is small and likely swamped by team context and quality."
+  },
+  "clean_sheet_rate": {
+   "score": 0.55,
+   "reasoning": "Clean sheet rate in the prior season reflects a keeper's defensive record, which is heavily influenced by team quality and defensive structure, so it partly signals how many goals and shots the keeper faces at the new club (conceded goals, shots against). It says little directly about passing or distribution metrics, and it is confounded by the former club's strength, so its predictive value is moderate rather than high."
+  },
+  "xG against per 90": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, xG against per 90 in the prior season captures the quality of shots faced, which strongly relates to conceded goals and shots against per 90 in the new club, and partly reflects the defensive context of the old team that may carry over. It says little directly about passing metrics or exits, so its usefulness across the full outcome set is substantial but not complete."
+  },
+  "Vertical passes per 90": {
+   "score": 0.6,
+   "reasoning": "Vertical passes per 90 measures the goalkeeper's tendency to play direct, forward passes in the pre-transfer season, which is a reasonable proxy for distribution style and passing volume. Since the outcome set includes forward passes, passes per 90 and accurate pass percentage, a prior-season measure of passing style should carry some signal about post-move passing behaviour, though it is only moderately related to conceded goals and shots against."
+  },
+  "age": {
+   "score": 0.45,
+   "reasoning": "Age is a plausible but modest predictor for goalkeepers: peak years and experience can shift passing accuracy, distribution volume, and sweeping (exits) tendencies, while shot-against and conceded rates depend more on team context. Across the full outcome set it carries some signal, especially for passing and exits, but is unlikely to be strongly predictive on its own."
+  },
+  "Successful defensive actions per 90": {
+   "score": 0.3,
+   "reasoning": "For goalkeepers, successful defensive actions per 90 (tackles, interceptions, and similar events) are largely outside the core role and mostly reflect a sweeper-keeper style or a team's defensive workload, which only weakly relates to conceded goals, shots against, passing accuracy, or passing volume. Still, it gives some signal about how often a keeper leaves the box or plays a proactive, possession-oriented style, which connects modestly to exits and forward passes."
+  },
+  "height": {
+   "score": 0.35,
+   "reasoning": "For goalkeepers, height can plausibly relate to aerial command, shot-stopping coverage and goal-conceding tendencies, and it is a stable individual trait unaffected by the pre-move season. However, its link to passing accuracy, passes per 90, and exits (sweeping) is weaker, and the effect on conceded goals and shots against is modest relative to other factors like team quality, which is not captured here."
+  },
+  "minutes": {
+   "score": 0.7,
+   "reasoning": "Minutes played in the prior season is a strong proxy for how established and trusted a goalkeeper is, which relates to their workload and playing style (passing volume, forward passes, exits, shots faced). It also reflects reliability and fitness, plausibly tied to pass accuracy and conceded rates, though it says nothing directly about the destination club's quality."
+  },
+  "inj_count": {
+   "score": 0.2,
+   "reasoning": "Injury count in the prior season is a weak proxy for availability and fitness going forward, which could mildly affect playing time and workload, but it says little about the goalkeeper's shot-stopping, distribution, or passing quality that drive the listed metrics. Its link to the outcomes is indirect and modest."
+  },
+  "mv_season_start_eur": {
+   "score": 0.55,
+   "reasoning": "Market value at season start is a proxy for the player's quality and reputation, which correlates moderately with future performance such as pass accuracy and shot-stopping workload, and with the quality of the team they move to. However, it is a noisy, indirect signal for goalkeeper outputs like conceded goals or exits, and it reflects pre-move context rather than the destination spell itself."
+  },
+  "club_tier": {
+   "score": 0.55,
+   "reasoning": "Club tier of the origin club captures the player's prior quality environment, which strongly influences how many shots a keeper faces, how many passes they attempt, and their possession style, and it carries signal about likely destination quality and team dominance. It is a coarse proxy, though, and does not describe the destination club or the player's own skill, so its predictive power for the destination-spell metrics is moderate rather than strong."
+  },
+  "tier": {
+   "score": 0.55,
+   "reasoning": "League tier of the pre-move competition indicates the quality of the player's previous environment, which is a meaningful signal for how a goalkeeper will perform at a new club, especially for shots against, conceded goals, and pass accuracy/volume that depend on team strength and style. It is a coarse proxy, though, and says nothing about the destination club's tier or the player's individual skill, so its usefulness is moderate rather than high."
+  },
+  "matches": {
+   "score": 0.55,
+   "reasoning": "Number of league appearances in the prior season is a proxy for playing time, fitness, and whether the goalkeeper was a regular starter, which likely signals stable usage and workload patterns. For goalkeepers, regular starters tend to have more consistent involvement in distribution (passes, forward passes) and shot-facing volume, so this carries moderate predictive signal across the outcome set, though it says nothing directly about quality or the new club's context."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.55,
+   "reasoning": "Market value before transfer is a proxy for overall quality, reputation and past performance, which correlates with how a goalkeeper will perform at a new club and with the team-level context they inherit (conceded goals, shots against, passing style of a stronger side). It is a moderately informative signal across the set, though noisy for goalkeeper-specific outputs like exits and pass accuracy, and it is confounded by club prestige."
+  },
+  "inj_days_out": {
+   "score": 0.2,
+   "reasoning": "Total injury days in the pre-move season mainly reflects fitness and availability, which weakly signals future playing time and possibly reduced quality or form, but it says little about the on-pitch style or output metrics (passing accuracy, passes per 90, conceded goals) once a goalkeeper is at a new club. Its relevance is modest and indirect, with some value as a proxy for injury risk affecting consistency."
+  },
+  "club_tier_d": {
+   "score": 0.7,
+   "reasoning": "Destination club strength is known at the move and strongly relates to goalkeeper workload (shots against, conceded goals) and possession style (passes, forward passes, accuracy) since stronger clubs dominate possession and face fewer shots. However, the tier window is centred on the destination season, so it partly leaks information about the very season being predicted, which inflates apparent usefulness and is a retrospective rather than purely prospective measure. Still, it is a meaningful, relevant signal across most of the metrics."
+  },
+  "tier_d": {
+   "score": 0.6,
+   "reasoning": "The destination league tier is known at the move and plausibly drives outcomes: stronger leagues tend to face more shots, have different pass completion and possession profiles, and concede differently, so it should shift all six metrics. However, it is only a coarse league-level proxy with no player-level information, and within-tier variation (club style, goalkeeper role) is large, so its predictive power is moderate rather than dominant."
+  },
+  "inj_max_days": {
+   "score": 0.22,
+   "reasoning": "The longest single injury spell in the prior season is a rough proxy for physical fragility and recent availability, which might weakly relate to how much a goalkeeper plays and therefore to output stability after the move. However, it says little about the goalkeeper's actual skill, playing style, or the defensive and passing context of the new club, which drive conceded goals, shots against, and passing metrics. Its predictive value across the set is therefore limited."
+  },
+  "injury_burden_band": {
+   "score": 0.22,
+   "reasoning": "Pre-move injury availability in the prior season is a weak but plausible signal for post-move output: keepers with long layoffs may have reduced rhythm, but injury days say little about shot-stopping, distribution style, or defensive volume at a new club. The banding is coarse and ignores the injury type and recency, so its predictive contribution across conceded goals, shots against, passing and exits is likely small."
+  },
+  "playing_time_reliability_band": {
+   "score": 0.4,
+   "reasoning": "The band describes how much minutes evidence sits behind the prior season's per-90 stats, which matters for judging how reliable pre-move signals are, but it does not directly carry information about the destination-club outcome metrics such as passing accuracy or shots against. It mainly acts as a reliability modifier and a proxy for regular starter status, which is moderately informative for conceded goals and shots against volume. Its usefulness across the full metric set is modest rather than high."
+  },
+  "keeper_height_band": {
+   "score": 0.3,
+   "reasoning": "Goalkeeper height plausibly relates to aerial command and shot-blocking, which could weakly influence conceded goals, shots against, and exits. However, it says little about distribution metrics like pass accuracy and pass volume, and its effect on the outcomes is modest relative to team context, which is not captured here. The band discretization and null handling add noise."
+  },
+  "short_pass_error_rate_log": {
+   "score": 0.6,
+   "reasoning": "The feature is a pre-move, same-season transform of a short/medium pass completion percentage, which is closely tied to the destination outcome 'Accurate passes, %' and correlated with passing volume and forward passing style for goalkeepers. It is a monotone-equivalent of an existing passing quality measure, so it carries real signal for the accuracy target, but it says little about conceded goals or shots against, and the log transform adds no new information beyond the raw completion rate."
+  },
+  "shot_stopping_over_expectation_band": {
+   "score": 0.4,
+   "reasoning": "Prior-season shot-stopping over expectation is a meaningful signal for post-move conceded goals per 90, since finishing-adjusted save quality tends to persist somewhat. It says little about shots faced, exits, or passing, which depend mainly on the new team's style and context, and the three-band coarsening discards useful magnitude information."
+  },
+  "left_footed_flag": {
+   "score": 0.12,
+   "reasoning": "Footedness is a weak proxy for goalkeeper distribution, and the outcomes (passes, pass accuracy, forward passes) are mostly driven by team style, role and the player's general passing quality, which footedness does not capture. Left-footed declaration might slightly relate to build-up angles, but the effect is small and the feature says nothing about the player's previous-season output, the most likely predictor."
+  },
+  "shots_against_workload_band": {
+   "score": 0.4,
+   "reasoning": "The band is a coarsened version of the prior season's shots-against per 90, which is itself closely tied to the outcome metric 'Shots against per 90' and related to conceded goals. Prior workload is a reasonable signal of how the keeper's team plays, which carries over somewhat to a new club, but the banding discards information and the feature says nothing about passing or exits, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "long_pass_failure_rate_log": {
+   "score": 0.4,
+   "reasoning": "The feature is a log-transformed failure rate of pre-move long-pass completion for goalkeepers, which is a monotone transform of long-pass accuracy from the prior season. Long-pass accuracy is a plausible predictor of the destination's accurate-pass percentage and forward-pass tendencies, so it carries real signal for the passing metrics. However, it says little about conceded goals, shots against, or exits, and the log1p transform adds little beyond the raw completion rate, so its usefulness across the full outcome set is moderate."
+  },
+  "long_pass_length_band": {
+   "score": 0.55,
+   "reasoning": "The feature captures a goalkeeper's pre-move distribution style (long-pass length), which plausibly relates to pass volume, forward-pass share and pass accuracy in the new club. However, it is a coarse banding of a single pre-move behavioural metric, and the destination team's system will heavily shape these outputs, so its predictive power for conceded goals and shots against is weak."
+  },
+  "save_failure_rate_log": {
+   "score": 0.3,
+   "reasoning": "The feature is a transformed version of the pre-move save rate, a goalkeeper's shot-stopping in the prior season. Save rate plausibly relates to shots against and conceded goals, but the outcome set is mostly distribution and passing metrics (pass accuracy, passes per 90, forward passes, exits), which a save-rate-based failure measure says little about. The log1p transform is monotone, so it adds no information beyond raw save rate, and the 'poor shot-stopping tail' framing is a rationalisation rather than a distinct signal. Useful for the conceded/shots-against metrics only, so moderate-to-lo"
+  },
+  "age_development_stage_band": {
+   "score": 0.45,
+   "reasoning": "Age stage is a coarse proxy for goalkeeper development and decline, which plausibly relates to shot-stopping and distribution-related metrics like passing accuracy and volume. However, it is a banded, low-resolution version of age, carries little information about the destination spell itself, and is likely to explain only modest variance across conceded goals, shots against, exits, and passing metrics."
+  },
+  "league_tier_step": {
+   "score": 0.6,
+   "reasoning": "League tier change captures the competitive environment shift at the move, which plausibly affects goalkeeper workload (shots against, conceded goals, exits) and passing quality/volume, since weaker leagues tend to produce more shots faced and different possession profiles. It is a sensible, known-at-transfer context signal, though it is a coarse single-dimensional proxy that ignores the player's own baseline level and the destination team's style."
+  },
+  "save_rate_vs_club_tier": {
+   "score": 0.45,
+   "reasoning": "The feature captures a goalkeeper's shot-stopping relative to peers at similar club level, which is a meaningful skill signal for conceded goals and shots against after a move. However, it is computed only from the prior season, lacks any measure of distribution skill for the passing metrics, and the club_tier adjustment may partly absorb the very context the destination will change, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "sweeping_activity_band": {
+   "score": 0.62,
+   "reasoning": "Goalkeepers' sweeping and claiming tendencies are fairly stable across clubs, so the pre-move rate should predict post-move exits per 90 well and carry some signal for passing style (passes and forward passes). The banding discards detail compared with the continuous measure and says little about shots against or conceded goals."
+  },
+  "long_minus_short_completion_gap": {
+   "score": 0.55,
+   "reasoning": "The feature captures a goalkeeper's long-versus-short passing profile in the pre-move season, which plausibly relates to how they will distribute in a new system and thus to accurate passes %, passes and forward passes per 90. It is less informative for conceded goals, shots against and exits, and the gap is a derived difference that may be noisy and partly redundant with the raw pass completion features, but it still offers a meaningful stylistic signal for the set as a whole."
+  },
+  "step_change_x_full_time_share": {
+   "score": 0.42,
+   "reasoning": "The feature combines the signed tier step (destination vs origin league level) with the origin-season minutes share, a proxy for starter status. Tier step plausibly affects shots against and conceded goals, and starter role may carry into passing volume, so it has some relevance across the outcomes. However, it is a derived interaction of two pre-move variables with no stated direct link to goalkeeper passing accuracy, and the product may blur the separate signals it combines, so its added value is moderate."
+  },
+  "aerial_duels_won_per_90": {
+   "score": 0.4,
+   "reasoning": "Aerial duels won per 90 reflects a goalkeeper's command of the box, which plausibly relates to conceded goals and crossing-related shots against, and aerial activity correlates loosely with exits per 90. However, it says little about passing accuracy or pass volume, which are half the outcome set, and it is measured in the prior season for keepers whose destination role may differ, so its predictive reach across the full metric set is moderate."
+  },
+  "log_market_value_vs_destination_peers": {
+   "score": 0.5,
+   "reasoning": "Market valuation relative to destination peers captures perceived quality of the keeper in the new environment, which plausibly correlates with on-pitch output such as passing and conceding rates. However, it is a pre-move season-start valuation, is noisy as a quality proxy for goalkeepers, and the relative-to-peers normalization may dilute signal about the actual team context that drives shots against and conceded goals."
+  },
+  "saves_per_90": {
+   "score": 0.45,
+   "reasoning": "Saves per 90 is a pre-move, same-season measure of goalkeeper workload and shot-stopping volume, which plausibly carries information about future shots against and conceded goals, since keepers facing heavy pressure at a previous club often face similar workloads. However, it is a derived combination of shots against and save rate, so it largely duplicates inputs already available, and it says little about the distribution-related outcomes (passing accuracy, passes, forward passes, exits) that make up half the target set."
+  },
+  "young_keeper_step_up": {
+   "score": 0.2,
+   "reasoning": "The feature captures the size of a young keeper's step up in league tier, a transfer-context variable with some plausible relevance to adaptation risk. However, it is zero for most rows and only nonzero for a narrow subgroup (young keepers moving up), it ignores the player's own pre-move performance, and it is designed for progression-stage transfers rather than the per-90 output metrics here, so its predictive value across the full metric set is limited."
+  },
+  "clean_sheet_rate_vs_club_tier": {
+   "score": 0.45,
+   "reasoning": "The feature captures a goalkeeper's pre-move clean-sheet performance relative to peers at similar club tiers, which is a reasonable proxy for individual keeper quality that should carry over to conceded goals and shots against at a new club. However, it only reflects a single prior season, is confounded by team quality adjustments that are only coarse (tier-level), and says little about the distribution metrics like passing accuracy, passes, and forward passes, which depend more on playing style and club system."
+  },
+  "completed_passes_per_90": {
+   "score": 0.72,
+   "reasoning": "The feature is a direct product of two outcome metrics (Passes per 90 and Accurate passes %) measured in the pre-move season, so it is a strong proxy for the player's prior distribution profile and is highly likely to carry predictive signal for the destination-spell passing outcomes. It is less informative for the defensive outcomes (conceded goals, shots against, exits), so its usefulness across the full set is good but not universal."
+  },
+  "pass_accuracy_vs_destination_peers": {
+   "score": 0.6,
+   "reasoning": "Pre-move pass completion is a strong persistence predictor for the destination pass-accuracy outcome and likely carries over to passes and forward passes per 90. Centering on destination-tier peers adds information about fit at the new level, though it does little for the shot-against, conceded-goal and exits metrics."
+  },
+  "shots_against_workload_vs_club_tier": {
+   "score": 0.6,
+   "reasoning": "Prior-season shots against relative to same-tier keepers is a sensible predictor of future shots against and, through it, conceded goals, since workload persists across clubs. It says little about passing accuracy, pass volume or exits, so its usefulness across the full outcome set is moderate."
+  },
+  "xg_against_vs_destination_peers": {
+   "score": 0.55,
+   "reasoning": "Pre-move xG against per 90 is a strong signal of the shot volume and quality a keeper has faced, so it should track destination shots against and conceded goals well. Centring it on destination-tier peers adds some relevance to the new club's demands, but it says little about passing or distribution metrics, and the mix of origin-season data with destination-tier means is imperfect."
+  },
+  "prevented_goals_vs_destination_peers": {
+   "score": 0.45,
+   "reasoning": "Prior-season goals prevented above destination-level peers is a reasonable proxy for shot-stopping quality, which should carry some signal for conceded goals per 90 and possibly shots against. It says little about distribution outcomes such as passing accuracy, passes, or forward passes, and team defensive quality will dominate conceded goals, so the signal is moderate and uneven across the set."
+  },
+  "goals_conceded_from_on_target_shots_per_90": {
+   "score": 0.7,
+   "reasoning": "Prior-season shots against per 90 and save rate are direct, pre-move measures of a keeper's workload and shot-stopping, so this composite should predict the destination spell's conceded goals and shots against well. It says little about passing or exits, which are the other half of the outcome set."
+  },
+  "successful_long_passes_per_90": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, completed long passes per 90 is a strong proxy for distribution style and is closely tied to the outcome metrics: it correlates with passes per 90, forward passes per 90, and pass accuracy, and a long-ball keeper tends to face different shot volumes and exit patterns. Because it is derived from the pre-move season and measures a stable playing style, it should transfer reasonably well to the destination spell, though it is partly redundant with the raw long pass and accuracy inputs and does not directly capture conceded goals or exits."
+  },
+  "minutes_per_appearance": {
+   "score": 0.6,
+   "reasoning": "For goalkeepers, minutes per appearance is a strong proxy for being a settled first-choice starter, which plausibly relates to workload-driven metrics like passes per 90, forward passes, exits, and shots faced, and to team context affecting conceded goals. It is a pre-move signal of role security rather than quality, so its predictive power for accurate pass percentage and conceded goals is more moderate, but across the full metric set it carries useful, interpretable information."
+  },
+  "forward_pass_share_of_passes": {
+   "score": 0.6,
+   "reasoning": "Forward-pass share is a style measure from the prior season that should carry over to the new club, so it should predict forward passes per 90 and likely pass accuracy, since forward passes are harder to complete. It says little about volume-driven outcomes like passes per 90 or shots against, and nothing direct about exits or conceded goals."
+  },
+  "aerial_duels_vs_club_tier_peers": {
+   "score": 0.4,
+   "reasoning": "Aerial involvement is a plausible signal for goalkeeper exits (claiming crosses) and possibly conceded goals, since command of the box can carry over to a new club. However, it is relative only to club tier, not to the player's own team context, and it says little about the passing metrics, which are a large share of the outcome set."
+  },
+  "log_valuation_change_in_season": {
+   "score": 0.3,
+   "reasoning": "The feature captures the market's perceived momentum on the goalkeeper during the prior season, which loosely reflects form and reputation, so it has some plausible signal about future quality. However, it is a market-value signal rather than a direct measure of goalkeeping output, it is noisy, and its link to the specific per-90 and pass-accuracy metrics for the destination spell is weak, especially since it ignores the new club's context."
+  },
+  "conceded_goals_vs_club_tier_peers": {
+   "score": 0.6,
+   "reasoning": "Prior-season conceded goals relative to tier peers is a sensible proxy for a keeper's underlying quality, so it should help predict destination conceded goals and somewhat shots against. It says little about passing accuracy, passing volume, or exits, and the tier adjustment only partly separates keeper skill from the team in front."
+  },
+  "exits_per_shot_faced": {
+   "score": 0.5,
+   "reasoning": "The ratio captures a goalkeeper's sweeping style relative to workload, which carries over to a new club and should inform the exits and shots-against outcomes, and somewhat the passing style. It is a derived combination of two inputs that are partly redundant with the outcomes, and it does not directly measure pass accuracy or conceded goals."
+  },
+  "vertical_accuracy_low_volume_flag": {
+   "score": 0.22,
+   "reasoning": "The flag concerns vertical-pass volume for goalkeepers, which is a narrow signal. It may mildly help interpret accuracy and passing metrics for low-volume keepers, but it adds little about conceded goals, shots against, or exits, and it is a derived artefact of a single pass-type measure rather than a core predictor of the destination-spell outputs."
+  },
+  "injury_days_per_appearance": {
+   "score": 0.2,
+   "reasoning": "Injury burden in the pre-move season captures physical risk and possible future absence, but it says little about a goalkeeper's on-pitch output (shots faced, passing accuracy, distribution, exits) once fit. Its link to the outcome metrics is weak and indirect, and it is confounded by appearances, so it is only marginally useful at best."
+  },
+  "injury_concentration_ratio": {
+   "score": 0.2,
+   "reasoning": "The feature captures injury pattern (isolated layoff versus recurrent short absences) in the pre-move season, which may weakly signal fitness reliability and hence playing time and workload, but its link to goalkeeper on-pitch metrics like passing accuracy, shots against, or conceded goals is indirect. Nulls for uninjured players add noise, and total injury days or minutes played would be more informative than the concentration ratio."
+  },
+  "age_career_stage_band": {
+   "score": 0.35,
+   "reasoning": "Age plausibly carries signal for goalkeeper distribution metrics like pass accuracy and passing volume, which tend to improve into the late 20s, and the banding is sensible. However, the coarse bands discard detail, and the np.select logic sends missing ages (NaN comparisons evaluate False) to the default 'veteran' rather than null, which mislabels missing-age rows."
+  },
+  "exits_vs_club_tier": {
+   "score": 0.62,
+   "reasoning": "Exits per 90 from the prior season is a strong persistence predictor of the same metric in the new spell, and adjusting for club tier isolates the keeper's own style. It should also carry some signal for passing volume and forward passing, which tend to go with a proactive, high-line keeper, but it says little about conceded goals or shots against. Its tier adjustment uses the origin club, not the destination, which weakens it somewhat."
+  },
+  "market_value_vs_club_tier_peers": {
+   "score": 0.5,
+   "reasoning": "Season-start market value relative to tier peers is a reasonable pre-move proxy for a keeper's perceived quality, which plausibly relates to conceded goals and shots against. It is a noisy, indirect signal for passing accuracy and passing volume, and it says nothing about the destination club's context, so it is useful but not decisive across the full metric set."
+  },
+  "long_pass_share_of_passes": {
+   "score": 0.6,
+   "reasoning": "For goalkeepers, the long-pass share captures distribution style, which plausibly relates to passing volume, forward pass rate and pass accuracy after a move, since direct keepers tend to have lower accurate-pass percentages and different forward-pass profiles. It is a pre-move style measure from the prior season, so it carries real signal for the destination outcomes, though it says little about conceded goals or shots faced."
+  },
+  "exits_share_of_defensive_actions": {
+   "score": 0.6,
+   "reasoning": "Because it is a pre-move style measure of how often a keeper works off the line, it should persist into the new club and carry signal for the Exits per 90 outcome and for the passing metrics, since sweeper-keepers tend to play more and more forward passes. It says little about conceded goals or shots against, so its usefulness across the full set is moderate rather than high."
+  },
+  "goals_prevented_per_xg_faced": {
+   "score": 0.3,
+   "reasoning": "The feature captures shot-stopping over or under expectation relative to chance quality faced, a single-season, pre-move measure of goalkeeper quality. It is only loosely related to the outcome set (conceded goals and shots against are partly driven by workload and team context, while passing metrics and exits are largely unrelated to shot-stopping), and it is a rescaled version of an existing signal with a null-heavy definition, so its added information over the raw prevented-goals field is modest."
+  },
+  "long_pass_length_vs_club_tier_peers": {
+   "score": 0.45,
+   "reasoning": "The feature captures a goalkeeper's long-pass distance relative to peers at the same club tier in the pre-move season, which is a plausible style trait tied to distribution outputs like passes per 90, forward passes and pass accuracy. However, it is a relative measure computed on the origin club's tier and may partly reflect the old club's system, and it says little about shots against or conceded goals, which depend more on defensive context. Its usefulness across the full outcome set is moderate."
+  },
+  "conceded_goals_per_shot_faced": {
+   "score": 0.2,
+   "reasoning": "The feature is a ratio of two of the outcome metrics (conceded goals and shots against per 90), so it can only carry information about the conceding targets, and it says nothing about passing or exits. It is also unclear whether it is computed from the prior season or the destination spell; if the latter, it is target leakage."
+  }
+ },
+ "elapsed_s": 17.91,
+ "workers": 8,
+ "sec_per_call_wall": 0.224,
+ "written_at": "2026-12-24T00:09:13"
+}

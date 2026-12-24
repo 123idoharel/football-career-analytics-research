@@ -1,0 +1,544 @@
+{
+ "unit": "market_value/MID/single",
+ "method": "score",
+ "repetition": 2,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 132,
+ "n_scored": 132,
+ "errors": [],
+ "scores": {
+  "Accurate crosses from right flank, %": {
+   "score": 0.12,
+   "reasoning": "Right-flank crossing accuracy is a narrow, role-specific technical metric for midfielders who play wide; it says little about overall quality, age, or market demand, which drive value trajectories. Its signal for predicting multi-year log value growth is weak, and it is partly redundant with general crossing and passing measures."
+  },
+  "Accelerations per 90": {
+   "score": 0.4,
+   "reasoning": "Accelerations with the ball are a physical and progression trait that signals athleticism and ability to break lines, valued by scouts for midfielders, so they plausibly relate to future market value trajectory. However, a single per-90 snapshot of a physical action is a weak proxy for long-run value change, which also depends on age, league, contract and performance trends not captured here."
+  },
+  "Accurate passes to final third, %": {
+   "score": 0.35,
+   "reasoning": "Final-third pass completion is a progression skill that reflects technical quality and creative effectiveness, which scouts and clubs value and which may signal future market demand for midfielders. However, it is a rate statistic that captures style and role more than the trajectory of market value, and it is only a single snapshot without age or career context, so its predictive power for multi-year value change is likely modest."
+  },
+  "Accurate back passes, %": {
+   "score": 0.12,
+   "reasoning": "Back-pass completion is a narrow, low-variance measure of passing safety that mainly reflects playing style and possession habits rather than the quality, ceiling or market demand that drive transfer value growth. It may weakly signal technical composure for midfielders, but it is unlikely to carry much predictive signal for multi-year value changes, especially without career history."
+  },
+  "Accurate forward passes, %": {
+   "score": 0.3,
+   "reasoning": "Forward-pass completion percentage is a per-90 style accuracy metric that reflects progression quality and technical security for midfielders, which may weakly signal future valuation, but it is a narrow ratio that ignores volume, age, league and position-specific context, and transfer value changes are driven mostly by age, contract and market factors. Its predictive power for multi-year log value growth is therefore modest."
+  },
+  "Accurate long passes, %": {
+   "score": 0.3,
+   "reasoning": "Long-pass completion percentage captures a midfielder's passing range and technical quality, which scouts associate with positional value and development potential, but it is a narrow single-season accuracy measure that says little about market value trajectory. Its predictive link to future value change over one to three years is likely weak and mediated by age, league and minutes, which other features would capture better."
+  },
+  "Accurate crosses from left flank, %": {
+   "score": 0.12,
+   "reasoning": "Left-flank crossing accuracy is a narrow, role-specific skill measure for midfielders; it says little about overall quality, age, or market demand, which drive value changes. It may proxy for wide-midfield profile and some attacking output, but it is noisy, side-specific, and only weakly linked to future valuation growth."
+  },
+  "Accurate crosses, %": {
+   "score": 0.22,
+   "reasoning": "Cross completion percentage is a narrow technical execution metric that captures one aspect of midfield passing quality, but it is heavily role-dependent (wide players and deep playmakers differ sharply) and weakly tied to future market value growth, which is driven more by age, league, minutes, and overall output. Without career history, it offers only modest signal about trajectory."
+  },
+  "Accurate passes, %": {
+   "score": 0.3,
+   "reasoning": "Pass completion percentage is a measure of technical quality and possession security for midfielders, which may loosely signal current quality and role, but it is a weak and highly role-dependent proxy for future market value change. Value growth is driven more by age, league, club and minutes trajectory than by a single accuracy percentage, and with no career history the feature offers limited predictive power for multi-year growth."
+  },
+  "Accurate passes to penalty area, %": {
+   "score": 0.3,
+   "reasoning": "Share of accurate passes into the penalty area is a quality-of-execution measure for midfield chance creation, which scouts and clubs value, so it may carry some signal about future market value. However, it is a single-season rate that is noisy, heavily dependent on role and team style, and only weakly tied to the future value trajectory, which is driven more by age, league, contract and broader performance."
+  },
+  "Accurate smart passes, %": {
+   "score": 0.42,
+   "reasoning": "Accurate smart passes percentage reflects a midfielder's press-resistant, incisive passing quality, which signals technical ability and playing-style value that scouts and clubs reward, so it plausibly relates to future valuation growth. However, it is a single-season rate that is a percentage and may be confounded by role and team style, and it says little about age or market momentum, which drive value change more strongly."
+  },
+  "Accurate progressive passes, %": {
+   "score": 0.42,
+   "reasoning": "Progressive pass completion captures a midfielder's press-resistant, line-breaking quality, which is a recognized marker of technical ability and tactical value that scouts and clubs price in. It is a rate rather than volume, so it reflects skill quality but may be confounded by role and team style, and it says little about age or market-value drivers like league and contract length, so its predictive power for value change is moderate."
+  },
+  "Accurate short / medium passes, %": {
+   "score": 0.35,
+   "reasoning": "Short and medium pass completion reflects technical security and possession quality, which are plausible markers of a midfielder's current level and role, and may relate to future market value trajectory. However, it is a single-season rate that captures style and team system more than growth in value, and it is strongly confounded with playing context, so its predictive power for value changes over one to three years is likely modest."
+  },
+  "Accurate vertical passes, %": {
+   "score": 0.3,
+   "reasoning": "Vertical-pass completion percentage is a passing-accuracy measure that reflects technical quality and playmaking style for midfielders, which may weakly signal future performance and thus market value trajectory. However, it is a per-season efficiency rate with little direct bearing on age, contract, league, or market sentiment, which drive most value changes, and it is only a single snapshot without career trend."
+  },
+  "Accurate through passes, %": {
+   "score": 0.22,
+   "reasoning": "Through-pass completion is a narrow chance-creation skill rate; it reflects playing style and technical quality but says little about market value drivers like age, league, or scoring output, and through passes are rare so the percentage is noisy. Its link to future value change over one to three years is weak and indirect, though it may signal a creative, high-quality midfielder."
+  },
+  "Aerial duels per 90": {
+   "score": 0.15,
+   "reasoning": "Aerial duels per 90 measures heading and aerial contest volume, which is largely a positional and playing-style trait for midfielders rather than a driver of market value growth. Market value changes over one to three years are more likely driven by age, league, performance output, and contract status, so this feature is weakly informative at best, though it may slightly proxy physical profile or a more defensive/box-to-box role."
+  },
+  "Aerial duels won, %": {
+   "score": 0.15,
+   "reasoning": "Aerial duel success is a niche physical attribute that matters mainly for centre-backs and strikers; for midfielders it is a weak proxy for overall quality and carries little signal about future market value growth. It is a bounded percentage and likely poorly correlated with value changes once age and performance are known, though it may marginally reflect physical profile."
+  },
+  "Average pass length, m": {
+   "score": 0.22,
+   "reasoning": "Average pass length reflects playing style (direct versus short passing) rather than quality or market demand directly, so its link to future market value change is weak and indirect. It may carry some signal about tactical profile or role suitability for midfielders, but it is unlikely to strongly predict value growth across one to three years on its own."
+  },
+  "Assists per 90": {
+   "score": 0.45,
+   "reasoning": "Assists per 90 is a meaningful productivity and chance-creation signal for midfielders, and market value is heavily influenced by visible end-product output, so it should carry some predictive information about value trajectory. However, it is a single noisy, role-dependent counting stat with no career history, and it describes the current state more than the future change in value, so its usefulness for predicting growth rates over one to three years is moderate rather than high."
+  },
+  "Average long pass length, m": {
+   "score": 0.3,
+   "reasoning": "Average long pass length reflects a midfielder's range and style of distribution, which scouts sometimes value as a marker of playmaking quality, but it is a narrow per-match style metric with weak direct link to future market value growth, and the population is only midfielders at a single cutoff with no career history. Its predictive power for value changes over one to three years is likely modest, though it may correlate with broader quality and team context."
+  },
+  "Back passes per 90": {
+   "score": 0.12,
+   "reasoning": "Back passes per 90 measures a conservative, risk-averse possession style, which says little about a midfielder's ceiling, reputation or market demand. Market value growth is driven mainly by age, productivity in attacking or progressive actions, league and club prestige, and contract status, so this feature is at best a weak, indirect signal."
+  },
+  "Crosses from left flank per 90": {
+   "score": 0.12,
+   "reasoning": "Predicting multi-year market value change for midfielders depends mainly on age, performance level, contract status and league context; left-flank crossing volume is a narrow, role-specific stylistic metric with weak direct link to valuation growth. It is a minor, niche signal at best, and its left-only restriction adds noise without clear added value over total crossing or overall output measures."
+  },
+  "Crosses per 90": {
+   "score": 0.22,
+   "reasoning": "Crosses per 90 measures a volume-based attacking delivery tactic that is largely role-dependent (wingers and wide midfielders) rather than a direct signal of quality or future market value trajectory. It may weakly proxy for attacking involvement and playing style marketability, but it says little about age-driven value change or overall ability for midfielders in general."
+  },
+  "Crosses from right flank per 90": {
+   "score": 0.12,
+   "reasoning": "Crossing volume from the right flank is a narrow, role-specific tactical stat for midfielders that says little about overall quality or market demand, which drive transfer value trajectories. It is also a noisy, highly situational measure (depends on formation and whether the player plays wide right), so its predictive signal for value growth over one to three years is weak, though a crude proxy for wide-role usage may carry minor information."
+  },
+  "Crosses to goalie box per 90": {
+   "score": 0.12,
+   "reasoning": "Crosses into the six-yard box are a narrow, role-specific crossing metric that mainly reflects a wide or crossing-oriented playing style, which is of limited relevance to forecasting market value growth for central midfielders. Its link to future valuation is weak and likely confounded with team style rather than a strong signal of rising or falling market price."
+  },
+  "Deep completed crosses per 90": {
+   "score": 0.25,
+   "reasoning": "Deep completed crosses per 90 measures a specific attacking output of midfielders, which is a modest signal of attacking involvement and creativity that scouts value. However, it is a narrow, volume-based crossing metric that says little about overall quality or future value trajectory, and it is noisy and role-dependent for midfielders, so its predictive power for multi-year market value change is likely limited."
+  },
+  "Deep completions per 90": {
+   "score": 0.45,
+   "reasoning": "Deep completions per 90 measures a midfielder's ability to progress play into dangerous areas, a skill scouts and clubs value and which tends to signal quality and role suitability, so it plausibly relates to future market value movement. However, it is a per-90 performance rate at a single cutoff with no age, trajectory, or market context, and it says little about the value change itself beyond current quality, so its predictive power for multi-year growth is moderate rather than high."
+  },
+  "Defensive duels per 90": {
+   "score": 0.3,
+   "reasoning": "Defensive duels per 90 measures a midfielder's defensive activity volume, which is a plausible but indirect signal of role and tactical value; market value change depends more on age, current value level, and attacking output, so this feature likely carries modest predictive signal for future valuation growth. Its effect is also confounded by playing style and team context, limiting its standalone usefulness."
+  },
+  "Defensive duels won, %": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth is driven mainly by age, market perception, league, and broader on-ball and attacking output; defensive duel success for midfielders is a moderate indicator of quality and tactical role but is a narrow, role-dependent measure with limited predictive power for future valuation changes. It is also a percentage that may be weakly related to market attention."
+  },
+  "Duels per 90": {
+   "score": 0.3,
+   "reasoning": "Duels per 90 measures general physical activity and contests, which relate to a midfielder's combative involvement and role intensity, but it is a volume metric that says little directly about future market value drivers such as age trajectory, technical quality, league, or contract status. It is a weakly informative, generic performance indicator for multi-year value change."
+  },
+  "Dribbles per 90": {
+   "score": 0.4,
+   "reasoning": "Dribbling volume per 90 is a recognized marker of attacking midfielder profile and on-ball ability, which scouts and markets tend to price, so it plausibly relates to value trajectory. However, it is a single-season, per-90 rate with no career history, and it captures style more than the age-driven and contract-driven factors that mainly move market value over one to three years, so its predictive weight is moderate at best."
+  },
+  "Duels won, %": {
+   "score": 0.3,
+   "reasoning": "Duel win percentage reflects physical and defensive competitiveness, a meaningful but narrow aspect of midfield quality; it is a rate rather than volume, so it says little about overall ability or market profile. Its link to future value change over one to three years is modest, since value is driven more by age, league, productive output and contract status, none of which this feature captures."
+  },
+  "Forward passes per 90": {
+   "score": 0.4,
+   "reasoning": "Forward passes per 90 captures a midfielder's progressive, attacking passing involvement, which relates to playing style and perceived quality that market valuations often reflect. However, it is a volume measure without accuracy context, is confounded by team possession style and role, and says little directly about future value growth, which depends more on age, league, and contract status."
+  },
+  "Fouls per 90": {
+   "score": 0.2,
+   "reasoning": "Fouls per 90 reflects a midfielder's defensive aggression and discipline, which may weakly signal tactical role or card risk, but it says little about future market value drivers such as age, quality, league, or contract length. Its link to value growth over one to three years is indirect and likely weak."
+  },
+  "Goal conversion, %": {
+   "score": 0.2,
+   "reasoning": "Goal conversion for midfielders is a noisy, low-volume finishing metric that mainly reflects role and small-sample luck rather than underlying quality or market trajectory. It carries some signal about attacking output and perceived value, but it is weak for predicting multi-year log value changes, which depend more on age, contract, and league context."
+  },
+  "Fouls suffered per 90": {
+   "score": 0.22,
+   "reasoning": "Fouls suffered per 90 reflects a midfielder's willingness to carry the ball and attract contact, a style trait that signals on-ball involvement and press resistance, which scouts value and which can modestly relate to future market appreciation. However, it is a narrow stylistic measure with weak direct link to long-run valuation changes, and it is heavily confounded by team tactics and league refereeing norms."
+  },
+  "Goals per 90": {
+   "score": 0.4,
+   "reasoning": "Goals per 90 is a recognized output-based indicator of attacking productivity that market valuations often respond to, and for midfielders it signals a goal-scoring or box-arriving profile that can command premiums. However, it is a single snapshot without career context, midfielder goal rates are sparse and noisy, and it says little directly about future value trajectory beyond what current valuation already reflects."
+  },
+  "Head goals per 90": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 is a narrow finishing-style measure for midfielders, who score few headed goals and whose value is driven mostly by age, contract, league and overall performance. It carries little signal about future market value change, though a marginal link to aerial threat or set-piece role may exist."
+  },
+  "Interceptions per 90": {
+   "score": 0.3,
+   "reasoning": "Interceptions per 90 captures a midfielder's defensive reading of the game, which is a genuine on-pitch quality signal, but it is a single contribution metric with limited direct bearing on market value trajectory. Value changes over 1-3 years are driven more by age, league, contract length, and overall output or potential than by one defensive action rate, so its predictive power is modest and mostly indirect."
+  },
+  "Key passes per 90": {
+   "score": 0.6,
+   "reasoning": "Key passes per 90 is a clear, widely valued measure of a midfielder's creative output and is a plausible driver of market value, since clubs and agents price creators highly. It is a per-90 rate, so it captures quality of contribution without raw minutes, but it counts all chance-creating passes regardless of quality, and it is one signal among many that a value-growth model would need, with no career trajectory available."
+  },
+  "Non-penalty goals per 90": {
+   "score": 0.4,
+   "reasoning": "Non-penalty goals per 90 is a per-minute finishing rate that signals attacking output and marketability, which can influence how the market values a midfielder. However, for midfielders it is a secondary, noisy indicator of value trajectory relative to broader performance measures, and it is a single-season snapshot without career context, so its predictive power for multi-year value change is moderate at best."
+  },
+  "Long passes per 90": {
+   "score": 0.3,
+   "reasoning": "Long passes per 90 captures a midfielder's range and switching/distribution style, which may partly reflect role and tactical profile valued by clubs, giving a modest link to market value trajectory. However, it is a volume-style stat with weak direct connection to market value growth, and it is confounded by playing style and team system rather than being a strong predictor of appreciation over one to three years."
+  },
+  "PAdj Interceptions": {
+   "score": 0.4,
+   "reasoning": "Possession-adjusted interceptions capture a midfielder's defensive reading and ball-winning output, which is a recognized performance signal that scouts and clubs use when valuing players. However, it is a single defensive action metric with limited direct link to future market value growth, which depends more on age, league, contract and overall performance trajectory."
+  },
+  "Offensive duels won, %": {
+   "score": 0.35,
+   "reasoning": "Offensive duels won percentage measures attacking 1v1 success, a plausible indicator of a midfielder's on-ball quality and dribbling ability, which market valuations often reward. However, it is a single-season rate that says little about age, league context, or future growth trajectory, and it is noisy for midfielders who take relatively few duels, so its predictive value for multi-year log value change is moderate at best."
+  },
+  "Offensive duels per 90": {
+   "score": 0.4,
+   "reasoning": "Offensive duels per 90 measures a midfielder's involvement and ball-winning activity in attack, which relates to on-ball dynamism and how a player is perceived by scouts, a plausible but indirect signal of future market value. Its predictive power for multi-year value change is modest, since it captures only one dimension of performance and is confounded by team style and playing time, and with no career history the signal about trajectory is limited."
+  },
+  "Passes per 90": {
+   "score": 0.4,
+   "reasoning": "Passes per 90 measures possession involvement, which is a plausible proxy for a midfielder's style, role and integration into a team, all of which influence perceived quality and marketability. However, raw volume is heavily confounded by team playing style and tactical system, and it says little about individual ability or age-driven trajectory, which mainly drive future value change, so its predictive power for multi-year value growth is modest."
+  },
+  "PAdj Sliding tackles": {
+   "score": 0.22,
+   "reasoning": "Sliding tackles adjusted for opponent possession measure a midfielder's defensive work rate in a possession-normalised way, which says something about tactical role and style but little about future market value drivers such as age, league, goals, or contract status. Its link to value change over one to three years is weak and indirect, since defensive volume is only loosely tied to how the market prices a player."
+  },
+  "Passes to final third per 90": {
+   "score": 0.45,
+   "reasoning": "Passes into the final third per 90 is a meaningful measure of a midfielder's progressive, attacking contribution and is a commonly valued trait in the market, so it plausibly signals future value appreciation. However, it is a single-season performance snapshot with no career trajectory, and it relates more to current quality than to the change in market value over time, so its predictive power for growth rates is moderate."
+  },
+  "Passes to penalty area per 90": {
+   "score": 0.42,
+   "reasoning": "Passes into the penalty area per 90 is a meaningful chance-creation signal for midfielders and reflects attacking involvement that scouts and clubs value, so it plausibly relates to future market value growth. However, it is a single, noisy, role-dependent metric measured at one cutoff with no career trajectory, so its predictive power for value change over one to three years is likely moderate rather than strong."
+  },
+  "Progressive passes per 90": {
+   "score": 0.55,
+   "reasoning": "Progressive passes per 90 captures a midfielder's on-ball value and playing style, which plausibly drives market value and its trajectory, since clubs pay for progression ability. However, it is a single performance rate measured at one cutoff, not a growth signal, and it likely overlaps with other performance and age-related variables, so its incremental predictive power for log value changes over one to three years is moderate."
+  },
+  "Progressive runs per 90": {
+   "score": 0.55,
+   "reasoning": "Progressive carries per 90 capture a midfielder's on-ball ability to advance play, a skill valued by clubs and a plausible driver of market value growth, especially for younger players. However, it is a single style-based performance metric with no age, contract, or league context, and its link to changes in value over 1-3 years is indirect, so it is useful but moderate."
+  },
+  "Received long passes per 90": {
+   "score": 0.22,
+   "reasoning": "Received long passes per 90 reflects a midfielder's role as a target or hold-up player and their involvement in build-up play, which may signal positional profile and tactical usage, but it says little directly about market value trajectory, which depends more on age, performance output, contract length and league. Its relevance to multi-year value change is modest and indirect."
+  },
+  "Received passes per 90": {
+   "score": 0.42,
+   "reasoning": "Received passes per 90 measures how often a midfielder is involved as a target of team-mates' build-up, a proxy for central role and involvement in possession, which scouts and clubs value and which can signal future market demand. It is a volume measure that is moderately informative about value trajectory, though it says little about quality, age, or contract situation, which drive most market value change."
+  },
+  "Short / medium passes per 90": {
+   "score": 0.4,
+   "reasoning": "Short/medium passes per 90 reflects a midfielder's possession volume and role in build-up, which scouts and clubs value, so it plausibly relates to market value trajectory. However, it is a role-and-style measure with limited direct link to future value growth, which depends more on age, league, injuries and contract status, so its predictive power for the log growth rate is modest."
+  },
+  "Second assists per 90": {
+   "score": 0.35,
+   "reasoning": "Second assists per 90 measures a midfielder's creative contribution one step removed from goals, a recognised signal of playmaking quality that scouts and clubs value and that can support future market value. However, it is a noisy, low-count event, correlated with assists and key passes already present, and market value changes over 1-3 years depend more on age, contract, league and injury trajectory than on this single creative metric."
+  },
+  "Shot assists per 90": {
+   "score": 0.45,
+   "reasoning": "Shot assists per 90 measures chance creation for midfielders, a tangible on-ball productivity signal that scouts and clubs value and that correlates with market value and perceived quality, so it plausibly helps forecast value trajectories. However, it is a single volatile per-90 rate with no age, trajectory, or career context, and its predictive power for future value change (as opposed to current value) is likely modest."
+  },
+  "Shots on target, %": {
+   "score": 0.2,
+   "reasoning": "Shots on target percentage reflects finishing accuracy, which is a modest signal of attacking quality for midfielders, but it is a noisy, small-sample per-season ratio and says little about future market value changes, which depend more on age, league, contract and overall output. Its relevance to midfielders is weak and it is partly redundant with other finishing measures."
+  },
+  "Shots per 90": {
+   "score": 0.4,
+   "reasoning": "Shots per 90 measures attacking output and offensive involvement, which for midfielders is a moderately informative signal of perceived quality and goal threat that markets often price in. However, it is a narrow, single-dimension volume stat for a role that is not primarily finishing, and it says little about future value trajectory on its own, especially without age or career history."
+  },
+  "Sliding tackles per 90": {
+   "score": 0.2,
+   "reasoning": "Sliding tackles per 90 is a narrow defensive-action rate that mainly reflects playing style and defensive role for midfielders; it carries little direct signal about future market value trajectory, which depends more on age, attacking output, league and contract status. It may weakly proxy for defensive-midfielder profile, which the market sometimes values differently, but it is unlikely to be a strong predictor across all three horizons."
+  },
+  "Smart passes per 90": {
+   "score": 0.55,
+   "reasoning": "Smart passes per 90 measures creative penetrative passing, a valued midfielder skill that market valuations often reflect and that signals quality and style fit for bigger clubs, so it plausibly relates to future value growth. However, it is a single-season per-90 rate with no age, career trajectory or league context, and value changes are driven heavily by age and contract factors, so its marginal predictive power is moderate."
+  },
+  "Shots blocked per 90": {
+   "score": 0.22,
+   "reasoning": "Shots blocked per 90 is a narrow defensive-action count that says little about a midfielder's trajectory or future market value. Value growth is driven mainly by age, development trend, and attacking or creative output, so this feature is at best a weak proxy for a defensive-minded profile the market may discount."
+  },
+  "Successful attacking actions per 90": {
+   "score": 0.42,
+   "reasoning": "Successful attacking actions per 90 is a composite per-90 output measure that captures a midfielder's involvement in attacking play, which is a plausible driver of market value and its trajectory. However, it is a single-season snapshot, lacks age and context, and is a broad composite that may mix low-value actions with meaningful ones, so its predictive power for future value change over one to three years is moderate at best."
+  },
+  "Successful defensive actions per 90": {
+   "score": 0.4,
+   "reasoning": "Successful defensive actions per 90 is a reasonable per-90 performance indicator for midfielders, reflecting work rate and ball-winning, which scouts value and which may signal future market interest. However, it measures current on-pitch output only, is a volume metric that depends on team style and tactical role, and does not capture age, contract length or market dynamics that drive value change, so its predictive power for value growth is modest."
+  },
+  "Successful dribbles, %": {
+   "score": 0.4,
+   "reasoning": "Dribble success rate indicates a midfielder's ability to beat opponents under pressure, a skill valued by scouts and clubs and plausibly linked to future market value growth, especially for younger players. However, it is a single per-90-type efficiency measure without volume context, is position-specific, and is a weaker driver of value than age, league, or overall output, so its marginal usefulness for three-horizon value change is moderate."
+  },
+  "Third assists per 90": {
+   "score": 0.12,
+   "reasoning": "Third assists measure a deep-lying pre-assist pass, a very rare and noisy event with low per-90 reliability; it is a weak signal of overall quality and future market value compared with direct output, age, or league context. It may contribute marginally as a chance-creation proxy for midfielders but is unlikely to drive value growth over one to three years."
+  },
+  "Through passes per 90": {
+   "score": 0.45,
+   "reasoning": "Through passes per 90 measures a midfielder's incisive, line-breaking creativity, a skill valued by scouts and clubs and plausibly correlated with future market value growth. However, it is a narrow, volume-based chance-creation metric that is noisy, role-dependent, and likely only a modest signal compared with age, league, and overall output measures, and no career trajectory is available."
+  },
+  "Vertical passes per 90": {
+   "score": 0.5,
+   "reasoning": "Vertical passes per 90 captures a midfielder's progressive, penetrative passing style, which scouts and clubs value and which correlates with perceived quality and role in possession-based teams, so it plausibly informs future value growth. However, it is a single volume-style stylistic metric with no age, market, or trajectory information, and its link to multi-year value change is indirect and likely modest."
+  },
+  "Touches in box per 90": {
+   "score": 0.4,
+   "reasoning": "Touches in the box per 90 indicates attacking positioning and box arrival, which for midfielders is a moderate signal of offensive involvement and possibly a proxy for goal threat that market values often reward. However, it is a narrow, role-specific volume measure for a position where value is driven more by overall quality, age and league, and it carries no information on trajectory across seasons since no career history is available."
+  },
+  "xA per 90": {
+   "score": 0.6,
+   "reasoning": "Transfer value growth is driven heavily by perceived quality and productivity, and xA per 90 captures creative output quality for midfielders, which market valuations track closely. It is a single-season snapshot without age or career trajectory, so its predictive power for value change over one to three years is moderate rather than strong."
+  },
+  "Yellow cards per 90": {
+   "score": 0.12,
+   "reasoning": "Yellow cards per 90 is a weak proxy for playing style and discipline, with little direct link to market value trajectory; it may weakly signal aggressive midfield roles or reduced ability to stay on the pitch, but it carries little information about future valuation growth. It is also noisy and largely unrelated to the drivers of value change such as age, league, and performance quality."
+  },
+  "xG per 90": {
+   "score": 0.35,
+   "reasoning": "xG per 90 measures the quality of chances a midfielder generates or takes, which is a proxy for attacking productivity and role. For midfielders it is a modest signal of market appeal, since value is driven more by age, contract and overall output, but it may still help distinguish attacking midfielders whose values tend to rise from low-output players."
+  },
+  "age": {
+   "score": 0.9,
+   "reasoning": "Age is a core driver of transfer value trajectory: players in their early twenties tend to appreciate in market value through development, while those past their late twenties typically depreciate, so age strongly conditions the sign and size of the log growth rate over one to three years. Since the population is midfielders at a single cutoff with no career history, age is one of the few available proxies for remaining development runway and is likely highly informative across all three horizons."
+  },
+  "height": {
+   "score": 0.08,
+   "reasoning": "Height is a fixed physical attribute with little plausible link to how a midfielder's market value grows or shrinks over one to three years; value changes are driven mainly by age trajectory, performance, contract length and club context, which height does not capture. It may weakly proxy playing style for some midfielders, but the signal is minimal."
+  },
+  "foot": {
+   "score": 0.03,
+   "reasoning": "A player's dominant foot carries essentially no information about future transfer market value growth; market valuations are driven by age, performance, contract length, league and injury history rather than laterality. For midfielders it is at most a weak stylistic descriptor with negligible predictive signal for value change over one to three years."
+  },
+  "matches": {
+   "score": 0.45,
+   "reasoning": "League appearances in the season indicate playing time and first-team status, which are meaningful signals of current form and perceived quality that market valuations respond to over time. However, the feature is a single-season count without career history, is confounded by injuries, squad rotation and league size, and is only a moderate proxy for future value change across three horizons."
+  },
+  "club_tier": {
+   "score": 0.6,
+   "reasoning": "Club strength tier is a meaningful proxy for future market value trajectory: players at top-tier clubs tend to retain or increase value through exposure and league prestige, while lower-tier clubs often see value decline. It is a coarse, static snapshot, though, and does not capture individual performance, age, or contract status, so its predictive power for multi-year log growth is moderate rather than dominant."
+  },
+  "minutes": {
+   "score": 0.6,
+   "reasoning": "Season league minutes is a reasonable proxy for a midfielder's current role and squad status: regular starters tend to hold or grow value, while fringe players with few minutes often see value decline. It carries no career history, however, and does not capture age, injuries, or contract situation, so its predictive power for multi-year value changes is moderate."
+  },
+  "tier": {
+   "score": 0.55,
+   "reasoning": "League tier captures the competitive level and market context of a midfielder's club, which strongly relates to current valuation and to the likelihood of moves to bigger clubs or declines in value. However, it is a coarse, single categorical-like signal with no player-level performance or age information, and within-tier variation in value trajectories is large, so it is useful but far from sufficient on its own."
+  },
+  "inj_count": {
+   "score": 0.42,
+   "reasoning": "Injury frequency is a plausible signal of future availability and fitness risk, which affects transfer valuation and resale value over multi-year horizons. However, it is a single-season count without severity or duration, and the market value change is driven mostly by age, performance, contract length and club context, so its marginal predictive power is moderate at best."
+  },
+  "mv_season_end_eur": {
+   "score": 0.6,
+   "reasoning": "The target is a log growth rate relative to the cutoff value, so the cutoff market value itself is the baseline and is not directly predictive of the change; however, its level strongly affects mean reversion and growth dynamics (very high or very low valuations tend to move differently, and log changes are often bounded or noisy at low values). It is a useful normalizing and conditioning variable for a log-growth target, though it is not a direct predictor of the change on its own."
+  },
+  "inj_days_out": {
+   "score": 0.55,
+   "reasoning": "Injury days out during the season is a meaningful signal of durability and fitness risk, which clubs and the market weigh when valuing players, so it plausibly affects future value trajectories over one to three years. However, its effect is likely modest relative to age, performance and contract status, and the feature is a single-season snapshot with no career history to show whether injuries are recurring or isolated."
+  },
+  "pos_primary": {
+   "score": 0.03,
+   "reasoning": "The population is restricted to midfielders, so pos_primary is constant across all rows and carries no variance to discriminate value changes. Any sub-position detail it might encode (e.g., defensive vs attacking midfielder) would have to come from a different field, so this feature offers essentially no predictive signal here."
+  },
+  "mv_season_start_eur": {
+   "score": 0.62,
+   "reasoning": "The season-start market value gives a level anchor for mean reversion, since log growth tends to be larger for cheaper players and smaller for already-expensive ones. It also gives a partial trajectory signal when paired with the cutoff value, though the raw euro scale is heavily skewed and it does not directly measure growth."
+  },
+  "inj_max_days": {
+   "score": 0.4,
+   "reasoning": "The longest injury spell in the season is a meaningful signal of injury risk and fitness durability, which affects playing time and therefore market value trajectory for midfielders. However, it captures only one season's worst spell, not total availability or career injury history (which is unavailable here), and market value is driven more by age, performance, contract length and league than by a single injury duration, so its predictive power for multi-year log value change is moderate."
+  },
+  "fouls_committed_share": {
+   "score": 0.15,
+   "reasoning": "Transfer value growth for midfielders is driven mainly by age, performance level, league, contract length and market demand; a foul-committed versus foul-suffered ratio is a style descriptor with weak, at best indirect, link to future valuation changes. It may mildly proxy playing style (ball-winner versus ball-carrier), which could matter somewhat for how clubs value players, but the signal for growth over one to three years is likely small and confounded."
+  },
+  "long_pass_share_of_passing": {
+   "score": 0.3,
+   "reasoning": "Playing style of a midfielder (direct distributor versus possession recycler) plausibly relates to market value trajectory, since certain profiles are valued more by clubs and may age differently, but style alone is a weak driver of value change over one to three years. Market value growth is dominated by age, contract length, league, injuries and performance trends, so this ratio likely offers modest incremental signal rather than strong predictive power."
+  },
+  "header_share_of_goals": {
+   "score": 0.12,
+   "reasoning": "Header share of goals describes scoring style (aerial versus open-play threat), which has little plausible bearing on a midfielder's future market value growth; value is driven mainly by age, league, contract, and overall performance level. It is also a ratio that is null for non-scorers and noisy for low-goal midfielders, and it ignores total volume, so it is weakly relevant at best."
+  },
+  "age_distance_from_peak": {
+   "score": 0.22,
+   "reasoning": "The feature is a symmetric transform of age, so a 20-year-old and a 32-year-old at equal distance from 26 would get the same value despite likely opposite value trajectories (young players tend to appreciate, older players depreciate). It discards the sign information that matters most for growth-rate direction, and it adds little beyond raw age, which a model could use directly."
+  },
+  "flank_crossing_asymmetry": {
+   "score": 0.12,
+   "reasoning": "Transfer value growth for midfielders depends mainly on age, performance level, league, and contract status; a left-versus-right crossing balance is a niche tactical descriptor with weak plausible link to market value trajectory. It may proxy for wide-role versatility slightly, but the signal is likely small and mostly redundant with total crossing volume or position labels."
+  },
+  "successful_dribbles_per_90": {
+   "score": 0.5,
+   "reasoning": "Successful dribbles per 90 captures a midfielder's ball-carrying threat and is a recognised marker of attacking quality, which scouts and clubs value and which plausibly correlates with future market value growth. However, it is a single-season snapshot without age, league, or trajectory context, so its predictive power for multi-year value change is moderate rather than strong."
+  },
+  "successful_smart_passes_per_90": {
+   "score": 0.42,
+   "reasoning": "Completed smart passes per 90 captures a midfielder's success-weighted creative output, which is a recognised quality indicator that scouts and clubs weigh when valuing players, so it plausibly relates to future market value movement. However, it is a single-season snapshot with no career trajectory, age or league context, and it overlaps heavily with other per-90 creativity metrics, so its marginal predictive power for multi-year value change is likely modest."
+  },
+  "tier_relative_valuation_percentile": {
+   "score": 0.55,
+   "reasoning": "Predicting log growth in market value depends heavily on where a player sits relative to peers, since valuation is mean-reverting and tier-normalized standing captures this better than raw euros. However, it is a single cross-sectional snapshot with no age or trajectory information, and percentile within tier only partially separates future growth, so its usefulness is moderate rather than decisive."
+  },
+  "elite_exposure_minutes": {
+   "score": 0.55,
+   "reasoning": "Minutes played at higher competitive tiers plausibly signal readiness for bigger clubs and sustained elite-level performance, which are known drivers of transfer value growth for midfielders. However, the feature is a single-season snapshot with no career history, the weighting (9 - tier) is linear and crude, and it largely overlaps with raw minutes and league tier, so its marginal information is moderate. Value growth over multiple years also depends heavily on age and potential, which this feature does not capture."
+  },
+  "aerial_wins_per_90_per_cm": {
+   "score": 0.12,
+   "reasoning": "Transfer value growth for midfielders is driven mainly by age, current market value, performance output, league and contract situation; aerial duel success per centimetre is a niche, weakly related trait for midfielders and the height-normalisation is an odd construct that is unlikely to track future value change. Its formula also mixes an interaction of volume and win rate divided by height, which adds noise rather than a clear economic signal."
+  },
+  "successful_progressive_passes_per_90": {
+   "score": 0.45,
+   "reasoning": "Transfer value change depends heavily on age, current market value, contract length, and performance trajectory; a per-90 measure of successful progression captures a genuine on-pitch quality signal for central midfielders that scouts and clubs value, so it plausibly relates to whether value rises or falls. However, it is a single-season snapshot without trajectory or age, so its predictive power for value changes over multiple horizons is moderate rather than strong."
+  },
+  "shots_per_box_touch": {
+   "score": 0.22,
+   "reasoning": "The task is forecasting log change in market value over 1-3 years for midfielders, which depends mainly on age, league, contract, performance level and injury history rather than a shot-to-box-touch conversion ratio. The feature captures a playing-style trait with a plausible but indirect link to value (goal threat matters to buyers), and it is a ratio that may be noisy and unstable for low-touch players, so its marginal predictive value is modest."
+  },
+  "tier_relative_valuation_per_minute_pct": {
+   "score": 0.45,
+   "reasoning": "The feature measures how high a player's market value is relative to minutes played, ranked within tier, which captures over- or under-valuation against usage. For predicting future valuation change, mean reversion of overpriced or underused players and the cheap-for-usage signal are plausibly informative, though it is a current snapshot without age or career trajectory, and it is partly redundant with the current value level itself. It is a meaningful but not dominant signal for growth over one to three years."
+  },
+  "final_ball_volume_quality": {
+   "score": 0.35,
+   "reasoning": "Transfer value growth depends mainly on age, market trajectory, league and club context, and on-pitch output signals; a midfielder's creative output (key passes and final-ball accuracy) is a reasonable proxy for attacking quality that scouts and clubs value, so the feature carries some signal. However, it is a single snapshot of creative output with no age, trajectory or market information, and its product form mixes volume with a percentage that is noisy at low sample sizes, so its predictive power for future value change is modest."
+  },
+  "availability_adjusted_minutes": {
+   "score": 0.55,
+   "reasoning": "Transfer value growth is strongly driven by recent playing time and fitness, since injury-prone players with reduced usable workload tend to see weaker valuation trajectories, and this feature separates high-minute players who lost months to injury from fully available ones. However, it is a single season snapshot with no career history, and minutes alone are a noisy proxy for value change, so its predictive power is moderate rather than dominant."
+  },
+  "ball_winning_volume_quality": {
+   "score": 0.25,
+   "reasoning": "The feature captures current defensive performance quality for midfielders, which may relate to perceived ability and hence market value level, but transfer value changes over 1-3 years are driven mostly by age, contract length, league, and market trends, none of which this feature measures. It is a single-season performance snapshot with no career trajectory, so its predictive power for future value growth is modest, though it may add some signal on player quality as a control."
+  },
+  "minutes_per_appearance": {
+   "score": 0.55,
+   "reasoning": "Average minutes per appearance distinguishes regular starters from fringe or substitute players, which plausibly relates to coach trust, perceived quality and future market value trajectory for midfielders. However, it is a single snapshot without career history, and its effect on value growth is likely modest and partly confounded with age and team quality, so it is a useful but not dominant signal."
+  },
+  "aerial_win_pctrank_within_tier": {
+   "score": 0.15,
+   "reasoning": "The task is predicting transfer value growth for midfielders, and the feature is an within-tier percentile of aerial duel win rate, a trait the description itself ties to forwards and centre-backs rather than midfielders. Aerial ability is a weak proxy for midfielder market value trajectory, which depends more on age, passing, progression and league. Within-tier ranking adds some normalisation but does not fix the role mismatch."
+  },
+  "creative_price_gap_within_tier": {
+   "score": 0.6,
+   "reasoning": "The feature compares a midfielder's chance-creation quality (xA) against their current market value, both measured at the cutoff, so it uses no future information. A creative output that the market underprices relative to tier peers is a plausible signal for later valuation growth, though the effect is likely noisy and confounded by age and league."
+  },
+  "age_tier_log_valuation_residual": {
+   "score": 0.7,
+   "reasoning": "Valuation residuals against same-age, same-tier peers capture whether a player is over- or under-priced at the cutoff, which plausibly drives mean reversion in future log valuation growth over 1-3 years. It is computed only from the cutoff valuation, so it is available at prediction time, but it says nothing about performance, contract or injury risk, so it is a strong yet partial signal."
+  },
+  "dribble_success_pctrank_within_tier": {
+   "score": 0.4,
+   "reasoning": "Transfer value growth for midfielders is driven largely by age, performance trajectory, and league context; a within-tier percentile of dribble success captures a relative 1v1 ball-carrying quality signal that is plausibly linked to market interest and value appreciation. However, it is a single snapshot performance metric with a modest effect on future value change, and the percentile rank within tier is noisy and only one facet of a midfielder's profile, so its predictive power for multi-year value change is limited."
+  },
+  "fouls_suffered_pctrank_within_tier": {
+   "score": 0.3,
+   "reasoning": "Fouls suffered per 90 is a modest proxy for on-ball threat and ability to beat players, which some scouts associate with quality, but it is a weak, situational signal of market value growth and is confounded by playing style and team tactics. Within-tier percentile ranking removes cross-competition scale differences, which helps, but the feature is only one narrow performance dimension with no direct link to age, trajectory, or market dynamics that drive value changes over one to three years."
+  },
+  "age_minus_tier_median_age": {
+   "score": 0.6,
+   "reasoning": "Age is one of the strongest known determinants of future transfer value trajectory, since value tends to peak in the early-to-mid twenties and decline thereafter. Expressing age relative to the tier median adds a competitive-context adjustment, but within a single cross-section it mostly re-encodes raw age with a tier-level shift, and tier-median age is fairly stable so the gain over raw age is modest. Since no career history is available, the feature captures career stage only coarsely, but it should still carry meaningful signal for the 1-3 year growth horizons."
+  },
+  "injury_days_pctrank_within_tier": {
+   "score": 0.35,
+   "reasoning": "Injury history is a plausible driver of market value change: recent or recurring injuries can depress valuations and signal durability risk, and a within-tier percentile normalizes lost days across competition levels. However, it captures only one season's availability loss at cutoff, carries no career context since none is available, and market value trajectories are driven more by age, contract length, performance and club context, so its predictive power for growth over one to three years is modest."
+  },
+  "box_touches_ratio_to_tier_mean": {
+   "score": 0.35,
+   "reasoning": "Touches in box per 90 relative to tier mean captures a midfielder's attacking penetration in a league-adjusted way, which is a plausible indicator of perceived quality and thus market value trajectory. However, it is a single contemporaneous performance ratio with no age, career trajectory, or market-value-level information, and transfer value changes are driven heavily by age, contract length and current valuation, so its predictive power for growth rates is modest."
+  },
+  "offensive_duel_win_pctrank_within_tier": {
+   "score": 0.35,
+   "reasoning": "Attacking 1v1 success is a plausible proxy for a midfielder's technical quality and on-ball ability, which market valuations often reflect, so it may carry some signal about future value growth. However, it is a single within-tier percentile from one season with no age, career trajectory or market context, so its predictive power for multi-year log value change is likely modest and partly redundant with overall performance measures."
+  },
+  "deep_completion_pctrank_within_tier": {
+   "score": 0.35,
+   "reasoning": "Transfer value growth is driven largely by age, league tier, contract status and perceived quality; a within-tier percentile of deep completions captures a specific attacking-penetration skill that scouts value, so it plausibly carries some signal about future valuation. However, it is a relative, within-tier measure of a single aspect of play, it ignores age and trajectory (no career history), and value changes are dominated by factors it does not capture, so its predictive contribution is modest."
+  },
+  "interception_pctrank_within_tier": {
+   "score": 0.15,
+   "reasoning": "Transfer value growth depends mainly on age, league/club prestige, contract status, and overall output or potential; interceptions per 90 within a tier is a narrow defensive-style trait with weak or unclear linkage to future market value change. The within-tier percentile removes absolute level differences and adds little beyond what tier and age already capture, though a defensive-role indicator could slightly help distinguish players whose value is stable versus volatile."
+  },
+  "competitive_position_score": {
+   "score": 0.72,
+   "reasoning": "Competitive context (league tier and club strength) is a major driver of market value and its trajectory; players at stronger clubs in top leagues tend to retain or grow value, while those in weaker leagues often depreciate. The composite encodes both league and club quartile, which is informative, though it is a coarse ordinal that conflates tier and position and ignores age, which dominates value change. Still, it is a strong, sensible predictor for all three horizons."
+  },
+  "defensive_duel_share": {
+   "score": 0.35,
+   "reasoning": "Market value trajectories depend heavily on age, position and role; defensive duel share captures role identity within midfielders (defensive versus attacking profile), which plausibly relates to how the market prices a player's style and future value. However, it is a single-season style proxy with no age or performance-trend information, and role mix likely has weaker predictive power for value growth than age or minutes or contract status, so its usefulness is moderate rather than high."
+  },
+  "tier_relative_smart_pass_pct": {
+   "score": 0.35,
+   "reasoning": "Smart passes per 90 is a plausible proxy for a midfielder's creative quality, which relates to market value, but the percentile-within-tier transform discards absolute level and ranks only relative to tier peers, so it captures relative standing rather than the level that drives value growth. The feature is also a single-season snapshot with no career trajectory, limiting its power for multi-year log growth forecasts, though it still carries some signal about quality and perceived profile."
+  },
+  "accelerations_winsorised_p95": {
+   "score": 0.3,
+   "reasoning": "Acceleration per 90 is a physical attribute of midfielders that plausibly relates to athleticism and playing style, which can influence market valuation and perceived potential. Winsorising at the 95th percentile only alters the extreme tail and does not change the underlying information, so it is a monotone-ish transform of a moderately relevant feature; tree models would be indifferent, while linear models benefit modestly. Its predictive power for multi-year value growth is likely modest, since value changes depend more on age, club, contract and performance trajectory than on a single phys"
+  },
+  "tier_relative_xa_pct": {
+   "score": 0.35,
+   "reasoning": "Expected assists per 90 is a meaningful chance-creation signal for midfielders and plausibly relates to market value, but converting it to a within-tier percentile removes the absolute level and cross-tier comparison that drive value growth, and tier membership itself is probably a stronger value signal. Percentile ranking also discards magnitude information, and a single cross-sectional snapshot with no career history limits how much it can explain future value change."
+  },
+  "shots_on_target_per90": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth for midfielders depends heavily on age, current level, and perceived potential; shots on target per 90 is a reasonable attacking-output indicator for attacking midfielders but is narrow for midfielders in general, and its link to future value change is indirect. It may carry some signal about offensive profile and market appeal, but it misses defensive and passing contributions that drive value for many midfielders."
+  },
+  "attack_vs_defence_action_balance": {
+   "score": 0.3,
+   "reasoning": "Role identity (attacking versus defensive midfielder) plausibly affects market value trajectory, since attacking playmakers tend to command higher fees and are valued differently by clubs, though the effect on value growth over one to three years is likely modest and confounded by age, league and performance level. The feature is a ratio of two per-90 counts, so it carries less information about absolute quality or market demand than the raw volumes, and it is null where no successful actions occur."
+  },
+  "shots_pctrank_within_tier": {
+   "score": 0.22,
+   "reasoning": "Transfer value change is driven mainly by age, contract length, league/club prestige, and performance trajectory; a within-tier percentile of shot volume is a narrow attacking-volume proxy that is only weakly tied to future value for midfielders and is computed without any age or trajectory information. It may carry some signal about attacking role and marketability, but it is a single, relatively weak, tier-normalised measure with no temporal dimension."
+  },
+  "defensive_duels_won_pctrank_within_tier": {
+   "score": 0.3,
+   "reasoning": "Defensive duel success is a ball-winning skill that is somewhat relevant to a midfielder's on-field profile and role, which may influence perceived quality and market interest. However, it is a single, within-tier percentile measure of one action type, and transfer value changes over 1-3 years are driven mostly by age, contract length, league, injuries and market sentiment, which this feature barely captures. Its signal for future value growth is therefore weak to modest."
+  },
+  "accurate_crosses_per90": {
+   "score": 0.22,
+   "reasoning": "Successful crossing volume is a fairly narrow, role-specific output for midfielders, mainly relevant to wide or creative players, and it says little about the drivers of market value such as age, league, or overall quality. It may carry a weak signal for attacking midfielders' profile and output, but it is unlikely to strongly predict multi-year value change on its own."
+  },
+  "progressive_pass_tier_percentile": {
+   "score": 0.45,
+   "reasoning": "Progressive passing per 90 is a meaningful style and quality signal for midfielders, and normalizing within competition tier removes league-strength inflation, which is useful for comparing players across leagues. However, it only reflects current-season on-ball progression, not age, market price history, or contract status, which drive transfer value changes more strongly, and a within-tier percentile discards absolute level information."
+  },
+  "injury_days_per_match": {
+   "score": 0.35,
+   "reasoning": "Injury burden per appearance is a plausible signal of current fitness and availability, which can affect perceived value and future market trajectory, and the rate normalization is sensible. However, its predictive power for multi-year log value change is likely modest, since value changes are driven largely by age, performance, contract length and market factors, and the feature is only a single snapshot without career history."
+  },
+  "progression_mode_share": {
+   "score": 0.22,
+   "reasoning": "Transfer value growth over 1-3 years depends mainly on age, level, contract, and performance trajectory; a midfielder's playing style split between carrying and passing progression is a weak signal of marketability, though a ball-carrying profile may modestly correlate with sought-after attributes. Since only a single cutoff snapshot is available and the feature captures style rather than volume or quality, its predictive contribution is likely small."
+  },
+  "injury_single_spell_share": {
+   "score": 0.4,
+   "reasoning": "Market value trajectory for midfielders depends heavily on availability and injury profile; a single long injury versus recurring knocks signals different durability risk, which plausibly affects future playing time and thus valuation. However, the feature is only the shape of injury history for one season, is undefined for injury-free players, and its signal is likely weaker than total days lost or age, so it is a modest rather than strong predictor."
+  },
+  "long_pass_reception_share": {
+   "score": 0.2,
+   "reasoning": "Transfer value growth depends mainly on age, performance level, league and contract status, and market demand; the share of received passes that are long mainly reflects a tactical role (deep-lying, pivot) rather than quality or marketability, so its link to future value change is weak and at most indirect. Within midfielders it may modestly proxy playing style, which teams value differently, but it is unlikely to carry much predictive signal on its own."
+  },
+  "attacking_to_defensive_action_ratio": {
+   "score": 0.22,
+   "reasoning": "Predicting future log changes in market value depends mainly on age, level of competition, performance volume and contract situation; a ratio of attacking to defensive action counts describes playing style and role identity, which has little direct bearing on value trajectory. It may carry weak signal (e.g., attacking-minded midfielders often priced higher in some markets), but it is a relative profile measure that ignores volume and is unlikely to predict growth or decline across horizons. Division by defensive actions also introduces instability for low denominators."
+  },
+  "vertical_pass_share": {
+   "score": 0.35,
+   "reasoning": "Vertical pass share captures a midfielder's playing style and directness, which scouts and clubs may value differently, so it plausibly relates to market value trajectory. However, it is a style ratio rather than a quality or age/market-demand signal, and value growth over 1-3 years is driven mainly by age, performance level, league, and contract status, so its marginal predictive power is likely modest and partly redundant with other passing features."
+  },
+  "shot_to_creation_orientation": {
+   "score": 0.35,
+   "reasoning": "The feature captures playing style (shooter versus playmaker) rather than volume or quality, and transfer values in football are driven heavily by age, performance level, and market demand for certain roles. Style can plausibly matter, since markets may price goal-threat midfielders differently from deep playmakers, but its predictive signal for future value change over one to three years is likely modest and confounded by quantity and quality measures that are absent here. Without career history or age, its incremental usefulness is limited."
+  },
+  "padj_interception_pctrank_within_tier": {
+   "score": 0.35,
+   "reasoning": "Interception rate is a genuine on-pitch quality signal for midfielders and is plausibly tied to how scouts and markets value a player, so it carries some information about future value. However, it is a single defensive metric observed at one cutoff with no career history, and market value growth is driven mainly by age, league, contract length, and goal or assist output, which this feature does not capture. The within-tier percentile is a reasonable normalization but adds limited predictive power beyond the raw count for forecasting value change."
+  },
+  "xg_per_box_touch": {
+   "score": 0.4,
+   "reasoning": "Transfer value growth for midfielders depends heavily on age, league, and performance trajectory; xG per box touch captures box-arrival quality, a meaningful attacking-threat signal for attacking midfielders that could plausibly correlate with future valuation increases. However, it is a narrow per-touch efficiency ratio, is noisy at low touch counts, is only a partial proxy for overall quality, and says nothing directly about age or market context, so its contribution to multi-horizon value change is modest."
+  }
+ },
+ "elapsed_s": 24.13,
+ "workers": 8,
+ "sec_per_call_wall": 0.183,
+ "written_at": "2026-12-22T22:21:11"
+}

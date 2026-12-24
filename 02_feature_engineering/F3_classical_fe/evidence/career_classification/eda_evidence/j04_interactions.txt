@@ -1,0 +1,209 @@
+
+========================================================================================================
+J04 -- WHY MULTIPLICATION, AND NOT MERELY ADDITION? (category 6)
+========================================================================================================
+   THE ARGUMENT A PRODUCT HAS TO WIN. Carrying `age` and `club_tier` side by side already lets
+   a model say "older is worse" and "better club is better". It CANNOT say "being at a strong
+   club matters more for an older player than for a young one" -- that statement needs a term
+   that varies with both at once, and a product is the simplest such term. So the product is
+   justified exactly when the data show that the association of one factor DEPENDS ON the
+   level of the other, and not otherwise.
+
+
+========================================================================================================
+4.1 DOES THE ASSOCIATION OF THE LEFT FACTOR CHANGE ACROSS LEVELS OF THE CONTEXT FIELD?
+========================================================================================================
+   For each interaction, the left factor's Cliff's delta (Regular vs Superstar) is measured
+   SEPARATELY INSIDE each level of the context field. If a product is warranted, these numbers
+   must differ from one another by more than their intervals.
+
+   F007 -- age x league tier
+     ver  pos  stratum                          n   n_sup     delta           [95% CI]
+     A    GK   tier = 1                        73       6    -0.633 [ -0.907, -0.244]
+     A    DEF  tier = 1                       412      18    -0.472 [ -0.690, -0.232]
+     A    MID  tier = 1                       342      21    -0.250 [ -0.484, -0.005]
+     A    FWD  tier = 1                       250      15     0.065 [ -0.279,  0.387]
+     B    GK   tier = 1                       118      12    -0.647 [ -0.865, -0.346]
+     B    DEF  tier = 1                       689      25    -0.138 [ -0.393,  0.143]
+     B    DEF  tier = 2                       465       6    -0.646 [ -0.858, -0.442]
+     B    MID  tier = 1                       547      22    -0.051 [ -0.329,  0.210]
+     B    FWD  tier = 1                       432      33    -0.007 [ -0.233,  0.221]
+
+   F008 -- age x club tier
+     ver  pos  stratum                          n   n_sup     delta           [95% CI]
+     A    DEF  club_tier = 1                   99       8    -0.417 [ -0.684, -0.117]
+     A    DEF  club_tier = 2                  182       7    -0.019 [ -0.401,  0.336]
+     A    MID  club_tier = 1                  105       9    -0.075 [ -0.451,  0.337]
+     A    MID  club_tier = 2                  173       8    -0.416 [ -0.743, -0.065]
+     A    MID  club_tier = 3                  152       5    -0.408 [ -0.833,  0.092]
+     A    FWD  club_tier = 1                   69      11     0.060 [ -0.387,  0.517]
+     B    GK   club_tier = 2                   57       5    -0.622 [ -0.904, -0.259]
+     B    DEF  club_tier = 1                  147      16     0.053 [ -0.266,  0.346]
+     B    DEF  club_tier = 2                  309      10    -0.187 [ -0.554,  0.215]
+     B    MID  club_tier = 1                  128      14     0.052 [ -0.271,  0.424]
+     B    MID  club_tier = 2                  285       5     0.195 [ -0.424,  0.666]
+     B    FWD  club_tier = 1                  101      22     0.060 [ -0.256,  0.357]
+     B    FWD  club_tier = 2                  196       7    -0.237 [ -0.634,  0.203]
+
+   F039 -- minutes x club tier
+     ver  pos  stratum                          n   n_sup     delta           [95% CI]
+     A    DEF  club_tier = 1                   99       8     0.034 [ -0.379,  0.451]
+     A    DEF  club_tier = 2                  182       7     0.057 [ -0.406,  0.536]
+     A    MID  club_tier = 1                  105       9     0.095 [ -0.236,  0.402]
+     A    MID  club_tier = 2                  173       8    -0.018 [ -0.453,  0.414]
+     A    MID  club_tier = 3                  152       5     0.093 [ -0.471,  0.660]
+     A    FWD  club_tier = 1                   69      11     0.262 [ -0.143,  0.642]
+     B    GK   club_tier = 2                   57       5    -0.185 [ -0.763,  0.452]
+     B    DEF  club_tier = 1                  147      16     0.352 [  0.096,  0.595]
+     B    DEF  club_tier = 2                  309      10     0.174 [ -0.250,  0.587]
+     B    MID  club_tier = 1                  128      14     0.339 [  0.070,  0.603]
+     B    MID  club_tier = 2                  285       5     0.708 [  0.547,  0.839]
+     B    FWD  club_tier = 1                  101      22     0.239 [ -0.045,  0.521]
+     B    FWD  club_tier = 2                  196       7     0.530 [  0.242,  0.818]
+
+   NEW1 -- minutes x league tier
+     ver  pos  stratum                          n   n_sup     delta           [95% CI]
+     A    GK   tier = 1                        73       6    -0.356 [ -0.770,  0.126]
+     A    DEF  tier = 1                       412      18    -0.074 [ -0.340,  0.199]
+     A    MID  tier = 1                       342      21     0.091 [ -0.149,  0.327]
+     A    FWD  tier = 1                       250      15     0.519 [  0.227,  0.779]
+     B    GK   tier = 1                       118      12    -0.030 [ -0.393,  0.381]
+     B    DEF  tier = 1                       689      25     0.265 [  0.072,  0.461]
+     B    DEF  tier = 2                       465       6    -0.069 [ -0.622,  0.462]
+     B    MID  tier = 1                       547      22     0.349 [  0.106,  0.568]
+     B    FWD  tier = 1                       432      33     0.347 [  0.142,  0.535]
+
+
+========================================================================================================
+4.2 DOES THE STRATIFIED ASSOCIATION ACTUALLY MOVE?
+========================================================================================================
+   spread = max delta - min delta across the levels, within one (candidate, version, position).
+   "disjoint" counts the level PAIRS whose intervals do not overlap, which is the strict
+   version of the same question.
+
+   id     ver  pos   levels     min d     max d    spread   disjoint
+----------------------------------------------------------------------------------------------------------------
+   F007   B    DEF        2    -0.646    -0.138     0.509          1
+   F008   A    DEF        2    -0.417    -0.019     0.398          0
+   F008   A    MID        3    -0.416    -0.075     0.341          0
+   F008   B    DEF        2    -0.187     0.053     0.240          0
+   F008   B    FWD        2    -0.237     0.060     0.297          0
+   F008   B    MID        2     0.052     0.195     0.143          0
+   F039   A    DEF        2     0.034     0.057     0.023          0
+   F039   A    MID        3    -0.018     0.095     0.113          0
+   F039   B    DEF        2     0.174     0.352     0.178          0
+   F039   B    FWD        2     0.239     0.530     0.291          0
+   F039   B    MID        2     0.339     0.708     0.369          0
+   NEW1   B    DEF        2    -0.069     0.265     0.334          0
+
+   F007   mean spread 0.509 · cells with a disjoint level pair 1 of 1
+   F008   mean spread 0.284 · cells with a disjoint level pair 0 of 5
+   F039   mean spread 0.195 · cells with a disjoint level pair 0 of 5
+   NEW1   mean spread 0.334 · cells with a disjoint level pair 0 of 1
+
+   TWO HONEST LIMITATIONS ON THIS TABLE, BOTH OF WHICH WEAKEN IT.
+
+   1. IT IS THIN. Only 12 of the 32 (candidate, version, position) cells produced two or more
+      strata with at least 5 Superstars AND 5 Regulars. Stratifying a few hundred players by a
+      four-level field, when 2-5%% of them are Superstars, mostly empties the cells. The
+      missing rows are not null results; they are absent measurements.
+
+   2. THE INTERVALS OVERLAP ALMOST EVERYWHERE. Across every candidate, 1 of 12 cells contain
+      a level pair whose intervals are disjoint. The spreads are not small -- 0.14 to 0.51 --
+      but the intervals around them are wider still.
+
+   SO THE CONDITIONAL-DEPENDENCE CLAIM IS SUGGESTED, NOT ESTABLISHED. The point estimates move
+   in the direction a product encodes, consistently and by amounts that would matter if real,
+   and that is a genuine empirical motivation for CONSTRUCTING the term. It is not evidence
+   that the term is real, and the proposal does not claim it is.
+
+========================================================================================================
+4.3 THE FORMAL INTERACTION TEST
+========================================================================================================
+   An additive model in {A, B} against the same model plus the product, out of fold, identical
+   folds, against a random-column null -- the same instrument as j02 but on the exact pair the
+   product is built from.
+
+   id     ver  pos        n  additive  +product     delta      null    excess
+----------------------------------------------------------------------------------------------------------------
+   F007   A    GK       110    0.7131    0.7087   -0.0044    0.0054   -0.0098
+   F007   A    DEF      653    0.7411    0.7409   -0.0002   -0.0083    0.0081
+   F007   A    MID      553    0.6735    0.6786    0.0051   -0.0122    0.0173
+   F007   A    FWD      398    0.6868    0.6819   -0.0049   -0.0244    0.0196
+   F007   B    GK       211    0.7318    0.7314   -0.0004   -0.0072    0.0068
+   F007   B    DEF     1154    0.6109    0.6162    0.0053   -0.0073    0.0127
+   F007   B    MID      938    0.6340    0.6442    0.0102   -0.0086    0.0189
+   F007   B    FWD      733    0.6283    0.6286    0.0003    0.0237   -0.0235
+   F008   A    GK       110    0.8062    0.8043   -0.0018   -0.0319    0.0300
+   F008   A    DEF      653    0.7276    0.7345    0.0068   -0.0010    0.0079
+   F008   A    MID      553    0.6467    0.6563    0.0096    0.0007    0.0089
+   F008   A    FWD      398    0.8428    0.8404   -0.0024   -0.0100    0.0076
+   F008   B    GK       211    0.6493    0.6516    0.0024   -0.0092    0.0116
+   F008   B    DEF     1154    0.7567    0.7683    0.0116   -0.0057    0.0174
+   F008   B    MID      938    0.7429    0.7547    0.0118   -0.0015    0.0133
+   F008   B    FWD      733    0.7895    0.7879   -0.0017    0.0009   -0.0026
+   F039   A    GK       110    0.7404    0.7413    0.0009   -0.0172    0.0181
+   F039   A    DEF      653    0.6520    0.6520    0.0000   -0.0067    0.0068
+   F039   A    MID      553    0.6180    0.6141   -0.0040   -0.0050    0.0010
+   F039   A    FWD      398    0.8871    0.8835   -0.0036   -0.0052    0.0017
+   F039   B    GK       211    0.6013    0.6190    0.0178   -0.0269    0.0447
+   F039   B    DEF     1154    0.7662    0.7579   -0.0083   -0.0050   -0.0033
+   F039   B    MID      938    0.7925    0.7902   -0.0023   -0.0058    0.0035
+   F039   B    FWD      733    0.8199    0.8157   -0.0042   -0.0038   -0.0004
+   NEW1   A    GK       110    0.6144    0.6285    0.0141    0.0001    0.0140
+   NEW1   A    DEF      653    0.6080    0.6051   -0.0030   -0.0109    0.0080
+   NEW1   A    MID      553    0.6144    0.6191    0.0047    0.0022    0.0026
+   NEW1   A    FWD      398    0.8202    0.8230    0.0027   -0.0109    0.0137
+   NEW1   B    GK       211    0.6575    0.6592    0.0016    0.0054   -0.0037
+   NEW1   B    DEF     1154    0.6351    0.6253   -0.0097   -0.0142    0.0045
+   NEW1   B    MID      938    0.7338    0.7310   -0.0027   -0.0095    0.0068
+   NEW1   B    FWD      733    0.7689    0.7660   -0.0030   -0.0058    0.0028
+
+   F007   mean excess over null   0.00626 · positive in 6 of 8 cells
+   F008   mean excess over null   0.01176 · positive in 7 of 8 cells
+   F039   mean excess over null   0.00900 · positive in 6 of 8 cells
+   NEW1   mean excess over null   0.00608 · positive in 7 of 8 cells
+
+========================================================================================================
+4.4 THE EQUAL-SPACING ASSUMPTION IN F008 AND F039
+========================================================================================================
+   Multiplying by `club_tier` asserts that tier 1 -> 2 is the same size of step as 3 -> 4. The
+   assumption is testable: measure the Superstar rate at each tier and see whether the steps
+   between consecutive tiers are even roughly equal.
+
+   ver  pos     tier1    tier2    tier3    tier4   steps between consecutive tiers
+----------------------------------------------------------------------------------------------------------------
+   A    GK      0.111    0.114    0.030    0.000   0.003  -0.084  -0.030
+   A    DEF     0.081    0.038    0.016    0.017   -0.042  -0.023  0.001
+   A    MID     0.086    0.046    0.033    0.016   -0.039  -0.013  -0.017
+   A    FWD     0.159    0.028    0.011    0.000   -0.132  -0.017  -0.011
+   B    GK      0.133    0.088    0.033    0.047   -0.046  -0.054  0.014
+   B    DEF     0.109    0.032    0.003    0.011   -0.076  -0.029  0.008
+   B    MID     0.109    0.018    0.015    0.004   -0.092  -0.002  -0.012
+   B    FWD     0.218    0.036    0.011    0.012   -0.182  -0.025  0.002
+
+   consecutive-tier steps measured : 24 · mean -0.0375 · sd 0.0460 · min -0.1821 · max 0.0135
+
+   THE ASSUMPTION IS MEASURABLY FALSE, AND IT FAILS IN ONE SPECIFIC WAY. The step from tier 1
+   to tier 2 has mean absolute size 0.0766. Every later step averages 0.0213 -- about 3.6 times
+   smaller. In 4 of 8 cells the tier 3 -> 4 step even changes SIGN relative to the first.
+
+   WHAT THE DATA ACTUALLY SAY is that `club_tier` carries most of its information at a single
+   boundary: being at a TIER-1 CLUB versus anywhere else. The Superstar rate falls from 0.126 at
+   tier 1 to 0.050 at tier 2 and then barely moves (0.019, 0.013). Note the DIRECTION: tier 1 is the
+   strongest tier in this coding, so a Superstar is far more likely to be found there.
+
+   CONSEQUENCE FOR F008 AND F039. Multiplying by the ordinal grade 1-4 spreads a step-shaped
+   relationship evenly across four levels, which is the one shape it is least able to express.
+   Three options, PUT TO THE REVIEWER RATHER THAN TAKEN HERE, because each changes an approved
+   definition:
+     (a) RETAIN AS APPROVED, with this limitation recorded against both candidates. The
+         products still showed a positive excess over null in 6 of 8 cells each (4.3).
+     (b) AMEND the context factor to a TIER-1 INDICATOR -- `age x (club_tier == 1)` -- which
+         matches the measured shape and carries no spacing assumption. This is NOT a new tier
+         resource: it is a different encoding of the approved one, and the Club Tier resource
+         and its retrospective limitation are untouched either way.
+     (c) RETAIN BOTH FORMS as separate candidates and let the selection stage choose.
+
+   F007 and NEW1 carry no spacing assumption at all, because `tier` is binary in this
+   objective and a product with a 0/1 indicator is exactly a subgroup slope.

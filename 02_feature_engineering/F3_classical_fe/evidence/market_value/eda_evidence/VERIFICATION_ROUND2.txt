@@ -1,0 +1,215 @@
+m18 -- round-two verification
+============================================================================================================
+
+1  THE A2 COVERAGE RECONCILIATION
+------------------------------------------------------------------------------------------------------------
+  [ok  ] a2_over_all range                                                    0.6786 - 0.7548
+  [ok  ] a2_over_target range                                                 0.6904 - 0.7722
+  [ok  ] a2_and_target_over_all range                                         0.4347 - 0.6366
+  [ok  ] A2 GK all rows                                                       0.7548
+  [ok  ] A2 GK +1y target rows                                                0.7677
+  [ok  ] A2 GK both, +1y                                                      0.6366
+  [ok  ] A2 GK both, +3y                                                      0.4500
+  [ok  ] A2 DEF all rows                                                      0.6786
+  [ok  ] A2 DEF +1y target rows                                               0.6904
+  [ok  ] A2 DEF both, +1y                                                     0.6080
+  [ok  ] A2 DEF both, +3y                                                     0.4347
+  [ok  ] A2 MID all rows                                                      0.6906
+  [ok  ] A2 MID +1y target rows                                               0.7031
+  [ok  ] A2 MID both, +1y                                                     0.6238
+  [ok  ] A2 MID both, +3y                                                     0.4493
+  [ok  ] A2 FWD all rows                                                      0.6821
+  [ok  ] A2 FWD +1y target rows                                               0.6943
+  [ok  ] A2 FWD both, +1y                                                     0.6058
+  [ok  ] A2 FWD both, +3y                                                     0.4409
+  [ok  ] the cell-share ranges are quoted                                     
+
+2  REVERSION AGAINST COUPLING
+------------------------------------------------------------------------------------------------------------
+  [ok  ] slope < 1 in every cell                                              0.825 - 0.948
+  [ok  ] sd ratio > 1 in every cell                                           1.068 - 1.179
+  [ok  ] the slope range is quoted                                            
+  [ok  ] the sd-ratio range is quoted                                         
+  [ok  ] GK +1y slope and sd ratio                                            0.937 / 1.075
+  [ok  ] GK distinct valuation levels                                         87
+  [ok  ] DEF +1y slope and sd ratio                                           0.936 / 1.079
+  [ok  ] DEF distinct valuation levels                                        111
+  [ok  ] MID +1y slope and sd ratio                                           0.943 / 1.068
+  [ok  ] MID distinct valuation levels                                        131
+  [ok  ] FWD +1y slope and sd ratio                                           0.948 / 1.087
+  [ok  ] FWD distinct valuation levels                                        127
+  [ok  ] tie-mass range quoted                                                0.046 - 0.063
+
+3  THE EXACT DISCORDANT PROPORTION
+------------------------------------------------------------------------------------------------------------
+  [ok  ] index overstates in 85 of 91 cells                                   85 of 91
+  [ok  ] the six agreeing cells are the exact duplicates                      GK/A1, GK/D8, GK/D9, DEF/A1, MID/A1, FWD/A1
+  [ok  ] median overstatement 0.0116                                          0.0116
+  [ok  ] maximum overstatement 0.7553                                         0.7553
+  [ok  ] B3 row of the correction table                                       tie 0.701  idx 1.000  exact 0.299
+  [ok  ] A7 row of the correction table                                       tie 0.083  idx 0.035  exact 0.009
+  [ok  ] D4 row of the correction table                                       tie 0.000  idx 0.069  exact 0.069
+  [ok  ] D6 row of the correction table                                       tie 0.000  idx 0.069  exact 0.069
+  [ok  ] B3 exact range 0.245-0.304                                           0.2447 - 0.3036
+
+4  D10 AND THE WHOLE-VOCABULARY RE-SCREEN
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 99.82% of goalkeeper rows equal within 0.01                          0.998247 on n=3993
+  [ok  ] the D10 Pearson is quoted                                            
+  [ok  ] the D10 Spearman is quoted                                           
+  [ok  ] the D10 exact discordant share is quoted                             
+  [ok  ] D10 is the only proposal duplicating an undeclared input             D10
+  [ok  ] two rejected candidates share the defect                             B4, D6
+  [ok  ] C2 reorders 3.1-4.7% against the raw valuation                       0.0312 - 0.0474
+  [ok  ] and its nearest input is mv_season_end_eur everywhere                mv_season_end_eur
+  [ok  ] the C2 band is quoted                                                
+  [ok  ] 91 candidate-cells screened                                          91
+
+5  THE PARTIAL ASSOCIATION
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 693 metric x position x horizon cells                                693
+  [ok  ] partial exceeds marginal for 147 of 231 metrics                      147 of 231
+  [ok  ] DEF partial exceeds marginal for 42                                  42 of 71
+  [ok  ] MID partial exceeds marginal for 49                                  49 of 71
+  [ok  ] FWD partial exceeds marginal for 45                                  45 of 68
+  [ok  ] GK partial exceeds marginal for 11                                   11 of 21
+  [ok  ] GK clears the floor on the partial: 11 of 21                         11 of 21
+  [ok  ] DEF clears the floor on the partial: 46 of 71                        46 of 71
+  [ok  ] MID clears the floor on the partial: 58 of 71                        58 of 71
+  [ok  ] FWD clears the floor on the partial: 55 of 68                        55 of 68
+  [ok  ] DEF / Accurate forward passes, % reversal                            -0.0016 -> +0.0656
+  [ok  ] MID / Accurate progressive passes, % reversal                        -0.0520 -> +0.0606
+  [ok  ] GK / Average long pass length, m reversal                            -0.0241 -> +0.0522
+  [ok  ] MID / Forward passes per 90 reversal                                 -0.0326 -> +0.0501
+  [ok  ] MID / Progressive passes per 90 reversal                             -0.0579 -> +0.0499
+  [ok  ] FWD / xG per 90 reversal                                             -0.0170 -> +0.0445
+  [ok  ] DEF / Aerial duels won, % reversal                                   +0.0061 -> +0.0735
+  [ok  ] 134 of 134 cells keep their sign across horizons                     231 rows
+
+6  THE D5 DIAGNOSIS
+------------------------------------------------------------------------------------------------------------
+  [ok  ] long-share correlation 0.610-0.637                                   0.6101 - 0.6368
+  [ok  ] flat against price                                                   -0.0339 - +0.0402
+  [ok  ] flat against competitive level                                       -0.0429 - +0.0148
+  [ok  ] DEF accuracy correlation -0.555                                      -0.5545
+  [ok  ] DEF partial removes about half                                       -0.065 of -0.125 = 52%
+  [ok  ] MID partial removes 81%                                              81% removed
+  [ok  ] the long-share range is quoted somewhere in the documents            0.6101 - 0.6368
+
+7  CONDITIONAL STRUCTURE AGAINST CHANCE
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 108 monotone against 55.1 expected, ratio 1.96                       108 / 55.1 = 1.96
+  [ok  ] age: 47 against 12.3 (3.81x)                                         47 / 12.3 = 3.81
+  [ok  ] valuation: 20 against 10.1 (1.98x)                                   20 / 10.1 = 1.98
+  [ok  ] tier: 41 against 32.7 (1.26x)                                        41 / 32.7 = 1.26
+  [ok  ] 669 conditional scans                                                669
+  [ok  ] GK rows with no age are excluded from the bands, not banded as 28+   3 such rows
+  [ok  ] DEF rows with no age are excluded from the bands, not banded as 28+  21 such rows
+  [ok  ] MID rows with no age are excluded from the bands, not banded as 28+  17 such rows
+  [ok  ] FWD rows with no age are excluded from the bands, not banded as 28+  12 such rows
+
+8  THE VOLUME x RATE PRE-SCREEN
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 59 pairs screened                                                    59
+  [ok  ] 39 of 59 clear the 8% band                                           39
+  [ok  ] the strongest pair is through passes x accuracy on defenders         DEF / Through passes per 90 0.2371
+  [ok  ] the goalkeeper short-pass product reorders 1.4%                      0.0141
+  [ok  ] D7 pairs sit in the accepted band                                    0.163 - 0.201
+  [ok  ] D6 pairs sit below it                                                0.054 - 0.079
+
+9  CURVATURE
+------------------------------------------------------------------------------------------------------------
+  [ok  ] maximum curvature is 0.00449                                         0.00449
+  [ok  ] and its own rho is under half the noise floor                        MID rho +0.0075 against floor 0.0172
+
+10  THE REDEFINED A5
+------------------------------------------------------------------------------------------------------------
+  [ok  ] gain below zero in 10 of 12 cells                                    10 below, 0 above
+  [ok  ] no cell has a gain interval above zero                               
+  [ok  ] GK served by its own league: 0.880                                   0.8800
+  [ok  ] DEF served by its own league: 0.980                                  0.9798
+  [ok  ] MID served by its own league: 0.976                                  0.9755
+  [ok  ] FWD served by its own league: 0.972                                  0.9721
+  [ok  ] sweep at min_n=10, GK                                                0.8925
+  [ok  ] sweep at min_n=10, DEF                                               0.9806
+  [ok  ] sweep at min_n=10, MID                                               0.9764
+  [ok  ] sweep at min_n=10, FWD                                               0.9735
+  [ok  ] rho is flat across the sweep: -0.092 to -0.139                       -0.0919 - -0.1387
+  [ok  ] league vs tier version: 0.870-0.892 outfield                         0.8701 - 0.8916
+  [ok  ] A5 reorders 22.6-25.9% against its component                         0.2259 - 0.2585
+  [ok  ] and its nearest approved input is the raw valuation, far outside the duplicate band 0.2229 - 0.2506
+
+11  THE ROUND-TWO CANDIDATES
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 36 candidates defined                                                36
+  [ok  ] 102 candidate x position pairs applicable                            102 measured
+  [ok  ] every scored cell has a gain interval                                
+  [ok  ] every applicable cell has a nearest-input verdict                    102 of 102
+  [ok  ] R1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] R2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] R3 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] R4 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] R5 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] R6 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] N1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] N2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] N3 verdict appears in PROPOSAL.md                                    REJECT
+  [ok  ] N4 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] S1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] S2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] S3 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] S4 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] U1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] U2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] U3 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] U4 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] U5 verdict appears in PROPOSAL.md                                    REJECT
+  [ok  ] V1 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] V2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] V3 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] V4 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] V5 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] V6 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] W1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] W2 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] W3 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] G1 verdict appears in PROPOSAL.md                                    REJECT
+  [ok  ] G2 verdict appears in PROPOSAL.md                                    REJECT
+  [ok  ] G3 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] G4 verdict appears in PROPOSAL.md                                    HOLD
+  [ok  ] X1 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] X2 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] X3 verdict appears in PROPOSAL.md                                    PROPOSE
+  [ok  ] X4 verdict appears in PROPOSAL.md                                    REJECT
+  [ok  ] 306 scored cells: 39 above zero, 111 below, 156 straddling           306: 39 / 111 / 156
+  [ok  ] 102 applicable candidate x position pairs                            102
+  [ok  ] the five duplicate cells are exactly the ones named                  5 found
+  [ok  ] FWD/X4 duplicate figures                                             +0.9979 / 0.0169
+  [ok  ] GK/U5 duplicate figures                                              +0.9501 / 0.0221
+  [ok  ] GK/G1 duplicate figures                                              +0.9914 / 0.0383
+  [ok  ] GK/G2 duplicate figures                                              +0.9912 / 0.0389
+  [ok  ] DEF/N3 duplicate figures                                             +0.9786 / 0.0484
+  [ok  ] exactly V2, V3, V4 and N2 clear zero in most cells                   N2, V2, V3, V4
+  [ok  ] V4 above zero in 6 of 9                                              6 of 9
+  [ok  ] V2 above zero in 6 of 9                                              6 of 9
+  [ok  ] V3 above zero in 6 of 9                                              6 of 9
+  [ok  ] N2 above zero in 5 of 9                                              5 of 9
+  [ok  ] X1 gain below zero in all 9 cells                                    9 of 9, median -0.2672
+  [ok  ] X2 gain below zero in all 9 cells                                    9 of 9, median -0.1699
+  [ok  ] X3 gain below zero in all 9 cells                                    9 of 9, median -0.1674
+  [ok  ] 23 proposed, 8 held, 5 rejected in PROPOSAL.md                       23 / 8 / 5
+  [ok  ] the split is quoted in the extended report                           
+  [ok  ] the grade split is quoted                                            
+
+12  SCOPE
+------------------------------------------------------------------------------------------------------------
+  [ok  ] no estimator, splitter, imputer or scaler is called anywhere         
+  [ok  ] GK loads development rows only                                       3993 rows
+  [ok  ] DEF loads development rows only                                      16420 rows
+  [ok  ] MID loads development rows only                                      13815 rows
+  [ok  ] FWD loads development rows only                                      12249 rows
+  [ok  ] only the loader reads the parquet layer                              
+  [ok  ] the shared datasets are untouched                                    read-only use
+
+============================================================================================================
+174 checks, 174 passed, 0 FAILED

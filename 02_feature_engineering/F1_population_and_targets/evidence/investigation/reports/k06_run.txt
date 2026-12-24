@@ -1,0 +1,119 @@
+
+=== 1. sequential reconciliation, each step applied to the survivors of the previous ===
+  club-seasons across every competition (s06)                       911,079  
+  senior club-seasons, youth competitions removed                   810,397  -100682
+  all distinct consecutive club transitions                         304,914  -505483   the starting population
+  reaching 900 destination minutes in the APPROVED scope (D4)       136,514  -168400
+  both sides holding football in an approved competition            130,099  -6415
+    within one season of each other (the primary stratum)           117,746  -12353
+    meeting D2 Rule 1 - arrival evidence where the spells are concurrent    114,459  -3287
+    whose source season is an eligible player-season (>=450 min)     98,792  -15667
+    with >=450 approved minutes BEFORE the cutoff (D3)               93,265  -5527
+    whose positional group resolves from pre-transfer information (D1)     93,165  -100
+    excluding internal first-team / reserve-team movements (U1)      92,975  -190
+    excluding internal movements between two NAMED sides of one club (U6)     92,949  -26
+    excluding contradicted or unsupported reconstructions (U7)       92,925  -24
+  admitted arrivals, before the target-measurability rule            92,925  +0   matches in_primary_dataset
+    excluding observations with no measurable target at all (U9)     92,902  -23
+  FINAL destination-performance observations in the saved datasets     92,902  +0   the authoritative count
+
+=== 2. the inventory of all 32 datasets, read from disk ===
+  datasets on disk                                                             32  expected 32
+  total rows across the 32 datasets                                       372,761  
+position                   DEF           FWD            GK           MID       
+setting                  multi single  multi single  multi single  multi single
+family                                                                         
+classification_A          2417    795   1504    490    405    135   1977    681
+classification_B          2293   1431   1444    912    395    255   1826   1156
+destination_performance  27337   7274  19798   5671   4364   1416  21312   5730
+market_value             76634  20546  50426  15294  15432   4978  61194  17239
+  datasets whose manifest row count disagrees with the file                     0  must be 0
+
+=== 3. final distributions, read from the saved destination datasets ===
+  destination-performance rows across the 8 saved datasets                 92,902  
+    distinct players                                                       47,375  
+    distinct observation ids                                               92,902  must equal the row count
+    rows that are an internal club movement                                     0  must be 0
+
+  positional x history setting:
+setting   multi  single    All
+position                      
+DEF       27337    7274  34611
+FWD       19798    5671  25469
+GK         4364    1416   5780
+MID       21312    5730  27042
+All       72811   20091  92902
+
+  players per positional group (a player may appear in more than one):
+    DEF                                                                    34,611  18,761 players
+    FWD                                                                    25,469  14,492 players
+    GK                                                                      5,780  3,333 players
+    MID                                                                    27,042  16,107 players
+
+  transfer-type distribution:
+                                                     observations  share_pct
+within-season (one competition season in real time)          2560       2.76
+cross-season                                                90342      97.24
+cross-calendar (different season formats)                    7058       7.60
+a return to a previously held club                           6981       7.51
+ordering used the minutes fallback at one end                1603       1.73
+
+  by transfer evidence: {'corroborated': 46303, 'verified': 25836, 'inferred': 20763}
+  by season gap:        {0: 5543, 1: 87359}
+
+  target availability (the 36 approved destination targets):
+                  observations  targets_defined  mean_targets_present  rows_with_every_target  rows_with_no_target
+position setting                                                                                                  
+DEF      multi           27337               10                10.000                   27337                    0
+         single           7274               10                10.000                    7273                    0
+FWD      multi           19798               10                 9.998                   19793                    0
+         single           5671               10                 9.993                    5666                    0
+GK       multi            4364                6                 5.995                    4357                    0
+         single           1416                6                 6.000                    1416                    0
+MID      multi           21312               10                10.000                   21311                    0
+         single           5730               10                10.000                    5730                    0
+  destination observations with no measurable target at all                     0  
+
+  economic information coverage on the saved datasets:
+                  observations  with_valuation  coverage_pct
+position setting                                            
+DEF      multi           27337           25881         94.67
+         single           7274            6159         84.67
+FWD      multi           19798           18834         95.13
+         single           5671            4838         85.31
+GK       multi            4364            4148         95.05
+         single           1416            1221         86.23
+MID      multi           21312           20343         95.45
+         single           5730            4939         86.20
+  observations with a pre-transfer valuation                               86,363  92.96%
+  observations without one - preserved missing                              6,539  
+
+=== 4. the D1 positional redistribution, restated on the FINAL saved population ===
+  observations in the saved destination datasets                           92,902  must equal the dataset row count
+  saved observations where both groups are resolvable                      92,902  the earlier table reported 96,555, an intermediate count
+    whose pre-transfer group DIFFERS from the destination-season group     12,825  13.80%
+
+  rows: the destination-season group the previous build used
+  columns: the pre-transfer group now used
+pos                       DEF    FWD    GK    MID    All
+pos_destination_season                                  
+DEF                     32525    981     1   1488  34995
+FWD                       693  20243     1   4020  24957
+GK                          0      3  5776      1   5780
+MID                      1393   4242     2  21533  27170
+All                     34611  25469  5780  27042  92902
+  admitted observations with no destination-season group to compare against          0  
+
+=== 5. the other three objective families, unchanged by these corrections ===
+  classification_A observations                                             8,404  2,101 distinct players
+  classification_B observations                                             9,712  3,754 distinct players
+  market_value observations                                               261,743  69,943 distinct players
+  Version A observations                                                    8,404  
+    distinct players                                                        2,101  the frozen 2,101
+    depth 1                                                                 2,101  
+    depth 2                                                                 2,101  
+    depth 3                                                                 2,101  
+    depth 5                                                                 2,101  
+  Version A class distribution: {'Regular': 6612, 'Elite': 1496, 'Superstar': 296}
+
+wrote k06_checks.csv and the supporting tables

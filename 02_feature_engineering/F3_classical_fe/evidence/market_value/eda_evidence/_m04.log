@@ -1,0 +1,205 @@
+
+========================================================================================================
+   m04  --  MARGINAL ASSOCIATION: FUTURE CHANGE vs CURRENT LEVEL
+========================================================================================================
+
+1  THE FULL ASSOCIATION TABLE
+--------------------------------------------------------------------------------------------------------
+  825 (input x position x horizon) cells measured.
+
+2  A PERMUTATION REFERENCE -- what |rho| does this sample size produce by chance?
+--------------------------------------------------------------------------------------------------------
+  The target is permuted among rows, keeping both marginal distributions. In the
+  single-season setting each row is a distinct player, so a plain row permutation is the
+  correct null here -- there is no within-player block to preserve.
+
+pos  horizon     n  null_p50  null_p95  null_p99
+ GK        1  3311    0.0132    0.0367    0.0521
+ GK        2  2761    0.0118    0.0368    0.0523
+ GK        3  2343    0.0155    0.0451    0.0630
+DEF        1 14460    0.0065    0.0163    0.0256
+DEF        2 12013    0.0065    0.0175    0.0232
+DEF        3 10211    0.0067    0.0209    0.0284
+MID        1 12258    0.0064    0.0172    0.0206
+MID        2 10165    0.0064    0.0205    0.0237
+MID        3  8700    0.0069    0.0229    0.0257
+FWD        1 10689    0.0057    0.0184    0.0227
+FWD        2  9067    0.0076    0.0196    0.0273
+FWD        3  7675    0.0073    0.0230    0.0308
+
+    GK   +1y   17 of  32 inputs exceed the null 95th percentile (0.0367)
+    GK   +2y   17 of  32 inputs exceed the null 95th percentile (0.0368)
+    GK   +3y   15 of  32 inputs exceed the null 95th percentile (0.0451)
+    DEF  +1y   53 of  82 inputs exceed the null 95th percentile (0.0163)
+    DEF  +2y   51 of  82 inputs exceed the null 95th percentile (0.0175)
+    DEF  +3y   51 of  82 inputs exceed the null 95th percentile (0.0209)
+    MID  +1y   48 of  82 inputs exceed the null 95th percentile (0.0172)
+    MID  +2y   46 of  82 inputs exceed the null 95th percentile (0.0205)
+    MID  +3y   46 of  82 inputs exceed the null 95th percentile (0.0229)
+    FWD  +1y   57 of  79 inputs exceed the null 95th percentile (0.0184)
+    FWD  +2y   52 of  79 inputs exceed the null 95th percentile (0.0196)
+    FWD  +3y   42 of  79 inputs exceed the null 95th percentile (0.0230)
+
+3  THE HEADLINE: CURRENT LEVEL IS MUCH EASIER TO EXPLAIN THAN FUTURE CHANGE
+--------------------------------------------------------------------------------------------------------
+                   n  median_abs_rho_target  median_abs_rho_level  max_abs_rho_target
+pos category                                                                         
+DEF age            1                 0.2777                0.1291              0.2777
+    context        2                 0.0342                0.4612              0.0447
+    economic       2                 0.1664                0.8781              0.1869
+    exposure       2                 0.0985                0.2890              0.1012
+    injury         3                 0.0571                0.2256              0.0577
+    physical       1                 0.0483                0.0449              0.0483
+    professional  71                 0.0223                0.0761              0.1351
+FWD age            1                 0.2349                0.1048              0.2349
+    context        2                 0.0349                0.4493              0.0430
+    economic       2                 0.1379                0.8778              0.1503
+    exposure       2                 0.0629                0.3069              0.0692
+    injury         3                 0.0439                0.2367              0.0441
+    physical       1                 0.0223                0.0131              0.0223
+    professional  68                 0.0245                0.1043              0.1412
+GK  age            1                 0.2514                0.1488              0.2514
+    context        2                 0.0449                0.4255              0.0526
+    economic       2                 0.1263                0.8750              0.1288
+    exposure       2                 0.1124                0.3942              0.1136
+    injury         3                 0.0329                0.1875              0.0331
+    physical       1                 0.0804                0.0929              0.0804
+    professional  21                 0.0273                0.0817              0.1205
+MID age            1                 0.2865                0.1139              0.2865
+    context        2                 0.0563                0.4796              0.0606
+    economic       2                 0.1712                0.8860              0.2022
+    exposure       2                 0.0799                0.2916              0.0820
+    injury         3                 0.0605                0.2415              0.0616
+    physical       1                 0.0277                0.0035              0.0277
+    professional  71                 0.0177                0.1097              0.1322
+
+  GK   median |rho| with the current level 0.1170 · with y_1 0.0382 · ratio 3.06x
+  DEF  median |rho| with the current level 0.0909 · with y_1 0.0269 · ratio 3.38x
+  MID  median |rho| with the current level 0.1349 · with y_1 0.0224 · ratio 6.02x
+  FWD  median |rho| with the current level 0.1217 · with y_1 0.0270 · ratio 4.50x
+
+  Inputs with a strong link to the current level and almost none to the change
+  (|rho_level| > 0.25 and |rho_target| < 0.05, at +1y):
+    DEF  tier                                           level -0.693   y_1 +0.045
+    FWD  tier                                           level -0.681   y_1 +0.043
+    FWD  Goals per 90                                   level +0.266   y_1 -0.034
+    DEF  Accurate forward passes, %                     level +0.259   y_1 -0.002
+    FWD  Non-penalty goals per 90                       level +0.255   y_1 -0.019
+    MID  Accurate forward passes, %                     level +0.252   y_1 -0.019
+    FWD  Shots per 90                                   level +0.251   y_1 +0.033
+  7 such input-cells at +1y.
+
+4  THE STRONGEST ASSOCIATIONS WITH THE TARGET, BY POSITION AND HORIZON
+--------------------------------------------------------------------------------------------------------
+  GK
+    +1y  age -0.251 | mv_season_start_eur -0.129 | mv_season_end_eur -0.124 | Vertical passes per 90 +0.120 | matches -0.114 | minutes -0.111
+    +2y  age -0.316 | mv_season_start_eur -0.219 | mv_season_end_eur -0.210 | matches -0.181 | minutes -0.178 | Vertical passes per 90 +0.122
+    +3y  age -0.387 | mv_season_end_eur -0.232 | mv_season_start_eur -0.213 | matches -0.190 | minutes -0.187 | Vertical passes per 90 +0.140
+
+  DEF
+    +1y  age -0.278 | mv_season_start_eur -0.187 | mv_season_end_eur -0.146 | Progressive runs per 90 +0.135 | minutes -0.101 | matches -0.096
+    +2y  age -0.357 | mv_season_start_eur -0.246 | mv_season_end_eur -0.212 | Progressive runs per 90 +0.161 | minutes -0.151 | matches -0.136
+    +3y  age -0.403 | mv_season_start_eur -0.277 | mv_season_end_eur -0.244 | minutes -0.159 | Progressive runs per 90 +0.146 | matches -0.142
+
+  MID
+    +1y  age -0.287 | mv_season_start_eur -0.202 | mv_season_end_eur -0.140 | Progressive runs per 90 +0.132 | Smart passes per 90 -0.086 | minutes -0.082
+    +2y  age -0.374 | mv_season_start_eur -0.259 | mv_season_end_eur -0.191 | Progressive runs per 90 +0.148 | minutes -0.123 | matches -0.109
+    +3y  age -0.416 | mv_season_start_eur -0.282 | mv_season_end_eur -0.228 | Progressive runs per 90 +0.150 | minutes -0.147 | matches -0.128
+
+  FWD
+    +1y  age -0.235 | mv_season_start_eur -0.150 | Progressive runs per 90 +0.141 | mv_season_end_eur -0.125 | Dribbles per 90 +0.101 | Accelerations per 90 +0.095
+    +2y  age -0.296 | mv_season_start_eur -0.195 | mv_season_end_eur -0.186 | Progressive runs per 90 +0.163 | Accelerations per 90 +0.128 | Dribbles per 90 +0.111
+    +3y  age -0.340 | mv_season_end_eur -0.215 | mv_season_start_eur -0.214 | Progressive runs per 90 +0.170 | Accelerations per 90 +0.128 | Dribbles per 90 +0.125
+
+
+5  HOW MUCH OF IT IS AGE?
+--------------------------------------------------------------------------------------------------------
+  Age is the largest single descriptor of the target, so the honest question for every other
+  input is what remains once age is held fixed.
+
+                  median_abs_rho  median_abs_partial  median_attenuation
+pos category                                                            
+DEF context               0.0342              0.0122              0.0221
+    economic              0.1664              0.1008              0.0656
+    exposure              0.0985              0.0212              0.0773
+    injury                0.0571              0.0494              0.0078
+    physical              0.0483              0.0506             -0.0023
+    professional          0.0223              0.0185              0.0006
+FWD context               0.0349              0.0173              0.0176
+    economic              0.1379              0.0954              0.0425
+    exposure              0.0629              0.0033              0.0597
+    injury                0.0439              0.0381              0.0059
+    physical              0.0223              0.0086              0.0137
+    professional          0.0245              0.0308             -0.0051
+GK  context               0.0449              0.0147              0.0302
+    economic              0.1263              0.0671              0.0592
+    exposure              0.1124              0.0509              0.0615
+    injury                0.0329              0.0295              0.0033
+    physical              0.0804              0.0455              0.0348
+    professional          0.0273              0.0374              0.0039
+MID context               0.0563              0.0349              0.0214
+    economic              0.1712              0.1125              0.0586
+    exposure              0.0799              0.0104              0.0694
+    injury                0.0605              0.0497              0.0108
+    physical              0.0277              0.0273              0.0003
+    professional          0.0177              0.0251             -0.0053
+
+  Inputs whose association is largely age (|rho| > 0.10 at +1y, losing over half to age):
+    DEF  mv_season_start_eur                          rho -0.187 -> partial -0.083
+    GK   mv_season_start_eur                          rho -0.129 -> partial -0.043
+    DEF  minutes                                      rho -0.101 -> partial -0.016
+    DEF  Progressive runs per 90                      rho +0.135 -> partial +0.056
+    GK   Vertical passes per 90                       rho +0.120 -> partial +0.052
+    GK   matches                                      rho -0.114 -> partial -0.051
+    GK   minutes                                      rho -0.111 -> partial -0.051
+  7 such input-cells.
+
+6  NON-MONOTONE STRUCTURE -- where a rank correlation understates the relationship
+--------------------------------------------------------------------------------------------------------
+  dcor is zero only under independence, so a large dcor beside a small |rho| means the
+  relationship is there but not monotone.
+
+    DEF  Deep completions per 90                      |rho| 0.003   dcor 0.064   curvature +0.0010
+    DEF  Accurate crosses, %                          |rho| 0.015   dcor 0.072   curvature +0.0002
+    MID  Accurate through passes, %                   |rho| 0.008   dcor 0.063   curvature +0.0045
+    DEF  Through passes per 90                        |rho| 0.000   dcor 0.054   curvature +0.0002
+    DEF  matches                                      |rho| 0.096   dcor 0.150   curvature +0.0040
+    DEF  Non-penalty goals per 90                     |rho| 0.003   dcor 0.057   curvature +0.0016
+    DEF  Accurate forward passes, %                   |rho| 0.002   dcor 0.051   curvature +0.0002
+    DEF  Forward passes per 90                        |rho| 0.011   dcor 0.060   curvature +0.0011
+    MID  Deep completed crosses per 90                |rho| 0.023   dcor 0.071   curvature +0.0000
+    DEF  minutes                                      |rho| 0.101   dcor 0.150   curvature +0.0030
+    FWD  Accurate passes to final third, %            |rho| 0.002   dcor 0.050   curvature +0.0005
+    FWD  Fouls per 90                                 |rho| 0.025   dcor 0.072   curvature +0.0001
+    FWD  Accurate crosses from right flank, %         |rho| 0.012   dcor 0.059   curvature +0.0000
+    FWD  Accurate passes to penalty area, %           |rho| 0.014   dcor 0.062   curvature +0.0007
+    DEF  Accurate crosses from right flank, %         |rho| 0.001   dcor 0.048   curvature +0.0004
+    DEF  Aerial duels per 90                          |rho| 0.008   dcor 0.055   curvature +0.0000
+    DEF  Accurate passes to final third, %            |rho| 0.002   dcor 0.049   curvature +0.0020
+    DEF  Received long passes per 90                  |rho| 0.011   dcor 0.057   curvature +0.0005
+
+  Median dcor - |rho| by category (+1y): 
+category
+age             0.0096
+context         0.0129
+economic       -0.0664
+exposure        0.0209
+injury          0.0020
+physical        0.0142
+professional    0.0281
+
+7  STABILITY ACROSS HORIZONS
+--------------------------------------------------------------------------------------------------------
+  Does an input that matters at +1y still matter at +3y?
+    GK   rank corr of rho across horizons: 1-2 0.924 · 2-3 0.947 · 1-3 0.882  (n=32)
+         sign agreement +1y vs +3y among the 11 inputs with |rho_1| > 0.05: 1.000
+    DEF  rank corr of rho across horizons: 1-2 0.942 · 2-3 0.974 · 1-3 0.906  (n=82)
+         sign agreement +1y vs +3y among the 22 inputs with |rho_1| > 0.05: 1.000
+    MID  rank corr of rho across horizons: 1-2 0.939 · 2-3 0.985 · 1-3 0.922  (n=82)
+         sign agreement +1y vs +3y among the 22 inputs with |rho_1| > 0.05: 1.000
+    FWD  rank corr of rho across horizons: 1-2 0.951 · 2-3 0.975 · 1-3 0.913  (n=79)
+         sign agreement +1y vs +3y among the 19 inputs with |rho_1| > 0.05: 1.000
+
+========================================================================================================
+   m04 complete
+========================================================================================================

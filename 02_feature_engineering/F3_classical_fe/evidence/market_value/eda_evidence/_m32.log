@@ -1,0 +1,106 @@
+
+========================================================================================================
+   1  IS THE START-OF-SEASON VALUATION THE PREVIOUS SEASON-END VALUATION?
+========================================================================================================
+
+  `A2` is the approved single-season definition log(mv_season_end) - log(mv_season_start) of the
+  cutoff season.  `HA2` is log(mv_season_end at Y) - log(mv_season_end at the previous observed
+  season).  They are different quantities only to the extent that the start-of-season valuation
+  differs from the previous season's closing valuation.  Compared slot against slot, on the rows
+  where the previous slot is occupied:
+
+pos     n  exactly_equal  within_1_percent  median_abs_difference_eur  p90_abs_difference_eur    rho
+ GK 10739         0.8751            0.8751                     0.0000              50000.0000 0.9771
+DEF 54326         0.9197            0.9197                     0.0000                  0.0000 0.9874
+MID 43641         0.9128            0.9128                     0.0000                  0.0000 0.9881
+FWD 35673         0.8929            0.8929                     0.0000              25000.0000 0.9836
+
+  The start-of-season valuation is EXACTLY the previous season's closing valuation for the large
+  majority of rows, to the euro.  `A2` is therefore already a between-season change for those
+  rows, and `HA2` is the same construction reached from the other side.  It is withdrawn.
+
+  This also bounds what `HA5_mv_vs_mean_prior` and `HA3_mv_slope` add: at depth 2 both reduce to
+  `HA2`, and `HA2` reduces to `A2`.  Both are retained because they separate from depth 3 upward,
+  and the overlap is recorded as a limitation rather than discovered later.
+
+
+========================================================================================================
+   2  THE REORDER BAND IS NOT SCALE-FREE UNDER TIES
+========================================================================================================
+
+  Round two replaced `(1 - tau_b)/2` with the EXACT proportion of discordant pairs because the
+  former is not a proportion under ties.  The exact share is the right statistic, but it inherits
+  a property that was not stated at the time: when both sides carry heavy tie mass, the pairs
+  that CAN be discordant are a small part of all pairs, so the share is bounded small whatever
+  the relationship is.  A 3% reorder share between two near-binary columns and a 3% reorder share
+  between two continuous ones do not mean the same thing.
+
+pos               feature   against     n  tie_mass_feature  tie_mass_against    rho  discordant
+ GK HI3_inj_seasons_share inj_count 12264            0.3800            0.6531 0.6850      0.0236
+ GK        HA2_mv_vs_prev        A2 10972            0.0550            0.0627 0.9143      0.0554
+DEF HI3_inj_seasons_share inj_count 61241            0.3097            0.5641 0.7211      0.0345
+DEF        HA2_mv_vs_prev        A2 55242            0.0489            0.0525 0.9457      0.0366
+MID HI3_inj_seasons_share inj_count 49067            0.3003            0.5598 0.7144      0.0363
+MID        HA2_mv_vs_prev        A2 44379            0.0399            0.0434 0.9479      0.0378
+FWD HI3_inj_seasons_share inj_count 40442            0.2974            0.5646 0.7086      0.0362
+FWD        HA2_mv_vs_prev        A2 36295            0.0347            0.0381 0.9366      0.0462
+
+  `HI3` reorders FEWER pairs against `inj_count` than `HA2` does against `A2`, at a rank
+  correlation of 0.69 against 0.94.  The difference is tie mass: 0.30/0.56 against 0.04/0.05.
+
+  THE RULE THIS ROUND USES, stated so it can be applied consistently: a construction is treated
+  as a duplicate of an approved column when it reorders under 5% of pairs AND ranks with it at
+  0.90 or above.  The reorder share alone is not sufficient where either side is heavily tied.
+  On that rule `HA2` is a duplicate and `HI3` is not; the nine candidate-cells inside the 5% band
+  reduce to the three `HA2` cells plus `HA2` on goalkeepers at 5.54%, which is the same
+  construction and is withdrawn with them.
+
+
+========================================================================================================
+   3  WHAT THE RULE DECIDES, OVER EVERY SCREENED CANDIDATE
+========================================================================================================
+  candidate-cells inside the 5% band:            9
+  of those, ranking at 0.90 or above  -> DUPLICATE: 3  (HA2_mv_vs_prev)
+  of those, ranking below 0.90        -> tie artefact: 6  (HA11_fee_record_growth, HI1_inj_days_total, HI3_inj_seasons_share)
+
+  withdrawn by this rule: HA2_mv_vs_prev
+
+========================================================================================================
+   4  THE AGGREGATE LINEARITY CLAIM, REFINED
+========================================================================================================
+
+  m27 measured that `slope` and `vs_prev` on an aggregate are the sum of the components' own
+  versions.  For xG+xA that holds to the bit: the maximum absolute difference is exactly zero on
+  every row of every position.  For Goals+Assists it does NOT quite: the difference is non-zero
+  on a small share of rows.
+
+  The reason is availability, not arithmetic.  The identity L(a+b) = L(a) + L(b) requires the two
+  components to be OBSERVED in the same seasons; where one component is available in a slot and
+  the other is not, the aggregate's occupied-slot pattern differs from each component's, and both
+  `slope` (which indexes observed seasons) and `vs_prev` (which finds the previous observed
+  season) are computed over a different set of seasons.  That is a property of the availability
+  indicators, and it affects Goals and Assists while leaving xG and xA untouched.
+
+pos aggregate operator     n  max_abs_difference  share_differing  rho_with_sum_of_parts
+DEF        D2    slope 61231        0.1800000072     0.0006859271           0.9997354130
+DEF        D2  vs_prev 61226        0.2099999934     0.0001306634           0.9999232207
+DEF        T1    slope 61231        0.0000000000     0.0000000000           0.9999996413
+DEF        T1  vs_prev 61226        0.0000000000     0.0000000000           1.0000000000
+MID        D2    slope 49059        0.1599999927     0.0007745775           0.9999072522
+MID        D2  vs_prev 49058        0.1799999774     0.0000203840           0.9999734464
+MID        T1    slope 49059        0.0000000000     0.0000000000           0.9999999525
+MID        T1  vs_prev 49058        0.0000000000     0.0000000000           1.0000000000
+FWD        D2    slope 40435        0.1999999881     0.0010387041           0.9998485865
+FWD        D2  vs_prev 40431        0.4799999893     0.0001731345           0.9999683145
+FWD        T1    slope 40435        0.0000000000     0.0000000000           0.9999999978
+FWD        T1  vs_prev 40431        0.0000000000     0.0000000000           1.0000000000
+
+  share of rows differing: xG+xA 0.0000000000 everywhere; Goals+Assists 0.000020 - 0.001039
+
+  The conclusion is unchanged -- the linear operators on an aggregate are withdrawn and only
+  `vs_peak` is proposed -- but the claim is now stated accurately: they are the sum of the
+  components' versions EXCEPT on the rows where the components' availability differs, which is
+  0.00% of rows for xG+xA and under 0.11% for Goals+Assists.
+
+
+m32 complete

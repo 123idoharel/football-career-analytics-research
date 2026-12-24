@@ -1,0 +1,66 @@
+
+========================================================================================================
+H08 -- CLASSIFYING THE REDUNDANCY FINDINGS (reviewer item 3)
+========================================================================================================
+   No raw input is removed anywhere in this file. Every pair below is PRESERVED and handed
+   to the statistical feature-selection stage with the classification measured here.
+
+========================================================================================================
+THE NINE PAIRS, CLASSIFIED BY MEASUREMENT
+========================================================================================================
+   pos   a                                b                                    rho kind          
+--------------------------------------------------------------------------------------------------------
+   DEF   PAdj Sliding tackles             Sliding tackles per 90            0.9838 DETERMINISTIC 
+         max|a-b| 1.3700      complement sd 0.1666    differs by opponent possession (PAdj rescaling); the ratio varies (cv 0.124), so the pair carries a transformation
+   MID   PAdj Sliding tackles             Sliding tackles per 90            0.9887 DETERMINISTIC 
+         max|a-b| 1.8200      complement sd 0.2143    differs by opponent possession (PAdj rescaling); the ratio varies (cv 0.122), so the pair carries a transformation
+   DEF   Dribbles per 90                  Offensive duels per 90            0.9701 EMPIRICAL     
+         max|a-b| 10.0600     complement sd 1.3156    two different events; the association is a property of this sample
+   DEF   Goals per 90                     Non-penalty goals per 90          0.9782 PART-WHOLE    
+         max|a-b| 0.1078      complement sd 0.0104    they differ by penalty goals, sd 0.010 per 90 -- a real professional quantity
+   DEF   Passes per 90                    Short / medium passes per 90      0.9756 PART-WHOLE    
+         max|a-b| 14.5100     complement sd 2.0111    they differ by long passes, sd 2.011 per 90 -- a real professional quantity
+   FWD   Goals per 90                     Non-penalty goals per 90          0.9751 PART-WHOLE    
+         max|a-b| 0.3100      complement sd 0.0483    they differ by penalty goals, sd 0.048 per 90 -- a real professional quantity
+   FWD   Passes per 90                    Short / medium passes per 90      0.9755 PART-WHOLE    
+         max|a-b| 12.6000     complement sd 2.0651    they differ by long passes, sd 2.065 per 90 -- a real professional quantity
+   MID   Goals per 90                     Non-penalty goals per 90          0.9708 PART-WHOLE    
+         max|a-b| 0.2900      complement sd 0.0282    they differ by penalty goals, sd 0.028 per 90 -- a real professional quantity
+   MID   Passes per 90                    Short / medium passes per 90      0.9830 PART-WHOLE    
+         max|a-b| 12.0400     complement sd 1.9878    they differ by long passes, sd 1.988 per 90 -- a real professional quantity
+
+   counts by kind: PART-WHOLE 6 · DETERMINISTIC 2 · EMPIRICAL 1
+
+   NO PAIR IS AN EXACT ARITHMETIC DUPLICATION.
+   The smallest max|a-b| among the nine is 0.1078, which is 0.1078 per 90 -- not zero. Every pair
+   differs by a quantity that a professional would name, and in four cases that quantity is
+   itself a separate approved input. There is therefore nothing here that an EDA stage could
+   responsibly delete, and this file proposes no deletion.
+
+========================================================================================================
+WHAT THIS MEANS FOR THE CANDIDATE POOL
+========================================================================================================
+   1. All 231 approved raw professional metrics are PRESERVED, unchanged, in every position.
+   2. The correlation findings are preserved as EVIDENCE, in h08_redundancy_kind.csv and in
+      h02_pairs.csv (all 7,458 within-position pairs with their Spearman coefficients), for the
+      statistical feature-selection stage to act on with the instruments it has.
+   3. An engineered feature built on either member of a correlated pair inherits the
+      correlation. That is recorded against the feature, and is not a reason to withdraw it.
+   4. The PART-WHOLE pairs are the direct motivation for the SHARE family: when a subtype
+      correlates with its parent at |rho| >= 0.97, the share is precisely the part of the
+      subtype that the parent does not already carry.
+
+========================================================================================================
+THE BROADER CORRELATION PICTURE, PRESERVED
+========================================================================================================
+   Beyond the nine, the band structure of the 7,458 pairs is itself the finding:
+   pos        pairs  |rho|>=0.97    0.90-0.97    0.80-0.90 median |rho|
+--------------------------------------------------------------------------------------------------------
+   GK           210            0            1            5        0.132
+   DEF        2,485            4           11           27        0.142
+   MID        2,485            3           13           18        0.207
+   FWD        2,278            2            4           29        0.169
+
+   This table is a description of the vocabulary, not a removal list. Median |rho| is 0.132 to 0.207
+   depending on position -- the vocabulary is broadly NOT collinear, and the tail that is
+   collinear is the tail where the share family does its work.

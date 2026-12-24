@@ -1,0 +1,111 @@
+
+========================================================================================================
+C01 -- BUILDING THE STANDALONE CLUB TIER RESOURCE
+========================================================================================================
+   parameters: CLUB_COVER_MIN=0.50  LEAGUE_COVER_MIN=0.50  CROSSOVER=0.25
+               SHARE_MIN=0.70  MAX_RADIUS=3  MIN_CLUBS=8
+   tier boundaries: 15% / 40% / 70% / 100%
+
+   source: s01_spells -- 629,633 rows, 131 competitions, seasons 2015-2025
+   competition -> country: 131 competitions, 78 countries (league tier agrees 131/131)
+
+========================================================================================================
+1. DEFENSIVE VALIDITY GATE (per competition-season)
+========================================================================================================
+   competition-seasons        : 1,287
+   pass the identity gate     : 1,111 (0.8632)
+   pass the plausibility gate : 1,245 (0.9674)
+   pass BOTH -> usable GD     : 1,111 (0.8632)
+
+========================================================================================================
+2. CELLS AND PER-SEASON ESTIMATES
+========================================================================================================
+   club-season-competition cells : 21,711
+   club-season-competition estimates : 21,711
+   with an eligible squad value      : 16,724 (0.7703)
+   with a gate-valid goal difference : 18,893 (0.8702)
+   with goals scored (ungated)       : 21,711 (1.0000)
+
+========================================================================================================
+3. ADJACENT-SEASON AVERAGING
+========================================================================================================
+   Window {S-1, S, S+1}, widening to +/-2 then +/-3 only when the narrower window is empty.
+   Subsequent seasons are used deliberately: the tier describes standing, not a forecast.
+
+   Within each adjacent season the club may appear in more than one competition -- either
+   legitimately, or because another country has a club of the same name. Identity is resolved
+   in two steps: a HARD COUNTRY FILTER rejects any candidate outside the target cell country,
+   then among the survivors the candidate whose LEAGUE TIER is closest to the target is taken,
+   with total minutes breaking ties -- following the club through promotion and relegation
+   inside its own pyramid.
+
+   candidate pairs rejected by the country filter : 2,520 of 113,071
+   candidate rows after tier-proximity selection : 110,371
+
+   cells on a floor-passing value estimate : 19,815 (0.9127)
+   cells needing the relaxed-coverage value: 1,712 (0.0789)
+   cells with a windowed squad value       : 21,527 (0.9915)
+   cells with a windowed goal difference   : 21,098 (0.9718)
+   cells with windowed goals scored        : 21,711 (1.0000)
+
+   seasons contributing to the value estimate:
+      1 season(s): 3,692 cells (0.1701)
+      2 season(s): 6,054 cells (0.2788)
+      3 season(s): 10,069 cells (0.4638)
+   search radius actually required:
+      radius 1: 18,646 cells (0.8588)
+      radius 2: 738 cells (0.0340)
+      radius 3: 431 cells (0.0199)
+
+========================================================================================================
+4. MEASURE CHOICE, PER COMPETITION-SEASON
+========================================================================================================
+   One measure per competition-season, so a ranking never mixes euros with goals.
+
+   value where coverage >= 0.50 ................ 1,045 comp-seasons
+   goal-difference fallback ................... 219
+   value at marginal coverage [0.25, 0.50) ..... 3   (no fallback available)
+   goals-scored last resort .................. 18   (conceded goals unusable)
+   no usable measure .......................... 2
+
+   measure            comp-seasons      share
+--------------------------------------------------------------------------------------------------------
+   value                   1,048     0.8143
+   goal_difference           219     0.1702
+   goals_scored               18     0.0140
+   none                        2     0.0016
+
+========================================================================================================
+5. RANKING AND TIER ASSIGNMENT
+========================================================================================================
+   cells with a club tier : 21,571 of 21,711  (0.9936)
+
+   club tier         cells      share
+--------------------------------------------------------------------------------------------------------
+   1                 2,632     0.1220
+   2                 5,521     0.2559
+   3                 6,500     0.3013
+   4                 6,918     0.3207
+
+   by measure used:
+      value              17,286 (0.8014)
+      goal_difference    3,738 (0.1733)
+      goals_scored       275 (0.0127)
+      value_low_coverage 272 (0.0126)
+
+   cells WITHOUT a tier, by reason:
+      competition-season has no usable measure : 13
+      fewer than 8 ranked clubs                 : 0
+      club lacks the competition-season measure : 127
+
+========================================================================================================
+6. THE RESOURCE
+========================================================================================================
+   written: data/club_tier.parquet  (21,711 rows x 12 columns)
+   written: data/club_tier.csv
+
+   columns: club, season, comp, country, tier, club_tier, club_strength_pct, strength_measure, n_clubs_in_league, squad_value_eur, gd_per_match, gs_per_match
+
+========================================================================================================
+END OF C01 -- standalone resource built; NOT attached to any shared dataset.
+========================================================================================================

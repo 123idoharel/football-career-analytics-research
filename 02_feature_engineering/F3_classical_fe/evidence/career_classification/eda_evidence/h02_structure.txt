@@ -1,0 +1,230 @@
+
+========================================================================================================
+H02 -- DEPENDENCIES BETWEEN RAW VARIABLES
+========================================================================================================
+   Development rows only. Version A is used for structure; Version B confirms (same players).
+
+========================================================================================================
+2.1-2.2 NEAR-IDENTITIES AND TIGHT PAIRS
+========================================================================================================
+   Spearman between every pair of metrics within a position (Version A).
+
+   pos       pairs  |rho|>=0.97  |rho|>=0.90  |rho|>=0.80 median |rho|
+--------------------------------------------------------------------------------------------------------
+   GK          210            0            1            6        0.132
+   DEF       2,485            4           15           42        0.142
+   MID       2,485            3           16           34        0.207
+   FWD       2,278            2            6           35        0.169
+
+   NEAR-IDENTITIES (|rho| >= 0.97) -- these motivate REMOVAL, not a new feature:
+     MID   PAdj Sliding tackles                  Sliding tackles per 90                0.9887
+     DEF   PAdj Sliding tackles                  Sliding tackles per 90                0.9838
+     MID   Passes per 90                         Short / medium passes per 90          0.9830
+     DEF   Goals per 90                          Non-penalty goals per 90              0.9782
+     DEF   Passes per 90                         Short / medium passes per 90          0.9756
+     FWD   Passes per 90                         Short / medium passes per 90          0.9755
+     FWD   Goals per 90                          Non-penalty goals per 90              0.9751
+     MID   Goals per 90                          Non-penalty goals per 90              0.9708
+     DEF   Dribbles per 90                       Offensive duels per 90                0.9701
+
+   TIGHT PAIRS (0.80 <= |rho| < 0.97) that are NOT a part-whole pair -- these motivate a
+   composite, because two tightly related numbers are one dimension measured twice:
+     DEF   Passes per 90                         Received passes per 90                0.9650
+     MID   Dribbles per 90                       Offensive duels per 90                0.9579
+     MID   Passes per 90                         Received passes per 90                0.9555
+     FWD   Passes per 90                         Received passes per 90                0.9541
+     MID   Received passes per 90                Short / medium passes per 90          0.9517
+     DEF   Crosses per 90                        Deep completed crosses per 90         0.9492
+     FWD   Received passes per 90                Short / medium passes per 90          0.9466
+     MID   Interceptions per 90                  PAdj Interceptions                    0.9452
+     FWD   Passes per 90                         Vertical passes per 90                0.9443
+     DEF   Received passes per 90                Short / medium passes per 90          0.9437
+     DEF   Accurate passes, %                    Accurate short / medium passes, %     0.9386
+     DEF   Dribbles per 90                       Successful attacking actions per 90   0.9364
+
+========================================================================================================
+2.3 DO VOLUME AND EFFICIENCY TRADE OFF? -- THE MOTIVATION FOR SUCCESSFUL-VOLUME PRODUCTS
+========================================================================================================
+   If rho(volume, efficiency) is strongly NEGATIVE, a player who does more of something does it
+   less well. Then neither number describes him and their PRODUCT -- the rate of SUCCESSFUL
+   actions per 90 -- is a quantity the vocabulary does not currently contain.
+   If rho is strongly POSITIVE the two agree and the product adds little.
+
+   pos   volume                           efficiency                            rho   reading
+--------------------------------------------------------------------------------------------------------
+   GK    Passes per 90                    Accurate passes, %                  0.258   weak -> product informative
+   GK    Long passes per 90               Accurate long passes, %             0.163   weak -> product informative
+   GK    Vertical passes per 90           Accurate vertical passes, %         0.322   weak -> product informative
+   GK    Short / medium passes per 90     Accurate short / medium passes      0.284   weak -> product informative
+   GK    Aerial duels per 90              Aerial duels won, %                -0.116   weak -> product informative
+   DEF   Passes per 90                    Accurate passes, %                  0.641   aligned -> product adds little
+   DEF   Long passes per 90               Accurate long passes, %             0.101   weak -> product informative
+   DEF   Forward passes per 90            Accurate forward passes, %          0.488   weak -> product informative
+   DEF   Vertical passes per 90           Accurate vertical passes, %         0.692   aligned -> product adds little
+   DEF   Progressive passes per 90        Accurate progressive passes, %      0.495   weak -> product informative
+   DEF   Short / medium passes per 90     Accurate short / medium passes      0.687   aligned -> product adds little
+   DEF   Back passes per 90               Accurate back passes, %             0.052   weak -> product informative
+   DEF   Passes to final third per 90     Accurate passes to final third      0.097   weak -> product informative
+   DEF   Passes to penalty area per 90    Accurate passes to penalty are      0.357   weak -> product informative
+   DEF   Through passes per 90            Accurate through passes, %          0.187   weak -> product informative
+   DEF   Smart passes per 90              Accurate smart passes, %            0.217   weak -> product informative
+   DEF   Crosses per 90                   Accurate crosses, %                -0.039   weak -> product informative
+   DEF   Dribbles per 90                  Successful dribbles, %             -0.216   TRADE-OFF -> product informative
+   DEF   Duels per 90                     Duels won, %                       -0.402   TRADE-OFF -> product informative
+   DEF   Aerial duels per 90              Aerial duels won, %                 0.504   aligned -> product adds little
+   DEF   Defensive duels per 90           Defensive duels won, %             -0.245   TRADE-OFF -> product informative
+   DEF   Offensive duels per 90           Offensive duels won, %             -0.114   weak -> product informative
+   DEF   Shots per 90                     Shots on target, %                  0.091   weak -> product informative
+   DEF   Shots per 90                     Goal conversion, %                  0.263   weak -> product informative
+   MID   Passes per 90                    Accurate passes, %                  0.708   aligned -> product adds little
+   MID   Long passes per 90               Accurate long passes, %             0.134   weak -> product informative
+   MID   Forward passes per 90            Accurate forward passes, %          0.437   weak -> product informative
+   MID   Vertical passes per 90           Accurate vertical passes, %         0.750   aligned -> product adds little
+   MID   Progressive passes per 90        Accurate progressive passes, %      0.466   weak -> product informative
+   MID   Short / medium passes per 90     Accurate short / medium passes      0.745   aligned -> product adds little
+   MID   Back passes per 90               Accurate back passes, %             0.307   weak -> product informative
+   MID   Passes to final third per 90     Accurate passes to final third      0.288   weak -> product informative
+   MID   Passes to penalty area per 90    Accurate passes to penalty are      0.133   weak -> product informative
+   MID   Through passes per 90            Accurate through passes, %          0.120   weak -> product informative
+   MID   Smart passes per 90              Accurate smart passes, %            0.183   weak -> product informative
+   MID   Crosses per 90                   Accurate crosses, %                 0.013   weak -> product informative
+   MID   Dribbles per 90                  Successful dribbles, %             -0.128   weak -> product informative
+   MID   Duels per 90                     Duels won, %                       -0.318   TRADE-OFF -> product informative
+   MID   Aerial duels per 90              Aerial duels won, %                 0.388   weak -> product informative
+   MID   Defensive duels per 90           Defensive duels won, %              0.213   weak -> product informative
+   MID   Offensive duels per 90           Offensive duels won, %             -0.232   TRADE-OFF -> product informative
+   MID   Shots per 90                     Shots on target, %                  0.273   weak -> product informative
+   MID   Shots per 90                     Goal conversion, %                  0.297   weak -> product informative
+   FWD   Passes per 90                    Accurate passes, %                  0.452   weak -> product informative
+   FWD   Long passes per 90               Accurate long passes, %             0.054   weak -> product informative
+   FWD   Forward passes per 90            Accurate forward passes, %          0.322   weak -> product informative
+   FWD   Vertical passes per 90           Accurate vertical passes, %         0.340   weak -> product informative
+   FWD   Progressive passes per 90        Accurate progressive passes, %      0.291   weak -> product informative
+   FWD   Short / medium passes per 90     Accurate short / medium passes      0.634   aligned -> product adds little
+   FWD   Back passes per 90               Accurate back passes, %             0.489   weak -> product informative
+   FWD   Passes to final third per 90     Accurate passes to final third      0.168   weak -> product informative
+   FWD   Passes to penalty area per 90    Accurate passes to penalty are     -0.020   weak -> product informative
+   FWD   Through passes per 90            Accurate through passes, %          0.084   weak -> product informative
+   FWD   Smart passes per 90              Accurate smart passes, %            0.195   weak -> product informative
+   FWD   Crosses per 90                   Accurate crosses, %                 0.094   weak -> product informative
+   FWD   Dribbles per 90                  Successful dribbles, %              0.241   weak -> product informative
+   FWD   Duels per 90                     Duels won, %                       -0.122   weak -> product informative
+   FWD   Aerial duels per 90              Aerial duels won, %                 0.352   weak -> product informative
+   FWD   Defensive duels per 90           Defensive duels won, %              0.098   weak -> product informative
+   FWD   Offensive duels per 90           Offensive duels won, %              0.123   weak -> product informative
+   FWD   Shots per 90                     Shots on target, %                  0.159   weak -> product informative
+   FWD   Shots per 90                     Goal conversion, %                  0.184   weak -> product informative
+
+   5 of 62 volume/efficiency pairs show a TRADE-OFF (rho < -0.15); 49 are weakly related
+   and only 8 are aligned (rho > 0.5). -> The successful-volume product family is MOTIVATED
+   for 54 of the 62 pairs.
+
+========================================================================================================
+2.4 WHICH PROFESSIONAL AREAS ARE INDEPENDENT OF EACH OTHER?
+========================================================================================================
+   Mean |rho| between metrics of two areas. A LOW value means the two dimensions are
+   separate descriptions of a player, so combining them carries more than either alone.
+
+   DEF:
+                           attackin ball_car circulat creation defendin discipli duelling finishin progress
+      attacking_actions           .    0.559    0.296    0.463    0.201    0.088    0.507    0.245    0.341
+      ball_carry              0.559    0.328    0.204    0.268    0.158    0.098    0.373    0.151    0.231
+      circulation             0.296    0.204    0.525    0.188    0.137    0.050    0.234    0.101    0.337
+      creation                0.463    0.268    0.188    0.281    0.126    0.055    0.259    0.157    0.202
+      defending               0.201    0.158    0.137    0.126    0.394    0.104    0.215    0.098    0.162
+      discipline              0.088    0.098    0.050    0.055    0.104    0.537    0.120    0.049    0.045
+      duelling                0.507    0.373    0.234    0.259    0.215    0.120    0.371    0.167    0.236
+      finishing               0.245    0.151    0.101    0.157    0.098    0.049    0.167    0.345    0.119
+      progression             0.341    0.231    0.337    0.202    0.162    0.045    0.236    0.119    0.301
+      most independent pair: discipline and progression at mean |rho| 0.045
+
+   FWD:
+                           attackin ball_car circulat creation defendin discipli duelling finishin progress
+      attacking_actions           .    0.536    0.351    0.402    0.106    0.229    0.360    0.145    0.380
+      ball_carry              0.536    0.290    0.201    0.185    0.109    0.181    0.275    0.147    0.210
+      circulation             0.351    0.201    0.663    0.254    0.176    0.227    0.244    0.147    0.400
+      creation                0.402    0.185    0.254    0.269    0.130    0.174    0.172    0.144    0.250
+      defending               0.106    0.109    0.176    0.130    0.253    0.150    0.183    0.208    0.222
+      discipline              0.229    0.181    0.227    0.174    0.150        .    0.234    0.085    0.158
+      duelling                0.360    0.275    0.244    0.172    0.183    0.234    0.233    0.169    0.218
+      finishing               0.145    0.147    0.147    0.144    0.208    0.085    0.169    0.326    0.190
+      progression             0.380    0.210    0.400    0.250    0.222    0.158    0.218    0.190    0.334
+      most independent pair: discipline and finishing at mean |rho| 0.085
+
+
+========================================================================================================
+2.5 THE PART-WHOLE STRUCTURE -- THE SHARE CANDIDATES
+========================================================================================================
+   For each subtype: its correlation with the parent total. A HIGH correlation means the
+   subtype mostly measures overall volume, so the SHARE is what isolates the player's style;
+   this is the direct consequence of the Part II finding that PC1 is a role axis.
+
+   pos   subtype                               rho(parent)   median share   share isolates style?
+--------------------------------------------------------------------------------------------------------
+   GK    Forward passes per 90                       0.773         0.7033   YES -- share is near-free of volume
+   GK    Long passes per 90                          0.527         0.4733   YES -- share is near-free of volume
+   GK    Short / medium passes per 90                0.725         0.5230   YES -- share is near-free of volume
+   GK    Vertical passes per 90                      0.656         0.2806   YES -- share is near-free of volume
+   DEF   Forward passes per 90                       0.708         0.4113   YES -- share is near-free of volume
+   DEF   Back passes per 90                          0.286         0.1064   partly
+   DEF   Long passes per 90                          0.067         0.1271   partly
+   DEF   Short / medium passes per 90                0.976         0.8313   YES -- share is near-free of volume
+   DEF   Vertical passes per 90                      0.866         0.3459   YES -- share is near-free of volume
+   DEF   Progressive passes per 90                   0.578         0.2282   YES -- share is near-free of volume
+   DEF   Passes to final third per 90                0.408         0.1465   partly
+   DEF   Passes to penalty area per 90              -0.007         0.0356   partly
+   DEF   Through passes per 90                       0.141         0.0100   partly
+   DEF   Smart passes per 90                         0.149         0.0118   partly
+   DEF   Key passes per 90                           0.012         0.0031   partly
+   DEF   Crosses per 90                             -0.060         0.0312   partly
+   DEF   Offensive duels per 90                      0.706         0.1726   YES -- share is near-free of volume
+   DEF   Defensive duels per 90                      0.699         0.4109   YES -- share is near-free of volume
+   DEF   Aerial duels per 90                         0.001         0.2213   partly
+   MID   Forward passes per 90                       0.837         0.3034   YES -- share is near-free of volume
+   MID   Back passes per 90                          0.499         0.1768   partly
+   MID   Long passes per 90                          0.521         0.0769   YES -- share is near-free of volume
+   MID   Short / medium passes per 90                0.983         0.8871   YES -- share is near-free of volume
+   MID   Vertical passes per 90                      0.931         0.3474   YES -- share is near-free of volume
+   MID   Progressive passes per 90                   0.803         0.1669   YES -- share is near-free of volume
+   MID   Passes to final third per 90                0.800         0.1556   YES -- share is near-free of volume
+   MID   Passes to penalty area per 90               0.013         0.0502   partly
+   MID   Through passes per 90                       0.303         0.0233   YES -- share is near-free of volume
+   MID   Smart passes per 90                         0.244         0.0312   partly
+   MID   Key passes per 90                          -0.085         0.0071   partly
+   MID   Crosses per 90                             -0.296         0.0233   partly
+   MID   Offensive duels per 90                      0.705         0.3453   YES -- share is near-free of volume
+   MID   Defensive duels per 90                      0.197         0.3383   partly
+   MID   Aerial duels per 90                         0.315         0.1321   YES -- share is near-free of volume
+   FWD   Forward passes per 90                       0.870         0.2257   YES -- share is near-free of volume
+   FWD   Back passes per 90                          0.828         0.2502   YES -- share is near-free of volume
+   FWD   Long passes per 90                          0.742         0.0458   YES -- share is near-free of volume
+   FWD   Short / medium passes per 90                0.976         0.8922   YES -- share is near-free of volume
+   FWD   Vertical passes per 90                      0.944         0.3013   YES -- share is near-free of volume
+   FWD   Progressive passes per 90                   0.878         0.1285   YES -- share is near-free of volume
+   FWD   Passes to final third per 90                0.801         0.1001   YES -- share is near-free of volume
+   FWD   Passes to penalty area per 90               0.767         0.0813   YES -- share is near-free of volume
+   FWD   Through passes per 90                       0.566         0.0279   YES -- share is near-free of volume
+   FWD   Smart passes per 90                         0.583         0.0449   YES -- share is near-free of volume
+   FWD   Key passes per 90                           0.499         0.0171   YES -- share is near-free of volume
+   FWD   Crosses per 90                              0.545         0.0662   YES -- share is near-free of volume
+   FWD   Offensive duels per 90                      0.575         0.4626   YES -- share is near-free of volume
+   FWD   Defensive duels per 90                      0.111         0.1734   partly
+   FWD   Aerial duels per 90                         0.541         0.1607   YES -- share is near-free of volume
+
+   Across 49 subtype-cells the raw subtype correlates with its parent at mean |rho| 0.533;
+   the share correlates with the parent at mean |rho| 0.283 -- a mean reduction of 0.250.
+   -> THE SHARE FAMILY IS MOTIVATED: it removes most of the volume (role) component while
+      keeping the stylistic one, which is exactly what Part II section 2.1 asked for.
+
+========================================================================================================
+WHAT H02 ESTABLISHES, AND WHAT IT MOTIVATES
+========================================================================================================
+   1. 9 metric pairs are near-identities (|rho| >= 0.97) -> removal, not construction.
+   2. 108 pairs sit in the 0.80-0.97 band -> composite candidates where no part-whole relation
+      exists.
+   3. Volume and efficiency are NOT aligned in 54 of 62 action families -> the successful-volume
+      product family is motivated by a measured relationship, not by analogy.
+   4. Professional areas are largely independent (mean |rho| between areas is low) -> combining
+      across areas is informative.
+   5. Shares strip a mean 0.250 of the parent-volume correlation out of a subtype -> the share
+      family is motivated for all 49 subtype-cells.

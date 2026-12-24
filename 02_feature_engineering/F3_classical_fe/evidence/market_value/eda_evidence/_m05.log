@@ -1,0 +1,113 @@
+
+========================================================================================================
+   m05  --  STRUCTURE OF THE INPUT SPACE
+========================================================================================================
+
+1  REDUNDANCY WITHIN THE PROFESSIONAL VOCABULARY
+--------------------------------------------------------------------------------------------------------
+  Pearson |r| on each pair's own common valid rows -- the same statistic and threshold the
+  approved selection methodology uses, reported here only as a description of the pool.
+
+  GK    21 metrics ·   210 pairs · median |r| 0.071 · |r|>=0.90: 1 · >=0.95: 0 · >=0.99: 0
+        0.9294   Short / medium passes per 90        ~  Vertical passes per 90
+  DEF   71 metrics ·  2485 pairs · median |r| 0.112 · |r|>=0.90: 11 · >=0.95: 3 · >=0.99: 0
+        0.9809   PAdj Sliding tackles                ~  Sliding tackles per 90
+        0.9710   Passes per 90                       ~  Short / medium passes per 90
+        0.9571   Passes per 90                       ~  Received passes per 90
+        0.9466   Dribbles per 90                     ~  Offensive duels per 90
+        0.9431   Received passes per 90              ~  Short / medium passes per 90
+        0.9374   Crosses per 90                      ~  Passes to penalty area per 90
+  MID   71 metrics ·  2485 pairs · median |r| 0.154 · |r|>=0.90: 14 · >=0.95: 2 · >=0.99: 0
+        0.9826   Passes per 90                       ~  Short / medium passes per 90
+        0.9811   PAdj Sliding tackles                ~  Sliding tackles per 90
+        0.9499   Passes per 90                       ~  Received passes per 90
+        0.9492   Interceptions per 90                ~  PAdj Interceptions
+        0.9474   Received passes per 90              ~  Short / medium passes per 90
+        0.9340   Accurate passes, %                  ~  Accurate short / medium passes, %
+  FWD   68 metrics ·  2278 pairs · median |r| 0.122 · |r|>=0.90: 5 · >=0.95: 1 · >=0.99: 0
+        0.9731   Passes per 90                       ~  Short / medium passes per 90
+        0.9489   Passes per 90                       ~  Received passes per 90
+        0.9348   Received passes per 90              ~  Short / medium passes per 90
+        0.9272   Goals per 90                        ~  Non-penalty goals per 90
+        0.9184   Passes per 90                       ~  Vertical passes per 90
+
+2  PRINCIPAL AXES OF THE PROFESSIONAL BLOCK
+--------------------------------------------------------------------------------------------------------
+  On rank-transformed metrics, complete rows only. The question is what the dominant axis
+  measures: the role a player is given, or how well he plays it.
+
+pos  n_rows  n_metrics  pc1_share  pc2_share  pc3_share   cum3  n_for_90pct  pc1_vs_age  pc1_vs_minutes  pc1_vs_tier  pc1_vs_club_tier  pc1_vs_log_mv  pc1_vs_y1  pc1_eta2_subposition
+ GK    3887         21     0.1861     0.1764     0.1302 0.4927           11     -0.1596         -0.1446      -0.0105            0.2641        -0.1295     0.0399                   NaN
+DEF   15908         64     0.2642     0.1121     0.0791 0.4554           27      0.1099          0.0774      -0.0233            0.0059         0.0303    -0.0050                0.8014
+MID   13120         68     0.2780     0.1298     0.0699 0.4778           29      0.0815          0.0783       0.0109            0.0310        -0.0752    -0.0138                0.7016
+FWD   11947         63     0.2567     0.0912     0.0777 0.4256           29     -0.0257         -0.1101       0.0562            0.0805        -0.0889    -0.0511                0.4465
+
+3  ACROSS CATEGORIES
+--------------------------------------------------------------------------------------------------------
+  Spearman between the non-professional inputs, on their common valid rows.
+
+  MID (the others are in m05_cross_category.csv):
+b                    club_tier  height  inj_days_out  matches  minutes  mv_season_end_eur  mv_season_start_eur   tier
+a                                                                                                                    
+age                      0.052  -0.007         0.041    0.231    0.312              0.114                0.372 -0.104
+club_tier                  NaN   0.017        -0.081      NaN      NaN             -0.241               -0.221    NaN
+height                     NaN     NaN         0.040      NaN      NaN              0.003                0.013    NaN
+matches                 -0.021  -0.004        -0.048      NaN      NaN              0.277                0.160 -0.035
+minutes                  0.009   0.025        -0.030    0.885      NaN              0.306                0.206 -0.030
+mv_season_end_eur          NaN     NaN         0.242      NaN      NaN                NaN                0.772    NaN
+mv_season_start_eur        NaN     NaN         0.242      NaN      NaN                NaN                  NaN    NaN
+tier                     0.025  -0.021        -0.227      NaN      NaN             -0.718               -0.617    NaN
+
+  The career-classification study found Club Tier orthogonal to League Tier (rho -0.078 to
+  +0.029) in ITS population. Re-measured here:
+    GK   rho(tier, club_tier) = -0.0190   (n = 3984)
+    DEF  rho(tier, club_tier) = +0.0319   (n = 16393)
+    MID  rho(tier, club_tier) = +0.0252   (n = 13781)
+    FWD  rho(tier, club_tier) = -0.0010   (n = 12222)
+  League Tier spans all eight tiers in this population (m03 §6), unlike the near-binary
+  League Tier of the classification objective, so the two context fields are not
+  interchangeable between the objectives.
+
+4  WHAT EXPLAINS THE CURRENT VALUATION, AND IS IT THE SAME INFORMATION?
+--------------------------------------------------------------------------------------------------------
+  A rank-space variance share per block, computed as the squared multiple rank correlation
+  of the block with the quantity. Descriptive only: the fit is not evaluated, not
+  cross-validated and not kept, and it is reported for the input structure, not as a model.
+
+pos               block  n_block  r2_current_level  n_level  r2_y1  n_y1
+ GK        professional       21            0.1482     3887 0.0277  3222
+ GK                 age        1            0.0221     3990 0.0632  3309
+ GK            exposure        2            0.1565     3993 0.0142  3311
+ GK             context        2            0.4752     3984 0.0040  3304
+ GK              injury        3            0.0377     3993 0.0013  3311
+ GK economic (end only)        1            0.0000     3993 0.0153  3311
+ GK all except economic       29            0.6240     3875 0.0887  3213
+DEF        professional       64            0.2290    15908 0.0531 14052
+DEF                 age        1            0.0167    16399 0.0771 14440
+DEF            exposure        2            0.1052    16420 0.0103 14460
+DEF             context        2            0.5239    16393 0.0027 14434
+DEF              injury        3            0.0580    16420 0.0033 14460
+DEF economic (end only)        1            0.0000    16420 0.0213 14460
+DEF all except economic       72            0.6490    15862 0.1077 14008
+MID        professional       68            0.2468    13120 0.0560 11670
+MID                 age        1            0.0130    13798 0.0821 12241
+MID            exposure        2            0.0937    13815 0.0069 12258
+MID             context        2            0.5651    13781 0.0064 12229
+MID              injury        3            0.0651    13815 0.0040 12258
+MID economic (end only)        1            0.0000    13815 0.0196 12258
+MID all except economic       76            0.6890    13071 0.1183 11626
+FWD        professional       63            0.2673    11947 0.0498 10437
+FWD                 age        1            0.0110    12237 0.0552 10678
+FWD            exposure        2            0.1100    12249 0.0048 10689
+FWD             context        2            0.5113    12222 0.0025 10665
+FWD              injury        3            0.0634    12249 0.0021 10689
+FWD economic (end only)        1            0.0000    12249 0.0157 10689
+FWD all except economic       71            0.6722    11910 0.0914 10404
+
+  The contrast between the two columns is the central structural fact of this objective:
+  the same inputs describe the current valuation far better than they describe where it
+  goes next.
+
+========================================================================================================
+   m05 complete
+========================================================================================================

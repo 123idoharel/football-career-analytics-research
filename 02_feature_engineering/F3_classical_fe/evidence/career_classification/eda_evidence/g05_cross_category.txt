@@ -1,0 +1,287 @@
+
+========================================================================================================
+G05 -- RELATIONSHIPS ACROSS INFORMATION CATEGORIES
+========================================================================================================
+   Development rows only.
+
+========================================================================================================
+5.1 MARKET-VALUE LEVEL VERSUS WITHIN-SEASON DEVELOPMENT
+========================================================================================================
+   QUESTION. The data carries mv_start_eur and mv_end_eur. Their LEVEL says what the market
+   already thinks the player is worth; their CHANGE says what it learned during the season.
+   These are professionally different claims, and if the change carries signal beyond the level
+   it is the single most promising cross-category quantity available here.
+   METHOD. Growth = log(mv_end) - log(mv_start), defined only where both are valid and positive.
+   Logs because valuations span orders of magnitude; the difference of logs is a ratio, which is
+   scale-free WITHOUT any population reference -- so it stays inside this stage's scope.
+
+   version          pos    cov both  rho(lvl,    growth>0    LEVEL  Reg|Sup [CI]    GROWTH Reg|Sup [CI]
+                                      growth)       share                                              
+--------------------------------------------------------------------------------------------------------
+   VA               GK       0.9364    -0.607      0.7379   0.173 [-0.359, 0.661]  -0.020 [-0.588, 0.624]
+   VA               DEF      0.8530    -0.555      0.7379   0.337 [ 0.042, 0.599]   0.272 [-0.000, 0.544]
+   VA               MID      0.8626    -0.598      0.7736   0.469 [ 0.226, 0.689]   0.032 [-0.191, 0.249]
+   VA               FWD      0.8543    -0.526      0.7441   0.837 [ 0.648, 0.960]  -0.081 [-0.319, 0.185]
+   VB               GK       0.9194    -0.530      0.7010   0.301 [-0.049, 0.634]   0.259 [-0.140, 0.604]
+   VB               DEF      0.8492    -0.509      0.7276   0.630 [ 0.408, 0.824]   0.174 [-0.045, 0.407]
+   VB               MID      0.8625    -0.536      0.7478   0.746 [ 0.563, 0.894]   0.011 [-0.198, 0.246]
+   VB               FWD      0.8581    -0.472      0.7409   0.750 [ 0.571, 0.896]  -0.031 [-0.221, 0.158]
+
+   rho(level, growth) ranges -0.607 to -0.472 -- level and growth overlap substantially
+   level separates Regular|Superstar at 0.173-0.837; growth at -0.081-0.272
+   growth interval excludes zero in 0 of 8 cells; level in 6 of 8
+
+   TWO DIFFERENT QUESTIONS, AND THEY MUST NOT BE CONFLATED.
+   Because growth = log(end) - log(start), the pair {log(start), growth} SPANS THE SAME SPACE as
+   {log(start), log(end)}. A linear model cannot tell them apart. So "does growth add over the
+   starting level" is NOT a question about growth at all -- it is the question "is a second
+   valuation worth having", and answering it in growth's name would be a measurement artefact.
+   The two questions are therefore separated:
+     TEST A  does the SECOND VALUATION add over the first?        base log(start)  + log(end)
+     TEST B  does the GROWTH PARAMETERISATION add over BOTH raw   base both raw    + growth
+             valuations the specification already supplies?       valuations
+   Test B is the feature-engineering question: it asks whether the derived quantity earns its
+   place GIVEN the raw inputs. A gain near zero there means growth is a re-expression, not new
+   information -- which is still worth knowing, but it is not a discovery.
+
+   version          pos   | TEST A: + second valuation     | TEST B: + growth over both raw
+                          |  d_deviance    d_AUC [repeats] |  d_deviance    d_AUC [repeats]
+--------------------------------------------------------------------------------------------------------
+   VA               GK    |     -0.0132   0.0827 [0.015,0.150] |     -0.0119   0.0971 [0.000,0.214]
+   VA               DEF   |      0.0286   0.1873 [0.168,0.217] |      0.0002  -0.0143 [-0.046,0.004]
+   VA               MID   |      0.0043   0.0034 [-0.008,0.012] |     -0.0010   0.0001 [-0.009,0.011]
+   VA               FWD   |      0.0381   0.0489 [0.041,0.057] |     -0.0009  -0.0011 [-0.006,0.004]
+   VB               GK    |      0.0279   0.1596 [0.131,0.204] |      0.0032   0.0710 [0.052,0.089]
+   VB               DEF   |      0.0284   0.1088 [0.105,0.112] |     -0.0004  -0.0012 [-0.007,0.002]
+   VB               MID   |      0.0267   0.0721 [0.064,0.078] |     -0.0044  -0.0093 [-0.022,-0.002]
+   VB               FWD   |      0.0356   0.0433 [0.035,0.047] |     -0.0034  -0.0115 [-0.031,0.002]
+
+   TEST A: the second valuation improves deviance in 7 of 8 cells, mean d_AUC +0.0883
+   TEST B: the growth parameterisation improves deviance in 2 of 8 cells, mean d_AUC +0.0164
+
+   READ THE TWO TOGETHER. Test A is large and Test B is the one that bears on construction.
+   Whatever Test B shows, it is measured GIVEN that both raw valuations are already candidate
+   inputs -- which they are, in every one of these 8 cells.
+
+========================================================================================================
+5.2 DOES PROFESSIONAL PERFORMANCE ADD ANYTHING BEYOND THE ECONOMIC LEVEL?
+========================================================================================================
+   QUESTION. Part I found market value is the strongest single separator in 7 of 8 cells. The
+   fair question is not whether performance correlates with the outcome -- it does -- but
+   whether it says anything the market has not already priced in.
+   METHOD. Diagnostic nested comparison: economics + age + context as the base, then the cell's
+   leading professional metrics added. Compared against a PERMUTED-metric reference, which is
+   the gain that appears when the added columns carry no information at all.
+
+   version          pos      dev base   dev +perf d_deviance [repeats]     permuted   verdict
+--------------------------------------------------------------------------------------------------------
+   VA               GK         0.3981      0.5093  -0.1112 [-0.1590,-0.0343]      -0.0336 within null
+   VA               DEF        0.2456      0.2457  -0.0001 [-0.0056,0.0059]      -0.0070 within null
+   VA               MID        0.3158      0.3361  -0.0203 [-0.0310,-0.0077]      -0.0137 within null
+   VA               FWD        0.1699      0.1945  -0.0246 [-0.0376,-0.0063]      -0.0097 within null
+   VB               GK         0.3793      0.3899  -0.0106 [-0.0326,0.0096]      -0.0306 BEATS NULL
+   VB               DEF        0.2016      0.1955   0.0061 [0.0026,0.0106]      -0.0036 BEATS NULL
+   VB               MID        0.1737      0.1754  -0.0017 [-0.0082,0.0036]      -0.0044 within null
+   VB               FWD        0.2290      0.2108   0.0182 [0.0109,0.0256]      -0.0077 BEATS NULL
+
+   performance beats the permuted null in 3 of 8 cells
+   mean d_AUC over the economic base: -0.0080  (range -0.0792 to +0.0344)
+
+   THIS IS THE CENTRAL INCREMENTAL QUESTION OF THE WHOLE INVESTIGATION and the answer must be
+   read with its caveat: a 5-metric addition on 110-1154 rows with 7-34 Superstars is a weak
+   instrument. A "within null" verdict means THIS TEST cannot see a gain, not that none exists.
+
+========================================================================================================
+5.3 AGE AND THE COMPETITIVE ENVIRONMENT
+========================================================================================================
+   QUESTION. Being 20 at a tier-1 club is a different professional fact from being 20 at a
+   tier-4 club. Is age distributed differently across club strength, and does the OUTCOME rate
+   for young players depend on the strength of the club they are young at?
+
+   version          pos    rho(age,ct) Superstar rate: young(<=21) by   older(>=26) by club tier
+                                              club tier 1-2  /  3-4   1-2  /  3-4
+--------------------------------------------------------------------------------------------------------
+   VA               GK          -0.032   0.143 (n=  7) / 0.167 (n=  6)   0.042 (n= 24) / 0.000 (n= 24)
+   VA               DEF          0.089   0.060 (n=100) / 0.064 (n= 94)   0.031 (n= 64) / 0.000 (n=108)
+   VA               MID         -0.015   0.068 (n= 88) / 0.057 (n= 87)   0.030 (n= 67) / 0.000 (n= 57)
+   VA               FWD          0.022   0.041 (n= 73) / 0.000 (n= 73)   0.098 (n= 41) / 0.023 (n= 44)
+   VB               GK          -0.025   0.182 (n= 11) / 0.250 (n=  8)   0.065 (n= 46) / 0.032 (n= 63)
+   VB               DEF          0.112   0.068 (n=162) / 0.024 (n=170)   0.058 (n=104) / 0.005 (n=207)
+   VB               MID          0.087   0.030 (n=134) / 0.028 (n=144)   0.069 (n=101) / 0.000 (n=142)
+   VB               FWD          0.074   0.100 (n=110) / 0.008 (n=126)   0.111 (n= 72) / 0.029 (n=103)
+
+
+   POOLED OVER ALL EIGHT CELLS (counts summed, not rates averaged -- an averaged rate would
+   weight a 6-player goalkeeper cell like a 200-player defender cell):
+     young_strong     44 Superstars of   685 players = 0.0642
+     young_weak       23 Superstars of   708 players = 0.0325
+     older_strong     33 Superstars of   519 players = 0.0636
+     older_weak        7 Superstars of   748 players = 0.0094
+
+   THE FINDING. Club strength is strongly diagnostic for OLDER players and barely diagnostic
+   for YOUNG ones: the strong/weak Superstar-rate ratio is 6.79x at age >= 26 against 1.98x at
+   age <= 21. The direction holds in 8 of 8 cells for older players.
+     young  players: odds ratio strong vs weak =   2.04, Fisher exact p = 0.00582
+     older  players: odds ratio strong vs weak =   7.19, Fisher exact p = 0.00000
+
+   PROFESSIONAL INTERPRETATION. A 20-year-old at a weak club may simply not have been sorted
+   yet -- the transfer market has not finished moving him. By 26 the club a player is at IS
+   his level, so the environment has become a measurement of the player rather than a
+   constraint on him. That is a genuine AGE x ENVIRONMENT interaction with a mechanism, and it
+   is the clearest conditional relationship this investigation found.
+   CAVEAT, AND IT IS SERIOUS: Club Tier is retrospective, so part of "the club he is at by 26"
+   is measured partly after the fact. The interaction is real as a description of standing; its
+   value as a FORECASTING feature is exactly what the retrospective caveat puts in question.
+
+   rho(age, club_tier) ranges -0.032 to 0.112 -- age and club strength are nearly independent, so
+   this interaction is not a disguised age effect or a disguised tier effect.
+
+========================================================================================================
+5.4 EXPOSURE AS A MODERATOR OF EFFICIENCY PERCENTAGES
+========================================================================================================
+   QUESTION. A 90% pass accuracy over 200 passes and over 2,000 passes are not equally
+   informative. Part I measured the variance inflation; this asks the sharper question --
+   does the metric's RELATIONSHIP TO THE OUTCOME strengthen with exposure?
+   METHOD. Within each cell, the leading EFFICIENCY metric's Regular|Superstar delta computed
+   in exposure terciles, with the Superstar count in each.
+
+   version          pos   leading efficiency metric             low third        mid third       high third
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Accurate passes, %                 0.554 (n= 4)     0.304 (n= 3)         . (n= 0)
+   VA               DEF   Accurate short / medium passes     0.320 (n= 9)     0.490 (n= 6)     0.488 (n= 6)
+   VA               MID   Accurate passes to final third     0.638 (n= 6)     0.025 (n= 9)     0.327 (n= 9)
+   VA               FWD   Accurate progressive passes, %         . (n= 2)     0.727 (n= 3)     0.683 (n=10)
+   VB               GK    Accurate passes, %                 0.699 (n= 6)     0.333 (n= 6)         . (n= 2)
+   VB               DEF   Accurate forward passes, %         0.478 (n= 7)     0.719 (n=10)     0.595 (n=14)
+   VB               MID   Accurate progressive passes, %     0.391 (n= 5)     0.414 (n= 4)     0.470 (n=15)
+   VB               FWD   Accurate progressive passes, %     0.403 (n= 8)     0.365 (n= 7)     0.557 (n=19)
+
+   |delta| rises from the low to the high exposure third in 4 of 8 cells; mean change +0.041
+
+========================================================================================================
+5.5 VOLUME, EFFICIENCY AND COMPOSITION -- THREE DESCRIPTIONS OF THE SAME ACTIONS
+========================================================================================================
+   QUESTION. For a given action family the data usually carries a count (volume) and a
+   percentage (efficiency). Their RATIO to the player's total activity -- composition -- is not
+   in the data at all. Which of the three carries the class signal?
+   METHOD. Mean |Regular|Superstar delta| by metric kind, per cell, plus a constructed
+   composition share for the leading volume metric: metric / total passes (or total actions).
+
+   version          pos         volume   efficiency      style discipline
+--------------------------------------------------------------------------------------------------------
+   VA               GK           0.255        0.125      0.284          .
+   VA               DEF          0.129        0.187      0.099      0.180
+   VA               MID          0.139        0.109      0.078      0.230
+   VA               FWD          0.327        0.218      0.130      0.520
+   VB               GK           0.295        0.201      0.272          .
+   VB               DEF          0.203        0.287      0.107      0.219
+   VB               MID          0.273        0.202      0.173      0.129
+   VB               FWD          0.320        0.192      0.092      0.266
+
+   volume mean 0.243 vs efficiency mean 0.190 across cells -- VOLUME carries more
+   volume beats efficiency in 6 of 8 cells
+
+========================================================================================================
+5.6 PHYSIQUE, SUB-POSITION AND PERFORMANCE
+========================================================================================================
+   QUESTION. height and foot are near-useless marginally (Part I). Do they become informative
+   CONDITIONALLY -- e.g. does height matter for aerial duelling, and is that where it enters?
+
+   version          pos     cov hgt    height Reg|Sup [CI] rho(height, aerial duels won %)
+--------------------------------------------------------------------------------------------------------
+   VA               GK       1.0000  -0.110 [-0.590, 0.393]                     -0.046
+   VA               DEF      1.0000   0.031 [-0.223, 0.293]                      0.465
+   VA               MID      1.0000  -0.094 [-0.335, 0.141]                      0.483
+   VA               FWD      1.0000  -0.067 [-0.416, 0.304]                      0.422
+   VB               GK       1.0000   0.288 [ 0.035, 0.535]                      0.041
+   VB               DEF      1.0000  -0.024 [-0.247, 0.193]                      0.495
+   VB               MID      1.0000  -0.218 [-0.463, 0.016]                      0.435
+   VB               FWD      1.0000  -0.044 [-0.246, 0.160]                      0.430
+
+   height separates classes in 1 of 8 cells (interval excludes zero); but rho with aerial
+   duel success is -0.046-0.495 -- height is PHYSICALLY meaningful even where it is not
+   prognostically useful, which is an argument for keeping it as an interaction partner
+   rather than discarding it on its marginal result.
+
+========================================================================================================
+5.7 INJURY, EXPOSURE AND PERFORMANCE
+========================================================================================================
+   QUESTION. Part I found injury carries little and with the counter-intuitive sign. The
+   hypothesis for that is CONFOUNDING BY SELECTION: only players who matter get recorded, and
+   availability already shows up in minutes. Test: does injury say anything once exposure is in?
+
+   version          pos     dev expos dev +injury d_deviance [repeats]  repeats+
+--------------------------------------------------------------------------------------------------------
+   VA               GK         0.4560      0.4830  -0.0270 [-0.0393,-0.0151]      0.00
+   VA               DEF        0.2862      0.2935  -0.0073 [-0.0103,-0.0038]      0.00
+   VA               MID        0.3515      0.3566  -0.0051 [-0.0090,-0.0016]      0.00
+   VA               FWD        0.2996      0.2882   0.0114 [0.0037,0.0165]      1.00
+   VB               GK         0.4886      0.4984  -0.0098 [-0.0385,0.0018]      0.10
+   VB               DEF        0.2483      0.2468   0.0015 [0.0004,0.0026]      1.00
+   VB               MID        0.2345      0.2278   0.0067 [0.0025,0.0099]      1.00
+   VB               FWD        0.3728      0.3518   0.0210 [0.0134,0.0238]      1.00
+
+   injury improves out-of-fold deviance over exposure in 4 of 8 cells; mean d_AUC +0.0145
+
+========================================================================================================
+5.8 OUR OWN HYPOTHESIS: ROLE PURITY
+========================================================================================================
+   WHERE IT COMES FROM. g03 found that what separates a Superstar forward from an Elite one is
+   partly what they do NOT do: defensive duels per 90 at -0.568 (VA) and -0.328 (VB). The
+   professional reading is that the best attackers are relieved of defensive work. If so, the
+   SHARE of a player's duels that are defensive is informative beyond either count.
+   METHOD. purity = defensive duels / (defensive duels + offensive duels), defined where both
+   are valid and the denominator exceeds zero. A ratio of two observed counts -- no population
+   reference, so it stays in scope. Tested on all three contrasts.
+
+   version          pos    coverage           Reg|Eli [CI]           Eli|Sup [CI]           Reg|Sup [CI]
+--------------------------------------------------------------------------------------------------------
+   VA               DEF      1.0000  -0.066 [-0.193, 0.064]   -0.012 [-0.296, 0.293]   -0.104 [-0.349, 0.137] 
+   VA               MID      1.0000  -0.174 [-0.296,-0.060]   -0.057 [-0.324, 0.221]   -0.227 [-0.427, 0.001] 
+   VA               FWD      1.0000  -0.134 [-0.267, 0.002]   -0.507 [-0.778,-0.185]*  -0.599 [-0.851,-0.268]*
+   VB               DEF      1.0000  -0.093 [-0.177,-0.005]   -0.076 [-0.290, 0.149]   -0.186 [-0.411, 0.047] 
+   VB               MID      1.0000  -0.176 [-0.263,-0.090]*  -0.066 [-0.319, 0.180]   -0.244 [-0.461,-0.025] 
+   VB               FWD      1.0000  -0.123 [-0.221,-0.019]   -0.376 [-0.562,-0.154]*  -0.472 [-0.639,-0.280]*
+
+   * = clears the power floor and the interval excludes zero.
+   established on Elite|Superstar in 2 of 6 outfield cells; on Regular|Superstar in 2
+
+   Does purity add over its two ingredients, out of fold? (Superstar vs rest, 10 repeats)
+   version          pos       dev duels   dev +purity d_deviance [repeats]  repeats+
+--------------------------------------------------------------------------------------------------------
+   VA               DEF          0.2879        0.2892  -0.0012 [-0.0020,-0.0003]      0.00
+   VA               MID          0.3625        0.3611   0.0014 [0.0002,0.0022]      1.00
+   VA               FWD          0.2796        0.2831  -0.0035 [-0.0072,-0.0014]      0.00
+   VB               DEF          0.2452        0.2465  -0.0013 [-0.0034,-0.0002]      0.00
+   VB               MID          0.2387        0.2390  -0.0003 [-0.0011,0.0003]      0.40
+   VB               FWD          0.3510        0.3531  -0.0021 [-0.0043,-0.0010]      0.00
+
+   purity improves on its own ingredients in 1 of 6 cells; mean d_AUC -0.0016
+   This is the honesty check the brief asks for: a composite must beat its own parts, not just
+   beat nothing.
+
+========================================================================================================
+WHAT G05 ESTABLISHES
+========================================================================================================
+   5.1 Market-value LEVEL and within-season GROWTH are NEGATIVELY related (rho -0.607 to -0.472) --
+       cheaper players grow faster in proportional terms, which is mean reversion, not quality.
+       Growth has NO marginal class association (0 of 8 intervals exclude zero) yet the second
+       valuation is worth +0.0883 AUC over the first; the growth PARAMETERISATION over both raw
+       valuations is worth +0.0164. The gap between those two numbers is the artefact this
+       subsection was restructured to avoid.
+   5.2 Professional performance over the economic base beats the permuted null in 3 of 8 cells.
+   5.3 AGE x ENVIRONMENT IS THE CLEAREST CONDITIONAL RELATIONSHIP FOUND. Pooled, club strength
+       separates outcomes 6.79x for players aged >= 26 but only 1.98x for those aged <= 21.
+   5.4 Efficiency metrics do NOT uniformly strengthen with exposure (4 of 8 cells).
+   5.5 VOLUME carries more class signal than EFFICIENCY in 6 of 8 cells (0.243 vs 0.190).
+   5.6 Height is physically coherent (rho with aerial success -0.046-0.495) but prognostically
+       weak -- keep as an interaction partner, do not discard on the marginal result.
+   5.7 Injury over exposure is INCONCLUSIVE, not negative: it improves deviance in 4 of 8
+       cells (mean d_AUC +0.0145) and splits cleanly by version -- 1 of 4 in A, 3 of 4 in B.
+       Part I's "injury carries little" stands as a MARGINAL statement; conditionally the
+       evidence is mixed and does not support discarding the block.
+   5.8 ROLE PURITY: HYPOTHESIS NOT SUPPORTED AS A FEATURE. It is a real descriptive signal for
+       forwards (Elite|Superstar -0.507 and -0.376, both established) but it does NOT improve on its
+       own two ingredients out of fold -- 1 of 6 cells, mean d_AUC -0.0016. The duel counts
+       already carry it. Reported in full BECAUSE it failed: this is what the honesty check is
+       for, and an untested version of it would have looked like a discovery.

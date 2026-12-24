@@ -1,0 +1,98 @@
+approved metrics: GK 21  DEF 71  MID 71  FWD 68   distinct 81
+
+columns inspected across the 32 datasets: 14,520
+distinct column names: 1,296
+
+role counts (column occurrences):
+  predictive_input                6,520
+  history_structure               6,132
+  validation_provenance             484
+  identifier                        472
+  population_eligibility            328
+  known_destination_context         216
+  target                            144
+  target_availability               104
+  destination_side_not_input         72
+  prediction_time_unverified         48
+
+UNCLASSIFIED columns: 0
+
+=== the predictive-input allow-list, per cell ===
+
+the brief's six categories:
+  approved raw predictive information             6,520
+  historical structure and availability           6,132
+  eligibility and validation metadata               932
+  identifiers                                       472
+  actual prediction targets                         248
+  known destination context                         216
+  classification_A           DEF  multi     400 predictive +   0 context + 387 structure =  787 available of  809 columns
+  classification_A           DEF  single     82 predictive +   0 context +  94 structure =  176 available of  193 columns
+  classification_A           FWD  multi     385 predictive +   0 context + 372 structure =  757 available of  779 columns
+  classification_A           FWD  single     79 predictive +   0 context +  91 structure =  170 available of  187 columns
+  classification_A           GK   multi     150 predictive +   0 context + 137 structure =  287 available of  309 columns
+  classification_A           GK   single     32 predictive +   0 context +  44 structure =   76 available of   93 columns
+  classification_A           MID  multi     400 predictive +   0 context + 387 structure =  787 available of  809 columns
+  classification_A           MID  single     82 predictive +   0 context +  94 structure =  176 available of  193 columns
+  classification_B           DEF  multi     400 predictive +   0 context + 382 structure =  782 available of  806 columns
+  classification_B           DEF  single     82 predictive +   0 context +  83 structure =  165 available of  184 columns
+  classification_B           FWD  multi     385 predictive +   0 context + 367 structure =  752 available of  776 columns
+  classification_B           FWD  single     79 predictive +   0 context +  80 structure =  159 available of  178 columns
+  classification_B           GK   multi     150 predictive +   0 context + 132 structure =  282 available of  306 columns
+  classification_B           GK   single     32 predictive +   0 context +  33 structure =   65 available of   84 columns
+  classification_B           MID  multi     400 predictive +   0 context + 382 structure =  782 available of  806 columns
+  classification_B           MID  single     82 predictive +   0 context +  83 structure =  165 available of  184 columns
+  destination_performance    DEF  multi     403 predictive +  27 context + 373 structure =  803 available of  940 columns
+  destination_performance    DEF  single     93 predictive +  27 context +  78 structure =  198 available of  322 columns
+  destination_performance    FWD  multi     388 predictive +  27 context + 358 structure =  773 available of  910 columns
+  destination_performance    FWD  single     90 predictive +  27 context +  75 structure =  192 available of  316 columns
+  destination_performance    GK   multi     153 predictive +  27 context + 123 structure =  303 available of  432 columns
+  destination_performance    GK   single     43 predictive +  27 context +  28 structure =   98 available of  214 columns
+  destination_performance    MID  multi     403 predictive +  27 context + 373 structure =  803 available of  940 columns
+  destination_performance    MID  single     93 predictive +  27 context +  78 structure =  198 available of  322 columns
+  market_value               DEF  multi     404 predictive +   0 context + 373 structure =  777 available of  819 columns
+  market_value               DEF  single     84 predictive +   0 context +  81 structure =  165 available of  197 columns
+  market_value               FWD  multi     389 predictive +   0 context + 358 structure =  747 available of  789 columns
+  market_value               FWD  single     81 predictive +   0 context +  78 structure =  159 available of  191 columns
+  market_value               GK   multi     154 predictive +   0 context + 123 structure =  277 available of  319 columns
+  market_value               GK   single     34 predictive +   0 context +  31 structure =   65 available of   97 columns
+  market_value               MID  multi     404 predictive +   0 context + 373 structure =  777 available of  819 columns
+  market_value               MID  single     84 predictive +   0 context +  81 structure =  165 available of  197 columns
+
+=== the guarantee ===
+  destination-dataset economic columns and whether they are inputs:
+      ctx_mv_pre_transfer_date         predictive_input             input=True
+      ctx_mv_pre_transfer_eur          predictive_input             input=True
+      ctx_mv_pre_transfer_lag_days     predictive_input             input=True
+      mv_end_eur                       prediction_time_unverified   input=False
+      mv_end_eur_s1                    prediction_time_unverified   input=False
+      mv_end_eur_s2                    prediction_time_unverified   input=False
+      mv_end_eur_s3                    prediction_time_unverified   input=False
+      mv_end_eur_s4                    prediction_time_unverified   input=False
+      mv_end_eur_s5                    prediction_time_unverified   input=False
+      mv_pre_transfer_date             predictive_input             input=True
+      mv_pre_transfer_eur              predictive_input             input=True
+      mv_pre_transfer_lag_days         predictive_input             input=True
+      mv_pre_transfer_source           predictive_input             input=True
+      mv_source_season_end_date        validation_provenance        input=False
+      mv_source_season_end_eur         validation_provenance        input=False
+      mv_start_eur                     prediction_time_unverified   input=False
+      mv_start_eur_s1                  prediction_time_unverified   input=False
+      mv_start_eur_s2                  prediction_time_unverified   input=False
+      mv_start_eur_s3                  prediction_time_unverified   input=False
+      mv_start_eur_s4                  prediction_time_unverified   input=False
+      mv_start_eur_s5                  prediction_time_unverified   input=False
+  post-transfer-capable valuation columns still inside the allow-list: 0  []
+  destination-side or outcome columns inside the allow-list: 0  []
+  dst_minutes / dst_matches role: ['population_eligibility']
+  approved inputs that are actually a target or target-availability field: 0
+  cells whose allow-list contains a target: 0
+  withheld-role columns that are nevertheless marked available: 0
+  target or target-availability columns reachable through availability, per cell: 0  []
+  valuations post-dating the prediction moment columns reachable through availability, per cell: 0  []
+  eligibility-only columns reachable through availability, per cell: 0  []
+  avail_y_* indicators reachable through availability, in any cell: 0
+  metric columns present but outside their position's approved set: 0 occurrences, 0 names
+
+  completeness of the approved sets:
+    (no output above means every approved metric is present in every cell)

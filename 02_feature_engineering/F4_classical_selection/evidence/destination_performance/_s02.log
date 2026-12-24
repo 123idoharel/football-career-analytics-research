@@ -1,0 +1,101 @@
+s02 -- aggregation rules x thresholds
+================================================================================================================
+
+single GK   done (46 candidates)
+single DEF  done (109 candidates)
+single MID  done (112 candidates)
+single FWD  done (107 candidates)
+multi  GK   done (95 candidates)
+multi  DEF  done (180 candidates)
+multi  MID  done (183 candidates)
+multi  FWD  done (166 candidates)
+
+1. TOTALS BY RULE AND THRESHOLD (all eight datasets)
+
+   rule     threshold candidates   relevant   selected       raw  engineer  historical
+   any          0.100        998        870        791       459       137         195
+   any          0.085        998        920        836       474       148         214
+   any          0.070        998        954        867       490       151         226
+   any          0.050        998        984        893       504       152         237
+
+   top2         0.100        998        835        758       447       134         177
+   top2         0.085        998        893        812       464       143         205
+   top2         0.070        998        938        852       485       150         217
+   top2         0.050        998        976        886       501       152         233
+
+   mean         0.100        998        621        547       371        86          90
+   mean         0.085        998        688        613       400       100         113
+   mean         0.070        998        771        696       429       123         144
+   mean         0.050        998        881        802       459       145         198
+
+   median       0.100        998        580        508       344        75          89
+   median       0.085        998        648        575       376        91         108
+   median       0.070        998        740        665       414       115         136
+   median       0.050        998        853        776       453       141         182
+
+   k2           0.100        998        803        726       433       126         167
+   k2           0.085        998        851        772       451       137         184
+   k2           0.070        998        910        826       474       146         206
+   k2           0.050        998        955        867       490       152         225
+
+2. RETENTION RATE (selected / candidates)
+
+   rule         0.100     0.085     0.070     0.050
+   any          79.3%     83.8%     86.9%     89.5%
+   top2         76.0%     81.4%     85.4%     88.8%
+   mean         54.8%     61.4%     69.7%     80.4%
+   median       50.9%     57.6%     66.6%     77.8%
+   k2           72.7%     77.4%     82.8%     86.9%
+
+   market value, the approved objective, at 0.050: 452 / 878 = 51.5%
+
+3. RETENTION BY CATEGORY -- does the rule remove a block disproportionately?
+
+   rule      thresh         raw kept/total  engineered kept/total  historical kept/total
+   any        0.100          459/580     79.1%          137/168    81.5%          195/250    78.0%
+   any        0.085          474/580     81.7%          148/168    88.1%          214/250    85.6%
+   any        0.070          490/580     84.5%          151/168    89.9%          226/250    90.4%
+   any        0.050          504/580     86.9%          152/168    90.5%          237/250    94.8%
+
+   top2       0.100          447/580     77.1%          134/168    79.8%          177/250    70.8%
+   top2       0.085          464/580     80.0%          143/168    85.1%          205/250    82.0%
+   top2       0.070          485/580     83.6%          150/168    89.3%          217/250    86.8%
+   top2       0.050          501/580     86.4%          152/168    90.5%          233/250    93.2%
+
+   mean       0.100          371/580     64.0%           86/168    51.2%           90/250    36.0%
+   mean       0.085          400/580     69.0%          100/168    59.5%          113/250    45.2%
+   mean       0.070          429/580     74.0%          123/168    73.2%          144/250    57.6%
+   mean       0.050          459/580     79.1%          145/168    86.3%          198/250    79.2%
+
+   median     0.100          344/580     59.3%           75/168    44.6%           89/250    35.6%
+   median     0.085          376/580     64.8%           91/168    54.2%          108/250    43.2%
+   median     0.070          414/580     71.4%          115/168    68.5%          136/250    54.4%
+   median     0.050          453/580     78.1%          141/168    83.9%          182/250    72.8%
+
+   k2         0.100          433/580     74.7%          126/168    75.0%          167/250    66.8%
+   k2         0.085          451/580     77.8%          137/168    81.5%          184/250    73.6%
+   k2         0.070          474/580     81.7%          146/168    86.9%          206/250    82.4%
+   k2         0.050          490/580     84.5%          152/168    90.5%          225/250    90.0%
+
+4. BY POSITION AND SETTING, at the adopted market-value threshold 0.050
+
+   rule     setting  pos    candidates   relevant   selected     rate
+   any      single   GK             46         46         43    93.5%
+   any      single   DEF           109        109         95    87.2%
+   any      single   MID           112        110         94    83.9%
+   any      single   FWD           107        106         97    90.7%
+   any      multi    GK             95         90         83    87.4%
+   any      multi    DEF           180        179        164    91.1%
+   any      multi    MID           183        179        162    88.5%
+   any      multi    FWD           166        165        155    93.4%
+
+   top2     single   GK             46         46         43    93.5%
+   top2     single   DEF           109        109         95    87.2%
+   top2     single   MID           112        110         94    83.9%
+   top2     single   FWD           107        103         95    88.8%
+   top2     multi    GK             95         88         81    85.3%
+   top2     multi    DEF           180        177        162    90.0%
+   top2     multi    MID           183        178        161    88.0%
+   top2     multi    FWD           166        165        155    93.4%
+
+================================================================================================================

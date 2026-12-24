@@ -1,0 +1,174 @@
+
+========================================================================================================
+J03 -- PER-CANDIDATE EVIDENCE BY POSITION AND VERSION
+========================================================================================================
+
+========================================================================================================
+3.1 THE RELATIONSHIP BETWEEN THE CONSTITUENTS -- WHY A COMBINATION AT ALL
+========================================================================================================
+   A combination is motivated when its parts are NOT saying the same thing. If volume and
+   success rate were strongly correlated, their product would be a louder version of either; if
+   they are weakly or negatively related, the product carries information neither has.
+
+   id     constituent pair               ver  pos         n        rho    reading
+----------------------------------------------------------------------------------------------------------------
+   F001   expected involvement           all  all      4429      0.105 parts are independent
+   F004   value per year of age          all  all      4459     -0.004 parts are independent
+   F005   offensive duel share           all  all      4429      0.663 parts partly overlap
+   F006   offensive duels won            all  all      4429     -0.061 parts are independent
+   F007   age x league tier              all  all      4750     -0.120 parts are independent
+   F008   age x club tier                all  all      4750      0.039 parts are independent
+   F009   goal involvement               all  all      4429      0.172 parts are independent
+   F013   minutes per match              all  all      4750      0.942 parts are near-substitutes
+   F021   aerial duel share              all  all      4429      0.286 parts are independent
+   F023   defensive duel share           all  all      4429      0.348 parts partly overlap
+   F024   forward pass share             all  all      4750      0.790 parts are near-substitutes
+   F027   shots on target                all  all      4369      0.168 parts are independent
+   F028   successful dribbles            all  all      4414     -0.036 parts are independent
+   F029   accurate through passes        all  all      4340      0.130 parts are independent
+   F034   accurate smart passes          all  all      4308      0.184 parts are independent
+   F035   aerial duels won               all  all      4747      0.279 parts are independent
+   F036   accurate passes                all  all      4750      0.520 parts partly overlap
+   F037   accurate progressive passes    all  all      4429      0.414 parts partly overlap
+   F039   minutes x club tier            all  all      4750      0.057 parts are independent
+   F041   valuation change               all  all      4089      0.720 parts are near-substitutes
+   F042   valuation growth factor        all  all      4089      0.720 parts are near-substitutes
+   F044   deep completion rate           all  all      4429      0.206 parts are independent
+   F046   chance quality                 all  all      4429      0.759 parts are near-substitutes
+   F048   progressive pass share         all  all      4429      0.746 parts are near-substitutes
+   F049   final-third pass share         all  all      4429      0.673 parts partly overlap
+   F056   assist overperformance         all  all      4429      0.651 parts partly overlap
+   F057   finishing overperformance      all  all      4429      0.713 parts are near-substitutes
+   F074   chance quality created         all  all      4429      0.824 parts are near-substitutes
+   F075   assist overperformance ratio   all  all      4429      0.651 parts partly overlap
+   F077   finishing overperformance rati all  all      4429      0.713 parts are near-substitutes
+   F086   smart pass share               all  all      4429      0.325 parts partly overlap
+   F087   through pass share             all  all      4429      0.353 parts partly overlap
+   F089   key pass share                 all  all      4429      0.130 parts are independent
+   F096   accurate passes to final third all  all      4429      0.167 parts are independent
+   F097   defensive duels won            all  all      4429      0.030 parts are independent
+   F099   accurate forward passes        all  all      4429      0.406 parts partly overlap
+   NEW1   minutes x league tier          all  all      4750      0.065 parts are independent
+
+   mean |rho| over all constituent pairs : 0.403
+   pairs whose constituents are near-substitutes (|rho| > 0.7) : 9 of 37 candidates
+
+========================================================================================================
+3.2 GROUP SUMMARIES ACROSS REGULAR / ELITE / SUPERSTAR
+========================================================================================================
+   written to j03_group_summaries.csv -- 278 candidate-cells, medians and means for all three
+   classes with their own sample sizes. A sample of the monotone ones (median rising or falling
+   across all three classes), which is the pattern a single-direction association implies:
+
+   monotone RISING  across Regular -> Elite -> Superstar : 114 of 278 cells
+   monotone FALLING across Regular -> Elite -> Superstar : 51 of 278 cells
+   NON-MONOTONE (Elite above or below both)              : 113 of 278 cells
+
+   READ THAT LAST ROW CAREFULLY AND DO NOT OVERSTATE IT. 113 of 278 cells (41%) are NOT
+   monotone across the three classes -- a large minority, not a majority. 165 cells (59%) DO
+   move in one direction throughout.
+
+   What this supports is a WEAKER claim than Part II's ELITE-STEP finding, and only that one:
+   a substantial share of these constructions do not order the three classes, so a candidate
+   justified solely on a Regular-vs-Superstar contrast may well be flat across the middle
+   class. It is a reason to read the Regular|Elite and Elite|Superstar columns in 3.3 rather
+   than a finding about the vocabulary as a whole. Note also that a median can be non-monotone
+   from sampling noise alone at these class sizes -- the Superstar count is often under 20 --
+   so this count is descriptive and carries no interval.
+
+========================================================================================================
+3.3 EFFECT SIZES ON ALL THREE CONTRASTS, WITH INTERVALS AND A POWER FLOOR
+========================================================================================================
+   delta  Cliff's delta, with a 1000-sample percentile bootstrap interval
+   mde    the smallest |delta| this cell could detect at alpha = 0.05 given its sample sizes.
+          A |delta| below mde is an UNDERPOWERED NULL, not evidence of no relationship.
+
+   candidate-cell-contrasts measured : 834
+     Eli|Sup      278 tests · established   36 · underpowered nulls  242 · median mde 0.371
+     Reg|Eli      278 tests · established  118 · underpowered nulls  160 · median mde 0.177
+     Reg|Sup      278 tests · established  102 · underpowered nulls  176 · median mde 0.340
+
+   THE STRONGEST ESTABLISHED ASSOCIATIONS (|delta| with q < 0.05 and an interval excluding 0):
+   id     candidate                      ver  pos  contrast       n_a     n_b     delta         [95% CI]
+----------------------------------------------------------------------------------------------------------------
+   F004   value per year of age          A    FWD  Reg|Sup        265      15     0.940 [ 0.845, 0.994]
+   F004   value per year of age          B    MID  Reg|Sup        668      24     0.921 [ 0.855, 0.973]
+   F004   value per year of age          B    DEF  Reg|Sup        842      31     0.893 [ 0.837, 0.939]
+   F004   value per year of age          B    FWD  Reg|Sup        486      34     0.877 [ 0.792, 0.944]
+   F001   expected involvement           A    FWD  Reg|Sup        291      15     0.846 [ 0.745, 0.928]
+   F027   shots on target                A    FWD  Reg|Sup        291      15     0.803 [ 0.671, 0.915]
+   F015   shot volume squared            A    FWD  Reg|Sup        291      15     0.795 [ 0.670, 0.892]
+   F027   shots on target                A    FWD  Eli|Sup         92      15     0.791 [ 0.633, 0.920]
+   F004   value per year of age          A    FWD  Eli|Sup         88      15     0.783 [ 0.578, 0.936]
+   F004   value per year of age          B    GK   Reg|Eli        112      79     0.782 [ 0.689, 0.870]
+   F007   age x league tier              B    GK   Reg|Sup        117      14    -0.750 [-0.914,-0.538]
+   F004   value per year of age          A    DEF  Reg|Sup        490      21     0.749 [ 0.616, 0.856]
+   F001   expected involvement           B    FWD  Reg|Sup        533      34     0.744 [ 0.607, 0.852]
+   F017   chance volume squared          A    FWD  Reg|Sup        291      15     0.743 [ 0.534, 0.896]
+   F001   expected involvement           A    FWD  Eli|Sup         92      15     0.725 [ 0.556, 0.867]
+   NEW1   minutes x league tier          A    GK   Eli|Sup         28       7    -0.724 [-0.908,-0.429]
+   F008   age x club tier                A    FWD  Reg|Sup        291      15    -0.720 [-0.864,-0.517]
+   F039   minutes x club tier            A    GK   Eli|Sup         28       7    -0.714 [-1.000,-0.367]
+   F015   shot volume squared            A    FWD  Eli|Sup         92      15     0.697 [ 0.507, 0.859]
+   F007   age x league tier              B    GK   Reg|Eli        117      80    -0.696 [-0.796,-0.583]
+   F017   chance volume squared          A    FWD  Eli|Sup         92      15     0.691 [ 0.473, 0.870]
+   F015   shot volume squared            B    FWD  Reg|Sup        533      34     0.677 [ 0.529, 0.800]
+   F004   value per year of age          B    GK   Reg|Sup        112      14     0.668 [ 0.323, 0.908]
+   F041   valuation change               B    DEF  Reg|Sup        763      26     0.667 [ 0.451, 0.872]
+   F009   goal involvement               B    FWD  Reg|Sup        533      34     0.665 [ 0.502, 0.809]
+   F027   shots on target                B    FWD  Reg|Sup        533      34     0.657 [ 0.514, 0.779]
+   F008   age x club tier                B    MID  Reg|Sup        712      24    -0.655 [-0.798,-0.504]
+   F009   goal involvement               A    FWD  Reg|Sup        291      15     0.654 [ 0.335, 0.899]
+
+========================================================================================================
+3.4 PER-CANDIDATE SUMMARY -- THE ROW THE PROPOSAL QUOTES
+========================================================================================================
+   id     candidate                        cat    cells  coverage  delta R|S established of which E|S
+----------------------------------------------------------------------------------------------------------------
+   F001   expected involvement             1         18    1.0000      0.407      9/18           2
+   F009   goal involvement                 1         18    1.0000      0.352      9/18           2
+   F052   defensive interventions          1         12    1.0000     -0.108      1/12           0
+   F005   offensive duel share             2         18    1.0000      0.275      7/18           0
+   F021   aerial duel share                2         18    1.0000     -0.163      5/18           0
+   F023   defensive duel share             2         18    1.0000     -0.223      6/18           2
+   F024   forward pass share               2         24    1.0000     -0.270      6/24           0
+   F048   progressive pass share           2         18    1.0000     -0.165      2/18           0
+   F049   final-third pass share           2         18    1.0000     -0.085      2/18           0
+   F086   smart pass share                 2         18    1.0000      0.282      7/18           2
+   F087   through pass share               2         18    1.0000      0.195      5/18           1
+   F089   key pass share                   2         18    1.0000      0.114      2/18           0
+   F006   offensive duels won              3         18    1.0000      0.182      6/18           0
+   F027   shots on target                  3         18    0.9887      0.402      8/18           2
+   F028   successful dribbles              3         18    0.9972      0.161      5/18           0
+   F029   accurate through passes          3         18    0.9806      0.347      8/18           1
+   F034   accurate smart passes            3         18    0.9763      0.379      8/18           0
+   F035   aerial duels won                 3         24    0.9977     -0.185      4/24           1
+   F036   accurate passes                  3         24    1.0000      0.346     10/24           1
+   F037   accurate progressive passes      3         18    1.0000      0.289      8/18           1
+   F096   accurate passes to final third   3         18    1.0000      0.274      8/18           1
+   F097   defensive duels won              3         18    1.0000     -0.196      4/18           2
+   F099   accurate forward passes          3         18    1.0000      0.243      7/18           1
+   F044   deep completion rate             4         18    1.0000      0.239      5/18           2
+   F046   chance quality                   4         18    0.9887      0.148      3/18           0
+   F074   chance quality created           4         18    0.9043      0.044      0/18           0
+   F075   assist overperformance ratio     4         18    0.9248      0.040      0/18           0
+   F077   finishing overperformance ratio  4         18    0.9631      0.119      0/18           0
+   F056   assist overperformance           5         18    1.0000      0.038      0/18           0
+   F057   finishing overperformance        5         18    1.0000      0.135      0/18           0
+   F007   age x league tier                6         24    1.0000     -0.515     15/24           0
+   F008   age x club tier                  6         24    1.0000     -0.591     18/24           3
+   F039   minutes x club tier              6         24    1.0000     -0.353     11/24           2
+   NEW1   minutes x league tier            6         24    1.0000     -0.182      6/24           1
+   F004   value per year of age            7         24    0.9428      0.775     20/24           4
+   F041   valuation change                 7         24    0.8744      0.444     15/24           1
+   F042   valuation growth factor          7         24    0.8744      0.080      2/24           0
+   F013   minutes per match                9         24    1.0000     -0.007      4/24           0
+   F015   shot volume squared              10         6    1.0000      0.736      5/6            2
+   F017   chance volume squared            10         6    1.0000      0.682      5/6            2
+   F018   shot-quality-faced squared       10         6    1.0000     -0.308      0/6            0
+   NEW2   age squared                      10        24    1.0000     -0.233      8/24           0
+   F002   positions listed                 11        24    1.0000     -0.092      1/24           0
+   F003   positional groups listed         11        24    1.0000     -0.055      1/24           0
+
+   established counts are a SCREEN, not a confirmatory test: the grid is 834 tests and the FDR
+   procedure controls the expected false-discovery proportion, not the family-wise error rate.

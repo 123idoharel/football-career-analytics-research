@@ -1,0 +1,51 @@
+
+=== 1. the two admitted populations ===
+  PRE-correction admitted arrivals (original ordering rule)         101,224  
+    distinct players                                                 48,963  
+  POST-correction admitted arrivals (approved ordering rule, U1/U6/U7 applied)     92,925  
+    distinct players                                                 47,386  
+  net change                                                         -8,299  
+  FINAL saved destination observations (after U9)                    92,902  
+
+=== 2. the pair-level difference, MEASURED ===
+  a pair is (pid, season_s, club_s, season_d, club_d) - the relationship itself
+  distinct pairs admitted PRE                                       101,224  duplicates within the run: 0
+  distinct pairs admitted POST                                       92,925  duplicates within the run: 0
+  pairs admitted PRE and NOT POST  (individually identified)         18,825  
+  pairs admitted POST and NOT PRE  (individually identified)         10,526  
+  pairs admitted in both                                             82,399  
+  arithmetic check: kept + new - (kept + gone)                       -8,299  must equal the net change above
+
+=== 3. WHY each removed pair went, attributed one pair at a time ===
+  every PRE-admitted pair is looked up in the FULL post-correction arrival table, so the
+  reason it is no longer admitted is read off that row rather than inferred.
+    pair no longer exists at all                                     16,866  
+    pair survives but now fails source eligibility or exposure        1,494  
+    U1 internal club movement                                           378  
+    pair survives but the position could not be resolved                 26  
+    U7 contradicted or unsupported                                       24  
+    U6 internal club alias movement                                      19  
+    pair survives but now fails D2 Rule 1                                18  
+  total removed                                                      18,825  
+
+=== 4. WHY each recovered pair arrived ===
+    pair did not exist under the original ordering (cross-season)      8,101  
+    pair did not exist under the original ordering (within-season)      1,808  
+    pair existed but was not admitted (cross-season)                    606  
+    pair existed but was not admitted (within-season)                    11  
+  total recovered                                                    10,526  
+
+=== 5. the within-season population, measured on both sides ===
+  within-season admitted PRE                                     not representable  within_season_datable was an admission condition, so it is True on all 101,224 admitted rows
+  within-season admitted POST (same_period)                           2,563  
+    of those, recovered pairs that did not exist before               1,819  
+
+=== 6. the reconciliation, now entirely from measured counts ===
+  PRE-correction admitted                                       101,224
+  less pairs individually identified as removed                 -18,825
+  plus pairs individually identified as recovered                10,526
+  = POST-correction admitted                                     92,925
+  less U9 (no measurable target, applied in s10)                    -23
+  = FINAL saved destination observations                         92,902
+
+written to investigation/out/m05_*

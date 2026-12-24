@@ -1,0 +1,304 @@
+{
+ "unit": "market_value/GK/multi",
+ "method": "score",
+ "repetition": 1,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 72,
+ "n_scored": 72,
+ "errors": [],
+ "scores": {
+  "foot": {
+   "score": 0.03,
+   "reasoning": "A goalkeeper's dominant foot has essentially no bearing on their market value trajectory; goalkeeper valuations are driven by age, league, club, performance and contract status, not by footedness. Any apparent signal would be incidental noise, so the feature is nearly useless here."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "For goalkeepers, overall pass completion reflects distribution quality and modern ball-playing ability, which can signal a positive development trajectory and market interest, but it is a weak, noisy proxy for value change relative to the cutoff. Its predictive power for multi-year log value growth is likely modest, since value is driven more by age, league, contract status and market demand than by one season's passing accuracy."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Vertical-pass completion for goalkeepers reflects distribution quality and modern build-up ability, which can signal a player's perceived quality and suitability for top clubs, but it is a narrow, single-season accuracy rate that is partly driven by playing style and team system rather than market value directly. Its predictive power for multi-year value change is likely modest, and it is probably redundant with broader passing and overall performance features."
+  },
+  "height": {
+   "score": 0.12,
+   "reasoning": "Height is a static physical attribute that is largely fixed over a goalkeeper's career and carries little information about how their market value will change over one to three years. Goalkeeper height may matter marginally for perceived quality or positional demand, but its link to value growth is weak and likely confounded by age, performance and club context that other features capture better."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For goalkeepers, aerial duels per 90 reflects how often a keeper comes out to claim crosses, a stylistic and workload trait that bears only weakly on market value trajectory. Value growth over one to three years is driven more by age, minutes, league, and contract status, so this feature is likely to be a marginal predictor at best."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel success is a goalkeeper-specific technical attribute relevant to on-pitch quality, which can influence perceived value, but for goalkeepers it is a narrow, mostly stylistic measure that weakly tracks overall market value trajectory. Its predictive signal for multi-year value change is likely modest and largely overlapping with age, club level and overall performance features."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Long-pass completion for a goalkeeper reflects distribution quality and modern build-up ability, which can signal a sought-after profile and affect market interest. However, it is a single-season accuracy rate, noisy, and likely weakly related to future value change compared with age, league, or market-value trajectory features."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "Short and medium pass completion for goalkeepers reflects distribution and build-up competence, a modern skill valued by clubs, so it plausibly signals a player's current quality and marketability. However, it is a single-season rate that is likely noisy, partly tied to team style and tactical system rather than individual value, and its predictive power for multi-year value growth is probably modest relative to age, league, and market-value momentum features."
+  },
+  "Back passes received as GK per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Back passes received per 90 indicates how often a goalkeeper is used as a distribution option by team-mates, which reflects team style and possibly confidence in the keeper's ball-playing, but it is a narrow usage metric with weak direct link to market value growth over one to three years. It is largely a team-tactics signal and would be a minor contributor compared with age, league, or overall performance measures."
+  },
+  "Conceded goals per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Goals conceded per 90 for a goalkeeper is heavily shaped by team quality and defensive structure rather than individual goalkeeping ability alone, so it is a noisy proxy for a keeper's market worth. It may still carry some signal about playing-level and perceived quality, which relates to valuation trajectory, but it is a weak and confounded indicator compared with stronger keeper-specific measures such as save percentage or post-shot expected goals metrics."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.3,
+   "reasoning": "Average long pass length for goalkeepers reflects distribution range and playing style, which may loosely relate to a keeper's modern ball-playing profile and tactical fit, a plausible but weak driver of market value growth. It is a single-season style metric with limited direct link to valuation trajectory compared with age, performance quality or league factors."
+  },
+  "Exits per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Exits per 90 measures a goalkeeper's sweeping and claiming activity, which reflects positional style and aggression rather than overall quality or profile, and is a modest signal of a keeper's perceived ability and modern-style fit. It is measured only in the cutoff season and is a noisy rate, so it likely carries weak but nonzero information about future market value change, with its predictive power probably overlapping with more informative features like age, overall performance and league."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For goalkeepers, forward passing volume reflects playing style and distribution ambition, which may modestly relate to modern-era valuation (ball-playing keepers are increasingly prized by clubs), but it is a weak, noisy proxy for market value trajectory compared with age, league, or contract and performance-level measures. Its signal for multi-year value growth is likely limited and partly confounded by team style."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "For goalkeepers, long passes per 90 reflects distribution style and playing-out role, which can signal modern ball-playing ability valued by clubs and thus some market value trajectory. However, it is a narrow volume metric heavily dependent on team style and tactical system rather than the core drivers of goalkeeper value (age, shot-stopping, league, club level), so its predictive power for multi-year value change is modest."
+  },
+  "Passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For goalkeepers, pass volume per 90 reflects team style and possession philosophy more than individual quality, and it is a weak signal of market value change; it may carry some information about modern sweeper-keeper profiles that clubs value, and about a keeper's fit with a club's build-up play, but it is far less informative than shot-stopping or age-related measures. Its value is modest and mostly contextual."
+  },
+  "Prevented goals per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Prevented goals per 90 (goals conceded versus post-shot expected goals) is a recognised measure of goalkeeper shot-stopping quality, which is a core performance driver of a keeper's reputation and market appeal. However, it is a single-season, noisy per-90 rate that is only moderately tied to market value changes, which depend more on age, league, contract status and career trajectory; it is useful but not decisive for the multi-horizon value growth target."
+  },
+  "Save rate, %_s1": {
+   "score": 0.45,
+   "reasoning": "Save rate is a core goalkeeper performance indicator and likely signals quality, which affects how the market values a keeper. However, it is a noisy single-season rate, heavily dependent on shot quality and defensive context, and market value change depends more on age, contract, and club prestige, so its predictive power for value growth is moderate rather than high."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Short and medium passes per 90 reflect a goalkeeper's distribution style and involvement in build-up play, which modern clubs increasingly value, so it may weakly signal market demand and career trajectory. However, it is a volume stat strongly tied to team style and playing time rather than a direct driver of value change, and it is measured only in the cutoff season, limiting its predictive power for multi-year value growth."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.12,
+   "reasoning": "For goalkeepers, successful defensive actions per 90 (tackles, interceptions, and similar outfield-style events) are largely irrelevant to their role and are not a meaningful indicator of ability or market demand, so they carry little signal about future value change. Some weak correlation with team style or sweeper-keeper activity may exist, but it is marginal relative to goalkeeping-specific metrics."
+  },
+  "Shots against per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Shots against per 90 measures how much defensive workload a goalkeeper faces, which is a weak proxy for perceived quality and visibility; it is a volume stat with some link to playing for a team that concedes chances, but it says little directly about the goalkeeper's market value trajectory over one to three years. Its signal is likely modest and confounded by team strength, though it may correlate with starter status and team context."
+  },
+  "clean_sheet_rate_s1": {
+   "score": 0.35,
+   "reasoning": "Clean sheet rate is a team-dependent, noisy goalkeeping output that partly reflects defensive quality and team strength rather than the keeper's individual market profile; it is a plausible but weak signal for future market value change, which is driven more by age, league, contract length and performance trajectory. It is measured in the cutoff season, so it captures current form, giving it moderate relevance."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth for goalkeepers depends mainly on age, league, club status and playing time; vertical passing volume in the cutoff season is a style/role indicator for keepers that may weakly signal modern build-up ability, which teams pay for, but it is a narrow passing metric with limited direct bearing on valuation trajectory. Moderately low usefulness for a multi-horizon value-change model."
+  },
+  "xG against per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Predicting transfer value growth for goalkeepers depends heavily on performance quality and age trajectory; xG against per 90 captures the quality of chances a keeper faces and, combined with save metrics, indicates shot-stopping ability that scouts and clubs price in. However, it is a shot-quality-against measure driven largely by defensive context rather than the keeper alone, and value change over 1-3 years is noisy and dominated by age, club, and contract factors, so its marginal predictive power is moderate."
+  },
+  "age_s1": {
+   "score": 0.92,
+   "reasoning": "Age is a central driver of transfer value trajectories: young players with development upside tend to appreciate, while players in their late 20s and 30s depreciate, and goalkeepers in particular peak later than outfield players. Age in the cutoff season directly informs the expected direction and size of log value change over one to three years, making it a highly informative feature for all three horizons."
+  },
+  "minutes_s1": {
+   "score": 0.8,
+   "reasoning": "League minutes in the cutoff season are a strong proxy for a goalkeeper's current status as a first-choice starter, which is a major driver of market value trajectory and future value growth or decline. Playing time also signals injury-free availability and likely contract security, though it is only one season's snapshot and is partly redundant with multi-season history features."
+  },
+  "matches_s1": {
+   "score": 0.72,
+   "reasoning": "League appearances in the cutoff season are a strong proxy for current playing status and first-team role, which drives market value momentum for goalkeepers; regular starters tend to hold or gain value while benched keepers depreciate. It is measured at the cutoff, so it is available for prediction, though it is one signal among several and partly redundant with minutes-type measures."
+  },
+  "tier_s1": {
+   "score": 0.6,
+   "reasoning": "League tier in the cutoff season is a strong proxy for market value level and for career trajectory: players at higher tiers are valued more and tend to have different growth dynamics than those at lower tiers, where values stagnate or decline. For goalkeepers, where the value gap between top and lower leagues is large, it should carry meaningful signal for multi-year value change, though it is a coarse, partly redundant proxy for valuation level already captured by other features."
+  },
+  "inj_max_days_s1": {
+   "score": 0.55,
+   "reasoning": "The longest injury spell in the cutoff season is a meaningful signal of durability and recent availability, which affects a goalkeeper's market value trajectory and playing time prospects. Long injuries can depress value in the near term, though the effect on multi-year log growth is probably moderate and partly captured by other availability measures."
+  },
+  "club_tier_s1": {
+   "score": 0.6,
+   "reasoning": "Club strength tier is a strong proxy for player market value level and exposure to bigger-club transfer premiums, and it can signal likely upward or downward movement (e.g., moves to stronger or weaker clubs). However, it is a coarse 4-level measure and the target is growth rate relative to current value, so its predictive power for changes is likely moderate rather than dominant, and much of its information may overlap with the current value itself."
+  },
+  "inj_days_out_s1": {
+   "score": 0.42,
+   "reasoning": "Days out injured in the cutoff season is a meaningful signal of availability and physical durability, which affects playing time, perceived risk, and thus market value trajectory for goalkeepers. However, goalkeeper injury time is typically lower-variance and less predictive of value change than age, performance, or contract status, and it is a single-season measure that may be noisy and partly captured by other history features."
+  },
+  "inj_count_s1": {
+   "score": 0.42,
+   "reasoning": "Injury frequency in the cutoff season is a meaningful signal of availability and physical durability, which affects playing time, selling-club and buyer perception, and thus future market value trajectory, especially for goalkeepers with fewer injury-prone exposures than outfield players. However, it is a single-season count that captures only recurrence, not severity or days lost, and its predictive power for multi-year value change is likely modest relative to performance, age, or contract features."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.4,
+   "reasoning": "Cumulative club moves is a proxy for career mobility and transfer history, which can signal market interest and fee dynamics, and it may partly capture where a player sits in their career trajectory. However, for goalkeepers the signal is probably weaker than age or performance measures, and the feature is measured only in the cutoff season while the description says it is cumulative, creating some ambiguity about its informational content for predicting value change."
+  },
+  "mv_season_end_eur_s1": {
+   "score": 0.8,
+   "reasoning": "The target is log growth relative to the value at the cutoff, so the cutoff-season market value is the baseline the model needs. Its level also carries mean-reversion information, since players valued very high or very low tend to grow at different rates than the rest of the population."
+  },
+  "mv_season_start_eur_s1": {
+   "score": 0.6,
+   "reasoning": "The season-start market value is a level measure close to the cutoff value, so it captures the player's market tier, which strongly conditions multi-year log growth through mean reversion and ceiling effects. Its value is somewhat reduced because it is likely highly collinear with the cutoff value and gives limited information about goalkeeper-specific development."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.55,
+   "reasoning": "The highest prior transfer fee is a strong indicator of a player's market standing and how the market has valued them historically, which is informative for future value movement in a log-growth target. However, it is a single historical peak that may be stale, it is not a direct measure of current value, and goalkeeper fees are generally lower and noisier than outfield players, so its marginal predictive power over other valuation and age features is moderate."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.22,
+   "reasoning": "The date of the highest prior transfer fee is a historical event marker that carries some signal about a goalkeeper's market trajectory (a recent big fee signals sustained valuation, while an old one may signal decline), but it is a single timestamp with weak direct relation to future value growth, and its information overlaps with the fee amount and recency features likely already in the set. Its measurement in the cutoff season is also somewhat awkward since the date is fixed in the past, so it adds little beyond what recency-of-transfer features provide."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.33,
+   "reasoning": "A cumulative count of fee-bearing moves is a proxy for how much clubs have historically paid for a goalkeeper, which hints at market demand and career mobility. It says little directly about future value change, though, which depends more on age, current valuation and playing status, so it is only a weak-to-moderate input."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.3,
+   "reasoning": "The date of the most recent paid transfer relates to how recently a player moved, which can signal market interest and contract status, and a recent big-club move may carry a valuation premium that can fade or persist. However, for goalkeepers it is a weak, indirect proxy for value trajectory, and much of its information is likely captured by the current market value and age, so its marginal usefulness over horizons of one to three years is modest."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.4,
+   "reasoning": "The most recent paid transfer fee is a strong anchor for a player's market valuation, since transfer fees reflect what clubs have recently paid and often persist into Transfermarkt-style valuations, giving signal about current value level and mean reversion. However, it is a stale, one-off measure that may be years old for players with long contracts, and for goalkeepers many prior transfers are free or loan-based, so it carries less information about future growth rates than current performance or age would. It is useful as a level/anchor feature but weak for predicting log growth over one to"
+  },
+  "exits_share_of_defensive_workload_s1": {
+   "score": 0.2,
+   "reasoning": "The feature captures a tactical goalkeeper profile (sweeper-keeper share of defensive actions), which may carry some pricing signal, but it is a single-season ratio of style rather than a driver of value change over one to three years. Value growth is more tied to age, league, contract status and performance trajectory, so this feature is likely only marginally useful and somewhat redundant with volume-based goalkeeper stats."
+  },
+  "height_band": {
+   "score": 0.15,
+   "reasoning": "Height is a static physical trait with some football relevance for keepers, but it is weakly linked to changes in market value over one to three years, which are driven mainly by performance, age, club level, and contract status. Banding adds little beyond raw height and mostly serves as a stable background descriptor rather than a growth signal."
+  },
+  "save_rate_mean_observed": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth for goalkeepers is driven heavily by age, playing time, club quality and contract status; save percentage is a noisy, position-specific performance metric that correlates only weakly with market valuation, which is often driven by reputation and positional scarcity. Averaging across seasons improves its reliability as an ability measure, but its link to future value change over one to three years is modest and partly confounded with the cutoff-season values already captured elsewhere."
+  },
+  "long_ball_share_accuracy_s1": {
+   "score": 0.3,
+   "reasoning": "Long-ball distribution share multiplied by long-pass accuracy captures a keeper's modern tactical profile, which may influence market valuation, but it is a single-season, style-oriented measure with weak direct link to future value change. Its predictive power for multi-year value growth is likely modest, since value changes are driven more by age, minutes, club level and contract status than by distribution style."
+  },
+  "playing_time_fraction_mean": {
+   "score": 0.68,
+   "reasoning": "Playing time fraction for goalkeepers captures first-choice status, which is a well-established driver of transfer valuation and likely correlates with future value changes over one to three years. However, it is a historical averaged rate that may be partly redundant with a cutoff-season playing time feature and does not capture age, contract length, or league context that drive value trajectories."
+  },
+  "exit_intensity_per_shot_faced_s1": {
+   "score": 0.22,
+   "reasoning": "The task predicts multi-year market value growth for goalkeepers, which depends mainly on age, performance level, league, and contract context rather than a narrow style ratio. Exits per shot faced captures sweeping style, a weak proxy for quality or marketability; it is a single-season ratio with noisy denominators and likely little independent predictive power for value change beyond raw volume and age features."
+  },
+  "club_position_in_pyramid_s1": {
+   "score": 0.68,
+   "reasoning": "Transfer value growth for goalkeepers depends heavily on the competitive environment and the player's standing within it, so a combined league-tier and club-standing score is a sensible, direct proxy for market pricing. It is measured at the cutoff, so it captures current context, though it says little about trajectory or age, which drive much of the growth-rate variation."
+  },
+  "prevented_goals_share_of_xg_faced_s1": {
+   "score": 0.42,
+   "reasoning": "Shot-stopping quality relative to chances faced is a meaningful signal of a goalkeeper's on-pitch ability, which clubs and buyers value, so it plausibly relates to market value trajectory. However, it is a single-season ratio that is noisy for goalkeepers, carries no information on age, league, or market visibility (the main drivers of value change), and the target is value growth rather than current quality, so its predictive contribution is moderate at best."
+  },
+  "save_rate_tier_weighted_s1": {
+   "score": 0.45,
+   "reasoning": "Save rate in the cutoff season is a sensible performance signal for goalkeepers, and weighting by league tier captures competitive context that plausibly drives market value and its growth. However, the multiplier (9 - tier) is a crude linear scaling, and the feature is a single-season snapshot that may be noisy and largely redundant with raw save rate plus tier. Its predictive value for multi-year value change is moderate rather than strong, since transfer value growth depends heavily on age, trajectory and club status."
+  },
+  "league_tier_trajectory_slope": {
+   "score": 0.5,
+   "reasoning": "Moves to stronger leagues are a well-known driver of transfer value, so the trajectory carries real information about future valuation growth. For goalkeepers the effect is likely weaker than for outfield players, and the slope is partly redundant with the current league tier and is estimated from only two to five seasons."
+  },
+  "valuation_to_career_peak_ratio_s1": {
+   "score": 0.55,
+   "reasoning": "The task is predicting log growth in market value over 1-3 years for goalkeepers, and the ratio of current valuation to the highest historical transfer fee captures whether a player is trading below his historical ceiling, a plausible mean-reversion signal. However, goalkeeper valuations are noisy and fee history is sparse and often driven by single transfers, so the signal may be weak and partly confounded by age and career stage."
+  },
+  "sweeper_distribution_profile_s1": {
+   "score": 0.22,
+   "reasoning": "The task predicts multi-year market value growth for goalkeepers, where value is driven mainly by age, performance level, league and contract situation rather than a specialised style composite. This feature is a product of exits, pass accuracy and a long-pass share measured only in the cutoff season, so it captures a niche playing style with limited direct link to valuation trajectory and is partly redundant with its inputs. It may carry some signal about modern goalkeeper profiles that clubs value, but the effect on growth rates is likely weak and noisy."
+  },
+  "save_rate_coefficient_of_variation_observed": {
+   "score": 0.3,
+   "reasoning": "Market value growth for goalkeepers depends mainly on age, level of performance, club stature and contract situation; shot-stopping consistency is a plausible secondary signal of reliability that clubs and agents may reward, but its marginal predictive power over save rate level and trend is likely modest. The feature is also a ratio that can be unstable when the mean save rate is near zero or history is short, and it only requires two seasons, so coverage is decent but signal is limited."
+  },
+  "log_market_value_per_minute_s1": {
+   "score": 0.55,
+   "reasoning": "The feature pairs the current market price with cutoff-season playing time, which captures whether a keeper is priced above their actual usage, a signal tied to potential or reputation that could drive future valuation change. It is a derived ratio that mixes level and usage, so its predictive value for growth rates is plausible but indirect and likely partly redundant with the raw value and minutes features."
+  },
+  "conceded_minus_xg_against_s1": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, goals conceded minus xG against captures post-shot finishing performance relative to chance quality, which is a well-known signal of shot-stopping skill and some luck, and it is a cutoff-season measure that is plausibly tied to perceived quality. However, its link to future market value growth is indirect: value changes depend more on age, league, contract status and broader reputation than a single season's over- or under-performance, and the effect is noisy and partly regresses to zero."
+  },
+  "clean_sheet_rate_match_weighted_observed": {
+   "score": 0.3,
+   "reasoning": "Predicting transfer value growth for goalkeepers depends mainly on age, current performance, league/club prestige and market signals; clean-sheet rate is a team-dependent defensive proxy that partly reflects keeper quality but is confounded by the team in front of him. The match-weighted long-run average is stable and reasonably informative about reputation, yet it is a historical, team-confounded rate with limited direct bearing on the future change in market value."
+  },
+  "long_pass_distance_volume_s1": {
+   "score": 0.22,
+   "reasoning": "The feature captures a goalkeeper's distribution style (long-pass frequency times length, relative to total passing), which is a playing-style descriptor rather than a direct driver of market value; value changes for keepers are more tied to age, league, performance and contract status. It may weakly proxy modern ball-playing ability, which clubs value, but the effect is likely small and the feature is a current-season ratio with limited predictive power for multi-year value growth."
+  },
+  "save_rate_step_up_interaction_s1": {
+   "score": 0.3,
+   "reasoning": "League movement is a plausible driver of re-rating, and the interaction with save rate is a sensible way to target productive keepers who step up. However, save rate is a noisy, context-dependent keeper metric, and market value is driven more by age, contract, and club than by shot-stopping alone, so the product likely adds modest signal beyond league change by itself."
+  },
+  "paid_move_share_s1": {
+   "score": 0.4,
+   "reasoning": "The share of past club moves that carried a fee is a plausible proxy for how strongly clubs have valued a player, which relates to future market value trajectory and mean reversion. However, for goalkeepers the signal is noisy, many goalkeepers have few moves, and the value change is driven more by age, current valuation and contract status than by historical move mix, so its incremental predictive power is moderate."
+  },
+  "injury_days_per_match_s1": {
+   "score": 0.4,
+   "reasoning": "Injury burden per match in the cutoff season is a plausible signal for availability risk and can affect market value trajectory, since frequently injured keepers may lose value. However, it is a single-season, ratio-based measure with nulls for low-appearance keepers (who are often the least valued), and its effect on multi-year log value change is likely modest and partly redundant with broader injury history and playing time features."
+  },
+  "valuation_gap_to_career_peak_fee_log": {
+   "score": 0.55,
+   "reasoning": "The feature compares current market value to the player's highest prior transfer fee, a market-revealed ceiling, which plausibly captures mean reversion or decline pressure relevant to future value change. However, it is a single-season snapshot for goalkeepers, where transfer fees are sparse and goalkeeper valuations are less volatile and less fee-driven, so the signal may be weaker and noisier than for outfield players."
+  },
+  "short_vs_long_pass_accuracy_gap_s1": {
+   "score": 0.22,
+   "reasoning": "Predicting transfer value growth for goalkeepers depends mainly on age, league, performance level and trajectory; the short-versus-long pass accuracy gap is a stylistic shape measure with weak plausible link to market value changes, though a keeper with strong distribution range may command a modest premium in modern-style markets. It is a single-season, narrow descriptor with limited expected predictive power across one-to-three-year horizons."
+  },
+  "log_market_value_growth_observed": {
+   "score": 0.72,
+   "reasoning": "The feature measures past log market-value growth over the observed window, which is closely tied to the target (future log growth relative to cutoff value); momentum in valuations often persists, though it is mean-reverting and noisy for goalkeepers, and it is computed from the same valuation series so it captures a strong autocorrelated signal. It is a strong but not dominant predictor since valuation trends can reverse and the feature ignores age and contract context."
+  },
+  "shots_against_change_s1_vs_oldest": {
+   "score": 0.3,
+   "reasoning": "Change in shots faced per 90 over the player's history captures shifts in team exposure and role, which plausibly relate to squad quality and playing-time trajectory that drive market value movement. However, shots against mainly reflect team defensive quality rather than the goalkeeper's own ability, and the signal is noisy and confounded with league and team changes, so it is a modest rather than strong predictor of value growth."
+  },
+  "league_tier_change_s1_vs_s2": {
+   "score": 0.45,
+   "reasoning": "A move up or down the league pyramid is a real career signal, and recent moves may carry momentum into future valuations. However, the cutoff value already reflects the current league, so the feature's incremental predictive power for future growth is limited, and it is a coarse single-step measure for goalkeepers, whose values depend less on league movement."
+  },
+  "mean_minutes_observed": {
+   "score": 0.68,
+   "reasoning": "Average league minutes across history is a direct proxy for playing time and first-choice status, which strongly influences a goalkeeper's market value trajectory (regular starters tend to hold or gain value, backups lose it). It is somewhat redundant with the cutoff-season minutes and the availability measure, and it averages over varying history lengths, so its marginal information is moderate rather than dominant."
+  },
+  "injury_recovery_load_ratio_s1": {
+   "score": 0.3,
+   "reasoning": "Predicting transfer value growth for goalkeepers benefits from injury history, since long or recurrent layoffs depress perceived value and availability, but this ratio mixes injury duration with minutes played in a single season, which is a noisy and somewhat ambiguous signal (a long layoff could reflect either fragility or a severe isolated setback). It captures only one season and one spell, so it is a weak-to-moderate proxy rather than a core driver of value trajectory, which is mostly governed by age, performance, contract length and league."
+  },
+  "average_minutes_per_appearance_observed": {
+   "score": 0.45,
+   "reasoning": "Average minutes per appearance is a sensible proxy for first-choice status, which plausibly relates to valuation trajectory for goalkeepers. However, for goalkeepers minutes per appearance is near-universally ~90 for starters, so it discriminates less than for outfield players, and it mostly captures starter versus backup status already implied by other playing-time features. Its signal on 1-3 year value change is moderate and likely redundant with total minutes or appearances."
+  },
+  "mv_log_momentum_observed": {
+   "score": 0.7,
+   "reasoning": "Past log-valuation momentum is a classic signal for near-term valuation trends, since market values tend to be autocorrelated and rising players often keep rising, though mean reversion and age effects limit its power for goalkeepers over three years. Per-year scaling and a fixed definition across history depths make it comparable across players, though it is a single summary that ignores age and the cutoff-season level."
+  },
+  "save_rate_per_environment_rank_s1": {
+   "score": 0.22,
+   "reasoning": "Save rate is a genuine shot-stopping quality signal, but dividing it by a tier-based rank term is ad hoc and the stated direction is internally inconsistent: dividing by a larger rank number shrinks the value for weaker clubs, the opposite of the description's intent. The feature also uses only the cutoff season and largely re-encodes club tier, which is already in the composite, so it adds limited independent information about future value growth."
+  },
+  "league_tier_movement": {
+   "score": 0.6,
+   "reasoning": "Moves between leagues often accompany changes in market value, so this captures a plausible driver of value trajectory. However, goalkeeper valuations move less with league changes than outfield players', the measure is noisy with only two slots, and it likely overlaps with recent value-trend features."
+  },
+  "club_tier_movement_s1_vs_s2": {
+   "score": 0.3,
+   "reasoning": "club_tier is the club's quartile within its own league, so this feature measures the club's movement, not the goalkeeper's individual role as the description claims. It may weakly signal a club on the rise, which can lift a keeper's value, but it is coarse (four quartile levels) and largely overlaps with league-level movement, so its added predictive value is modest."
+  },
+  "prevented_goals_per_shot_faced_s1": {
+   "score": 0.35,
+   "reasoning": "Transfer value growth for goalkeepers depends mainly on age, league, reputation and sustained performance; a per-shot goals-prevented efficiency measure in the cutoff season is a plausible quality signal that buyers and clubs use, but it is a single-season, noisy, and largely redundant with other save-performance metrics, and its link to future value change is indirect. The description's claim about separating consistent performers from workload-inflated figures is a modest benefit rather than a strong predictor of market value movement."
+  }
+ },
+ "elapsed_s": 15.58,
+ "workers": 8,
+ "sec_per_call_wall": 0.216,
+ "written_at": "2026-12-22T22:13:58"
+}

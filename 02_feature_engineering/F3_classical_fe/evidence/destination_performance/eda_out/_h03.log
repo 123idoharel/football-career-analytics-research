@@ -1,0 +1,48 @@
+h03 -- what adds beyond the multi-season level
+========================================================================================================================
+
+1. BLOCK B -- redundancy and incremental value
+
+   pos    r(mean, rho(mean,   r(peak,     mean|cut   peak|c,m  slope|c,m vspeak|c,m vsprev|c,m
+          cutoff)   cutoff)     mean)                                                         
+   GK       0.739     0.725     0.857      +0.2338    -0.0192    -0.0025    -0.0072    -0.0368
+   DEF      0.811     0.802     0.914      +0.3492    -0.0123    +0.0030    +0.0074    -0.0477
+   MID      0.861     0.854     0.938      +0.3775    -0.0110    +0.0082    +0.0075    -0.0528
+   FWD      0.792     0.793     0.910      +0.3448    -0.0118    +0.0037    +0.0101    -0.0581
+
+   median |partial| once BOTH the cutoff season and the window mean are controlled:
+      window peak    0.0265   (positive on 12 of 36 pairs)
+      slope          0.0116   (positive on 22 of 36 pairs)
+      vs_peak        0.0291   (positive on 19 of 36 pairs)
+      vs_prev        0.0500   (positive on 0 of 36 pairs)
+
+2. THE OTHER BLOCKS -- level against trajectory, median over the target vector
+
+   source               pos    rho(mean) mean|cutoff    slope|c,m     peak|c,m    cover
+   market value (log)   GK       +0.0598     -0.0105      +0.0162      -0.0299   0.9162
+   market value (log)   DEF      -0.0043     +0.0231      -0.0115      -0.0141   0.9198
+   market value (log)   MID      +0.0466     +0.0219      +0.0092      +0.0001   0.9253
+   market value (log)   FWD      +0.0927     -0.0103      +0.0013      -0.0205   0.9234
+
+   league tier          GK       -0.0288     +0.0149      -0.0152      +0.0042   1.0000
+   league tier          DEF      -0.0068     -0.0249      -0.0021      +0.0374   1.0000
+   league tier          MID      -0.0355     -0.0117      +0.0038      -0.0054   1.0000
+   league tier          FWD      -0.0653     -0.0125      -0.0049      -0.0032   1.0000
+
+   club tier            GK       -0.0027     +0.0049      +0.0032      -0.0051   0.9997
+   club tier            DEF      +0.0082     +0.0060      +0.0029      -0.0038   0.9999
+   club tier            MID      -0.0452     -0.0290      -0.0050      -0.0130   0.9998
+   club tier            FWD      -0.0547     -0.0438      -0.0022      -0.0283   0.9996
+
+   minutes              GK       +0.0352     +0.0369      -0.0050      -0.0064   1.0000
+   minutes              DEF      +0.0699     +0.0533      -0.0066      +0.0053   1.0000
+   minutes              MID      +0.0766     +0.0513      +0.0026      -0.0022   1.0000
+   minutes              FWD      +0.0227     +0.0157      +0.0016      -0.0153   1.0000
+
+   summary of |partial| over all positions and targets:
+      window mean | cutoff           market value (log) 0.0309, league tier 0.0287, club tier 0.0356, minutes 0.0592
+      slope | cutoff + mean          market value (log) 0.0226, league tier 0.0104, club tier 0.0058, minutes 0.0132
+      window peak | cutoff + mean    market value (log) 0.0420, league tier 0.0328, club tier 0.0215, minutes 0.0322
+
+========================================================================================================================
+h03 complete.

@@ -1,0 +1,661 @@
+pos,setting,column,block,proposal,kind,candidate_input,formula,source_fields,coverage_dev
+GK,multi,fe_league_tier_change,single-season,1,environment,True,`tier_d - tier`,tier_d | tier,1.0
+GK,multi,fe_club_tier_change,single-season,4,environment,True,`club_tier_d - club_tier`,club_tier_d | club_tier,0.9973995954926322
+GK,multi,fe_norm__Conceded goals per 90,single-season,5,environment,True,"median of `Conceded goals per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Conceded goals per 90,0.9898873158046807
+GK,multi,prov_norm_tier__Conceded goals per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,fe_norm__Shots against per 90,single-season,5,environment,True,"median of `Shots against per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Shots against per 90,0.9898873158046807
+GK,multi,prov_norm_tier__Shots against per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,fe_norm__Exits per 90,single-season,5,environment,True,"median of `Exits per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Exits per 90,0.9898873158046807
+GK,multi,prov_norm_tier__Exits per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,"fe_norm__Accurate passes, %",single-season,5,environment,True,"median of `Accurate passes, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Accurate passes, %",0.9901762496388327
+GK,multi,"prov_norm_tier__Accurate passes, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,fe_norm__Passes per 90,single-season,5,environment,True,"median of `Passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Passes per 90,0.9901762496388327
+GK,multi,prov_norm_tier__Passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,fe_norm__Forward passes per 90,single-season,5,environment,True,"median of `Forward passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Forward passes per 90,0.9901762496388327
+GK,multi,prov_norm_tier__Forward passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+GK,multi,fe_minutes_per_match,single-season,7,playing time,True,"`minutes / matches`, undefined where `matches = 0`",minutes | matches,1.0
+GK,multi,fe_valuation_vs_dest_league,single-season,9,economic,True,"`log(1 + mv_pre_transfer_eur)` less the median of that quantity over the destination competition, taken from the latest season with at least 10 observations strictly before `season_d`",mv_pre_transfer_eur | comp_d | season_d,0.9121641144177983
+GK,multi,fe_mv_within_season_change,single-season,19,economic,True,"`log(1 + mv_pre_transfer_eur) - log(1 + mv_season_start_eur)`, defined only where both are strictly positive",mv_pre_transfer_eur | mv_season_start_eur,0.8145044784744293
+GK,multi,HA1,A economic,-1,historical,True,"min( log1p(MV_s1) - max(log1p(MV) over the window), 0 )",mv_end_eur_s1..s5,0.8338630453626119
+GK,multi,HA2,A economic,-1,historical,True,log1p(MV_s1) - log1p(MV_s2),mv_end_eur_s1 | mv_end_eur_s2,0.7408263507656747
+GK,multi,HA3,A economic,-1,historical,True,OLS slope of log1p(MV) on the observed-season index,mv_end_eur_s1..s5,0.8182606183184051
+GK,multi,HA4,A economic,-1,historical,True,observed seasons between the valuation peak and the cutoff season,mv_end_eur_s1..s5,0.916209188095926
+GK,multi,HA5,A economic,-1,historical,True,log1p(MV_s1) - mean( log1p(MV) over the prior observed seasons ),mv_end_eur_s1..s5,0.7815660213811038
+GK,multi,HA7,A economic,-1,historical,True,log1p( largest transfer fee paid for the player before the cutoff season ),tm_prior_max_fee_eur_s1,0.9708176827506501
+GK,multi,HA9,A economic,-1,historical,True,count of fee-paying transfers completed before the cutoff season,tm_prior_paid_transfer_count_s1,0.9708176827506501
+GK,multi,HB[Conceded goals per 90]mean,B1 scoring metric,-1,historical,True,mean( `Conceded goals per 90`_s1 ... `Conceded goals per 90`_s<depth> ),Conceded goals per 90_s1..s5,0.999711066165848
+GK,multi,HB[Conceded goals per 90]vs_prev,B1 scoring metric,-1,historical,True,`Conceded goals per 90`_s1 - `Conceded goals per 90`_s2,Conceded goals per 90_s1..s5,0.9959549263218723
+GK,multi,HB[Conceded goals per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Conceded goals per 90`_s1 - max(`Conceded goals per 90`_s1 ... `Conceded goals per 90`_s<depth>), 0 )",Conceded goals per 90_s1..s5,0.9968217278243282
+GK,multi,HB[Conceded goals per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Conceded goals per 90_s1..s5,0.9973995954926322
+GK,multi,HB[Shots against per 90]mean,B1 scoring metric,-1,historical,True,mean( `Shots against per 90`_s1 ... `Shots against per 90`_s<depth> ),Shots against per 90_s1..s5,0.999711066165848
+GK,multi,HB[Shots against per 90]vs_prev,B1 scoring metric,-1,historical,True,`Shots against per 90`_s1 - `Shots against per 90`_s2,Shots against per 90_s1..s5,0.9959549263218723
+GK,multi,HB[Shots against per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Shots against per 90`_s1 - max(`Shots against per 90`_s1 ... `Shots against per 90`_s<depth>), 0 )",Shots against per 90_s1..s5,0.9968217278243282
+GK,multi,HB[Shots against per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Shots against per 90_s1..s5,0.9973995954926322
+GK,multi,HB[Exits per 90]mean,B1 scoring metric,-1,historical,True,mean( `Exits per 90`_s1 ... `Exits per 90`_s<depth> ),Exits per 90_s1..s5,0.999711066165848
+GK,multi,HB[Exits per 90]vs_prev,B1 scoring metric,-1,historical,True,`Exits per 90`_s1 - `Exits per 90`_s2,Exits per 90_s1..s5,0.9959549263218723
+GK,multi,HB[Exits per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Exits per 90`_s1 - max(`Exits per 90`_s1 ... `Exits per 90`_s<depth>), 0 )",Exits per 90_s1..s5,0.9968217278243282
+GK,multi,HB[Exits per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Exits per 90_s1..s5,0.9973995954926322
+GK,multi,"HB[Accurate passes, %]mean",B1 scoring metric,-1,historical,True,"mean( `Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth> )","Accurate passes, %_s1..s5",1.0
+GK,multi,"HB[Accurate passes, %]vs_prev",B1 scoring metric,-1,historical,True,"`Accurate passes, %`_s1 - `Accurate passes, %`_s2","Accurate passes, %_s1..s5",0.9976885293267842
+GK,multi,"HB[Accurate passes, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Accurate passes, %`_s1 - max(`Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth>), 0 )","Accurate passes, %_s1..s5",0.9982663969950881
+GK,multi,"HB[Accurate passes, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Accurate passes, %_s1..s5",0.9985553308292401
+GK,multi,HB[Passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Passes per 90`_s1 ... `Passes per 90`_s<depth> ),Passes per 90_s1..s5,1.0
+GK,multi,HB[Passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Passes per 90`_s1 - `Passes per 90`_s2,Passes per 90_s1..s5,0.9976885293267842
+GK,multi,HB[Passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Passes per 90`_s1 - max(`Passes per 90`_s1 ... `Passes per 90`_s<depth>), 0 )",Passes per 90_s1..s5,0.9982663969950881
+GK,multi,HB[Passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Passes per 90_s1..s5,0.9985553308292401
+GK,multi,HB[Forward passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Forward passes per 90`_s1 ... `Forward passes per 90`_s<depth> ),Forward passes per 90_s1..s5,1.0
+GK,multi,HB[Forward passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Forward passes per 90`_s1 - `Forward passes per 90`_s2,Forward passes per 90_s1..s5,0.9976885293267842
+GK,multi,HB[Forward passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Forward passes per 90`_s1 - max(`Forward passes per 90`_s1 ... `Forward passes per 90`_s<depth>), 0 )",Forward passes per 90_s1..s5,0.9982663969950881
+GK,multi,HB[Forward passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Forward passes per 90_s1..s5,0.9985553308292401
+GK,multi,HB[Long passes per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Long passes per 90`_s1 ... `Long passes per 90`_s<depth> ),Long passes per 90_s1..s5,1.0
+GK,multi,HB[Long passes per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Long passes per 90`_s1 - `Long passes per 90`_s2,Long passes per 90_s1..s5,0.9976885293267842
+GK,multi,HB[Long passes per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Long passes per 90`_s1 - max(`Long passes per 90`_s1 ... `Long passes per 90`_s<depth>), 0 )",Long passes per 90_s1..s5,0.9982663969950881
+GK,multi,HB[Long passes per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Long passes per 90_s1..s5,0.9985553308292401
+GK,multi,HB[Short / medium passes per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Short / medium passes per 90`_s1 ... `Short / medium passes per 90`_s<depth> ),Short / medium passes per 90_s1..s5,1.0
+GK,multi,HB[Short / medium passes per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Short / medium passes per 90`_s1 - `Short / medium passes per 90`_s2,Short / medium passes per 90_s1..s5,0.9976885293267842
+GK,multi,HB[Short / medium passes per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Short / medium passes per 90`_s1 - max(`Short / medium passes per 90`_s1 ... `Short / medium passes per 90`_s<depth>), 0 )",Short / medium passes per 90_s1..s5,0.9982663969950881
+GK,multi,HB[Short / medium passes per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Short / medium passes per 90_s1..s5,0.9985553308292401
+GK,multi,HB[Vertical passes per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Vertical passes per 90`_s1 ... `Vertical passes per 90`_s<depth> ),Vertical passes per 90_s1..s5,1.0
+GK,multi,HB[Vertical passes per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Vertical passes per 90`_s1 - `Vertical passes per 90`_s2,Vertical passes per 90_s1..s5,0.9976885293267842
+GK,multi,HB[Vertical passes per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Vertical passes per 90`_s1 - max(`Vertical passes per 90`_s1 ... `Vertical passes per 90`_s<depth>), 0 )",Vertical passes per 90_s1..s5,0.9982663969950881
+GK,multi,HB[Vertical passes per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Vertical passes per 90_s1..s5,0.9985553308292401
+GK,multi,HC1,C league level,-1,historical,True,"1 if the cutoff league tier is at least as strong as the best tier in the window, else 0",tier_s1..s5,1.0
+GK,multi,HC2,C league level,-1,historical,True,sign of the most recent league-tier step; +1 = a move to a STRONGER division,tier_s1..s5,1.0
+GK,multi,HC3,C league level,-1,historical,True,"upward league-tier steps minus downward steps, counted chronologically",tier_s1..s5,1.0
+GK,multi,HD1,D playing time,-1,historical,True,"min( minutes_s1 - max(minutes over the window), 0 )",minutes_s1..s5,1.0
+GK,multi,HD2,D playing time,-1,historical,True,minutes_s1 - mean( minutes over the prior observed seasons ),minutes_s1..s5,1.0
+GK,multi,HD3,D playing time,-1,historical,True,mean( minutes over the observed seasons ),minutes_s1..s5,1.0
+GK,multi,"Accurate long passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate long passes, %_s1",0.9979774631609362
+GK,multi,"Accurate passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes, %_s1",0.9982663969950881
+GK,multi,"Accurate short / medium passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate short / medium passes, %_s1",0.9982663969950881
+GK,multi,"Accurate vertical passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate vertical passes, %_s1",0.9976885293267842
+GK,multi,Aerial duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Aerial duels per 90_s1,0.9982663969950881
+GK,multi,"Aerial duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Aerial duels won, %_s1",0.9757295579312337
+GK,multi,"Average long pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average long pass length, m_s1",0.9979774631609362
+GK,multi,Back passes received as GK per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Back passes received as GK per 90_s1,0.9982663969950881
+GK,multi,Conceded goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Conceded goals per 90_s1,0.9968217278243282
+GK,multi,Exits per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Exits per 90_s1,0.9968217278243282
+GK,multi,Forward passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Forward passes per 90_s1,0.9982663969950881
+GK,multi,Long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Long passes per 90_s1,0.9982663969950881
+GK,multi,Passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes per 90_s1,0.9982663969950881
+GK,multi,Prevented goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Prevented goals per 90_s1,0.9968217278243282
+GK,multi,"Save rate, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Save rate, %_s1",0.9962438601560243
+GK,multi,Short / medium passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Short / medium passes per 90_s1,0.9982663969950881
+GK,multi,Shots against per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots against per 90_s1,0.9968217278243282
+GK,multi,Successful defensive actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful defensive actions per 90_s1,0.9982663969950881
+GK,multi,Vertical passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Vertical passes per 90_s1,0.9982663969950881
+GK,multi,clean_sheet_rate_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",clean_sheet_rate_s1,1.0
+GK,multi,xG against per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xG against per 90_s1,0.9982663969950881
+GK,multi,age_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",age_s1,0.999711066165848
+GK,multi,height,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",height,1.0
+GK,multi,foot,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",foot,0.0
+GK,multi,minutes_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",minutes_s1,1.0
+GK,multi,matches_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",matches_s1,1.0
+GK,multi,tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_s1,1.0
+GK,multi,club_tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_s1,1.0
+GK,multi,mv_season_start_eur_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_season_start_eur_s1,0.8231724934989887
+GK,multi,mv_pre_transfer_eur,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_pre_transfer_eur,0.9500144466917076
+GK,multi,inj_count_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_count_s1,1.0
+GK,multi,inj_days_out_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_days_out_s1,1.0
+GK,multi,inj_max_days_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_max_days_s1,1.0
+GK,multi,tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_d,1.0
+GK,multi,club_tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_d,1.0
+DEF,multi,fe_league_tier_change,single-season,1,environment,True,`tier_d - tier`,tier_d | tier,1.0
+DEF,multi,fe_club_tier_change,single-season,4,environment,True,`club_tier_d - club_tier`,club_tier_d | club_tier,0.997748472177549
+DEF,multi,"fe_norm__Accurate passes, %",single-season,5,environment,True,"median of `Accurate passes, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Accurate passes, %",0.9916371823737536
+DEF,multi,"prov_norm_tier__Accurate passes, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Progressive passes per 90,single-season,5,environment,True,"median of `Progressive passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Progressive passes per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Progressive passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Passes per 90,single-season,5,environment,True,"median of `Passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Passes per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Forward passes per 90,single-season,5,environment,True,"median of `Forward passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Forward passes per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Forward passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Defensive duels per 90,single-season,5,environment,True,"median of `Defensive duels per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Defensive duels per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Defensive duels per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,"fe_norm__Defensive duels won, %",single-season,5,environment,True,"median of `Defensive duels won, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Defensive duels won, %",0.9916371823737536
+DEF,multi,"prov_norm_tier__Defensive duels won, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Aerial duels per 90,single-season,5,environment,True,"median of `Aerial duels per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Aerial duels per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Aerial duels per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,"fe_norm__Aerial duels won, %",single-season,5,environment,True,"median of `Aerial duels won, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Aerial duels won, %",0.9916371823737536
+DEF,multi,"prov_norm_tier__Aerial duels won, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Interceptions per 90,single-season,5,environment,True,"median of `Interceptions per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Interceptions per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Interceptions per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_norm__Sliding tackles per 90,single-season,5,environment,True,"median of `Sliding tackles per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Sliding tackles per 90,0.9916371823737536
+DEF,multi,prov_norm_tier__Sliding tackles per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+DEF,multi,fe_minutes_per_match,single-season,7,playing time,True,"`minutes / matches`, undefined where `matches = 0`",minutes | matches,1.0
+DEF,multi,fe_valuation_vs_dest_league,single-season,9,economic,True,"`log(1 + mv_pre_transfer_eur)` less the median of that quantity over the destination competition, taken from the latest season with at least 10 observations strictly before `season_d`",mv_pre_transfer_eur | comp_d | season_d,0.915498782336994
+DEF,multi,fe_mv_within_season_change,single-season,19,economic,True,"`log(1 + mv_pre_transfer_eur) - log(1 + mv_season_start_eur)`, defined only where both are strictly positive",mv_pre_transfer_eur | mv_season_start_eur,0.8129853420943803
+DEF,multi,fe_possession_involvement,single-season,16,role composition,True,`Received passes per 90 + Passes per 90`,Received passes per 90 | Passes per 90,0.9963699857556403
+DEF,multi,fe_xg_per_shot,single-season,20,professional efficiency,True,"`xG per 90 / Shots per 90`, undefined where `Shots per 90 = 0`",xG per 90 | Shots per 90,0.9613104810917612
+DEF,multi,fe_progressive_pass_share,single-season,22,role composition,True,"`Progressive passes per 90 / Passes per 90`, undefined where `Passes per 90 = 0`",Progressive passes per 90 | Passes per 90,0.9963699857556403
+DEF,multi,fe_progressive_run_share,single-season,24,role composition,True,"`Progressive runs per 90 / (Progressive runs per 90 + Progressive passes per 90)`, undefined where the denominator is 0",Progressive runs per 90 | Progressive passes per 90,0.9962321371134494
+DEF,multi,fe_expected_involvement,single-season,28,professional aggregate,True,`xG per 90 + xA per 90`,xG per 90 | xA per 90,0.9963699857556403
+DEF,multi,fe_defensive_action_volume,single-season,18,professional aggregate,True,`Interceptions per 90 + Sliding tackles per 90 + Shots blocked per 90`,Interceptions per 90 | Sliding tackles per 90 | Shots blocked per 90,0.9963699857556403
+DEF,multi,fe_aerial_duels_won,single-season,29,successful-action volume,True,"`Aerial duels per 90 x Aerial duels won, % / 100`","Aerial duels per 90 | Aerial duels won, %",0.9953131461655103
+DEF,multi,fe_defensive_action_share,single-season,32,role composition,True,"`Successful defensive actions per 90 / (Successful defensive actions per 90 + Successful attacking actions per 90)`, undefined where the denominator is 0",Successful defensive actions per 90 | Successful attacking actions per 90,0.9963699857556403
+DEF,multi,HA1,A economic,-1,historical,True,"min( log1p(MV_s1) - max(log1p(MV) over the window), 0 )",mv_end_eur_s1..s5,0.8405091209851583
+DEF,multi,HA2,A economic,-1,historical,True,log1p(MV_s1) - log1p(MV_s2),mv_end_eur_s1 | mv_end_eur_s2,0.7540320727840831
+DEF,multi,HA3,A economic,-1,historical,True,OLS slope of log1p(MV) on the observed-season index,mv_end_eur_s1..s5,0.8274134999770252
+DEF,multi,HA4,A economic,-1,historical,True,observed seasons between the valuation peak and the cutoff season,mv_end_eur_s1..s5,0.919818039792308
+DEF,multi,HA5,A economic,-1,historical,True,log1p(MV_s1) - mean( log1p(MV) over the prior observed seasons ),mv_end_eur_s1..s5,0.7893672747323439
+DEF,multi,HA7,A economic,-1,historical,True,log1p( largest transfer fee paid for the player before the cutoff season ),tm_prior_max_fee_eur_s1,0.9705003905711529
+DEF,multi,HA9,A economic,-1,historical,True,count of fee-paying transfers completed before the cutoff season,tm_prior_paid_transfer_count_s1,0.9705003905711529
+DEF,multi,"HB[Accurate passes, %]mean",B1 scoring metric,-1,historical,True,"mean( `Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth> )","Accurate passes, %_s1..s5",1.0
+DEF,multi,"HB[Accurate passes, %]vs_prev",B1 scoring metric,-1,historical,True,"`Accurate passes, %`_s1 - `Accurate passes, %`_s2","Accurate passes, %_s1..s5",0.9960942884712586
+DEF,multi,"HB[Accurate passes, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Accurate passes, %`_s1 - max(`Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth>), 0 )","Accurate passes, %_s1..s5",0.9963699857556403
+DEF,multi,"HB[Accurate passes, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Accurate passes, %_s1..s5",0.9981620181041216
+DEF,multi,HB[Progressive passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Progressive passes per 90`_s1 ... `Progressive passes per 90`_s<depth> ),Progressive passes per 90_s1..s5,1.0
+DEF,multi,HB[Progressive passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Progressive passes per 90`_s1 - `Progressive passes per 90`_s2,Progressive passes per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Progressive passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Progressive passes per 90`_s1 - max(`Progressive passes per 90`_s1 ... `Progressive passes per 90`_s<depth>), 0 )",Progressive passes per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Progressive passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Progressive passes per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[Passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Passes per 90`_s1 ... `Passes per 90`_s<depth> ),Passes per 90_s1..s5,1.0
+DEF,multi,HB[Passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Passes per 90`_s1 - `Passes per 90`_s2,Passes per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Passes per 90`_s1 - max(`Passes per 90`_s1 ... `Passes per 90`_s<depth>), 0 )",Passes per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Passes per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[Forward passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Forward passes per 90`_s1 ... `Forward passes per 90`_s<depth> ),Forward passes per 90_s1..s5,1.0
+DEF,multi,HB[Forward passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Forward passes per 90`_s1 - `Forward passes per 90`_s2,Forward passes per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Forward passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Forward passes per 90`_s1 - max(`Forward passes per 90`_s1 ... `Forward passes per 90`_s<depth>), 0 )",Forward passes per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Forward passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Forward passes per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[Defensive duels per 90]mean,B1 scoring metric,-1,historical,True,mean( `Defensive duels per 90`_s1 ... `Defensive duels per 90`_s<depth> ),Defensive duels per 90_s1..s5,1.0
+DEF,multi,HB[Defensive duels per 90]vs_prev,B1 scoring metric,-1,historical,True,`Defensive duels per 90`_s1 - `Defensive duels per 90`_s2,Defensive duels per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Defensive duels per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Defensive duels per 90`_s1 - max(`Defensive duels per 90`_s1 ... `Defensive duels per 90`_s<depth>), 0 )",Defensive duels per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Defensive duels per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Defensive duels per 90_s1..s5,0.9981620181041216
+DEF,multi,"HB[Defensive duels won, %]mean",B1 scoring metric,-1,historical,True,"mean( `Defensive duels won, %`_s1 ... `Defensive duels won, %`_s<depth> )","Defensive duels won, %_s1..s5",1.0
+DEF,multi,"HB[Defensive duels won, %]vs_prev",B1 scoring metric,-1,historical,True,"`Defensive duels won, %`_s1 - `Defensive duels won, %`_s2","Defensive duels won, %_s1..s5",0.9959564398290677
+DEF,multi,"HB[Defensive duels won, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Defensive duels won, %`_s1 - max(`Defensive duels won, %`_s1 ... `Defensive duels won, %`_s<depth>), 0 )","Defensive duels won, %_s1..s5",0.9963240362082434
+DEF,multi,"HB[Defensive duels won, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Defensive duels won, %_s1..s5",0.9980701190093277
+DEF,multi,HB[Aerial duels per 90]mean,B1 scoring metric,-1,historical,True,mean( `Aerial duels per 90`_s1 ... `Aerial duels per 90`_s<depth> ),Aerial duels per 90_s1..s5,1.0
+DEF,multi,HB[Aerial duels per 90]vs_prev,B1 scoring metric,-1,historical,True,`Aerial duels per 90`_s1 - `Aerial duels per 90`_s2,Aerial duels per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Aerial duels per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Aerial duels per 90`_s1 - max(`Aerial duels per 90`_s1 ... `Aerial duels per 90`_s<depth>), 0 )",Aerial duels per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Aerial duels per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Aerial duels per 90_s1..s5,0.9981620181041216
+DEF,multi,"HB[Aerial duels won, %]mean",B1 scoring metric,-1,historical,True,"mean( `Aerial duels won, %`_s1 ... `Aerial duels won, %`_s<depth> )","Aerial duels won, %_s1..s5",1.0
+DEF,multi,"HB[Aerial duels won, %]vs_prev",B1 scoring metric,-1,historical,True,"`Aerial duels won, %`_s1 - `Aerial duels won, %`_s2","Aerial duels won, %_s1..s5",0.9947617515967467
+DEF,multi,"HB[Aerial duels won, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Aerial duels won, %`_s1 - max(`Aerial duels won, %`_s1 ... `Aerial duels won, %`_s<depth>), 0 )","Aerial duels won, %_s1..s5",0.9953131461655103
+DEF,multi,"HB[Aerial duels won, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Aerial duels won, %_s1..s5",0.9977025226301521
+DEF,multi,HB[Interceptions per 90]mean,B1 scoring metric,-1,historical,True,mean( `Interceptions per 90`_s1 ... `Interceptions per 90`_s<depth> ),Interceptions per 90_s1..s5,1.0
+DEF,multi,HB[Interceptions per 90]vs_prev,B1 scoring metric,-1,historical,True,`Interceptions per 90`_s1 - `Interceptions per 90`_s2,Interceptions per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Interceptions per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Interceptions per 90`_s1 - max(`Interceptions per 90`_s1 ... `Interceptions per 90`_s<depth>), 0 )",Interceptions per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Interceptions per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Interceptions per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[Sliding tackles per 90]mean,B1 scoring metric,-1,historical,True,mean( `Sliding tackles per 90`_s1 ... `Sliding tackles per 90`_s<depth> ),Sliding tackles per 90_s1..s5,1.0
+DEF,multi,HB[Sliding tackles per 90]vs_prev,B1 scoring metric,-1,historical,True,`Sliding tackles per 90`_s1 - `Sliding tackles per 90`_s2,Sliding tackles per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Sliding tackles per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Sliding tackles per 90`_s1 - max(`Sliding tackles per 90`_s1 ... `Sliding tackles per 90`_s<depth>), 0 )",Sliding tackles per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Sliding tackles per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Sliding tackles per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[xG per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `xG per 90`_s1 ... `xG per 90`_s<depth> ),xG per 90_s1..s5,1.0
+DEF,multi,HB[xG per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`xG per 90`_s1 - `xG per 90`_s2,xG per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[xG per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `xG per 90`_s1 - max(`xG per 90`_s1 ... `xG per 90`_s<depth>), 0 )",xG per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[xG per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),xG per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[xA per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `xA per 90`_s1 ... `xA per 90`_s<depth> ),xA per 90_s1..s5,1.0
+DEF,multi,HB[xA per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`xA per 90`_s1 - `xA per 90`_s2,xA per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[xA per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `xA per 90`_s1 - max(`xA per 90`_s1 ... `xA per 90`_s<depth>), 0 )",xA per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[xA per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),xA per 90_s1..s5,0.9981620181041216
+DEF,multi,HB[Goals per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Goals per 90`_s1 ... `Goals per 90`_s<depth> ),Goals per 90_s1..s5,1.0
+DEF,multi,HB[Goals per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Goals per 90`_s1 - `Goals per 90`_s2,Goals per 90_s1..s5,0.9971511280613886
+DEF,multi,HB[Goals per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Goals per 90`_s1 - max(`Goals per 90`_s1 ... `Goals per 90`_s<depth>), 0 )",Goals per 90_s1..s5,0.9971511280613886
+DEF,multi,HB[Goals per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Goals per 90_s1..s5,0.9988053117676791
+DEF,multi,HB[Assists per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Assists per 90`_s1 ... `Assists per 90`_s<depth> ),Assists per 90_s1..s5,1.0
+DEF,multi,HB[Assists per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Assists per 90`_s1 - `Assists per 90`_s2,Assists per 90_s1..s5,0.9960942884712586
+DEF,multi,HB[Assists per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Assists per 90`_s1 - max(`Assists per 90`_s1 ... `Assists per 90`_s<depth>), 0 )",Assists per 90_s1..s5,0.9963699857556403
+DEF,multi,HB[Assists per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Assists per 90_s1..s5,0.9981620181041216
+DEF,multi,HG_T1_vs_peak,B3 combined peak,-1,historical,True,"sum `xG + xA per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",xG per 90_s1..s5 | xA per 90_s1..s5,0.9963699857556403
+DEF,multi,HG_D2_vs_peak,B3 combined peak,-1,historical,True,"sum `Goals + Assists per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",Goals per 90_s1..s5 | Assists per 90_s1..s5,0.9963699857556403
+DEF,multi,HC1,C league level,-1,historical,True,"1 if the cutoff league tier is at least as strong as the best tier in the window, else 0",tier_s1..s5,1.0
+DEF,multi,HC2,C league level,-1,historical,True,sign of the most recent league-tier step; +1 = a move to a STRONGER division,tier_s1..s5,1.0
+DEF,multi,HC3,C league level,-1,historical,True,"upward league-tier steps minus downward steps, counted chronologically",tier_s1..s5,1.0
+DEF,multi,HD1,D playing time,-1,historical,True,"min( minutes_s1 - max(minutes over the window), 0 )",minutes_s1..s5,1.0
+DEF,multi,HD2,D playing time,-1,historical,True,minutes_s1 - mean( minutes over the prior observed seasons ),minutes_s1..s5,1.0
+DEF,multi,HD3,D playing time,-1,historical,True,mean( minutes over the observed seasons ),minutes_s1..s5,1.0
+DEF,multi,Accelerations per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Accelerations per 90_s1,0.9963699857556403
+DEF,multi,"Accurate back passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate back passes, %_s1",0.995634792997289
+DEF,multi,"Accurate crosses from left flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from left flank, %_s1",0.6342416027202132
+DEF,multi,"Accurate crosses from right flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from right flank, %_s1",0.6748610026191242
+DEF,multi,"Accurate crosses, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses, %_s1",0.8854477783393834
+DEF,multi,"Accurate forward passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate forward passes, %_s1",0.9963699857556403
+DEF,multi,"Accurate long passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate long passes, %_s1",0.9959564398290677
+DEF,multi,"Accurate passes to final third, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to final third, %_s1",0.9958645407342738
+DEF,multi,"Accurate passes to penalty area, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to penalty area, %_s1",0.9845150025272251
+DEF,multi,"Accurate passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes, %_s1",0.9963699857556403
+DEF,multi,"Accurate progressive passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate progressive passes, %_s1",0.9961402380186555
+DEF,multi,"Accurate short / medium passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate short / medium passes, %_s1",0.9963699857556403
+DEF,multi,"Accurate smart passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate smart passes, %_s1",0.7237972705968846
+DEF,multi,"Accurate through passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate through passes, %_s1",0.9515691770436061
+DEF,multi,"Accurate vertical passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate vertical passes, %_s1",0.9963699857556403
+DEF,multi,Aerial duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Aerial duels per 90_s1,0.9963699857556403
+DEF,multi,"Aerial duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Aerial duels won, %_s1",0.9953131461655103
+DEF,multi,Assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Assists per 90_s1,0.9963699857556403
+DEF,multi,"Average long pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average long pass length, m_s1",0.9959564398290677
+DEF,multi,"Average pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average pass length, m_s1",0.9963699857556403
+DEF,multi,Back passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Back passes per 90_s1,0.9963699857556403
+DEF,multi,Crosses from left flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from left flank per 90_s1,0.9963699857556403
+DEF,multi,Crosses from right flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from right flank per 90_s1,0.9963699857556403
+DEF,multi,Crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses per 90_s1,0.9963699857556403
+DEF,multi,Crosses to goalie box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses to goalie box per 90_s1,0.9963699857556403
+DEF,multi,Deep completed crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completed crosses per 90_s1,0.9963699857556403
+DEF,multi,Deep completions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completions per 90_s1,0.9963699857556403
+DEF,multi,Defensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Defensive duels per 90_s1,0.9963699857556403
+DEF,multi,"Defensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Defensive duels won, %_s1",0.9963240362082434
+DEF,multi,Dribbles per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Dribbles per 90_s1,0.9963699857556403
+DEF,multi,Duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Duels per 90_s1,0.9963699857556403
+DEF,multi,"Duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Duels won, %_s1",0.9963240362082434
+DEF,multi,Forward passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Forward passes per 90_s1,0.9963699857556403
+DEF,multi,Fouls per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls per 90_s1,0.9963699857556403
+DEF,multi,Fouls suffered per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls suffered per 90_s1,0.9963699857556403
+DEF,multi,"Goal conversion, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Goal conversion, %_s1",0.9613104810917612
+DEF,multi,Goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Goals per 90_s1,0.9971511280613886
+DEF,multi,Head goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Head goals per 90_s1,0.9963699857556403
+DEF,multi,Interceptions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Interceptions per 90_s1,0.9963699857556403
+DEF,multi,Key passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Key passes per 90_s1,0.9963699857556403
+DEF,multi,Long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Long passes per 90_s1,0.9963699857556403
+DEF,multi,Non-penalty goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Non-penalty goals per 90_s1,0.9963699857556403
+DEF,multi,Offensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Offensive duels per 90_s1,0.9963699857556403
+DEF,multi,"Offensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Offensive duels won, %_s1",0.994486054312365
+DEF,multi,PAdj Interceptions_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Interceptions_s1,1.0
+DEF,multi,PAdj Sliding tackles_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Sliding tackles_s1,1.0
+DEF,multi,Passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes per 90_s1,0.9963699857556403
+DEF,multi,Passes to final third per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to final third per 90_s1,0.9963699857556403
+DEF,multi,Passes to penalty area per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to penalty area per 90_s1,0.9963699857556403
+DEF,multi,Progressive passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive passes per 90_s1,0.9963699857556403
+DEF,multi,Progressive runs per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive runs per 90_s1,0.9963699857556403
+DEF,multi,Received long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received long passes per 90_s1,0.9963699857556403
+DEF,multi,Received passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received passes per 90_s1,0.9963699857556403
+DEF,multi,Second assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Second assists per 90_s1,0.9963699857556403
+DEF,multi,Short / medium passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Short / medium passes per 90_s1,0.9963699857556403
+DEF,multi,Shot assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shot assists per 90_s1,0.9963699857556403
+DEF,multi,Shots blocked per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots blocked per 90_s1,0.9963699857556403
+DEF,multi,"Shots on target, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Shots on target, %_s1",0.9613104810917612
+DEF,multi,Shots per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots per 90_s1,0.9963699857556403
+DEF,multi,Sliding tackles per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Sliding tackles per 90_s1,0.9963699857556403
+DEF,multi,Smart passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Smart passes per 90_s1,0.9963699857556403
+DEF,multi,Successful attacking actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful attacking actions per 90_s1,0.9963699857556403
+DEF,multi,Successful defensive actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful defensive actions per 90_s1,0.9963699857556403
+DEF,multi,"Successful dribbles, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Successful dribbles, %_s1",0.9669163258741902
+DEF,multi,Third assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Third assists per 90_s1,0.9963699857556403
+DEF,multi,Through passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Through passes per 90_s1,0.9963699857556403
+DEF,multi,Touches in box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Touches in box per 90_s1,0.9963699857556403
+DEF,multi,Vertical passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Vertical passes per 90_s1,0.9963699857556403
+DEF,multi,Yellow cards per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Yellow cards per 90_s1,0.9971511280613886
+DEF,multi,xA per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xA per 90_s1,0.9963699857556403
+DEF,multi,xG per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xG per 90_s1,0.9963699857556403
+DEF,multi,age_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",age_s1,0.999954050452603
+DEF,multi,height,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",height,1.0
+DEF,multi,foot,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",foot,0.0
+DEF,multi,minutes_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",minutes_s1,1.0
+DEF,multi,matches_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",matches_s1,1.0
+DEF,multi,tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_s1,1.0
+DEF,multi,club_tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_s1,1.0
+DEF,multi,mv_season_start_eur_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_season_start_eur_s1,0.8234618389008869
+DEF,multi,mv_pre_transfer_eur,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_pre_transfer_eur,0.9456876349767955
+DEF,multi,inj_count_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_count_s1,1.0
+DEF,multi,inj_days_out_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_days_out_s1,1.0
+DEF,multi,inj_max_days_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_max_days_s1,1.0
+DEF,multi,pos_primary_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",pos_primary_s1,0.0
+DEF,multi,tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_d,1.0
+DEF,multi,club_tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_d,1.0
+MID,multi,fe_league_tier_change,single-season,1,environment,True,`tier_d - tier`,tier_d | tier,1.0
+MID,multi,fe_club_tier_change,single-season,4,environment,True,`club_tier_d - club_tier`,club_tier_d | club_tier,0.9981183111842878
+MID,multi,fe_norm__Passes per 90,single-season,5,environment,True,"median of `Passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Passes per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,"fe_norm__Accurate passes, %",single-season,5,environment,True,"median of `Accurate passes, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Accurate passes, %",0.9926496530636246
+MID,multi,"prov_norm_tier__Accurate passes, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Progressive passes per 90,single-season,5,environment,True,"median of `Progressive passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Progressive passes per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Progressive passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Key passes per 90,single-season,5,environment,True,"median of `Key passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Key passes per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Key passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Smart passes per 90,single-season,5,environment,True,"median of `Smart passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Smart passes per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Smart passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Progressive runs per 90,single-season,5,environment,True,"median of `Progressive runs per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Progressive runs per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Progressive runs per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Defensive duels per 90,single-season,5,environment,True,"median of `Defensive duels per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Defensive duels per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Defensive duels per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,"fe_norm__Defensive duels won, %",single-season,5,environment,True,"median of `Defensive duels won, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Defensive duels won, %",0.9926496530636246
+MID,multi,"prov_norm_tier__Defensive duels won, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_norm__Interceptions per 90,single-season,5,environment,True,"median of `Interceptions per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Interceptions per 90,0.9926496530636246
+MID,multi,prov_norm_tier__Interceptions per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,"fe_norm__Duels won, %",single-season,5,environment,True,"median of `Duels won, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Duels won, %",0.9926496530636246
+MID,multi,"prov_norm_tier__Duels won, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+MID,multi,fe_minutes_per_match,single-season,7,playing time,True,"`minutes / matches`, undefined where `matches = 0`",minutes | matches,1.0
+MID,multi,fe_valuation_vs_dest_league,single-season,9,economic,True,"`log(1 + mv_pre_transfer_eur)` less the median of that quantity over the destination competition, taken from the latest season with at least 10 observations strictly before `season_d`",mv_pre_transfer_eur | comp_d | season_d,0.9224391391273669
+MID,multi,fe_mv_within_season_change,single-season,19,economic,True,"`log(1 + mv_pre_transfer_eur) - log(1 + mv_season_start_eur)`, defined only where both are strictly positive",mv_pre_transfer_eur | mv_season_start_eur,0.8275902622603787
+MID,multi,fe_possession_involvement,single-season,16,role composition,True,`Received passes per 90 + Passes per 90`,Received passes per 90 | Passes per 90,0.9941785252263907
+MID,multi,fe_xg_per_shot,single-season,20,professional efficiency,True,"`xG per 90 / Shots per 90`, undefined where `Shots per 90 = 0`",xG per 90 | Shots per 90,0.9845348700458662
+MID,multi,fe_progressive_pass_share,single-season,22,role composition,True,"`Progressive passes per 90 / Passes per 90`, undefined where `Passes per 90 = 0`",Progressive passes per 90 | Passes per 90,0.9941785252263907
+MID,multi,fe_progressive_run_share,single-season,24,role composition,True,"`Progressive runs per 90 / (Progressive runs per 90 + Progressive passes per 90)`, undefined where the denominator is 0",Progressive runs per 90 | Progressive passes per 90,0.9937669057979537
+MID,multi,fe_expected_involvement,single-season,28,professional aggregate,True,`xG per 90 + xA per 90`,xG per 90 | xA per 90,0.9941785252263907
+MID,multi,fe_defensive_action_volume,single-season,18,professional aggregate,True,`Interceptions per 90 + Sliding tackles per 90 + Shots blocked per 90`,Interceptions per 90 | Sliding tackles per 90 | Shots blocked per 90,0.9941785252263907
+MID,multi,fe_goals_assists,single-season,27,professional aggregate,True,`Goals per 90 + Assists per 90`,Goals per 90 | Assists per 90,0.9941785252263907
+MID,multi,fe_aerial_duels_won,single-season,29,successful-action volume,True,"`Aerial duels per 90 x Aerial duels won, % / 100`","Aerial duels per 90 | Aerial duels won, %",0.9925320475126426
+MID,multi,fe_successful_dribbles,single-season,30,successful-action volume,True,"`Dribbles per 90 x Successful dribbles, % / 100`","Dribbles per 90 | Successful dribbles, %",0.9900623309420205
+MID,multi,fe_offensive_duels_won,single-season,31,successful-action volume,True,"`Offensive duels per 90 x Offensive duels won, % / 100`","Offensive duels per 90 | Offensive duels won, %",0.9938257085734447
+MID,multi,fe_defensive_action_share,single-season,32,role composition,True,"`Successful defensive actions per 90 / (Successful defensive actions per 90 + Successful attacking actions per 90)`, undefined where the denominator is 0",Successful defensive actions per 90 | Successful attacking actions per 90,0.9941785252263907
+MID,multi,HA1,A economic,-1,historical,True,"min( log1p(MV_s1) - max(log1p(MV) over the window), 0 )",mv_end_eur_s1..s5,0.8445842643772786
+MID,multi,HA2,A economic,-1,historical,True,log1p(MV_s1) - log1p(MV_s2),mv_end_eur_s1 | mv_end_eur_s2,0.7667293896271904
+MID,multi,HA3,A economic,-1,historical,True,OLS slope of log1p(MV) on the observed-season index,mv_end_eur_s1..s5,0.8394684229095614
+MID,multi,HA4,A economic,-1,historical,True,observed seasons between the valuation peak and the cutoff season,mv_end_eur_s1..s5,0.9252616723509349
+MID,multi,HA5,A economic,-1,historical,True,log1p(MV_s1) - mean( log1p(MV) over the prior observed seasons ),mv_end_eur_s1..s5,0.8019522521463013
+MID,multi,HA7,A economic,-1,historical,True,log1p( largest transfer fee paid for the player before the cutoff season ),tm_prior_max_fee_eur_s1,0.9663648124191462
+MID,multi,HA9,A economic,-1,historical,True,count of fee-paying transfers completed before the cutoff season,tm_prior_paid_transfer_count_s1,0.9663648124191462
+MID,multi,HB[Passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Passes per 90`_s1 ... `Passes per 90`_s<depth> ),Passes per 90_s1..s5,1.0
+MID,multi,HB[Passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Passes per 90`_s1 - `Passes per 90`_s2,Passes per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Passes per 90`_s1 - max(`Passes per 90`_s1 ... `Passes per 90`_s<depth>), 0 )",Passes per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Passes per 90_s1..s5,0.9972362695519229
+MID,multi,"HB[Accurate passes, %]mean",B1 scoring metric,-1,historical,True,"mean( `Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth> )","Accurate passes, %_s1..s5",1.0
+MID,multi,"HB[Accurate passes, %]vs_prev",B1 scoring metric,-1,historical,True,"`Accurate passes, %`_s1 - `Accurate passes, %`_s2","Accurate passes, %_s1..s5",0.9939433141244267
+MID,multi,"HB[Accurate passes, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Accurate passes, %`_s1 - max(`Accurate passes, %`_s1 ... `Accurate passes, %`_s<depth>), 0 )","Accurate passes, %_s1..s5",0.9941785252263907
+MID,multi,"HB[Accurate passes, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Accurate passes, %_s1..s5",0.9972362695519229
+MID,multi,HB[Progressive passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Progressive passes per 90`_s1 ... `Progressive passes per 90`_s<depth> ),Progressive passes per 90_s1..s5,1.0
+MID,multi,HB[Progressive passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Progressive passes per 90`_s1 - `Progressive passes per 90`_s2,Progressive passes per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Progressive passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Progressive passes per 90`_s1 - max(`Progressive passes per 90`_s1 ... `Progressive passes per 90`_s<depth>), 0 )",Progressive passes per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Progressive passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Progressive passes per 90_s1..s5,0.9972362695519229
+MID,multi,HB[Key passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Key passes per 90`_s1 ... `Key passes per 90`_s<depth> ),Key passes per 90_s1..s5,1.0
+MID,multi,HB[Key passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Key passes per 90`_s1 - `Key passes per 90`_s2,Key passes per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Key passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Key passes per 90`_s1 - max(`Key passes per 90`_s1 ... `Key passes per 90`_s<depth>), 0 )",Key passes per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Key passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Key passes per 90_s1..s5,0.9972362695519229
+MID,multi,HB[Smart passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Smart passes per 90`_s1 ... `Smart passes per 90`_s<depth> ),Smart passes per 90_s1..s5,1.0
+MID,multi,HB[Smart passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Smart passes per 90`_s1 - `Smart passes per 90`_s2,Smart passes per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Smart passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Smart passes per 90`_s1 - max(`Smart passes per 90`_s1 ... `Smart passes per 90`_s<depth>), 0 )",Smart passes per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Smart passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Smart passes per 90_s1..s5,0.9972362695519229
+MID,multi,HB[Progressive runs per 90]mean,B1 scoring metric,-1,historical,True,mean( `Progressive runs per 90`_s1 ... `Progressive runs per 90`_s<depth> ),Progressive runs per 90_s1..s5,1.0
+MID,multi,HB[Progressive runs per 90]vs_prev,B1 scoring metric,-1,historical,True,`Progressive runs per 90`_s1 - `Progressive runs per 90`_s2,Progressive runs per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Progressive runs per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Progressive runs per 90`_s1 - max(`Progressive runs per 90`_s1 ... `Progressive runs per 90`_s<depth>), 0 )",Progressive runs per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Progressive runs per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Progressive runs per 90_s1..s5,0.9972362695519229
+MID,multi,HB[Defensive duels per 90]mean,B1 scoring metric,-1,historical,True,mean( `Defensive duels per 90`_s1 ... `Defensive duels per 90`_s<depth> ),Defensive duels per 90_s1..s5,1.0
+MID,multi,HB[Defensive duels per 90]vs_prev,B1 scoring metric,-1,historical,True,`Defensive duels per 90`_s1 - `Defensive duels per 90`_s2,Defensive duels per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Defensive duels per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Defensive duels per 90`_s1 - max(`Defensive duels per 90`_s1 ... `Defensive duels per 90`_s<depth>), 0 )",Defensive duels per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Defensive duels per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Defensive duels per 90_s1..s5,0.9972362695519229
+MID,multi,"HB[Defensive duels won, %]mean",B1 scoring metric,-1,historical,True,"mean( `Defensive duels won, %`_s1 ... `Defensive duels won, %`_s<depth> )","Defensive duels won, %_s1..s5",1.0
+MID,multi,"HB[Defensive duels won, %]vs_prev",B1 scoring metric,-1,historical,True,"`Defensive duels won, %`_s1 - `Defensive duels won, %`_s2","Defensive duels won, %_s1..s5",0.9938845113489356
+MID,multi,"HB[Defensive duels won, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Defensive duels won, %`_s1 - max(`Defensive duels won, %`_s1 ... `Defensive duels won, %`_s<depth>), 0 )","Defensive duels won, %_s1..s5",0.9941197224508996
+MID,multi,"HB[Defensive duels won, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Defensive duels won, %_s1..s5",0.9972362695519229
+MID,multi,HB[Interceptions per 90]mean,B1 scoring metric,-1,historical,True,mean( `Interceptions per 90`_s1 ... `Interceptions per 90`_s<depth> ),Interceptions per 90_s1..s5,1.0
+MID,multi,HB[Interceptions per 90]vs_prev,B1 scoring metric,-1,historical,True,`Interceptions per 90`_s1 - `Interceptions per 90`_s2,Interceptions per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Interceptions per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Interceptions per 90`_s1 - max(`Interceptions per 90`_s1 ... `Interceptions per 90`_s<depth>), 0 )",Interceptions per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Interceptions per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Interceptions per 90_s1..s5,0.9972362695519229
+MID,multi,"HB[Duels won, %]mean",B1 scoring metric,-1,historical,True,"mean( `Duels won, %`_s1 ... `Duels won, %`_s<depth> )","Duels won, %_s1..s5",1.0
+MID,multi,"HB[Duels won, %]vs_prev",B1 scoring metric,-1,historical,True,"`Duels won, %`_s1 - `Duels won, %`_s2","Duels won, %_s1..s5",0.9939433141244267
+MID,multi,"HB[Duels won, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Duels won, %`_s1 - max(`Duels won, %`_s1 ... `Duels won, %`_s<depth>), 0 )","Duels won, %_s1..s5",0.9941785252263907
+MID,multi,"HB[Duels won, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Duels won, %_s1..s5",0.9972362695519229
+MID,multi,HB[xG per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `xG per 90`_s1 ... `xG per 90`_s<depth> ),xG per 90_s1..s5,1.0
+MID,multi,HB[xG per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`xG per 90`_s1 - `xG per 90`_s2,xG per 90_s1..s5,0.9939433141244267
+MID,multi,HB[xG per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `xG per 90`_s1 - max(`xG per 90`_s1 ... `xG per 90`_s<depth>), 0 )",xG per 90_s1..s5,0.9941785252263907
+MID,multi,HB[xG per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),xG per 90_s1..s5,0.9972362695519229
+MID,multi,HB[xA per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `xA per 90`_s1 ... `xA per 90`_s<depth> ),xA per 90_s1..s5,1.0
+MID,multi,HB[xA per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`xA per 90`_s1 - `xA per 90`_s2,xA per 90_s1..s5,0.9939433141244267
+MID,multi,HB[xA per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `xA per 90`_s1 - max(`xA per 90`_s1 ... `xA per 90`_s<depth>), 0 )",xA per 90_s1..s5,0.9941785252263907
+MID,multi,HB[xA per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),xA per 90_s1..s5,0.9972362695519229
+MID,multi,HB[Goals per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Goals per 90`_s1 ... `Goals per 90`_s<depth> ),Goals per 90_s1..s5,1.0
+MID,multi,HB[Goals per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Goals per 90`_s1 - `Goals per 90`_s2,Goals per 90_s1..s5,0.9948253557567918
+MID,multi,HB[Goals per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Goals per 90`_s1 - max(`Goals per 90`_s1 ... `Goals per 90`_s<depth>), 0 )",Goals per 90_s1..s5,0.9948253557567918
+MID,multi,HB[Goals per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Goals per 90_s1..s5,0.9974126778783958
+MID,multi,HB[Assists per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Assists per 90`_s1 ... `Assists per 90`_s<depth> ),Assists per 90_s1..s5,1.0
+MID,multi,HB[Assists per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Assists per 90`_s1 - `Assists per 90`_s2,Assists per 90_s1..s5,0.9939433141244267
+MID,multi,HB[Assists per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Assists per 90`_s1 - max(`Assists per 90`_s1 ... `Assists per 90`_s<depth>), 0 )",Assists per 90_s1..s5,0.9941785252263907
+MID,multi,HB[Assists per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Assists per 90_s1..s5,0.9972362695519229
+MID,multi,HG_T1_vs_peak,B3 combined peak,-1,historical,True,"sum `xG + xA per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",xG per 90_s1..s5 | xA per 90_s1..s5,0.9941785252263907
+MID,multi,HG_D2_vs_peak,B3 combined peak,-1,historical,True,"sum `Goals + Assists per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",Goals per 90_s1..s5 | Assists per 90_s1..s5,0.9941785252263907
+MID,multi,HC1,C league level,-1,historical,True,"1 if the cutoff league tier is at least as strong as the best tier in the window, else 0",tier_s1..s5,1.0
+MID,multi,HC2,C league level,-1,historical,True,sign of the most recent league-tier step; +1 = a move to a STRONGER division,tier_s1..s5,1.0
+MID,multi,HC3,C league level,-1,historical,True,"upward league-tier steps minus downward steps, counted chronologically",tier_s1..s5,1.0
+MID,multi,HD1,D playing time,-1,historical,True,"min( minutes_s1 - max(minutes over the window), 0 )",minutes_s1..s5,1.0
+MID,multi,HD2,D playing time,-1,historical,True,minutes_s1 - mean( minutes over the prior observed seasons ),minutes_s1..s5,1.0
+MID,multi,HD3,D playing time,-1,historical,True,mean( minutes over the observed seasons ),minutes_s1..s5,1.0
+MID,multi,Accelerations per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Accelerations per 90_s1,0.9941785252263907
+MID,multi,"Accurate back passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate back passes, %_s1",0.9938257085734447
+MID,multi,"Accurate crosses from left flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from left flank, %_s1",0.8849229683641068
+MID,multi,"Accurate crosses from right flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from right flank, %_s1",0.9367870163471715
+MID,multi,"Accurate crosses, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses, %_s1",0.9744795954369047
+MID,multi,"Accurate forward passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate forward passes, %_s1",0.9940021168999177
+MID,multi,"Accurate long passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate long passes, %_s1",0.9916500058802775
+MID,multi,"Accurate passes to final third, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to final third, %_s1",0.9932964835940257
+MID,multi,"Accurate passes to penalty area, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to penalty area, %_s1",0.9903563448194754
+MID,multi,"Accurate passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes, %_s1",0.9941785252263907
+MID,multi,"Accurate progressive passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate progressive passes, %_s1",0.9934728919204987
+MID,multi,"Accurate short / medium passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate short / medium passes, %_s1",0.9941785252263907
+MID,multi,"Accurate smart passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate smart passes, %_s1",0.9304363165941433
+MID,multi,"Accurate through passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate through passes, %_s1",0.9715982594378455
+MID,multi,"Accurate vertical passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate vertical passes, %_s1",0.9941785252263907
+MID,multi,Aerial duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Aerial duels per 90_s1,0.9941785252263907
+MID,multi,"Aerial duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Aerial duels won, %_s1",0.9925320475126426
+MID,multi,Assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Assists per 90_s1,0.9941785252263907
+MID,multi,"Average long pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average long pass length, m_s1",0.9916500058802775
+MID,multi,"Average pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average pass length, m_s1",0.9941785252263907
+MID,multi,Back passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Back passes per 90_s1,0.9941785252263907
+MID,multi,Crosses from left flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from left flank per 90_s1,0.9941785252263907
+MID,multi,Crosses from right flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from right flank per 90_s1,0.9941785252263907
+MID,multi,Crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses per 90_s1,0.9941785252263907
+MID,multi,Crosses to goalie box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses to goalie box per 90_s1,0.9941785252263907
+MID,multi,Deep completed crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completed crosses per 90_s1,0.9941785252263907
+MID,multi,Deep completions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completions per 90_s1,0.9941785252263907
+MID,multi,Defensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Defensive duels per 90_s1,0.9941785252263907
+MID,multi,"Defensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Defensive duels won, %_s1",0.9941197224508996
+MID,multi,Dribbles per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Dribbles per 90_s1,0.9941785252263907
+MID,multi,Duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Duels per 90_s1,0.9941785252263907
+MID,multi,"Duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Duels won, %_s1",0.9941785252263907
+MID,multi,Forward passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Forward passes per 90_s1,0.9941785252263907
+MID,multi,Fouls per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls per 90_s1,0.9941785252263907
+MID,multi,Fouls suffered per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls suffered per 90_s1,0.9941785252263907
+MID,multi,"Goal conversion, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Goal conversion, %_s1",0.9845348700458662
+MID,multi,Goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Goals per 90_s1,0.9948253557567918
+MID,multi,Head goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Head goals per 90_s1,0.9941785252263907
+MID,multi,Interceptions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Interceptions per 90_s1,0.9941785252263907
+MID,multi,Key passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Key passes per 90_s1,0.9941785252263907
+MID,multi,Long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Long passes per 90_s1,0.9941785252263907
+MID,multi,Non-penalty goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Non-penalty goals per 90_s1,0.9941785252263907
+MID,multi,Offensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Offensive duels per 90_s1,0.9941785252263907
+MID,multi,"Offensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Offensive duels won, %_s1",0.9938257085734447
+MID,multi,PAdj Interceptions_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Interceptions_s1,1.0
+MID,multi,PAdj Sliding tackles_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Sliding tackles_s1,1.0
+MID,multi,Passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes per 90_s1,0.9941785252263907
+MID,multi,Passes to final third per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to final third per 90_s1,0.9941785252263907
+MID,multi,Passes to penalty area per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to penalty area per 90_s1,0.9941785252263907
+MID,multi,Progressive passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive passes per 90_s1,0.9941785252263907
+MID,multi,Progressive runs per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive runs per 90_s1,0.9941785252263907
+MID,multi,Received long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received long passes per 90_s1,0.9941785252263907
+MID,multi,Received passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received passes per 90_s1,0.9941785252263907
+MID,multi,Second assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Second assists per 90_s1,0.9941785252263907
+MID,multi,Short / medium passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Short / medium passes per 90_s1,0.9941785252263907
+MID,multi,Shot assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shot assists per 90_s1,0.9941785252263907
+MID,multi,Shots blocked per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots blocked per 90_s1,0.9941785252263907
+MID,multi,"Shots on target, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Shots on target, %_s1",0.9845348700458662
+MID,multi,Shots per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots per 90_s1,0.9941785252263907
+MID,multi,Sliding tackles per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Sliding tackles per 90_s1,0.9941785252263907
+MID,multi,Smart passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Smart passes per 90_s1,0.9941785252263907
+MID,multi,Successful attacking actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful attacking actions per 90_s1,0.9941785252263907
+MID,multi,Successful defensive actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful defensive actions per 90_s1,0.9941785252263907
+MID,multi,"Successful dribbles, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Successful dribbles, %_s1",0.9900623309420205
+MID,multi,Third assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Third assists per 90_s1,0.9941785252263907
+MID,multi,Through passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Through passes per 90_s1,0.9941785252263907
+MID,multi,Touches in box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Touches in box per 90_s1,0.9941785252263907
+MID,multi,Vertical passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Vertical passes per 90_s1,0.9941785252263907
+MID,multi,Yellow cards per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Yellow cards per 90_s1,0.9948253557567918
+MID,multi,xA per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xA per 90_s1,0.9941785252263907
+MID,multi,xG per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xG per 90_s1,0.9941785252263907
+MID,multi,age_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",age_s1,0.9998823944490179
+MID,multi,height,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",height,1.0
+MID,multi,foot,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",foot,0.0
+MID,multi,minutes_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",minutes_s1,1.0
+MID,multi,matches_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",matches_s1,1.0
+MID,multi,tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_s1,1.0
+MID,multi,club_tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_s1,1.0
+MID,multi,mv_season_start_eur_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_season_start_eur_s1,0.8356462425026461
+MID,multi,mv_pre_transfer_eur,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_pre_transfer_eur,0.9536634129130895
+MID,multi,inj_count_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_count_s1,1.0
+MID,multi,inj_days_out_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_days_out_s1,1.0
+MID,multi,inj_max_days_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_max_days_s1,1.0
+MID,multi,pos_primary_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",pos_primary_s1,0.0
+MID,multi,tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_d,1.0
+MID,multi,club_tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_d,1.0
+FWD,multi,fe_league_tier_change,single-season,1,environment,True,`tier_d - tier`,tier_d | tier,1.0
+FWD,multi,fe_club_tier_change,single-season,4,environment,True,`club_tier_d - club_tier`,club_tier_d | club_tier,0.9971594495644489
+FWD,multi,fe_norm__xG per 90,single-season,5,environment,True,"median of `xG per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | xG per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__xG per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Goals per 90,single-season,5,environment,True,"median of `Goals per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Goals per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Goals per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Shots per 90,single-season,5,environment,True,"median of `Shots per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Shots per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Shots per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Touches in box per 90,single-season,5,environment,True,"median of `Touches in box per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Touches in box per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Touches in box per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__xA per 90,single-season,5,environment,True,"median of `xA per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | xA per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__xA per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Key passes per 90,single-season,5,environment,True,"median of `Key passes per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Key passes per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Key passes per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Dribbles per 90,single-season,5,environment,True,"median of `Dribbles per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Dribbles per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Dribbles per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Progressive runs per 90,single-season,5,environment,True,"median of `Progressive runs per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Progressive runs per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Progressive runs per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_norm__Offensive duels per 90,single-season,5,environment,True,"median of `Offensive duels per 90` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)",comp_d | season_d | Offensive duels per 90,0.9952657492740815
+FWD,multi,prov_norm_tier__Offensive duels per 90,single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,"fe_norm__Offensive duels won, %",single-season,5,environment,True,"median of `Offensive duels won, %` over source player-seasons of this positional group in the destination competition, latest qualifying season strictly before `season_d` (four-tier estimator)","comp_d | season_d | Offensive duels won, %",0.9952657492740815
+FWD,multi,"prov_norm_tier__Offensive duels won, %",single-season,5,provenance,False,which tier of the estimator served this row (1-4; 0 = none),comp_d | season_d,1.0
+FWD,multi,fe_minutes_per_match,single-season,7,playing time,True,"`minutes / matches`, undefined where `matches = 0`",minutes | matches,1.0
+FWD,multi,fe_valuation_vs_dest_league,single-season,9,economic,True,"`log(1 + mv_pre_transfer_eur)` less the median of that quantity over the destination competition, taken from the latest season with at least 10 observations strictly before `season_d`",mv_pre_transfer_eur | comp_d | season_d,0.9120691831839414
+FWD,multi,fe_mv_within_season_change,single-season,19,economic,True,"`log(1 + mv_pre_transfer_eur) - log(1 + mv_season_start_eur)`, defined only where both are strictly positive",mv_pre_transfer_eur | mv_season_start_eur,0.8170685519505113
+FWD,multi,fe_possession_involvement,single-season,16,role composition,True,`Received passes per 90 + Passes per 90`,Received passes per 90 | Passes per 90,0.9941295290998611
+FWD,multi,fe_xg_per_shot,single-season,20,professional efficiency,True,"`xG per 90 / Shots per 90`, undefined where `Shots per 90 = 0`",xG per 90 | Shots per 90,0.9905946218911753
+FWD,multi,fe_progressive_pass_share,single-season,22,role composition,True,"`Progressive passes per 90 / Passes per 90`, undefined where `Passes per 90 = 0`",Progressive passes per 90 | Passes per 90,0.9941295290998611
+FWD,multi,fe_progressive_run_share,single-season,24,role composition,True,"`Progressive runs per 90 / (Progressive runs per 90 + Progressive passes per 90)`, undefined where the denominator is 0",Progressive runs per 90 | Progressive passes per 90,0.992551445524555
+FWD,multi,fe_expected_involvement,single-season,28,professional aggregate,True,`xG per 90 + xA per 90`,xG per 90 | xA per 90,0.9941295290998611
+FWD,multi,fe_goals_assists,single-season,27,professional aggregate,True,`Goals per 90 + Assists per 90`,Goals per 90 | Assists per 90,0.9941295290998611
+FWD,multi,fe_aerial_duels_won,single-season,29,successful-action volume,True,"`Aerial duels per 90 x Aerial duels won, % / 100`","Aerial duels per 90 | Aerial duels won, %",0.9928670622396162
+FWD,multi,fe_successful_dribbles,single-season,30,successful-action volume,True,"`Dribbles per 90 x Successful dribbles, % / 100`","Dribbles per 90 | Successful dribbles, %",0.9918570887514203
+FWD,multi,fe_offensive_duels_won,single-season,31,successful-action volume,True,"`Offensive duels per 90 x Offensive duels won, % / 100`","Offensive duels per 90 | Offensive duels won, %",0.9940032824138366
+FWD,multi,HA1,A economic,-1,historical,True,"min( log1p(MV_s1) - max(log1p(MV) over the window), 0 )",mv_end_eur_s1..s5,0.8426335058704709
+FWD,multi,HA2,A economic,-1,historical,True,log1p(MV_s1) - log1p(MV_s2),mv_end_eur_s1 | mv_end_eur_s2,0.7532508521651307
+FWD,multi,HA3,A economic,-1,historical,True,OLS slope of log1p(MV) on the observed-season index,mv_end_eur_s1..s5,0.8238227496528217
+FWD,multi,HA4,A economic,-1,historical,True,observed seasons between the valuation peak and the cutoff season,mv_end_eur_s1..s5,0.9233682615831335
+FWD,multi,HA5,A economic,-1,historical,True,log1p(MV_s1) - mean( log1p(MV) over the prior observed seasons ),mv_end_eur_s1..s5,0.7896730210831966
+FWD,multi,HA7,A economic,-1,historical,True,log1p( largest transfer fee paid for the player before the cutoff season ),tm_prior_max_fee_eur_s1,0.9634515843959096
+FWD,multi,HA9,A economic,-1,historical,True,count of fee-paying transfers completed before the cutoff season,tm_prior_paid_transfer_count_s1,0.9634515843959096
+FWD,multi,HB[xG per 90]mean,B1 scoring metric,-1,historical,True,mean( `xG per 90`_s1 ... `xG per 90`_s<depth> ),xG per 90_s1..s5,1.0
+FWD,multi,HB[xG per 90]vs_prev,B1 scoring metric,-1,historical,True,`xG per 90`_s1 - `xG per 90`_s2,xG per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[xG per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `xG per 90`_s1 - max(`xG per 90`_s1 ... `xG per 90`_s<depth>), 0 )",xG per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[xG per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),xG per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Goals per 90]mean,B1 scoring metric,-1,historical,True,mean( `Goals per 90`_s1 ... `Goals per 90`_s<depth> ),Goals per 90_s1..s5,1.0
+FWD,multi,HB[Goals per 90]vs_prev,B1 scoring metric,-1,historical,True,`Goals per 90`_s1 - `Goals per 90`_s2,Goals per 90_s1..s5,0.9946345158439591
+FWD,multi,HB[Goals per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Goals per 90`_s1 - max(`Goals per 90`_s1 ... `Goals per 90`_s<depth>), 0 )",Goals per 90_s1..s5,0.9946345158439591
+FWD,multi,HB[Goals per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Goals per 90_s1..s5,0.9974119429364979
+FWD,multi,HB[Shots per 90]mean,B1 scoring metric,-1,historical,True,mean( `Shots per 90`_s1 ... `Shots per 90`_s<depth> ),Shots per 90_s1..s5,1.0
+FWD,multi,HB[Shots per 90]vs_prev,B1 scoring metric,-1,historical,True,`Shots per 90`_s1 - `Shots per 90`_s2,Shots per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Shots per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Shots per 90`_s1 - max(`Shots per 90`_s1 ... `Shots per 90`_s<depth>), 0 )",Shots per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Shots per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Shots per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Touches in box per 90]mean,B1 scoring metric,-1,historical,True,mean( `Touches in box per 90`_s1 ... `Touches in box per 90`_s<depth> ),Touches in box per 90_s1..s5,1.0
+FWD,multi,HB[Touches in box per 90]vs_prev,B1 scoring metric,-1,historical,True,`Touches in box per 90`_s1 - `Touches in box per 90`_s2,Touches in box per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Touches in box per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Touches in box per 90`_s1 - max(`Touches in box per 90`_s1 ... `Touches in box per 90`_s<depth>), 0 )",Touches in box per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Touches in box per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Touches in box per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[xA per 90]mean,B1 scoring metric,-1,historical,True,mean( `xA per 90`_s1 ... `xA per 90`_s<depth> ),xA per 90_s1..s5,1.0
+FWD,multi,HB[xA per 90]vs_prev,B1 scoring metric,-1,historical,True,`xA per 90`_s1 - `xA per 90`_s2,xA per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[xA per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `xA per 90`_s1 - max(`xA per 90`_s1 ... `xA per 90`_s<depth>), 0 )",xA per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[xA per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),xA per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Key passes per 90]mean,B1 scoring metric,-1,historical,True,mean( `Key passes per 90`_s1 ... `Key passes per 90`_s<depth> ),Key passes per 90_s1..s5,1.0
+FWD,multi,HB[Key passes per 90]vs_prev,B1 scoring metric,-1,historical,True,`Key passes per 90`_s1 - `Key passes per 90`_s2,Key passes per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Key passes per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Key passes per 90`_s1 - max(`Key passes per 90`_s1 ... `Key passes per 90`_s<depth>), 0 )",Key passes per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Key passes per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Key passes per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Dribbles per 90]mean,B1 scoring metric,-1,historical,True,mean( `Dribbles per 90`_s1 ... `Dribbles per 90`_s<depth> ),Dribbles per 90_s1..s5,1.0
+FWD,multi,HB[Dribbles per 90]vs_prev,B1 scoring metric,-1,historical,True,`Dribbles per 90`_s1 - `Dribbles per 90`_s2,Dribbles per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Dribbles per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Dribbles per 90`_s1 - max(`Dribbles per 90`_s1 ... `Dribbles per 90`_s<depth>), 0 )",Dribbles per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Dribbles per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Dribbles per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Progressive runs per 90]mean,B1 scoring metric,-1,historical,True,mean( `Progressive runs per 90`_s1 ... `Progressive runs per 90`_s<depth> ),Progressive runs per 90_s1..s5,1.0
+FWD,multi,HB[Progressive runs per 90]vs_prev,B1 scoring metric,-1,historical,True,`Progressive runs per 90`_s1 - `Progressive runs per 90`_s2,Progressive runs per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Progressive runs per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Progressive runs per 90`_s1 - max(`Progressive runs per 90`_s1 ... `Progressive runs per 90`_s<depth>), 0 )",Progressive runs per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Progressive runs per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Progressive runs per 90_s1..s5,0.9969700795354122
+FWD,multi,HB[Offensive duels per 90]mean,B1 scoring metric,-1,historical,True,mean( `Offensive duels per 90`_s1 ... `Offensive duels per 90`_s<depth> ),Offensive duels per 90_s1..s5,1.0
+FWD,multi,HB[Offensive duels per 90]vs_prev,B1 scoring metric,-1,historical,True,`Offensive duels per 90`_s1 - `Offensive duels per 90`_s2,Offensive duels per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Offensive duels per 90]vs_peak,B1 scoring metric,-1,historical,True,"min( `Offensive duels per 90`_s1 - max(`Offensive duels per 90`_s1 ... `Offensive duels per 90`_s<depth>), 0 )",Offensive duels per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Offensive duels per 90]slope,B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),Offensive duels per 90_s1..s5,0.9969700795354122
+FWD,multi,"HB[Offensive duels won, %]mean",B1 scoring metric,-1,historical,True,"mean( `Offensive duels won, %`_s1 ... `Offensive duels won, %`_s<depth> )","Offensive duels won, %_s1..s5",1.0
+FWD,multi,"HB[Offensive duels won, %]vs_prev",B1 scoring metric,-1,historical,True,"`Offensive duels won, %`_s1 - `Offensive duels won, %`_s2","Offensive duels won, %_s1..s5",0.9934982956697387
+FWD,multi,"HB[Offensive duels won, %]vs_peak",B1 scoring metric,-1,historical,True,"min( `Offensive duels won, %`_s1 - max(`Offensive duels won, %`_s1 ... `Offensive duels won, %`_s<depth>), 0 )","Offensive duels won, %_s1..s5",0.9940032824138366
+FWD,multi,"HB[Offensive duels won, %]slope",B1 scoring metric,-1,historical,True,OLS slope of v on the observed-season index (chronological),"Offensive duels won, %_s1..s5",0.9969700795354122
+FWD,multi,HB[Assists per 90]mean,B2 shared vocabulary,-1,historical,True,mean( `Assists per 90`_s1 ... `Assists per 90`_s<depth> ),Assists per 90_s1..s5,1.0
+FWD,multi,HB[Assists per 90]vs_prev,B2 shared vocabulary,-1,historical,True,`Assists per 90`_s1 - `Assists per 90`_s2,Assists per 90_s1..s5,0.9936245423557631
+FWD,multi,HB[Assists per 90]vs_peak,B2 shared vocabulary,-1,historical,True,"min( `Assists per 90`_s1 - max(`Assists per 90`_s1 ... `Assists per 90`_s<depth>), 0 )",Assists per 90_s1..s5,0.9941295290998611
+FWD,multi,HB[Assists per 90]slope,B2 shared vocabulary,-1,historical,True,OLS slope of v on the observed-season index (chronological),Assists per 90_s1..s5,0.9969700795354122
+FWD,multi,HG_T1_vs_peak,B3 combined peak,-1,historical,True,"sum `xG + xA per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",xG per 90_s1..s5 | xA per 90_s1..s5,0.9941295290998611
+FWD,multi,HG_D2_vs_peak,B3 combined peak,-1,historical,True,"sum `Goals + Assists per 90` WITHIN each season, then min( sum_s1 - max(sum over the window), 0 )",Goals per 90_s1..s5 | Assists per 90_s1..s5,0.9941295290998611
+FWD,multi,HC1,C league level,-1,historical,True,"1 if the cutoff league tier is at least as strong as the best tier in the window, else 0",tier_s1..s5,1.0
+FWD,multi,HC2,C league level,-1,historical,True,sign of the most recent league-tier step; +1 = a move to a STRONGER division,tier_s1..s5,1.0
+FWD,multi,HC3,C league level,-1,historical,True,"upward league-tier steps minus downward steps, counted chronologically",tier_s1..s5,1.0
+FWD,multi,HD1,D playing time,-1,historical,True,"min( minutes_s1 - max(minutes over the window), 0 )",minutes_s1..s5,1.0
+FWD,multi,HD2,D playing time,-1,historical,True,minutes_s1 - mean( minutes over the prior observed seasons ),minutes_s1..s5,1.0
+FWD,multi,HD3,D playing time,-1,historical,True,mean( minutes over the observed seasons ),minutes_s1..s5,1.0
+FWD,multi,Accelerations per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Accelerations per 90_s1,0.9941295290998611
+FWD,multi,"Accurate back passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate back passes, %_s1",0.9939401590708243
+FWD,multi,"Accurate crosses from left flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from left flank, %_s1",0.9228632748390355
+FWD,multi,"Accurate crosses from right flank, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses from right flank, %_s1",0.9423052644868072
+FWD,multi,"Accurate crosses, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate crosses, %_s1",0.9801792702941547
+FWD,multi,"Accurate forward passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate forward passes, %_s1",0.9934982956697387
+FWD,multi,"Accurate long passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate long passes, %_s1",0.977149349829567
+FWD,multi,"Accurate passes to final third, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to final third, %_s1",0.990783991920212
+FWD,multi,"Accurate passes to penalty area, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes to penalty area, %_s1",0.9880065648276732
+FWD,multi,"Accurate passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate passes, %_s1",0.9941295290998611
+FWD,multi,"Accurate progressive passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate progressive passes, %_s1",0.9912258553212978
+FWD,multi,"Accurate short / medium passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate short / medium passes, %_s1",0.9941295290998611
+FWD,multi,"Accurate smart passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate smart passes, %_s1",0.9119429364979169
+FWD,multi,"Accurate through passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate through passes, %_s1",0.9237470016412069
+FWD,multi,"Accurate vertical passes, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Accurate vertical passes, %_s1",0.9938770357278122
+FWD,multi,Aerial duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Aerial duels per 90_s1,0.9941295290998611
+FWD,multi,"Aerial duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Aerial duels won, %_s1",0.9928670622396162
+FWD,multi,Assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Assists per 90_s1,0.9941295290998611
+FWD,multi,"Average long pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average long pass length, m_s1",0.977149349829567
+FWD,multi,"Average pass length, m_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Average pass length, m_s1",0.9941295290998611
+FWD,multi,Back passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Back passes per 90_s1,0.9941295290998611
+FWD,multi,Crosses from left flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from left flank per 90_s1,0.9941295290998611
+FWD,multi,Crosses from right flank per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses from right flank per 90_s1,0.9941295290998611
+FWD,multi,Crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses per 90_s1,0.9941295290998611
+FWD,multi,Crosses to goalie box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Crosses to goalie box per 90_s1,0.9941295290998611
+FWD,multi,Deep completed crosses per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completed crosses per 90_s1,0.9941295290998611
+FWD,multi,Deep completions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Deep completions per 90_s1,0.9941295290998611
+FWD,multi,Defensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Defensive duels per 90_s1,0.9941295290998611
+FWD,multi,"Defensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Defensive duels won, %_s1",0.9937507890417877
+FWD,multi,Dribbles per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Dribbles per 90_s1,0.9941295290998611
+FWD,multi,Duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Duels per 90_s1,0.9941295290998611
+FWD,multi,"Duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Duels won, %_s1",0.9941295290998611
+FWD,multi,Forward passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Forward passes per 90_s1,0.9941295290998611
+FWD,multi,Fouls per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls per 90_s1,0.9941295290998611
+FWD,multi,Fouls suffered per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Fouls suffered per 90_s1,0.9941295290998611
+FWD,multi,"Goal conversion, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Goal conversion, %_s1",0.9905946218911753
+FWD,multi,Goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Goals per 90_s1,0.9946345158439591
+FWD,multi,Head goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Head goals per 90_s1,0.9941295290998611
+FWD,multi,Key passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Key passes per 90_s1,0.9941295290998611
+FWD,multi,Long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Long passes per 90_s1,0.9941295290998611
+FWD,multi,Non-penalty goals per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Non-penalty goals per 90_s1,0.9941295290998611
+FWD,multi,Offensive duels per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Offensive duels per 90_s1,0.9941295290998611
+FWD,multi,"Offensive duels won, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Offensive duels won, %_s1",0.9940032824138366
+FWD,multi,PAdj Interceptions_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Interceptions_s1,1.0
+FWD,multi,PAdj Sliding tackles_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",PAdj Sliding tackles_s1,1.0
+FWD,multi,Passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes per 90_s1,0.9941295290998611
+FWD,multi,Passes to final third per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to final third per 90_s1,0.9941295290998611
+FWD,multi,Passes to penalty area per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Passes to penalty area per 90_s1,0.9941295290998611
+FWD,multi,Penalties taken_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Penalties taken_s1,1.0
+FWD,multi,"Penalty conversion, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Penalty conversion, %_s1",0.3325968943315238
+FWD,multi,Progressive passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive passes per 90_s1,0.9941295290998611
+FWD,multi,Progressive runs per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Progressive runs per 90_s1,0.9941295290998611
+FWD,multi,Received long passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received long passes per 90_s1,0.9941295290998611
+FWD,multi,Received passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Received passes per 90_s1,0.9941295290998611
+FWD,multi,Second assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Second assists per 90_s1,0.9941295290998611
+FWD,multi,Short / medium passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Short / medium passes per 90_s1,0.9941295290998611
+FWD,multi,Shot assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shot assists per 90_s1,0.9941295290998611
+FWD,multi,"Shots on target, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Shots on target, %_s1",0.9905946218911753
+FWD,multi,Shots per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Shots per 90_s1,0.9941295290998611
+FWD,multi,Smart passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Smart passes per 90_s1,0.9941295290998611
+FWD,multi,Successful attacking actions per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Successful attacking actions per 90_s1,0.9941295290998611
+FWD,multi,"Successful dribbles, %_s1",raw cutoff season,0,raw,True,"the approved raw input, cutoff season","Successful dribbles, %_s1",0.9918570887514203
+FWD,multi,Third assists per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Third assists per 90_s1,0.9941295290998611
+FWD,multi,Through passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Through passes per 90_s1,0.9941295290998611
+FWD,multi,Touches in box per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Touches in box per 90_s1,0.9941295290998611
+FWD,multi,Vertical passes per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",Vertical passes per 90_s1,0.9941295290998611
+FWD,multi,xA per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xA per 90_s1,0.9941295290998611
+FWD,multi,xG per 90_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",xG per 90_s1,0.9941295290998611
+FWD,multi,age_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",age_s1,1.0
+FWD,multi,height,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",height,1.0
+FWD,multi,foot,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",foot,0.0
+FWD,multi,minutes_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",minutes_s1,1.0
+FWD,multi,matches_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",matches_s1,1.0
+FWD,multi,tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_s1,1.0
+FWD,multi,club_tier_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_s1,1.0
+FWD,multi,mv_season_start_eur_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_season_start_eur_s1,0.8253377098851156
+FWD,multi,mv_pre_transfer_eur,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",mv_pre_transfer_eur,0.9508900391364726
+FWD,multi,inj_count_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_count_s1,1.0
+FWD,multi,inj_days_out_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_days_out_s1,1.0
+FWD,multi,inj_max_days_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",inj_max_days_s1,1.0
+FWD,multi,pos_primary_s1,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",pos_primary_s1,0.0
+FWD,multi,tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",tier_d,1.0
+FWD,multi,club_tier_d,raw cutoff season,0,raw,True,"the approved raw input, cutoff season",club_tier_d,1.0

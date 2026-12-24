@@ -1,0 +1,180 @@
+
+========================================================================================================
+X03 -- EVALUATING CONCRETE CLUB-TIER DESIGNS
+========================================================================================================
+
+========================================================================================================
+3.1 DOES A HIERARCHICAL FALLBACK BEAT VALUE ALONE?
+========================================================================================================
+   Value is the best signal but the least complete. The question is whether filling its gaps
+   with a weaker signal helps (more club-seasons covered) or hurts (a worse ordering mixed
+   into the same scale). Both are measured on the SAME club-seasons wherever possible.
+
+   design                                           coverage vs ATTACK in S     vs GD in S
+--------------------------------------------------------------------------------------------------------
+   value only                                         0.7820         0.4366         0.4656
+   sporting output only (goals scored)                0.8058         0.3640         0.3224
+   goal difference only (gated)                       0.6959         0.3440         0.3849
+   HIERARCHICAL value -> attack -> pedigree           0.8058         0.4350         0.4620
+
+   Where the fallback fires, is it better than nothing? Measured ONLY on club-seasons that
+   have no value but do have a sporting signal:
+      club-seasons in this group   : 516
+      fallback vs ATTACK in S      : 0.3345 over 10 competition-seasons
+
+   Composition of the hierarchical signal:
+      value          16,978  (0.7820)
+      None            4,217  (0.1942)
+      attack            516  (0.0238)
+
+========================================================================================================
+3.2 COMPETITION STRUCTURE -- group leagues and extreme club counts
+========================================================================================================
+   Competitions ever exceeding 30 clubs in one season (candidate multi-group structures):
+   competition                                      seasons max clubs    median
+   Segunda RFEF                                           5        92        90
+   Serie C                                               11        63        60
+   Primera RFEF                                           5        42        40
+   Argentina Primera Nacional                             7        38        36
+   USL Championship                                       6        37        33
+   Greek Super League 2                                   2        34        32
+   Ettan                                                  8        34        32
+   Argentina LPF                                          2        31        30
+   Norwegian 2. Division                                  1        30        30
+   MLS                                                    1        30        30
+
+   total competition-seasons with >= 30 clubs : 48 (0.0373)
+   total competition-seasons with <= 10 clubs : 183 (0.1422)
+
+   A competition with 30+ clubs is almost certainly played in GROUPS, so a single
+   within-competition ranking mixes clubs that never met. A competition with 6-10 clubs
+   cannot support four tiers of meaningful size. Both need an explicit rule.
+
+========================================================================================================
+3.3 TIER BOUNDARIES -- equal quartiles versus value breaks
+========================================================================================================
+   Two candidate rules, both applied within competition-season on the hierarchical strength:
+     RULE Q  -- equal quartiles: tier 1 = top 25%, 2 = next 25%, 3, 4.
+     RULE V  -- fixed value-share boundaries reflecting the measured concentration: tier 1 =
+                top 15%, tier 2 = next 25%, tier 3 = next 30%, tier 4 = bottom 30%.
+   RULE V is motivated by 2.7: the strongest clubs are far above the median (top/median 6.6 at
+   league tier 1), so an elite group narrower than a quartile is professionally more faithful.
+
+   RULE Q     realised tier shares: T1 0.228  T2 0.260  T3 0.239  T4 0.273
+   RULE V     realised tier shares: T1 0.120  T2 0.255  T3 0.297  T4 0.328
+
+   Realised tier SIZES in clubs, by competition size (RULE V):
+   league size              cells        T1        T2        T3        T4
+   6-11 clubs                 208       1.0       2.1       2.6       2.9
+   12-15                      322       1.1       3.0       3.5       3.8
+   16-20                      571       2.0       4.1       4.7       5.1
+   21-29                      138       2.8       5.3       6.2       6.7
+   30+                         48       5.0       9.2      10.5      11.0
+
+========================================================================================================
+3.4 STABILITY -- does a club keep its tier from season to season?
+========================================================================================================
+   consecutive pairs with both tiers assigned: 14,106
+   ct_Q     unchanged 0.4601 | within one tier 0.8143 | mean |change| 0.7866
+   ct_V     unchanged 0.4726 | within one tier 0.8478 | mean |change| 0.7181
+
+   Transitions under RULE V (row = previous tier, column = current):
+ct_V         1.0    2.0    3.0    4.0
+prev_ct_V                            
+1.0        0.444  0.295  0.121  0.140
+2.0        0.119  0.480  0.241  0.160
+3.0        0.064  0.219  0.442  0.275
+4.0        0.068  0.120  0.306  0.507
+
+========================================================================================================
+3.5 DO THE FOUR TIERS SEPARATE REAL OUTCOMES IN SEASON S?
+========================================================================================================
+   The tier is built only from information before season S. If it is meaningful, clubs in
+   tier 1 should actually outperform tier 4 clubs DURING season S.
+
+   club tier      cells    goals/match conceded/match       GD/match    attack rank
+--------------------------------------------------------------------------------------------------------
+   1              2,103          1.653          1.110          0.552         0.7455
+   2              4,459          1.449          1.208          0.249         0.6451
+   3              5,198          1.255          1.353         -0.097         0.5081
+   4              5,734          1.134          1.454         -0.320         0.4156
+
+   tier 1 versus tier 4 in season S: goal difference per match 0.552 vs -0.320 (gap 0.872)
+   monotone across all four tiers on GD per match: YES
+
+========================================================================================================
+3.6 MULTI-CLUB PLAYER-SEASONS
+========================================================================================================
+   player-seasons                      : 839,785
+   with more than one club             : 68,478  (0.0815)
+   with three or more clubs            : 2,750  (0.0033)
+
+   For multi-club player-seasons, the share of the season's minutes played at the
+   MOST-PLAYED club (the club the approved player-season rules already select):
+      q10 0.5525 | q25 0.6396 | median 0.7902 | q75 0.9227 | q90 0.9743
+      share of cases where the most-played club holds >= 60% of minutes: 0.8166
+      share where it holds >= 80%: 0.4834
+
+========================================================================================================
+3.7 REALISED COVERAGE PER OBJECTIVE
+========================================================================================================
+   What fraction of each objective's observations would actually receive a club tier? This is
+   the number the proposal must promise, and it is measured by joining the candidate tier onto
+   the real observation keys.
+
+   club-season-competition cells with a tier: 17,494 of 21,711  (0.8058)
+
+   PRIOR-SEASON reference (seasons <= S-1 only) -- valid at every cutoff in every objective:
+      classification_A     observations    2,101, tier on    1,053  (0.5012)   seasons 2015-2020
+      classification_B     observations    3,754, tier on    3,682  (0.9808)   seasons 2018-2025
+      market_value         observations   58,057, tier on   29,666  (0.5110)   seasons 2015-2024
+      destination/GK   source 0.4534 | destination 0.8340 | BOTH 0.3955  (n=1,416)
+      destination/DEF  source 0.4138 | destination 0.8246 | BOTH 0.3574  (n=7,274)
+      destination/MID  source 0.3951 | destination 0.8347 | BOTH 0.3473  (n=5,730)
+      destination/FWD  source 0.4398 | destination 0.8265 | BOTH 0.3775  (n=5,671)
+
+========================================================================================================
+3.8 A SECOND REFERENCE POINT -- the club's OWN season-start squad value
+========================================================================================================
+   The prior-season reference is unusable where no prior season exists, which is exactly where
+   the classification objective lives (its observations sit in the earliest seasons, and 2015
+   has no prior at all). A club-season that is new to the universe still has its OWN
+   start-of-season squad valuation, dated at the season start.
+
+   CUTOFF SAFETY of that second reference, stated precisely:
+     classification and market value -- cutoff is the season END, so a season-start valuation
+                                        precedes it. SAFE.
+     destination, SOURCE side        -- cutoff is the transfer, inside the source season, so
+                                        the source season start precedes it. SAFE.
+     destination, DESTINATION side   -- SAFE for a within-season transfer (same season, whose
+                                        start precedes the cutoff); UNSAFE for a between-season
+                                        transfer, whose destination season starts after it.
+   It is therefore offered as a SEPARATE, DATED reference, never merged into the prior-season
+   one, so each objective can select on its own cutoff.
+
+   own season-start value: coverage 0.9648 | vs ATTACK in S 0.5125 | vs GD in S 0.5457
+   combined availability (prior OR own-season): 0.9834
+
+   WITH the second reference, realised coverage per objective:
+      classification_A     observations    2,101, tier on    2,101  (1.0000)
+      classification_B     observations    3,754, tier on    3,696  (0.9845)
+      market_value         observations   58,057, tier on   57,538  (0.9911)
+      destination/GK   source(own-ok) 0.9718 | destination(prior-only) 0.8340 | BOTH 0.8136
+      destination/DEF  source(own-ok) 0.9688 | destination(prior-only) 0.8246 | BOTH 0.7998
+      destination/MID  source(own-ok) 0.9670 | destination(prior-only) 0.8347 | BOTH 0.8073
+      destination/FWD  source(own-ok) 0.9691 | destination(prior-only) 0.8265 | BOTH 0.8013
+
+========================================================================================================
+3.9 WOULD A MULTI-SEASON AVERAGE BE MORE STABLE AND MORE ACCURATE?
+========================================================================================================
+   A single prior season is noisy (3.4: the tier is unchanged on only 0.47 of consecutive
+   pairs). Averaging the two prior seasons should stabilise it -- but only if it does not cost
+   accuracy or coverage. All three are measured.
+
+   one prior season               coverage 0.7952 | vs ATTACK 0.4064 | vs GD 0.4323 | tier unchanged 0.4802
+   mean of two prior seasons      coverage 0.8219 | vs ATTACK 0.4154 | vs GD 0.4340 | tier unchanged 0.5827
+   mean of three prior seasons    coverage 0.8307 | vs ATTACK 0.4141 | vs GD 0.4284 | tier unchanged 0.6232
+
+========================================================================================================
+END OF X03 -- measurement only; no club tier has been written to any dataset.
+========================================================================================================

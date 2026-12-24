@@ -1,0 +1,64 @@
+{
+ "unit": "destination_performance/GK/multi",
+ "method": "score",
+ "repetition": 2,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 12,
+ "n_scored": 12,
+ "errors": [],
+ "scores": {
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A goalkeeper's dominant foot has little plausible bearing on conceded goals, shots against, exits, or pass completion and distribution; at most it might marginally influence passing tendencies, which is weak and inconsistent. Its usefulness across this metric set is very low."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, long-pass completion in the prior season is a strong indicator of distribution quality and playing style, which carries over to the destination club. It directly relates to the accurate passes % and passes/forward passes outcomes and plausibly correlates with conceded goals and shots against via build-up style. It is a persistent skill measure, so it should transfer reasonably well across clubs."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.8,
+   "reasoning": "Short and medium pass completion in the season before the move is a direct measure of a goalkeeper's distribution quality, which strongly relates to the accurate passes %, passes per 90, and forward passes per 90 outcomes in the new spell. It is also a reasonable proxy for playing style and ball-playing ability, which carries over to the destination club, though it says less about shot-stopping or defensive workload (conceded goals, shots against, exits)."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.82,
+   "reasoning": "Pass completion percentage in the season before the move is a strong persistence indicator for goalkeepers' distribution and directly relates to the outcome metric 'Accurate passes, %' in the destination spell. It also correlates with passing volume and forward passing style, which helps the other outcomes, though it says little about conceded goals or shots against."
+  },
+  "tier_d": {
+   "score": 0.6,
+   "reasoning": "The destination league tier is known at the move and plausibly shapes the level of opposition faced, shots against, conceded goals, and typical passing volume and accuracy, since stronger leagues tend to feature more possession and higher-quality attacks. It is a coarse, club-level context variable rather than a direct player-quality measure, so its predictive power across all six outcomes is moderate rather than high."
+  },
+  "height": {
+   "score": 0.15,
+   "reasoning": "Height is a static physical attribute of goalkeepers and carries little information about their future output in metrics like passing accuracy, passes per 90, or shots faced; it may weakly relate to aerial dominance and conceded goals, but the link is tenuous and confounded by club quality. Its usefulness across the full metric set is low."
+  },
+  "club_tier_d": {
+   "score": 0.6,
+   "reasoning": "Destination club strength is a strong contextual predictor of goalkeeper workload: stronger clubs typically face fewer shots and conceded goals, and their possession style affects passing volume and accuracy, so it relates to all listed outcomes. However, the tier window is centred on the destination season and therefore partly describes the predicted period itself, creating a leakage concern that inflates apparent usefulness and weakens its value as a genuine forecast input."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.45,
+   "reasoning": "Market value before the move is a proxy for overall quality and reputation, which correlates with the level of play and possibly with passing quality and team strength. For goalkeepers, though, it is only a loose signal for conceded goals, shots against, and passing profile, and it says little about how the player will perform at the new club's tactical setup or defensive quality. It is a moderately informative, broadly applicable proxy rather than a direct measure of any outcome."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Vertical-pass accuracy in the season before the move is a direct measure of a goalkeeper's distribution quality and style, which carries over to the new club and strongly relates to pass completion, forward passes per 90 and passing volume. It is a skill-based predictor of the outcome metrics rather than a team-context artifact, though it is only one of several passing measures and says little about shots faced or conceded goals."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.4,
+   "reasoning": "For goalkeepers, aerial duel success reflects command of the box and crosses, which can relate to conceded goals and shots against, and somewhat to distribution, but it is a weak and noisy proxy for the mostly passing-related outcomes. The prior-season measure carries some stability into the new club, though the team context will change heavily after the move."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For goalkeepers, aerial duel involvement in the prior season reflects how often they come off their line for crosses and high balls, which bears on shots against, conceded goals, and exits per 90, and aerial activity correlates loosely with a team's defensive style and crossing volume the keeper faced. It says little directly about pass completion or forward passing, so its usefulness is moderate and concentrated on the defensive-workload metrics."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, average long pass length in the prior season reflects distribution style and is a strong indicator of how their passing profile (passes per 90, forward passes, accuracy percentage) will carry over to a new club. It is less directly tied to conceded goals, shots against, or exits, but a long-passing keeper often plays a more direct, possibly more exposed role, giving some signal there too. Its carry-over from the pre-move season makes it a useful predictor across the set."
+  }
+ },
+ "elapsed_s": 3.15,
+ "workers": 8,
+ "sec_per_call_wall": 0.262,
+ "written_at": "2026-12-23T23:53:22"
+}

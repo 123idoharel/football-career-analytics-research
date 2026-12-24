@@ -1,0 +1,42 @@
+  distinct club labels                                              6,024  
+    levels: {'first': 4853, 'U19': 400, 'U17': 289, 'reserve': 277, 'U23': 57, 'U18': 42, 'U16': 32, 'U21': 32, 'U20': 24, 'U15': 15, 'third': 2, 'youth': 1}
+  conservative-key collisions                                         151  75 groups
+      1860 munchen|U17                 1860 München U17 | TSV 1860 München U17
+      albany creek excelsior           Albany Creek Excelsior | Albany Creek Excelsior (OLD)
+      alebrijes de oaxaca              Alebrijes de Oaxaca | Alebrijes de Oaxaca (OLD)
+      america|U18                      América U18 | Club América U18
+      america|U23                      América U23 | Club América U23
+      ancona 1905                       Ancona 1905 |  Ancona 1905 (OLD)
+      assyriska                        Assyriska | Assyriska BK
+      astana|reserve                   Astana II | Astana Res.
+      b 93                             B 93 | B.93
+      b 93|U19                         B 93 U19 | B.93 U19
+      bastia                           Bastia | CA Bastia
+      bg pathum united                 BG Pathum United | BG Pathum United FC
+  club families holding a first team and a lower side                 591  
+    club labels they cover                                          1,614  
+  player-seasons holding two sides of ONE club family              20,871  concurrent football, not a sequence
+    of those, with in-scope minutes on both sides                   3,131  
+  admitted arrivals                                               101,284  
+    between two sides of ONE club family                              958  0.95%
+    level transitions:
+      reserve    -> first         477
+      first      -> reserve       303
+      first      -> first         145
+      third      -> reserve        14
+      U23        -> first          14
+      first      -> U23             4
+      reserve    -> third           1
+    touching a lower side on either end                             3,117  
+    both ends first teams, different families                      98,022  
+    by evidence, for the same-family arrivals: {'corroborated': 386, 'inferred': 367, 'verified': 205}
+Traceback (most recent call last):
+  File "<stdin>", line 61, in <module>
+  File "C:\Users\idoha\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 4119, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\idoha\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\indexes\base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "C:\Users\idoha\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\indexes\base.py", line 6264, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['within_season'] not in index"

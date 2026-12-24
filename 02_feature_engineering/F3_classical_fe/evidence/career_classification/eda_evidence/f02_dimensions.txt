@@ -1,0 +1,208 @@
+
+========================================================================================================
+F02 -- PROFESSIONAL DIMENSIONS, COMPLEMENTARITY AND REDUNDANCY
+========================================================================================================
+
+========================================================================================================
+2.1 METRIC TAXONOMY -- volume and efficiency are different objects
+========================================================================================================
+   A per-90 metric measures HOW MUCH a player does; a percentage measures HOW WELL, conditional
+   on having done it. They answer different professional questions and they fail differently:
+   an efficiency metric computed on few attempts is dominated by sampling noise, which is why
+   its denominator matters as much as its value.
+
+pos    kind              n   areas covered
+--------------------------------------------------------------------------------------------------------
+GK     volume           13   circulation, defending, duelling, goalkeeping, progression
+GK     efficiency        7   circulation, duelling, goalkeeping, progression
+GK     style             1   progression
+DEF    volume           46   attacking_actions, ball_carry, circulation, creation, defending, duelling, finishing, progression
+DEF    efficiency       21   ball_carry, circulation, creation, duelling, finishing, progression
+DEF    style             2   progression
+DEF    discipline        2   discipline
+MID    volume           46   attacking_actions, ball_carry, circulation, creation, defending, duelling, finishing, progression
+MID    efficiency       21   ball_carry, circulation, creation, duelling, finishing, progression
+MID    style             2   progression
+MID    discipline        2   discipline
+FWD    volume           43   attacking_actions, ball_carry, circulation, creation, defending, duelling, finishing, progression
+FWD    efficiency       22   ball_carry, circulation, creation, duelling, finishing, progression
+FWD    style             2   progression
+FWD    discipline        1   discipline
+
+   Cross-tabulation of professional area by kind (DEF/MID, the 71-metric set):
+kind               discipline  efficiency  style  volume
+area                                                    
+attacking_actions           0           0      0       1
+ball_carry                  0           1      0       3
+circulation                 0           3      0       4
+creation                    0           5      0      14
+defending                   0           0      0       6
+discipline                  2           0      0       0
+duelling                    0           4      0       4
+finishing                   0           3      0       7
+progression                 0           5      2       7
+
+   NOTE. DEF and MID carry the IDENTICAL 71-metric vocabulary; FWD substitutes five defensive
+   metrics for two penalty metrics. Positional specificity therefore CANNOT come from which
+   metrics exist -- it can only come from how they distribute and how they relate to the label.
+
+========================================================================================================
+2.2 ARITHMETIC NESTING -- redundancy that is definitional, not incidental
+========================================================================================================
+   Each row states a candidate identity between a total and its parts. "share" is the median of
+   parts/total over valid rows; "rho" is the rank correlation of total against the part sum.
+   A share near 1.00 with rho near 1.00 means the total carries no information beyond its parts.
+
+DEF  Passes per 90                  = Short / medium passes + Long passes                    share 0.973  rho 0.9870
+DEF  Duels per 90                   = Defensive duels + Offensive duels + Aerial duels       share 0.850  rho 0.9857
+DEF  Crosses per 90                 = Crosses from left flank + Crosses from right flank     share 1.000  rho 0.9993
+DEF  Goals per 90                   = Non-penalty goals                                      share 1.000  rho 0.9782
+DEF  Passes per 90                  = Forward passes + Back passes + Vertical passes         share 0.880  rho 0.9787
+MID  Passes per 90                  = Short / medium passes + Long passes                    share 0.977  rho 0.9942
+MID  Duels per 90                   = Defensive duels + Offensive duels + Aerial duels       share 0.835  rho 0.9848
+MID  Crosses per 90                 = Crosses from left flank + Crosses from right flank     share 1.000  rho 0.9986
+MID  Goals per 90                   = Non-penalty goals                                      share 1.000  rho 0.9708
+MID  Passes per 90                  = Forward passes + Back passes + Vertical passes         share 0.833  rho 0.9901
+FWD  Passes per 90                  = Short / medium passes + Long passes                    share 0.939  rho 0.9893
+FWD  Duels per 90                   = Defensive duels + Offensive duels + Aerial duels       share 0.846  rho 0.9736
+FWD  Crosses per 90                 = Crosses from left flank + Crosses from right flank     share 1.000  rho 0.9986
+FWD  Goals per 90                   = Non-penalty goals                                      share 1.000  rho 0.9751
+FWD  Passes per 90                  = Forward passes + Back passes + Vertical passes         share 0.784  rho 0.9931
+
+   IMPLICATION. Where share and rho are both ~1.00 the total is the parts. Keeping both the
+   total and its parts as candidate inputs spends scarce degrees of freedom on an identity. The
+   professionally informative quantity is not the total but the COMPOSITION -- what fraction of
+   a player's passing is long, what fraction of duelling is offensive -- which is a derived
+   share, not a raw metric.
+
+========================================================================================================
+2.3 EMPIRICAL REDUNDANCY -- correlation clusters and effective dimensionality
+========================================================================================================
+   Clusters are merged while the AVERAGE absolute rank correlation between them exceeds 0.70.
+   For each cluster the representative shown is the member with the strongest ordinal class
+   trend, i.e. the one a model would most want to keep if only one could be kept.
+
+   --- GK : 21 metrics -> 14 clusters (4 multi-metric, 10 singletons) ---
+      [4] mean|rho| 0.810  rep: Shots against per 90                 trend -0.2681   {Conceded goals, clean_sheet_rate, xG against}
+      [3] mean|rho| 0.774  rep: Accurate passes, %                   trend  0.2280   {Short / medium passes, Vertical passes}
+      [2] mean|rho| 0.851  rep: Long passes per 90                   trend -0.2228   {Forward passes}
+      [2] mean|rho| 0.729  rep: Save rate, %                         trend  0.0781   {Prevented goals}
+      effective dimensionality: complete cases 109 of 110 | PCs for 50% 3, 80% 7, 90% 10 of variance | participation ratio 7.4
+      leading eigenvalue 5.58 = 26.6% of total variance
+
+      leading axis top loadings: Conceded goals -0.36, xG against -0.32, clean_sheet_rate 0.32, Shots against -0.31, Save rate, % 0.29
+      leading axis composition: {'volume': np.int64(5), 'efficiency': np.int64(3)}  (block composition: {'volume': np.int64(13), 'efficiency': np.int64(7), 'style': np.int64(1)})
+   --- DEF : 71 metrics -> 45 clusters (11 multi-metric, 34 singletons) ---
+      [12] mean|rho| 0.778  rep: Crosses to goalie box per 90         trend -0.0678   {Back passes, Received long passes, Crosses, Deep com}
+      [4] mean|rho| 0.832  rep: Accurate short / medium passes, %    trend  0.1355   {Accurate forward passes%, Accurate passes%, Accurate}
+      [4] mean|rho| 0.906  rep: Passes per 90                        trend  0.1719   {Short / medium passes, Received passes, Vertical pas}
+      [3] mean|rho| 0.946  rep: Non-penalty goals per 90             trend  0.1211   {Goal conversion%, Goals}
+      [2] mean|rho| 0.796  rep: Progressive runs per 90              trend  0.0476   {Accelerations}
+      [2] mean|rho| 0.743  rep: Accurate crosses from right flank, % trend  0.0115   {Accurate crosses%}
+      [2] mean|rho| 0.761  rep: Defensive duels won, %               trend  0.1053   {Duels won%}
+      [2] mean|rho| 0.825  rep: PAdj Interceptions                   trend  0.0407   {Interceptions}
+      [2] mean|rho| 0.984  rep: Sliding tackles per 90               trend -0.1010   {PAdj Sliding tackles}
+      [2] mean|rho| 0.789  rep: Progressive passes per 90            trend  0.0964   {Passes to final third}
+      [2] mean|rho| 0.709  rep: xG per 90                            trend  0.1330   {Shots}
+      effective dimensionality: complete cases 254 of 653 | PCs for 50% 4, 80% 16, 90% 26 of variance | participation ratio 10.2
+      leading eigenvalue 17.59 = 24.8% of total variance
+
+      leading axis top loadings: Successful attacking actio 0.21, Crosses 0.20, Dribbles 0.20, Offensive duels 0.20, Passes to penalty area 0.19
+      leading axis composition: {'volume': np.int64(8)}  (block composition: {'volume': np.int64(46), 'efficiency': np.int64(21), 'style': np.int64(2), 'discipline': np.int64(2)})
+   --- MID : 71 metrics -> 44 clusters (14 multi-metric, 30 singletons) ---
+      [7] mean|rho| 0.833  rep: Received passes per 90               trend  0.1385   {Forward passes, Passes to final third, Progressive p}
+      [4] mean|rho| 0.779  rep: Passes to penalty area per 90        trend  0.0961   {Crosses from left flank, Crosses, Deep completed cro}
+      [3] mean|rho| 0.865  rep: Accurate passes, %                   trend  0.0892   {Accurate short / medium passes%, Accurate vertical p}
+      [3] mean|rho| 0.916  rep: Offensive duels per 90               trend  0.1407   {Dribbles, Successful attacking actions}
+      [3] mean|rho| 0.889  rep: Non-penalty goals per 90             trend  0.0614   {Goal conversion%, Goals}
+      [3] mean|rho| 0.903  rep: Interceptions per 90                 trend -0.0908   {PAdj Interceptions, Successful defensive actions}
+      [3] mean|rho| 0.826  rep: Shot assists per 90                  trend  0.0988   {Key passes, xA}
+      [3] mean|rho| 0.803  rep: Shots per 90                         trend  0.1104   {Touches in box, xG}
+      [2] mean|rho| 0.851  rep: Progressive runs per 90              trend  0.1142   {Accelerations}
+      [2] mean|rho| 0.710  rep: Accurate crosses, %                  trend -0.0202   {Accurate crosses from right flank%}
+      [2] mean|rho| 0.813  rep: Accurate passes to final third, %    trend  0.1397   {Accurate forward passes%}
+      [2] mean|rho| 0.742  rep: Average long pass length, m          trend -0.0837   {Long passes}
+      [2] mean|rho| 0.989  rep: Sliding tackles per 90               trend -0.0857   {PAdj Sliding tackles}
+      [2] mean|rho| 0.771  rep: Through passes per 90                trend  0.1353   {Smart passes}
+      effective dimensionality: complete cases 484 of 553 | PCs for 50% 4, 80% 17, 90% 26 of variance | participation ratio 9.3
+      leading eigenvalue 19.12 = 26.9% of total variance
+
+      leading axis top loadings: Touches in box 0.19, Accurate vertical passes,  -0.18, Successful attacking actio 0.18, Dribbles 0.18, Offensive duels 0.18
+      leading axis composition: {'volume': np.int64(7), 'efficiency': np.int64(1)}  (block composition: {'volume': np.int64(46), 'efficiency': np.int64(21), 'style': np.int64(2), 'discipline': np.int64(2)})
+   --- FWD : 68 metrics -> 45 clusters (11 multi-metric, 34 singletons) ---
+      [5] mean|rho| 0.805  rep: Forward passes per 90                trend  0.1786   {Average long pass length, m, Long passes, Progressiv}
+      [5] mean|rho| 0.886  rep: Received passes per 90               trend  0.2143   {Back passes, Passes, Short / medium passes, Vertical}
+      [4] mean|rho| 0.780  rep: Passes to penalty area per 90        trend  0.1555   {Crosses, Deep completed crosses, Crosses to goalie b}
+      [3] mean|rho| 0.765  rep: Accurate passes, %                   trend  0.1552   {Accurate short / medium passes%, Accurate vertical p}
+      [3] mean|rho| 0.764  rep: Successful attacking actions per 90  trend  0.2288   {Dribbles, Offensive duels}
+      [3] mean|rho| 0.905  rep: Goals per 90                         trend  0.1800   {Goal conversion%, Non-penalty goals}
+      [3] mean|rho| 0.771  rep: xA per 90                            trend  0.1774   {Key passes, Shot assists}
+      [2] mean|rho| 0.860  rep: Accelerations per 90                 trend  0.1545   {Progressive runs}
+      [2] mean|rho| 0.790  rep: Offensive duels won, %               trend  0.0717   {Duels won%}
+      [2] mean|rho| 0.752  rep: Shots per 90                         trend  0.1952   {xG}
+      [2] mean|rho| 0.845  rep: Smart passes per 90                  trend  0.1882   {Through passes}
+      effective dimensionality: complete cases 109 of 398 | PCs for 50% 4, 80% 14, 90% 21 of variance | participation ratio 8.6
+      leading eigenvalue 19.74 = 29.0% of total variance
+
+      leading axis top loadings: Passes 0.21, Passes to penalty area 0.21, Progressive passes 0.20, Vertical passes 0.20, Received passes 0.20
+      leading axis composition: {'volume': np.int64(8)}  (block composition: {'volume': np.int64(43), 'efficiency': np.int64(22), 'style': np.int64(2), 'discipline': np.int64(1)})
+
+========================================================================================================
+2.4 COMPLEMENTARITY -- which professional areas are genuinely independent
+========================================================================================================
+   Mean absolute rank correlation WITHIN each professional area versus BETWEEN areas. A low
+   between-area value is what makes a multi-area composite informative rather than repetitive.
+
+   --- DEF ---
+   area                        n     within   between (mean |rho| to each other area)
+   ball_carry                  4      0.328   0.238
+   circulation                 7      0.525   0.206
+   creation                   19      0.281   0.196
+   defending                   6      0.394   0.144
+   duelling                    8      0.371   0.239
+   finishing                  10      0.346   0.135
+   progression                14      0.301   0.203
+
+   --- MID ---
+   area                        n     within   between (mean |rho| to each other area)
+   ball_carry                  4      0.254   0.229
+   circulation                 7      0.646   0.252
+   creation                   19      0.294   0.208
+   defending                   6      0.569   0.270
+   duelling                    8      0.313   0.257
+   finishing                  10      0.421   0.248
+   progression                14      0.396   0.244
+
+   --- FWD ---
+   area                        n     within   between (mean |rho| to each other area)
+   ball_carry                  4      0.290   0.199
+   circulation                 7      0.663   0.260
+   creation                   19      0.269   0.203
+   duelling                    8      0.233   0.202
+   finishing                  12      0.326   0.161
+   progression                14      0.334   0.248
+
+
+========================================================================================================
+SUMMARY OF F02
+========================================================================================================
+   1. The metric set divides into VOLUME and EFFICIENCY measures that must not be pooled: an
+      efficiency percentage is conditional on attempts and is noise-dominated at low volume.
+   2. Several totals are ARITHMETIC SUMS of metrics also present. The informative derived
+      quantity is the COMPOSITION SHARE, not the total.
+   3. The metric block collapses to far fewer independent directions: 4 components reach 50%% of
+      variance and the participation ratio is 8.6-9.3 against 68-71 metrics. The leading
+      component absorbs 27-29%% and loads on per-90 VOLUME metrics -- a dominant "volume of
+      involvement" axis that most per-90 metrics partly re-measure. Roughly 14-17 components are
+      still needed for 80%%, so the block is low-dimensional but NOT one-dimensional.
+   4. Professional areas are internally more correlated than they are with each other, but the
+      margin is UNEVEN and must not be overstated. Circulation is genuinely coherent (within
+      0.53-0.66 vs between 0.21-0.26) and defending is coherent in MID (0.57 vs 0.27); CREATION
+      IS NOT -- 19 metrics at within 0.27-0.29 against between 0.20-0.21 is barely more than
+      ambient correlation. A single "creation composite" would therefore average over genuinely
+      different skills (crossing, through-balls, set-piece delivery) and is NOT supported by
+      this evidence; circulation and defending composites are.
+   5. COMPLETE-CASE ANALYSIS IS NOT VIABLE FOR FWD: only 109 of 398 development rows have every
+      metric valid, because Penalty conversion is defined on 0.26-0.28 of rows. Any FWD feature
+      or diagnostic built by listwise deletion silently discards ~73%% of the population and
+      conditions on being a penalty taker. This is a property of the data, not of the model.

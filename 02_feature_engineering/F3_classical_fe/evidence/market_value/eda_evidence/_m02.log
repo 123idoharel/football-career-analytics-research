@@ -1,0 +1,186 @@
+
+========================================================================================================
+   m02  --  THE TARGETS
+========================================================================================================
+
+0  STRUCTURE OF THE SINGLE-SEASON POPULATION
+--------------------------------------------------------------------------------------------------------
+  GK   rows   3993 · distinct players   3993 · rows per player 1.000 · depth values [np.int8(1)]
+  DEF  rows  16420 · distinct players  16420 · rows per player 1.000 · depth values [np.int8(1)]
+  MID  rows  13815 · distinct players  13815 · rows per player 1.000 · depth values [np.int8(1)]
+  FWD  rows  12249 · distinct players  12249 · rows per player 1.000 · depth values [np.int8(1)]
+
+  The single-season setting is the DEPTH-1 stratum: one observed season per player, so each
+  row is a distinct player and the repeated-player clustering of the multi-season setting
+  does not arise here.
+
+1  DISTRIBUTION OF EACH TARGET
+--------------------------------------------------------------------------------------------------------
+pos  horizon     n   mean  median     sd    iqr    mad   skew     p01     p25    p75    p99  share_exactly_zero  share_negative  share_positive
+ GK        1  3311 0.1280  0.0000 0.6061 0.5878 0.2877 1.0188 -1.1354 -0.1823 0.4055 2.2060              0.2806          0.3056          0.4138
+ GK        2  2761 0.2030  0.0000 0.8543 0.9808 0.4055 0.9112 -1.6094 -0.2877 0.6931 2.9285              0.1604          0.3506          0.4890
+ GK        3  2343 0.2212  0.1054 0.9852 1.0986 0.5878 0.5719 -1.8865 -0.4055 0.6931 3.1662              0.1216          0.3688          0.5096
+DEF        1 14460 0.1699  0.0000 0.6315 0.5878 0.2877 1.1065 -1.2040 -0.1823 0.4055 2.1972              0.2200          0.3124          0.4676
+DEF        2 12013 0.2692  0.1823 0.8626 0.9808 0.5108 0.7714 -1.6094 -0.2877 0.6931 2.8904              0.1244          0.3360          0.5397
+DEF        3 10211 0.3120  0.2231 1.0011 1.1350 0.5754 0.6116 -1.8971 -0.2877 0.8473 3.2581              0.0948          0.3475          0.5577
+MID        1 12258 0.1625  0.0000 0.6295 0.5878 0.2877 1.0407 -1.2040 -0.1823 0.4055 2.2336              0.2041          0.3265          0.4694
+MID        2 10165 0.2459  0.1335 0.8796 0.9808 0.4902 0.7418 -1.6094 -0.2877 0.6931 2.9957              0.1179          0.3542          0.5280
+MID        3  8700 0.2970  0.1823 1.0520 1.2528 0.5878 0.6305 -2.0149 -0.4055 0.8473 3.4012              0.0816          0.3680          0.5503
+FWD        1 10689 0.1418  0.0000 0.6467 0.6286 0.3185 1.0829 -1.1423 -0.2231 0.4055 2.3026              0.1994          0.3558          0.4448
+FWD        2  9067 0.2299  0.1178 0.8969 1.0296 0.5232 0.8155 -1.6094 -0.3365 0.6931 2.9957              0.1118          0.3740          0.5142
+FWD        3  7675 0.2983  0.1823 1.0473 1.2616 0.5878 0.7038 -1.8971 -0.4055 0.8561 3.5066              0.0823          0.3707          0.5470
+
+  Read that table from the centre outwards. The MEDIAN of y_1 is exactly 0.000 in every
+  position: the modal outcome at one year is that the valuation does not move at all.
+    GK   exactly zero: +1y 0.281 · +2y 0.160 · +3y 0.122
+    DEF  exactly zero: +1y 0.220 · +2y 0.124 · +3y 0.095
+    MID  exactly zero: +1y 0.204 · +2y 0.118 · +3y 0.082
+    FWD  exactly zero: +1y 0.199 · +2y 0.112 · +3y 0.082
+
+2  HOW THE HORIZONS DIFFER
+--------------------------------------------------------------------------------------------------------
+  Dispersion grows with the horizon while the centre barely moves, so the three horizons
+  are not three difficulties of one problem -- they are three different signal-to-noise
+  regimes over the same inputs.
+
+pos   sd_1   sd_2   sd_3  sd_ratio_3_1  iqr_1  iqr_3  mean_1  mean_3
+ GK 0.6061 0.8543 0.9852        1.6257 0.5878 1.0986  0.1280  0.2212
+DEF 0.6315 0.8626 1.0011        1.5853 0.5878 1.1350  0.1699  0.3120
+MID 0.6295 0.8796 1.0520        1.6711 0.5878 1.2528  0.1625  0.2970
+FWD 0.6467 0.8969 1.0473        1.6196 0.6286 1.2616  0.1418  0.2983
+
+  Agreement between horizons, on rows carrying both:
+pos       pair     n  pearson  spearman  same_sign
+ GK +1y vs +2y  2241   0.7425    0.6976     0.6667
+ GK +2y vs +3y  1889   0.8482    0.8086     0.7475
+ GK +1y vs +3y  1874   0.6324    0.5791     0.5838
+DEF +1y vs +2y 10525   0.7621    0.7364     0.6947
+DEF +2y vs +3y  8933   0.8599    0.8388     0.7796
+DEF +1y vs +3y  8823   0.6494    0.6176     0.6269
+MID +1y vs +2y  8992   0.7736    0.7519     0.7038
+MID +2y vs +3y  7628   0.8684    0.8481     0.7836
+MID +1y vs +3y  7571   0.6624    0.6380     0.6373
+FWD +1y vs +2y  7903   0.7536    0.7302     0.6899
+FWD +2y vs +3y  6750   0.8487    0.8267     0.7696
+FWD +1y vs +3y  6532   0.6331    0.6020     0.6208
+
+  Decomposition y_2 = y_1 + (y_2 - y_1): how much of the +2y movement is new?
+    GK   var(y_1) 0.3733 · var(increment) 0.3434 · cov share of var(y_2) 0.060 · corr 0.0635
+    DEF  var(y_1) 0.3880 · var(increment) 0.3204 · cov share of var(y_2) 0.068 · corr 0.0733
+    MID  var(y_1) 0.3808 · var(increment) 0.3258 · cov share of var(y_2) 0.114 · corr 0.1294
+    FWD  var(y_1) 0.4061 · var(increment) 0.3597 · cov share of var(y_2) 0.074 · corr 0.0802
+
+3  THE TARGET AGAINST ITS OWN BASELINE -- mean reversion
+--------------------------------------------------------------------------------------------------------
+  y_H = log(MV[Y+H]) - log(MV_end[Y]), and MV_end is the candidate input
+  `mv_season_end_eur`.  A negative association between y_H and log(MV_end) is mean
+  reversion; it is also the single largest structural relationship in this objective.
+
+pos  horizon     n  pearson  spearman  curvature
+ GK        1  3311  -0.1191   -0.1238     0.0080
+ GK        2  2761  -0.1782   -0.2100     0.0076
+ GK        3  2343  -0.1947   -0.2318     0.0057
+DEF        1 14460  -0.1182   -0.1458     0.0116
+DEF        2 12013  -0.1786   -0.2117     0.0113
+DEF        3 10211  -0.2096   -0.2441     0.0066
+MID        1 12258  -0.1131   -0.1402     0.0087
+MID        2 10165  -0.1587   -0.1907     0.0071
+MID        3  8700  -0.2028   -0.2284     0.0054
+FWD        1 10689  -0.0982   -0.1255     0.0062
+FWD        2  9067  -0.1574   -0.1857     0.0066
+FWD        3  7675  -0.1917   -0.2147     0.0031
+
+  Profile of y_1 across deciles of the season-end valuation (MID):
+    log MV 10.87 (EUR     52620)   mean y_1 +0.4026   n  1416
+    log MV 11.51 (EUR    100000)   mean y_1 +0.2510   n  1062
+    log MV 11.86 (EUR    141339)   mean y_1 +0.1526   n  1496
+    log MV 12.17 (EUR    192940)   mean y_1 +0.1290   n  1360
+    log MV 12.41 (EUR    245171)   mean y_1 +0.1083   n   929
+    log MV 12.66 (EUR    313735)   mean y_1 +0.1240   n  1391
+    log MV 13.00 (EUR    444049)   mean y_1 +0.1032   n  1440
+    log MV 13.39 (EUR    650982)   mean y_1 +0.0630   n   821
+    log MV 13.86 (EUR   1047701)   mean y_1 +0.1380   n  1152
+    log MV 15.32 (EUR   4504303)   mean y_1 +0.1000   n  1191
+
+4  TIME VARIATION -- the target is not stationary across anchor seasons
+--------------------------------------------------------------------------------------------------------
+  Mean y_1 by anchor season and position:
+pos        DEF     FWD      GK     MID
+season                                
+2015    0.0018 -0.0021 -0.0199 -0.0087
+2016    0.1141  0.1000  0.0886  0.1364
+2017    0.2088  0.1740  0.1839  0.2098
+2018    0.2428  0.1819  0.1584  0.2210
+2019    0.2107  0.1723  0.1611  0.2237
+2020    0.1905  0.1708  0.0779  0.2399
+2021    0.2286  0.1802  0.1743  0.1992
+2022    0.2685  0.2126  0.2473  0.2792
+2023    0.2851  0.2245  0.2388  0.2228
+2024    0.3005  0.2390  0.2253  0.3140
+
+  Spread of the per-season mean (y_1): DEF 0.2987 · FWD 0.2411 · GK 0.2672 · MID 0.3227
+  The anchor season therefore acts as a common shock. It is NOT a candidate input and must
+  not become one through the back door; what this measures is a limitation to record, not a
+  feature to build.
+
+5  THE TARGET BY AGE BAND -- the strongest single description in the objective
+--------------------------------------------------------------------------------------------------------
+  mean y_1 by age band:
+pos       DEF     FWD      GK     MID
+band                                 
+0-19   0.4485  0.3701  0.3617  0.4343
+20-21  0.2876  0.2204  0.2789  0.2583
+22-23  0.1910  0.1618  0.1830  0.1732
+24-25  0.1032  0.0779  0.1471  0.0891
+26-27  0.0461  0.0274  0.0662  0.0065
+28-29 -0.0611 -0.0686 -0.0070 -0.0900
+30-31 -0.1777 -0.1986 -0.0607 -0.2182
+32-99 -0.3239 -0.3776 -0.2709 -0.2985
+
+  mean y_2 by age band:
+pos       DEF     FWD      GK     MID
+band                                 
+0-19   0.7052  0.5921  0.6228  0.6978
+20-21  0.4881  0.3950  0.4326  0.4437
+22-23  0.3202  0.2616  0.2964  0.2688
+24-25  0.1730  0.1285  0.3062  0.1246
+26-27  0.0327 -0.0293  0.0987 -0.0303
+28-29 -0.1966 -0.1748 -0.0469 -0.2491
+30-31 -0.3913 -0.4492 -0.1752 -0.4879
+32-99 -0.6109 -0.5881 -0.4896 -0.5967
+
+  mean y_3 by age band:
+pos       DEF     FWD      GK     MID
+band                                 
+0-19   0.8730  0.7975  0.6699  0.9027
+20-21  0.6082  0.5202  0.5915  0.5638
+22-23  0.3872  0.3538  0.4028  0.3424
+24-25  0.1989  0.1683  0.3304  0.1346
+26-27 -0.0430 -0.0609  0.0764 -0.0979
+28-29 -0.3683 -0.3378 -0.1800 -0.4188
+30-31 -0.6810 -0.6966 -0.3747 -0.7599
+32-99 -0.9490 -0.7505 -0.7370 -0.8662
+
+
+6  WHAT A NAIVE RULE ACHIEVES -- the reference every feature is implicitly measured against
+--------------------------------------------------------------------------------------------------------
+  Predicting "no change" (y_H = 0) is the null forecast. Reported as a description of the
+  target, NOT as a model: no parameter is fitted and nothing is evaluated out of sample.
+
+pos  horizon     n  mean_abs_log  median_abs_log  median_abs_pct  rmse_log    var
+ GK        1  3311        0.4084          0.2877         28.5714    0.6193 0.3672
+ GK        2  2761        0.6149          0.4055         42.8572    0.8779 0.7295
+ GK        3  2343        0.7361          0.5596         50.0000    1.0096 0.9703
+DEF        1 14460        0.4381          0.2877         33.3333    0.6540 0.3988
+DEF        2 12013        0.6470          0.4700         50.0000    0.9036 0.7441
+DEF        3 10211        0.7696          0.5878         55.0000    1.0486 1.0022
+MID        1 12258        0.4389          0.2877         31.6986    0.6501 0.3963
+MID        2 10165        0.6539          0.4700         50.0000    0.9133 0.7736
+MID        3  8700        0.8020          0.6061         55.5556    1.0931 1.1066
+FWD        1 10689        0.4501          0.3185         33.3333    0.6620 0.4181
+FWD        2  9067        0.6660          0.5108         50.0000    0.9258 0.8043
+FWD        3  7675        0.8018          0.6286         56.2500    1.0889 1.0967
+
+========================================================================================================
+   m02 complete
+========================================================================================================

@@ -1,0 +1,42 @@
+﻿check,claim,verdict,detail
+B1-GK,the approved GK set is 21 metrics,PASS,p04_sets.json holds 21
+B1-DEF,the approved DEF set is 71 metrics,PASS,p04_sets.json holds 71
+B1-MID,the approved MID set is 71 metrics,PASS,p04_sets.json holds 71
+B1-FWD,the approved FWD set is 68 metrics,PASS,p04_sets.json holds 68
+B1-all,every dataset carries its position's complete approved set,PASS,datasets short of the full set: 0
+B1-pure,no dataset carries a metric from another position's set,PASS,datasets with a foreign metric: 0
+B2,no single-season dataset carries a metric block for season 2 to 5,PASS,offending datasets: 0  []
+B2b,every single-season dataset carries the current season's approved metrics,PASS,16 datasets
+B3-order,in every multi-season dataset slot_s1 is the most recent and each later slot is strictly older,PASS,violations: 0  []
+B3-depth,no multi-season dataset exceeds five observed seasons,PASS,"observed depth ranges: [(2, 5)]"
+B3-avail,every approved metric slot carries its own availability indicator,PASS,missing indicators: 0  []
+B4,"every market-value dataset carries y_1, y_2 and y_3",PASS,24 modelling targets over 8 datasets
+B4b,"the three raw future valuations are classified as targets, not inputs",PASS,24 occurrences; none is in any allow-list
+B4c,"the three horizons are attached independently, so distinct presence patterns occur",PASS,"patterns per dataset: {'DEF_multi': 7, 'DEF_single': 7, 'FWD_multi': 7, 'FWD_single': 7, 'GK_multi': 7, 'GK_single': 7, 'MID_multi': 7, 'MID_single': 7}"
+B5,"each destination dataset carries exactly its approved target count (GK 6, DEF 10, MID 10, FWD 10)",PASS,"per position x setting: {'multi': {'DEF': 10, 'FWD': 10, 'GK': 6, 'MID': 10}, 'single': {'DEF': 10, 'FWD': 10, 'GK': 6, 'MID': 10}}"
+B5b,the approved target set totals 36 across the four positions,PASS,25 distinct target names
+B5c,every destination dataset carries the known transfer context,PASS,[27] context columns per dataset
+B6-A-class,classification_A preserves its three-class outcome in every dataset,PASS,"classes observed: [('Elite', 'Regular', 'Superstar')]"
+B6-A-depth,"classification_A places input depth 1 in the single setting and depths 2, 3 and 5 in the multi setting, so all four approved depths are present across the family",PASS,"single [(1,)] | multi [(2, 3, 5)]"
+B6-A-cut,"classification_A carries a per-observation historical cutoff, every one inside the observed data horizon",PASS,"ranges: [(2015, 2020), (2016, 2024)]"
+B6-A-cutsep,"the single setting cuts off no later than the multi setting, because a one-season history reaches a verdict earlier",PASS,single latest 2020 | multi latest 2024
+B6-B-class,classification_B preserves its three-class outcome in every dataset,PASS,"classes observed: [('Elite', 'Regular', 'Superstar')]"
+B6-B-depth,"classification_B places input depth 1 in the single setting and depths 2, 3 and 5 in the multi setting, so all four approved depths are present across the family",PASS,"single [(1,)] | multi [(2, 3, 5)]"
+B6-B-ver,every classification_B dataset is labelled version B,PASS,"labels: [('B',)]"
+B6-B-win,no classification_B qualifying window exceeds five seasons,PASS,"window_len ranges: [(3, 5)]"
+B6-B-qual,every classification_B observation rests on at least one qualifying season,PASS,"n_qual_seasons ranges: [(4, 11), (5, 11)]"
+B6-B-route,classification_B records the route by which each class was reached,PASS,"175 distinct routes, e.g. ['ASSIST_TOP_ANY', 'ASSIST_TOP_ANY+A_market', 'ASSIST_TOP_ANY+A_market+B_successful_club']"
+B6-pop,"the two versions carry different populations, as their differing population requirements imply",PASS,"A 2,101 players, B 3,754 players, 2,101 shared"
+B6-sep,only classification_B carries route and version; only classification_A carries cutoff_season,PASS,each version keeps its own outcome definition
+B7,no withheld-role column appears in any cell's feature-engineering set,PASS,cells with a violation: 0  []
+B7b,"no target name, target-availability name or raw future valuation is reachable",PASS,0 reachable: []
+B7c,no destination exposure column is reachable as an input,PASS,0 reachable: []
+B8,a player is never development in one dataset and test in another of the same split group,PASS,"123,173 (family, player) assignments checked, 0 conflicts; 121,072 by the split's own grouping"
+B8b,no player appears on both sides of the split for any market-value horizon,PASS,violations: 0  []
+B8c,a player shared by the two classification versions keeps one side of the split,PASS,"2,101 shared players, 0 disagreements"
+B8d,a player in both the single and the multi setting of one family keeps one side,PASS,violations: 0  []
+B9,every manifest row count matches the file,PASS,"32 datasets, 0 disagreements"
+B9b,"the registry covers exactly the columns each file holds, with none left over",PASS,mismatches: 0  []
+B9c,the registry leaves no column unclassified,PASS,0 unclassified occurrences
+B9d,the input specification carries one entry per dataset,PASS,32 entries
+B9e,every dataset identifier is unique within its dataset,PASS,datasets with a duplicate key: 0

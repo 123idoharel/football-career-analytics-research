@@ -1,0 +1,149 @@
+
+========================================================================================================
+G03 -- THE THREE CLASS CONTRASTS UNDER FDR CONTROL
+========================================================================================================
+   Development rows only. Family = (version, position, contrast), declared in g01 before testing.
+
+========================================================================================================
+3.1 HOW MUCH SURVIVES FDR CONTROL, BY CONTRAST
+========================================================================================================
+   "raw p<.05" is what an uncontrolled scan would report; "established" applies all three guards.
+
+   version          pos   contrast     tested raw p<.05    q<0.05  established   best |delta|
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Reg|Eli          21         5         3            2   0.374
+   VA               GK    Eli|Sup          21         2         0            0   0.500
+   VA               GK    Reg|Sup          21         1         0            0   0.539
+   VA               DEF   Reg|Eli          71        23         6            6   0.220
+   VA               DEF   Eli|Sup          71         1         0            0   0.316
+   VA               DEF   Reg|Sup          71        11         6            6   0.407
+   VA               MID   Reg|Eli          71        17         0            0   0.202
+   VA               MID   Eli|Sup          71         0         0            0   0.247
+   VA               MID   Reg|Sup          71        10         0            0   0.331
+   VA               FWD   Reg|Eli          68        29        26           14   0.263
+   VA               FWD   Eli|Sup          68        19        11            8   0.697
+   VA               FWD   Reg|Sup          68        29        20           18   0.795
+   VB               GK    Reg|Eli          21         8         3            3   0.291
+   VB               GK    Eli|Sup          21         2         1            1   0.523
+   VB               GK    Reg|Sup          21         8         5            4   0.551
+   VB               DEF   Reg|Eli          71        30        26           23   0.303
+   VB               DEF   Eli|Sup          71        18        14           11   0.448
+   VB               DEF   Reg|Sup          71        32        25           19   0.630
+   VB               MID   Reg|Eli          71        43        40           36   0.333
+   VB               MID   Eli|Sup          71         7         0            0   0.407
+   VB               MID   Reg|Sup          71        31        22           18   0.629
+   VB               FWD   Reg|Eli          68        43        40           25   0.299
+   VB               FWD   Eli|Sup          68        19         8            8   0.637
+   VB               FWD   Reg|Sup          68        41        35           29   0.759
+
+   TOTAL tested 1,386   raw p<.05 429 (0.310)   q<0.05 291   established 231
+   The gap between "raw p<.05" and "established" is the size of the discovery risk the brief
+   warned about: 198 of 429 raw hits do not survive the guards.
+
+========================================================================================================
+3.2 THE SHAPE OF EACH METRIC'S CLASS RELATIONSHIP
+========================================================================================================
+   Using the two adjacent contrasts (Regular|Elite and Elite|Superstar) a metric is classified:
+     MONOTONE        both steps established and same sign -- a graded quality signal
+     ELITE-STEP      Regular|Elite established, Elite|Superstar not -- separates the good from
+                     the rest but cannot pick out the great; a THRESHOLD, not a gradient
+     SUPERSTAR-ONLY  Elite|Superstar established, Regular|Elite not -- an extremity signal
+     NON-MONOTONE    the two steps have opposite signs
+     flat            neither step established
+
+   version          pos     MONOTONE  ELITE-STEP  SUPERSTAR-ONLY  NON-MONOTONE    flat
+--------------------------------------------------------------------------------------------------------
+   VA               GK             0           2               0             0      19
+   VA               DEF            0           6               0             0      65
+   VA               MID            0           0               0             0      71
+   VA               FWD            1          13               7             0      47
+   VB               GK             0           3               1             0      17
+   VB               DEF            8          15               3             0      45
+   VB               MID            0          36               0             0      35
+   VB               FWD            2          23               6             0      37
+
+   pooled over all 8 cells: flat 336  ELITE-STEP 98  SUPERSTAR-ONLY 17  MONOTONE 11
+
+   CONSEQUENCE FOR FEATURE CONSTRUCTION. An ELITE-STEP metric and a MONOTONE metric should not
+   be represented the same way. A monotone metric belongs in a composite that adds up; an
+   elite-step metric is a gate, and averaging it into a composite dilutes exactly the
+   distinction it makes. This is a shape finding, not an effect-size finding, and it is
+   invisible to the Regular-vs-Superstar comparison Part I concentrated on.
+
+========================================================================================================
+3.3 WHAT DISTINGUISHES ELITE FROM SUPERSTAR
+========================================================================================================
+   462 metric-cells tested; 28 established after all three guards.
+
+   Every established Elite|Superstar result, strongest first:
+   version          pos   metric                                     delta           [95% CI]       q    n_S
+--------------------------------------------------------------------------------------------------------
+   VA               FWD   Shots per 90                               0.697 [ 0.507, 0.859]  0.0006     15
+   VA               FWD   xG per 90                                  0.691 [ 0.473, 0.870]  0.0006     15
+   VA               FWD   Touches in box per 90                      0.660 [ 0.391, 0.871]  0.0010     15
+   VB               FWD   Touches in box per 90                      0.637 [ 0.478, 0.775]  0.0000     34
+   VA               FWD   Goals per 90                               0.617 [ 0.285, 0.883]  0.0023     15
+   VA               FWD   Non-penalty goals per 90                   0.608 [ 0.259, 0.883]  0.0023     15
+   VB               FWD   Shots per 90                               0.589 [ 0.423, 0.740]  0.0000     34
+   VA               FWD   Defensive duels per 90                    -0.568 [-0.791,-0.303]  0.0050     15
+   VB               FWD   xG per 90                                  0.534 [ 0.363, 0.694]  0.0000     34
+   VB               GK    Aerial duels per 90                       -0.523 [-0.829,-0.162]  0.0397     14
+   VB               FWD   Goals per 90                               0.485 [ 0.283, 0.663]  0.0001     34
+   VA               FWD   Shots on target, %                         0.483 [ 0.200, 0.732]  0.0235     15
+   VA               FWD   Deep completions per 90                    0.478 [ 0.237, 0.683]  0.0235     15
+   VB               FWD   Non-penalty goals per 90                   0.472 [ 0.273, 0.657]  0.0002     34
+   VB               DEF   Accurate progressive passes, %             0.448 [ 0.245, 0.646]  0.0023     31
+   VB               DEF   Progressive passes per 90                  0.444 [ 0.250, 0.629]  0.0023     31
+   VB               DEF   Accurate forward passes, %                 0.432 [ 0.242, 0.618]  0.0025     31
+   VB               DEF   Received passes per 90                     0.412 [ 0.204, 0.604]  0.0029     31
+   VB               DEF   Passes per 90                              0.411 [ 0.206, 0.609]  0.0029     31
+   VB               DEF   Vertical passes per 90                     0.408 [ 0.235, 0.592]  0.0029     31
+   VB               FWD   Deep completions per 90                    0.388 [ 0.169, 0.598]  0.0043     34
+   VB               DEF   Short / medium passes per 90               0.388 [ 0.183, 0.584]  0.0050     31
+   VB               FWD   Accurate progressive passes, %             0.375 [ 0.190, 0.558]  0.0056     34
+   VB               DEF   Accurate short / medium passes, %          0.350 [ 0.180, 0.525]  0.0149     31
+   VB               DEF   Through passes per 90                      0.340 [ 0.137, 0.535]  0.0176     31
+   VB               DEF   Forward passes per 90                      0.328 [ 0.091, 0.566]  0.0227     31
+   VB               FWD   Defensive duels per 90                    -0.328 [-0.516,-0.135]  0.0224     34
+   VB               DEF   Passes to final third per 90               0.319 [ 0.098, 0.522]  0.0264     31
+
+   by professional area: finishing 11  progression 7  circulation 4  creation 3  duelling 3
+   by position:          FWD 16  DEF 11  GK 1
+
+   READ WITH CARE. The g01 power floor for this contrast is 0.305-0.693, so only large effects
+   can appear at all. The absence of an established result for a position is therefore NOT
+   evidence that nothing separates Elite from Superstar there -- it is mostly a statement about
+   sample size. This asymmetry is why 3.3 is reported as hypothesis generation.
+
+========================================================================================================
+3.4 THE POSITION SIGNATURE -- WHICH AREAS CARRY THE SIGNAL WHERE
+========================================================================================================
+   Mean |delta| by professional area, on the Regular|Superstar contrast, per position.
+   Pooling areas rather than metrics is deliberate: an area has far fewer ways to be lucky.
+
+   area                        GK       DEF       MID       FWD   n metric-cells
+--------------------------------------------------------------------------------------------------------
+   attacking_actions            .     0.125     0.329     0.469   6
+   ball_carry                   .     0.111     0.182     0.144   24
+   circulation              0.248     0.415     0.301     0.320   50
+   creation                     .     0.111     0.196     0.252   114
+   defending                0.204     0.112     0.121     0.241   30
+   discipline                   .     0.200     0.180     0.393   10
+   duelling                 0.266     0.124     0.126     0.184   52
+   finishing                    .     0.169     0.165     0.458   64
+   goalkeeping              0.230         .         .         .   16
+   progression              0.237     0.278     0.193     0.223   96
+
+   GK   leading areas: duelling 0.266, circulation 0.248, progression 0.237
+   DEF  leading areas: circulation 0.415, progression 0.278, discipline 0.200
+   MID  leading areas: attacking_actions 0.329, circulation 0.301, creation 0.196
+   FWD  leading areas: attacking_actions 0.469, finishing 0.458, discipline 0.393
+
+========================================================================================================
+WHAT G03 ESTABLISHES
+========================================================================================================
+   1. Of 1,386 tests, 429 reach raw p<.05 but only 231 survive FDR, the interval and the power floor.
+   2. Metrics have DIFFERENT SHAPES against the class ladder -- monotone, elite-step,
+      superstar-only -- and the shape, not the effect size, decides how to represent them.
+   3. The Elite|Superstar contrast yields 28 established results, concentrated in FWD, DEF.
+   4. Each position has a distinct area signature, confirming four problems in one vocabulary.

@@ -1,0 +1,43 @@
+﻿id,check,status,detail
+S1,every spell in the metric layer names an approved competition,PASS,131 competitions
+S2,every spell carries an approved tier,PASS,"629,633 spells"
+S3,every export file behind the metric layer is an approved competition,PASS,"1,290 files, 0 unapproved"
+S4,the 900-minute destination condition was evaluated on approved minutes,PASS,minimum approved destination minutes 900
+S5,admitted observations whose consolidated minutes exceed their approved minutes,INFO,"97 observations - the difference is football outside the scope, excluded from every metric"
+S6,every ctx_dst_competition names an approved competition,PASS,"92,902 rows checked"
+S7,every ctx_src_competition names an approved competition,PASS,"92,902 rows checked"
+T1,no same-season-label pair runs backwards in evidenced time,PASS,"5,548 pairs share a season label; the sort places each spell at its evidenced time within the period"
+T1a,no admitted pair has the destination season label below the source label,PASS,
+T1b,no admitted pair has its destination season ENDING before the source season STARTS,PASS,the destination period always reaches past the opening of the source period
+T1c,admitted pairs whose two season windows overlap in real time,INFO,"55 open earlier at the destination and 2,617 close no later - expected where the two leagues use different calendars, which D2 retains rather than excludes"
+T2,no admitted pair shares one identical season window with a positive season gap,PASS,0
+T3,every within-season admitted arrival carries a dated arrival,PASS,"2,563 within-season observations"
+T4,no within-season admitted arrival was sequenced by the minutes fallback,PASS,
+T5,every admitted pair has a transfer cutoff date,PASS,
+T6,the cutoff never precedes the source season opening,PASS,0
+T7,cross-calendar transfers are retained rather than excluded,INFO,"7,067 admitted (7.6%)"
+T8,the adopted ordering rule beats the previous one on independent ground truth,PASS,"order-time 96.04% against dated-first 43.69% on 7,949 periods"
+T9,the adopted ordering rule is at least 90% accurate,PASS,96.04%
+U1,only approved pre-cutoff football contributes to source-season eligibility,PASS,minimum pre-cutoff approved minutes 450
+U2,pre-cutoff exposure never exceeds the approved minutes of the source season,PASS,"92,925 observations compared"
+U3,no exposure counts minutes the player logged at the destination club,PASS,"92,925 observations; exposure is bounded by the source season less the destination club"
+U4,no independent source-club minutes threshold was introduced,PASS,"7,891 admitted observations draw their pre-cutoff exposure from more than one club, which a source-club threshold would have excluded"
+U5,within-season observations that draw exposure from more than one pre-cutoff club,INFO,65
+U6,the 450-minute threshold is identical for cross-season and within-season arrivals,PASS,"one condition, src_exposure_pre_cutoff >= 450, applied to both"
+U7,different competition calendars remain permissible,PASS,"7,067 cross-calendar observations admitted"
+P1,no destination-side column is in the predictive allow-list,PASS,[]
+P2,no outcome column is in the predictive allow-list,PASS,
+P3,no valuation that can post-date the transfer is in the allow-list,PASS,the source season-end valuation is excluded
+P4,"dst_minutes and dst_matches are eligibility information, not objectives",PASS,['population_eligibility']
+P5,"the destination environment is classified as known context, not raw input",PASS,['known_destination_context']
+P6,every admitted positional group was resolved from pre-transfer information,PASS,"{'source_season_resolved': 90362, 'pre_cutoff_spells': 2563}"
+P7,no within-season group was taken from a consolidated source season,PASS,
+P8,no pre-transfer valuation is dated after its transfer,PASS,"86,380 valuations, minimum lag 0 days"
+P9,missing economic information is preserved rather than substituted,INFO,"6,545 observations carry no pre-transfer valuation"
+P10,no positional group is carried from a LATER season,PASS,"132 carried groups, all from an earlier season"
+P11a,no internal movement between two NAMED sides of one club survives (U6),PASS,26 such arrivals would otherwise have been admitted; 0 survive
+P11b,no contradicted or unsupported reconstruction survives (U7),PASS,"24 would otherwise have been admitted; 0 survive. Of 1,604 fallback-dependent admitted arrivals: {'C_direction_certain_endpoint_inferred': 1563, 'A_pair_on_record': 25, 'B_corroborated_by_continuity': 16}"
+P11,no internal first-team / reserve-team movement survives in the datasets,PASS,"1,117 excluded"
+Y1,stored destination targets reproduce the approved-scope aggregation,PASS,"10,800 of 10,800 target values rebuilt from the spell layer; 0 mismatches"
+Y2,"dst_minutes equals the destination SPELL, not the destination player-season",PASS,0 discrepancies over two datasets
+Y3,every admitted observation carries at least one measurable target (U9),PASS,"0 rows with none - U9 excludes them in s10, because an observation with no measurable value for any approved target of its position cannot serve the prediction objective"

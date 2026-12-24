@@ -1,0 +1,55 @@
+s04 -- applying the APPROVED selection methodology
+================================================================================================================
+
+   relevance : |Spearman| >= 0.100  OR  bias-corrected correlation ratio >= 0.100, on ANY target
+   redundancy: Pearson |r| >= 0.90, the established five-step rule
+   procedure : gsel.select, imported from C:\Users\idoha\OneDrive\שולחן העבודה\עבודות סמסטר ד'\סדנת הכנה לפרוייקט\Full Project\Final Data\research\academic_research\full_research\feature_engineering\stage_02_classical\market_value\final\selection\scripts
+
+single GK      46 candidates ->   40 relevant ->   38 selected  (27 raw / 11 eng / 0 hist)  -> 40 model-ready columns
+single DEF    109 candidates ->   98 relevant ->   86 selected  (65 raw / 21 eng / 0 hist)  -> 98 model-ready columns
+single MID    112 candidates ->  106 relevant ->   91 selected  (70 raw / 21 eng / 0 hist)  -> 102 model-ready columns
+single FWD    107 candidates ->   95 relevant ->   87 selected  (69 raw / 18 eng / 0 hist)  -> 93 model-ready columns
+multi  GK      95 candidates ->   72 relevant ->   68 selected  (23 raw / 11 eng / 34 hist)  -> 68 model-ready columns
+multi  DEF    180 candidates ->  153 relevant ->  140 selected  (67 raw / 22 eng / 51 hist)  -> 152 model-ready columns
+multi  MID    183 candidates ->  165 relevant ->  149 selected  (67 raw / 21 eng / 61 hist)  -> 163 model-ready columns
+multi  FWD    166 candidates ->  141 relevant ->  132 selected  (71 raw / 12 eng / 49 hist)  -> 141 model-ready columns
+
+TOTAL  998 candidates -> 870 relevant -> 791 selected -> 857 model-ready columns
+
+Retention by category:
+
+   category       candidates   selected   retained
+   raw                   580        459      79.1%
+   engineered            168        137      81.5%
+   historical            250        195      78.0%
+   ALL                   998        791      79.3%
+
+Why features were removed:
+
+   SELECTED                      791
+   removed: not relevant         128
+   removed: redundant             79
+
+Redundancy decisions resolved at each step of the five-step rule:
+
+   step 2    50
+   step 3     8
+   step 4    21
+
+Categorical variables selected, and their encoding:
+
+   single GK    foot               4 levels -> 3 columns
+   single DEF   foot               4 levels -> 3 columns
+   single DEF   pos_primary        12 levels -> 11 columns
+   single MID   foot               4 levels -> 3 columns
+   single MID   pos_primary        11 levels -> 10 columns
+   single FWD   foot               4 levels -> 3 columns
+   single FWD   pos_primary        6 levels -> 5 columns
+   multi  DEF   foot               4 levels -> 3 columns
+   multi  DEF   pos_primary_s1     12 levels -> 11 columns
+   multi  MID   foot               4 levels -> 3 columns
+   multi  MID   pos_primary_s1     14 levels -> 13 columns
+   multi  FWD   foot               4 levels -> 3 columns
+   multi  FWD   pos_primary_s1     9 levels -> 8 columns
+
+================================================================================================================

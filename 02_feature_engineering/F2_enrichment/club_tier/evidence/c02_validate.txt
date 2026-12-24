@@ -1,0 +1,260 @@
+
+========================================================================================================
+C02 -- VALIDATION AND MAPPING
+========================================================================================================
+   resource: 21,711 rows, 12 columns
+
+========================================================================================================
+1. RESOURCE INTEGRITY
+========================================================================================================
+   [PASS] key (club, season, comp) is unique                                     21,711 rows
+   [PASS] club_tier values lie in {1,2,3,4}                                      
+   [PASS] club_strength_pct lies in (0, 1]                                       
+   [PASS] a tier exists exactly where a strength percentile does                 
+   [PASS] every competition is in the approved universe                          131 competitions
+   [PASS] seasons span 2015-2025                                                 
+   [PASS] tiers reproduce from the 15/25/30/30 boundaries                        
+   [PASS] tier is monotone in strength within every competition-season           0 violations
+
+   cells with a club tier : 21,571 of 21,711  (0.9936)
+   realised tier shares   : T1 0.1220  T2 0.2559  T3 0.3013  T4 0.3207
+
+========================================================================================================
+2. SCALE CONSISTENCY -- monetary values and goal differences are never mixed
+========================================================================================================
+   [PASS] every competition-season is ranked on ONE measure                      0 competition-seasons with more than one
+
+   The relaxed-coverage value is the SAME monetary measure on the SAME scale, so it is counted
+   as "value" for this check and reported separately below as fallback usage.
+
+      value                  17,286 cells (0.8014)
+      goal_difference         3,738 cells (0.1733)
+      goals_scored              275 cells (0.0127)
+      value_low_coverage        272 cells (0.0126)
+
+========================================================================================================
+3. RELIABILITY
+========================================================================================================
+   Do the four tiers separate what clubs ACTUALLY did in that season?
+
+   club tier         cells      goals/match    goal diff/match
+--------------------------------------------------------------------------------------------------------
+   1                 2,632            1.734              0.742
+   2                 5,521            1.449              0.287
+   3                 6,500            1.218             -0.125
+   4                 6,918            1.061             -0.483
+   [PASS] goal difference decreases monotonically from tier 1 to tier 4          gap 1.225
+   [PASS] goals scored decreases monotonically from tier 1 to tier 4             
+
+   Separately by measure used, to confirm the fallback is not carrying a weaker signal:
+   measure                     cells     T1 goal diff       T4 goal diff
+   value                      17,286            0.730             -0.461
+   goal_difference             3,738            0.815             -0.566
+   goals_scored                  275              nan                nan
+   value_low_coverage            272           -0.076             -0.678
+   (goals_scored is blank above by construction -- those cells are exactly the ones whose
+    realised goal difference is unusable, which is why they are ranked on goals scored.)
+
+   THE GOALS-SCORED STRATUM, tested on its own terms.
+   These 275 cells sit precisely where the conceded-goal figures are corrupt, so the realised
+   goal difference cannot validate them in the ordinary way. Three checks that can:
+
+   (a) A MINORITY of clubs in those competition-seasons do carry a gate-valid goal difference
+       from an adjacent season -- too few to rank the league on under the 70% completeness
+       rule, but independent of the goals-scored ranking and therefore a real test:
+          tier 1:  16 cells, goal difference +0.081
+          tier 2:  24 cells, goal difference -0.072
+          tier 3:  21 cells, goal difference -0.246
+          tier 4:  18 cells, goal difference -0.389
+   [PASS] goals-scored tiers are monotone on an INDEPENDENT goal difference      79 of 275 cells
+
+   (b) Agreement with whatever squad value exists in those competition-seasons -- thin, but
+       independently sourced: mean Spearman 0.2782 over 18 of 18 competition-seasons.
+
+   (c) Persistence of the resulting tier: over 184 consecutive pairs it is unchanged on 0.5217
+       and within one tier on 0.8750.
+
+   VERDICT: informative, and the WEAKER measure. The ordering is right -- monotone on an
+   independent goal difference -- but its agreement with independent signals (0.1903 against
+   goal difference, 0.2782 against squad value) is well below the monetary measure 0.6074 in
+   well-covered leagues, and its persistence (0.5217) is below the resource-wide 0.7051. It is
+   used only where nothing better exists, it is labelled in strength_measure, and it carries
+   275 cells (1.27%).
+
+   Persistence: of 15,345 consecutive same-competition pairs, the tier is unchanged on 0.7051 and
+   within one tier on 0.9802.
+
+========================================================================================================
+4. MAPPING TO ALL 32 SHARED DATASETS
+========================================================================================================
+   Each dataset is read read-only; nothing is written back. "Required" counts every club-season
+   reference an observation actually occupies, including historical slots.
+
+   BY OBJECTIVE AND SETTING
+   objective / setting            refs    in resource    with a tier    tier rate
+--------------------------------------------------------------------------------------------------------
+   classification_A / multi     21,010         21,010         21,010       1.0000
+   classification_A / single     2,101          2,101          2,101       1.0000
+   classification_B / multi     17,110         17,110         17,110       1.0000
+   classification_B / single     3,754          3,754          3,754       1.0000
+   destination_performance / multi  339,159        339,159        338,391       0.9977
+   destination_performance / single   40,182         40,182         39,856       0.9919
+   market_value / multi        760,769        760,769        759,529       0.9984
+   market_value / single        58,057         58,057         57,941       0.9980
+--------------------------------------------------------------------------------------------------------
+   ALL 32 DATASETS            1,242,142      1,242,142      1,239,692       0.9980
+   [PASS] every club reference resolves into the resource                        1.000000
+
+   BY POSITION
+   position         refs    with a tier    tier rate
+   DEF           468,525        467,554       0.9979
+   FWD           314,963        314,313       0.9979
+   GK             86,766         86,577       0.9978
+   MID           371,888        371,248       0.9983
+
+   BY DEPTH (historical slot)
+   depth            refs    with a tier    tier rate
+   1             465,663        465,001       0.9986
+   2             288,758        288,204       0.9981
+   3             217,319        216,866       0.9979
+   4             157,733        157,304       0.9973
+   5             112,669        112,317       0.9969
+
+========================================================================================================
+4b. COMPLETE-ROW COVERAGE
+========================================================================================================
+   Per-reference coverage understates what a model actually needs: a multi-season observation
+   is only usable if EVERY occupied historical slot carries a tier, and a transfer observation
+   only if BOTH clubs do. This section measures coverage at the OBSERVATION level.
+
+   objective / setting                  rows  complete rows         rate     refs/row
+--------------------------------------------------------------------------------------------------------
+   classification_A / multi            6,303          6,303       1.0000         3.33
+   classification_A / single           2,101          2,101       1.0000         1.00
+   classification_B / multi            5,958          5,958       1.0000         2.87
+   classification_B / single           3,754          3,754       1.0000         1.00
+   destination_performance / multi     72,811         72,085       0.9900         4.66
+   destination_performance / single     20,091         19,769       0.9840         2.00
+   market_value / multi              203,686        202,487       0.9941         3.74
+   market_value / single              58,057         57,941       0.9980         1.00
+--------------------------------------------------------------------------------------------------------
+   ALL 32 DATASETS                   372,761        370,398       0.9937
+
+   BY POSITION (complete rows)
+      DEF       138,727 rows,    137,798 complete  (0.9933)
+      FWD        95,539 rows,     94,910 complete  (0.9934)
+      GK         27,380 rows,     27,199 complete  (0.9934)
+      MID       111,115 rows,    110,491 complete  (0.9944)
+   [PASS] every classification observation is complete                           1.000000
+
+========================================================================================================
+5. COVERAGE BY LEAGUE TIER AND SEASON
+========================================================================================================
+   league tier       cells    with a tier         rate
+--------------------------------------------------------------------------------------------------------
+   1                 1,074          1,074       1.0000
+   2                 1,281          1,280       0.9992
+   3                 1,540          1,540       1.0000
+   4                 3,045          3,033       0.9961
+   5                 2,721          2,712       0.9967
+   6                 4,653          4,608       0.9903
+   7                 4,254          4,216       0.9911
+   8                 3,143          3,108       0.9889
+
+   season            cells    with a tier         rate    measure = value
+--------------------------------------------------------------------------------------------------------
+   2015              1,166          1,161       0.9957             0.7924
+   2016              1,549          1,525       0.9845             0.7266
+   2017              1,775          1,748       0.9848             0.7134
+   2018              1,865          1,849       0.9914             0.7339
+   2019              2,022          1,998       0.9881             0.7307
+   2020              2,114          2,090       0.9886             0.7641
+   2021              2,280          2,266       0.9939             0.8213
+   2022              2,278          2,274       0.9982             0.8830
+   2023              2,220          2,219       0.9995             0.8986
+   2024              2,231          2,231       1.0000             0.9018
+   2025              2,211          2,210       0.9995             0.9023
+
+   full per-competition coverage written to c02_coverage_by_league.csv
+   competitions with coverage below 1.0000: 51 of 131
+
+========================================================================================================
+6. FALLBACK USAGE AND REMAINING UNMATCHED CASES
+========================================================================================================
+   Fallback usage across the resource:
+      value                    17,286 cells (0.7962 of all cells)
+      goal_difference           3,738 cells (0.1722 of all cells)
+      goals_scored                275 cells (0.0127 of all cells)
+      value_low_coverage          272 cells (0.0125 of all cells)
+      none                        140 cells (0.0064 of all cells)
+
+   cells without a tier: 140  (0.0064)
+
+   by league tier:
+      league tier 2: 1 cells
+      league tier 4: 12 cells
+      league tier 5: 9 cells
+      league tier 6: 45 cells
+      league tier 7: 38 cells
+      league tier 8: 35 cells
+
+   the competitions most affected:
+      Brazil Serie C                           10 cells over 3 season(s), league tier 7
+      Armenian Premier League                   7 cells over 1 season(s), league tier 7
+      Azeri Birinci Dasta                       6 cells over 2 season(s), league tier 8
+      Lithuanian A Lyga                         6 cells over 1 season(s), league tier 6
+      Serie C                                   6 cells over 4 season(s), league tier 6
+      Guatemalan Liga Nacional                  6 cells over 3 season(s), league tier 8
+      V.League 1                                5 cells over 2 season(s), league tier 6
+      Chilean Primera División                  4 cells over 2 season(s), league tier 6
+      Argentina Primera Nacional                4 cells over 1 season(s), league tier 7
+      Northern Irish Premiership                4 cells over 2 season(s), league tier 8
+      Thai League 2                             4 cells over 1 season(s), league tier 8
+      USL Championship                          4 cells over 2 season(s), league tier 7
+
+   full list written to c02_unmatched.csv
+
+========================================================================================================
+7. REPRESENTATIVE CLUB RANKINGS
+========================================================================================================
+
+   Premier League 2023  (20 clubs, ranked on value)
+      tier 1: Manchester City, Arsenal, Liverpool
+      tier 2: Manchester United, Chelsea, Tottenham Hotspur, Aston Villa, Newcastle United
+      tier 3: West Ham United, Crystal Palace, Wolverhampton Wanderers, Everton, Brentford, Nottingham Forest
+      tier 4: Brighton, Fulham, Bournemouth, Burnley, Sheffield United, Luton Town
+
+   La Liga 2023  (20 clubs, ranked on value)
+      tier 1: Real Madrid, Barcelona, Atlético Madrid
+      tier 2: Real Sociedad, Athletic Bilbao, Villarreal, Valencia, Real Betis
+      tier 3: Sevilla, Girona, Osasuna, Getafe, Celta de Vigo, Mallorca
+      tier 4: Rayo Vallecano, Almería, Deportivo Alavés, Las Palmas, Cádiz, Granada
+
+   Serie A 2023  (20 clubs, ranked on value)
+      tier 1: Internazionale, Milan, Napoli
+      tier 2: Juventus, Roma, Atalanta, Lazio, Fiorentina
+      tier 3: Bologna, Torino, Sassuolo, Udinese, Genoa, Monza
+      tier 4: Lecce, Hellas Verona, Empoli, Salernitana, Cagliari, Frosinone
+
+   Championship 2023  (24 clubs, ranked on value)
+      tier 1: Leicester City, Southampton, Leeds United
+      tier 2: Norwich City, Sunderland, Watford, Middlesbrough, Ipswich Town, Hull City
+      tier 3: West Bromwich Albion, Swansea City, Coventry City, Blackburn Rovers, Preston North End, Queens Park Rangers, Stoke City
+      tier 4: Cardiff City, Birmingham City, Millwall, Bristol City, Huddersfield Town, Sheffield Wednesday, Plymouth Argyle, Rotherham United
+
+   Scottish Premiership 2023  (12 clubs, ranked on value)
+      tier 1: Celtic
+      tier 2: Rangers, Hearts, Hibernian
+      tier 3: Aberdeen, Motherwell, St. Mirren, Kilmarnock
+      tier 4: Livingston, Ross County, St. Johnstone, Dundee
+
+   A goal-difference-ranked competition, for contrast:
+   Argentina Primera Nacional 2021  (35 clubs)
+      tier 1: Atlético Rafaela, Belgrano, Club Atlético Mitre, Brown de Adrogué, Tigre
+      tier 2: Quilmes, Estudiantes Caseros, Estudiantes Río Cuarto, San Martín Tucumán, Defensores de Belgrano, Barracas Central, Instituto, Almagro, Gimnasia Mendoza
+      tier 3: Ferro Carril Oeste, Gimnasia Jujuy, Alvarado, San Martín San Juan, Deportivo Morón, Almirante Brown, Club Atlético Güemes, Deportivo Riestra, Tristán Suárez, Atlanta
+      tier 4: Deportivo Maipú, Villa Dálmine, All Boys, Independiente Rivadavia, Temperley, Agropecuario, Chacarita Juniors, Guillermo Brown, Deportivo Santamarina, San Telmo, Nueva Chicago
+
+========================================================================================================
+C02 PASSED -- all 14 checks passed. Nothing was attached to any shared dataset.
+========================================================================================================

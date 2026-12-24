@@ -1,0 +1,85 @@
+
+========================================================================================================
+G08 -- CANDIDATE FEATURES AGAINST THEIR OWN INGREDIENTS
+========================================================================================================
+   Development rows only. Same-unit arithmetic only -- no normalization, no percentiles.
+
+========================================================================================================
+8.1 EACH CANDIDATE, POOLED OVER THE CELLS IN WHICH IT IS DEFINED
+========================================================================================================
+   marginal   : cells where its own Regular|Superstar effect clears FDR-equivalent guards
+   over parts : cells where it improves out-of-fold deviance OVER ITS OWN INGREDIENTS
+   added last : cells where it still adds on top of the full g06 information set
+
+   candidate                           cells   marginal   over parts     mean d_AUC    added last
+--------------------------------------------------------------------------------------------------------
+   C1 performance per year of age          8      6 of 8         0 of 8         -0.0002       1 of 8 
+   C5 prevented goals                      2      0 of 2         1 of 2          0.0025       0 of 2 
+   C7 age x club tier                      8      8 of 8         5 of 8          0.0043       5 of 8 
+   C8 established at a strong club         8      0 of 8         1 of 8         -0.0073       3 of 8 
+   C9 market-value growth                  8      0 of 8         2 of 8          0.0164       2 of 8 
+   C10 minutes per match                   8      1 of 8         1 of 8         -0.0086       2 of 8 
+   C2 progression share                    6      0 of 6         4 of 6          0.0072       1 of 6 
+   C3 shots per box touch                  6      0 of 6         1 of 6         -0.0112       0 of 6 
+   C4 goals minus xG                       6      0 of 6         0 of 6         -0.0007       0 of 6 
+   C6 offensive duel share                 6      2 of 6         1 of 6         -0.0016       1 of 6 
+
+========================================================================================================
+8.2 VERDICTS
+========================================================================================================
+   SUPPORTED     improves on its own ingredients in at least 60%% of its cells, mean gain > 0
+   MIXED         one of those two conditions holds
+   NOT SUPPORTED neither
+
+   SUPPORTED (2):
+     C2 progression share                over parts 4 of 6 , mean d_AUC +0.0072, added last 1 of 6 
+     C7 age x club tier                  over parts 5 of 8 , mean d_AUC +0.0043, added last 5 of 8 
+
+   MIXED (2):
+     C9 market-value growth              over parts 2 of 8 , mean d_AUC +0.0164, added last 2 of 8 
+     C5 prevented goals                  over parts 1 of 2 , mean d_AUC +0.0025, added last 0 of 2 
+
+   NOT SUPPORTED (6):
+     C1 performance per year of age      over parts 0 of 8 , mean d_AUC -0.0002, added last 1 of 8 
+     C4 goals minus xG                   over parts 0 of 6 , mean d_AUC -0.0007, added last 0 of 6 
+     C6 offensive duel share             over parts 1 of 6 , mean d_AUC -0.0016, added last 1 of 6 
+     C8 established at a strong club     over parts 1 of 8 , mean d_AUC -0.0073, added last 3 of 8 
+     C10 minutes per match               over parts 1 of 8 , mean d_AUC -0.0086, added last 2 of 8 
+     C3 shots per box touch              over parts 1 of 6 , mean d_AUC -0.0112, added last 0 of 6 
+
+
+========================================================================================================
+8.3 THE SAME CANDIDATES BY POSITION -- WHERE EACH ONE EARNS ITS PLACE
+========================================================================================================
+   Position is the only genuine replication axis available (g01.3), so a candidate that works
+   in one position and not the others is a position-specific feature, not a general one.
+
+   candidate                                   GK         DEF         MID         FWD   positions helped
+--------------------------------------------------------------------------------------------------------
+   C1 performance per year of age          0.0033     -0.0009     -0.0024     -0.0006   GK
+   C10 minutes per match                  -0.0174     -0.0096     -0.0110      0.0036   FWD
+   C2 progression share                         .      0.0026      0.0152      0.0037   DEF, MID, FWD
+   C3 shots per box touch                       .     -0.0236     -0.0035     -0.0065   none
+   C4 goals minus xG                            .     -0.0001      0.0005     -0.0023   MID
+   C5 prevented goals                      0.0025           .           .           .   GK
+   C6 offensive duel share                      .     -0.0093      0.0071     -0.0026   MID
+   C7 age x club tier                      0.0011      0.0083      0.0092     -0.0016   GK, DEF, MID
+   C8 established at a strong club        -0.0267     -0.0068      0.0063     -0.0019   MID
+   C9 market-value growth                  0.0841     -0.0078     -0.0046     -0.0063   GK
+
+========================================================================================================
+8.4 WHAT SURVIVED, AND WHAT THAT MEANS
+========================================================================================================
+   Of 10 candidates tested: 2 SUPPORTED, 2 MIXED, 6 NOT SUPPORTED.
+
+   Several of these were the obvious ideas -- the ones a reader would expect a feature-
+   engineering stage to adopt without testing. They are reported with their failures intact:
+   an untested version of this list would have been considerably longer and considerably
+   less honest.
+
+   THE RESULT IS CONSISTENT WITH G06. If the information in these datasets is heavily shared,
+   then a derived quantity built from two inputs the model already has should usually add
+   nothing -- and that is what is observed. Derived features here earn their place by being
+   BETTER CONDITIONED or by expressing a relationship the linear instrument cannot reach, not
+   by carrying new information. The controlled experiment in g06.5 is the test that can
+   distinguish those two cases; this stage cannot.

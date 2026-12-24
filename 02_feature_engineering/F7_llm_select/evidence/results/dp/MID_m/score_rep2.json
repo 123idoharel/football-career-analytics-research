@@ -1,0 +1,680 @@
+{
+ "unit": "destination_performance/MID/multi",
+ "method": "score",
+ "repetition": 2,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 166,
+ "n_scored": 166,
+ "errors": [],
+ "scores": {
+  "foot": {
+   "score": 0.08,
+   "reasoning": "Dominant foot carries little information about a midfielder's passing accuracy, progressive output, or duel success; it may weakly relate to passing direction or cutting-inside tendencies but is largely a static, low-signal attribute for this set of metrics."
+  },
+  "height": {
+   "score": 0.2,
+   "reasoning": "Height is a static physical attribute with little direct link to passing accuracy, progressive passing, or creative output for midfielders. It may have a weak relationship with aerial duel success and defensive duels, but its predictive value across the full set of metrics, especially technical ones, is limited."
+  },
+  "tier_d": {
+   "score": 0.72,
+   "reasoning": "The destination league tier is known at the move and captures the competitive level a player steps into, which strongly affects pass accuracy, duel win rates, and defensive action volume across the whole metric set. Moves up or down tiers typically shift output substantially, though it does not capture player-specific quality, so it is a strong contextual rather than individual predictor."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Back-pass completion in the season before the move reflects a midfielder's technical security and risk-averse passing style, which carries some signal about accuracy in general passing and possibly ball retention, so it has modest relevance to accurate passes %. It says little about progressive passing, key passes, runs, or defensive duel output, so its usefulness across the full metric set is limited."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.55,
+   "reasoning": "Market value before the move is a strong proxy for overall quality, reputation and the level of competition a player has been facing, which tends to correlate with output metrics like pass accuracy and duel success. It is not a direct measure of on-pitch output, though, and it partly reflects position-agnostic hype and age, so its predictive power for per-90 metrics is moderate rather than high."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.22,
+   "reasoning": "Left-flank crossing accuracy from the season before the move is a narrow, side-specific crossing skill that says little about a midfielder's passing volume, pass accuracy, progressive play, defensive duels or aerial/ground duel success. It may weakly proxy general technical quality or wide involvement, but most outcome metrics are only loosely related to it, and it is noisy given the left-flank restriction and likely small sample sizes."
+  },
+  "club_tier_d": {
+   "score": 0.55,
+   "reasoning": "Destination club strength is a meaningful predictor of a midfielder's output (stronger clubs tend to have more possession, more passing volume and better pass accuracy, and different defensive demands), so it carries real signal across the set. However, the tier window is centred on the destination season and spans the predicted period, so it leaks outcome-period information retrospectively and is partly a proxy for the outcome itself, which weakens its value as a genuine ex-ante predictor and raises validity concerns."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.5,
+   "reasoning": "Accelerations with the ball in the season before the move capture a midfielder's ability to break lines and carry or receive under pressure, a style trait that persists across clubs and plausibly relates to progressive runs, progressive passes and duel activity. It is a prior-season physical-technical profile, so it should carry real predictive signal for destination output, though it does not directly measure passing accuracy or defensive work, so its usefulness is moderate rather than dominant."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.2,
+   "reasoning": "Cross accuracy in the prior season reflects a midfielder's crossing skill and style, which carries only weak information about the ten outcome metrics (passing accuracy, progressive passes, duels, defensive actions). Its link to the target set is indirect and mostly confined to wide-play profiles, so it is a modest, not strong, predictor across the whole set."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "Right-flank crossing accuracy from the season before the move is a narrow, role-specific skill that mainly reflects wing or wide-midfielder usage. For a midfield population it carries little signal for the ten central-midfield outcomes (pass accuracy, defensive duels, interceptions, duels won), and it is a noisy, low-volume percentage that depends heavily on minutes and position, though it may weakly proxy for general passing quality."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.68,
+   "reasoning": "Long-pass completion in the season before the move is a stable, player-specific passing-quality signal for midfielders and should carry over to accurate passing and progressive passing in the destination club. It is less direct for duel and defensive metrics, so its usefulness is solid but not dominant across the full outcome set."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.78,
+   "reasoning": "Forward-pass completion in the season before the move is a strong skill-persistence signal for midfielders: it tracks the player's passing quality and range, which relate closely to the destination-spell accurate passes %, passes per 90, and progressive/key passing outputs. It is less directly tied to defensive duels and interceptions, so its usefulness is high but not universal across the full metric set."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.8,
+   "reasoning": "Prior-season pass completion is a strong persistence signal for the same player's passing accuracy after a move, and it is closely tied to the other passing and possession outcomes in the set. It is less informative for defensive duel metrics, so its value is high but not total across the full outcome set."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.6,
+   "reasoning": "Accurate passes into the penalty area in the prior season reflects a midfielder's execution and technical quality in the final third, which should carry over to passing accuracy and key/smart passing in the new club. It is a stable skill-based rate, though it captures only one dimension and says little about defensive duels or duel win rates, so its usefulness across the full metric set is moderate-to-good."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Progressive-pass completion in the season before the move is a strong skill indicator for midfielders and should carry over reasonably well to accurate passing percentage and progressive passing volume in the new club. It is less directly tied to defensive duels or duel win rates, so its usefulness across the full metric set is good but not complete."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.72,
+   "reasoning": "Final-third pass completion from the season before the move reflects a midfielder's press-resistant, progressive passing quality and is a stable skill indicator that should carry over to destination passing and progression metrics, and plausibly to duel and possession outputs as well. It is a same-season, player-specific measure of the same skill set being predicted, though it does not directly capture defensive output, so its usefulness is strong but not complete across the full metric set."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Short and medium pass completion from the season before the move is a strong proxy for a midfielder's technical security and style, and it should correlate closely with the destination-spell accurate passes percentage and, to a lesser degree, with passing volume and progression. It carries less direct signal for defensive duels, interceptions and duel-win rates, so it is useful but not universal across the full outcome set."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Accurate smart passes % in the season before the move reflects a midfielder's execution quality under pressure in the final third, which is a persistent skill that should carry over to the new club and relate to accurate passes, key passes and smart passes outcomes. It is less directly tied to defensive duels, interceptions and duel success, so its usefulness is strong but not universal across the outcome set."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.45,
+   "reasoning": "Accurate through pass percentage in the season before the move reflects a midfielder's technical quality and vision, which plausibly persists and relates to passing accuracy, key passes, and progressive passing in the destination spell. It is a narrow measure, though, covering only a small share of passes, so its signal for the broader set of metrics (defensive duels, interceptions, duels won) is weak."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel volume in the season before the move reflects a midfielder's physical, aerial-heavy role, which may weakly signal defensive duel involvement and duel contest style, but it says little about passing accuracy, progressive passing, key passes or smart passes. Its link to the ground-based outcome metrics is indirect and likely modest, though it could carry some information about the player's defensive duel profile."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Vertical-pass completion in the season before the move is a measure of a midfielder's passing quality and style, which persists across clubs and is directly related to the accuracy and progressive/key pass outcomes in the target set. It is a recent, player-specific skill indicator, though it carries less direct information about defensive duels, interceptions and duel-winning, so it is useful but not dominant across the full metric set."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.6,
+   "reasoning": "Average long pass length in the prior season reflects a midfielder's style and passing range, which carries over to the destination club and relates to passing accuracy, progressive passing and key passing outputs. It is a player-intrinsic style marker, though it is only loosely connected to the defensive duel and duel-win metrics and is correlated with other passing features already in the set."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.35,
+   "reasoning": "Aerial duel success in the pre-move season reflects a midfielder's physical contest ability and positional profile, which carries some signal about duel-related outcomes like defensive duels won % and general duels won %. However, it is only weakly connected to passing accuracy, progressive passing, key passes, and creative metrics, and it is a narrow aerial measure rather than ground duel or defensive activity data."
+  },
+  "Assists per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Assists per 90 in the prior season is a sparse, noisy count-based measure of end-product creation; it partially reflects creative midfielder quality and likely correlates modestly with key passes and smart passes, but it says little about passing accuracy, defensive duels, interceptions or duel success, and is heavily influenced by teammates' finishing. Useful as a weak signal for the creative outcomes only."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.6,
+   "reasoning": "Average pass length in the season before the move captures a midfielder's stylistic passing range and distribution habits, which carry over to the new club and relate directly to pass accuracy, progressive passing and key passing. It is a prior-season style descriptor rather than a direct measure of the outcome, so its predictive power is moderate, likely weaker for defensive duel metrics."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Back passes per 90 in the season before the move captures a player's style of play (possession recycling, conservative distribution) and is a volume-type measure that correlates with pass counts and pass accuracy, which are in the outcome set. However, it is a narrow, low-information measure that overlaps heavily with general passing volume features and says little about progressive play, duels, or defensive output, so its usefulness across the full metric set is moderate at best."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Left-flank crossing volume in the prior season reflects a player's style and role (wide midfielder/winger tendencies), which may weakly signal progressive or key pass output, but it is narrow, side-specific, and says little about defensive duels, interceptions, or duel success across the full metric set. Its usefulness for the combined outcome set is limited."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing volume from the season before the move is a narrow, role-specific signal: it reflects a wide right-sided midfielder's style, which may weakly indicate passing and progression tendencies but says little about defensive duels, interceptions, or overall duel win rates. It also omits left-flank and central contributions and is noisy for central midfielders, who form most of the population."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Crosses into the six-yard box is a narrow crossing-style behaviour, mostly performed by wide players and rarely by central midfielders, so it carries little signal about the destination-club passing, progression, key pass, defensive duel or duel-win outputs. Its prior-season value may weakly reflect playing role or team style, giving limited predictive power across the combined metric set."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Crosses per 90 in the season before the move captures a player's wide-play style and recent playing role, which carries over to the new club and relates to progressive passes, key passes and duel involvement somewhat. However, for midfielders it is a narrow stylistic signal, weakly tied to defensive duels, interceptions and duel win rates, so its usefulness across the full outcome set is moderate at best."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Deep completed crosses per 90 in the prior season reflects attacking width and crossing role, which is a partly player-specific, style-driven trait for midfielders that may carry over. However, it mainly informs crossing and attacking output rather than the broad set of passing, defensive, and duel metrics, and it is a narrow, low-volume event for most midfielders, so its usefulness across the whole outcome set is limited."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.62,
+   "reasoning": "Deep completions measure a midfielder's ability to deliver the ball into dangerous areas, which is closely tied to key passes, smart passes and progressive passing outcomes, and the prior-season value is a reasonable proxy for the player's style and role that carries over after a transfer. It says less about defensive duels, interceptions, or duel win rates, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.72,
+   "reasoning": "The prior-season defensive duel win rate is a direct measure of a midfielder's ground defending skill, and players tend to keep this trait stable across clubs. It is therefore a strong predictor of the destination's defensive duel metrics and a reasonable proxy for overall duel success, though it says little about passing or creative outputs."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.8,
+   "reasoning": "The candidate is the player's own defensive duels per 90 in the season before the move, which is a strong persistent indicator of role and playing style for midfielders. Since the target set includes defensive duels per 90 itself and related duel and interception metrics, last season's level of the same behaviour should carry substantial predictive signal, though it says little directly about passing or creative outputs."
+  },
+  "Duels per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Duels per 90 in the prior season reflects a midfielder's defensive workload and physical involvement, which is a strong stylistic signal for predicting next-season defensive duel volume, interceptions, and duel win rates. It is a pre-move measure of the same underlying role, so it should carry substantial predictive information across the outcome set, though it says less about passing quality or creativity metrics."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Prior-season dribbling volume is a reasonable proxy for a midfielder's style and on-ball ambition, which relates to progressive runs and duels won, and the feature is measured before the move so it is available at prediction time. However, it is only indirectly linked to passing accuracy and defensive metrics, and its predictive value for the destination spell is moderate given that club context and role changes dominate."
+  },
+  "Duels won, %_s1": {
+   "score": 0.72,
+   "reasoning": "The player's prior-season overall duel win rate is a strong persistence signal for the same outcome metric, 'Duels won, %', and plausibly tracks defensive duel success and midfield physical style, which carry over across a transfer. It is less directly informative for creative metrics like key or smart passes, so its usefulness across the full set is good but not universal."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Fouls committed per 90 in the prior season is a rough proxy for a midfielder's defensive aggression and involvement, which could carry some signal for defensive duels and interception output in the destination spell. However, it is a noisy, indirect measure of defensive technique and says little about passing, progression, or duel-winning quality, so its usefulness across the full outcome set is modest."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.78,
+   "reasoning": "Forward passes per 90 in the season before the move is a strong style-persistence signal for midfielders: players who play forward and vertically tend to keep that profile, which directly informs passes per 90, progressive passes, key passes and smart passes. It is less informative for defensive duel and duel-win percentages, and it overlaps heavily with other passing-volume features, so its marginal value is somewhat reduced but still high across the outcome set."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Fouls suffered per 90 in the season before the move reflects how often a midfielder is fouled, which correlates with ball-carrying and dribbling aggression and being a press target, so it carries some signal for progressive runs and duel-related output. However, it is a weak, indirect proxy for the passing, defensive duel and interception metrics, and it says little about the team context the player moves into."
+  },
+  "Goals per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Goals per 90 in the prior season captures attacking output and role, which correlates with key passes, progressive runs and smart passes for midfielders, giving some signal for the attacking metrics. It says little about passing accuracy, defensive duels or duel win rates, which are more tied to role and physical profile, so its usefulness across the full metric set is moderate-to-low."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.12,
+   "reasoning": "Goal conversion reflects finishing efficiency, which is largely irrelevant to the outcome metrics here (passing accuracy, progressive passes, defensive duels, interceptions, duel success). It is a noisy, small-sample rate for midfielders with few shots, and it carries little signal about the player's passing, defensive, or ball-progression output in the new club. It may weakly proxy for attacking role or advanced positioning, which slightly links to key passes and progressive runs, but overall its usefulness across the full metric set is low."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.08,
+   "reasoning": "Head goals per 90 in the prior season reflects aerial finishing, a narrow trait that is mostly irrelevant to the passing, progression, defensive duel and general duel metrics that make up this outcome set. It carries little signal about accurate passing, progressive actions or defensive output, and is very sparse and noisy at the per-90 level for midfielders."
+  },
+  "Interceptions per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Prior-season interceptions per 90 is a stable, player-specific measure of defensive reading-of-the-game and midfield role, which should carry over to the destination spell and relate to defensive duels and interceptions directly. It is less informative for the attacking and passing-quality metrics, so its usefulness across the full set is moderate-to-high rather than complete."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.78,
+   "reasoning": "Key passes per 90 in the prior season is a strong persistence signal for a midfielder's creative output, and it is one of the outcome metrics itself (and correlated with smart and progressive passing), so it should carry substantial predictive information for the destination-club key passes and related passing metrics. It says less about defensive duels and duel win rates, which are driven by different traits, so its usefulness across the full set is good but not complete."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Long passes per 90 in the season before the move captures a midfielder's passing style and range, which persists across clubs and is informative for predicting pass volume, accuracy and progression at the new club. It is a bit less directly tied to key passes, duels or defensive metrics, but it is a strong proxy for playing style, which carries over and helps across the full outcome set."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Non-penalty goals per 90 in the prior season is a finishing and attacking-role proxy, which may weakly signal a player's attacking involvement and likely relates to key passes and progressive runs. However, it is sparse for midfielders, weakly tied to passing accuracy, defensive duels and duel win rates, so its usefulness across the full outcome set is limited."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Offensive duels per 90 in the prior season reflects a midfielder's involvement in attacking one-v-one contests and ball-carrying under pressure, which is a reasonable indicator of style and activity level likely to persist after a move. It is moderately informative for the duel-win percentages and progressive runs, and somewhat related to key and progressive passing, though it says little directly about defensive outputs or pass accuracy."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.45,
+   "reasoning": "Offensive duels won % in the prior season is a stable, player-specific measure of attacking 1v1 ability and dribbling/ball-retention under pressure, which is a reasonable proxy for the 'Duels won, %' outcome and partly informs progressive runs and key passes. It carries little direct signal for defensive duels, interceptions, or pass accuracy, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.35,
+   "reasoning": "PAdj sliding tackles in the season before the move measures a midfielder's defensive style and tackling frequency, adjusted for opponent possession. It relates to defensive duels and duels won, giving some signal about defensive output. It says little about passing, creative or progressive metrics, and sliding tackles are a relatively rare, situational action, so its predictive reach across the full metric set is modest."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.72,
+   "reasoning": "PAdj Interceptions in the season before the move is a direct measure of the midfielder's defensive reading and ball-winning tendency, and it carries over reasonably well to the defensive duel and interception outcomes in the destination club. It is less informative for progressive passing, key passes and passing accuracy, and its usefulness depends on how stable a player's role remains after the transfer. Overall a strong, relevant baseline predictor for the defensive outcomes with moderate spillover to the rest."
+  },
+  "Passes per 90_s1": {
+   "score": 0.85,
+   "reasoning": "Passes per 90 in the season before the move is a strong baseline for the player's possession role and style, and it is likely to persist into the new club, so it helps predict passing volume, progressive passing and key passes. It carries less signal for the defensive and duel metrics, but across the full set of outcomes it is a highly informative, persistent measure of midfield involvement."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Passes into the penalty area in the prior season are a direct measure of a midfielder's attacking style and chance-creating role, which persists across clubs and correlates with key passes, progressive passes and passing output. It is a strong, role-consistent predictor of several target metrics, though it says little about defensive duels or duel win rates, limiting its usefulness across the full set."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Passes into the final third in the season before the move captures a midfielder's typical progressive, forward-passing role and style, which persists across clubs and is strongly related to the destination outputs (progressive passes, key passes, smart passes, accurate passes). It is less directly tied to defensive and duel metrics, so its value across the full outcome set is good but not complete."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.85,
+   "reasoning": "The task predicts destination-spell output on the same metrics, including progressive passes per 90 itself, so the player's prior-season progressive passing rate is a strong persistence signal for both that metric and correlated passing and key pass metrics. Players tend to keep their role and style across clubs, making the most recent season's value highly informative for midfielders."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.78,
+   "reasoning": "The feature is the same metric as one of the outcomes, measured in the season before the move. Player-level progressive carrying is quite persistent across seasons and style-driven, so the prior-season value is a strong predictor of the destination-spell value for this metric and likely correlates with progressive passes and duel-related activity for midfielders. It is less informative about accuracy percentages and defensive-duel win rates, so its usefulness is high but not universal across the full outcome set."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Received long passes per 90 reflects how often a midfielder is targeted with long balls, which captures role and team style (deep-lying or target-oriented play) rather than the player's own passing quality. It carries some signal about the player's likely passing volume and involvement in the destination, and it is measured in the last pre-move season so it is available at prediction time. However, its link to the specific outcome metrics (accuracy, defensive duels, interceptions, duel win rates) is indirect and likely weaker than direct passing and defensive measures."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Received passes per 90 in the prior season reflects how central and involved a midfielder is in his team's build-up, which plausibly carries over to passing volume, progressive passing, and key passes at the new club. It is less directly tied to defensive and duel metrics, so its usefulness is moderate across the full outcome set, and it is partly confounded by the former team's system, which may not transfer."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Second assists per 90 in the prior season captures creative playmaking tendency for midfielders, which is a reasonable indicator of key pass and progressive pass output after the move. However, it is a sparse, noisy count-based metric largely redundant with assists and key passes, and it says little about defensive duels or duel win rates, so its usefulness across the full outcome set is moderate."
+  },
+  "Shots blocked per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Shots blocked per 90 is a defensive-action metric that reflects a midfielder's willingness to block shots, which relates somewhat to defensive duel and interception outputs, but it is a narrow, partly team-context-driven measure. It says little about passing accuracy, progressive passing, key passes, or duel win rates, so its usefulness across the full outcome set is modest."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Short/medium pass volume in the season before the move reflects a midfielder's current role and style of play, which strongly persists across clubs and bears directly on the destination passing volume, accuracy and progression metrics. It is a recent, same-metric-family baseline for the outcome set, though it does not capture defensive or duel behaviour, so it is strong but not comprehensive."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.12,
+   "reasoning": "Shots on target percentage in the pre-move season reflects finishing quality, which has little bearing on the stated midfielder outputs such as passing accuracy, progressive passes, defensive duels and duel win rates. It may weakly correlate with attacking contribution like key passes, but it is largely irrelevant to the majority of the target metrics and is a noisy, low-volume rate for midfielders."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Shot assists per 90 in the season before the move is a direct measure of a midfielder's chance-creation style and recent involvement in attacking build-up, which carries over strongly to key passes, passes, and progressive passes at the new club. Its relationship to the defensive and duel metrics is weaker, but as a recent-form proxy for a midfielder's role it should still be a fairly informative input across the outcome set."
+  },
+  "Shots per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Shots per 90 in the prior season reflects attacking role and offensive involvement, which carries some signal for midfielder output such as key passes, progressive runs and passing volume in the new spell. However, it says little about defensive duels, interception rates, duel win percentages or pass accuracy, so its usefulness across the full metric set is limited."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.72,
+   "reasoning": "The prior-season rate of successful defensive actions for midfielders is a strong indicator of the player's defensive role and work rate, which persists across clubs and directly relates to the defensive duels, defensive duels won, and interceptions outcomes. It is less informative for purely creative metrics like key or smart passes, so it helps the set as a whole but not uniformly."
+  },
+  "Sliding tackles per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Sliding tackles per 90 in the prior season is a defensive-style indicator that captures a midfielder's tackling tendency and role, which carries over to defensive duels and duel success metrics in the new club. However, it is a narrow, somewhat dated and low-volume action that says little about passing, creativity, or progression, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.55,
+   "reasoning": "Dribble success in the season before the move reflects a midfielder's ability to beat opponents under pressure, which carries over to duel and progressive-action outcomes in the new club. It is only moderately informative for the passing and defensive metrics, which depend more on role and system, so it is a useful but not dominant predictor across the full set."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Smart passes per 90 in the pre-move season is a strong persistence indicator of a midfielder's creative and passing style, so it should carry substantial signal for destination-spell passing, key passes, and progressive passing. It is less directly informative for defensive duels and duel-won percentages, which is why it does not score at the very top across the full outcome set."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Successful attacking actions per 90 in the season before the move captures a midfielder's prior attacking involvement and volume of successful on-ball production, which is strongly related to the destination outputs (key passes, progressive passes, progressive runs, smart passes). It is measured on the same per-90 basis as the targets, though it is a composite that partly overlaps with the outcome metrics and does not speak to defensive or duel metrics, so its usefulness is high but not complete."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Third assists are a rare, noisy chance-creation event that measures a pass two steps before a shot, so they capture some creative involvement in the prior season. However, they are very sparse at the per-90 level for midfielders, with high sampling variance, and they overlap heavily with key and smart passes, which already capture the same creative signal more reliably. Their marginal value for predicting passing accuracy, progression, or defensive duel metrics is limited."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Through passes per 90 in the prior season captures a midfielder's vertical, line-breaking creative style, which tends to persist across clubs and relates to key passes, progressive passes and smart passes in the destination spell. It is less informative for defensive duel metrics and duel win percentages, and it is a relatively sparse, noisy count, so its value across the full outcome set is moderate rather than high."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Touches in the box measure attacking positioning and final-third involvement, which is mostly a forward trait; for midfielders it is a weak signal of the listed outcomes (passing accuracy, progressive passes, defensive duels, interceptions). It may modestly correlate with key passes and smart passes, but a prior-season box-touch rate says little about the defensive and passing metrics that dominate the set."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Vertical passes per 90 in the season before the move captures a midfielder's forward-directed passing tendency, which is closely related to progressive passes, key passes and smart passes in the outcome set. Its prior-season measurement gives a stable style signal that should carry over to the destination spell, though it says little directly about defensive duels or duel-winning percentages."
+  },
+  "xA per 90_s1": {
+   "score": 0.68,
+   "reasoning": "xA per 90 in the prior season measures the quality of chances a midfielder creates, which is strongly tied to key passes and smart passes in the destination spell and somewhat related to accurate and progressive passing. It carries little direct signal for defensive duels, interceptions or duel win rates, so its usefulness is concentrated on the creative subset of the outcome set."
+  },
+  "Yellow cards per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Yellow card rate reflects a player's aggression and discipline tendencies, which weakly relate to defensive duel volume and tackling involvement, so it may carry a small signal for defensive duels and interceptions. However, it says little about passing quality, progression, or key passes, and it is a noisy, context-dependent count, so its usefulness across the full metric set is limited."
+  },
+  "xG per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Prior-season xG per 90 is a measure of attacking shot quality and volume, which for midfielders is only loosely connected to the outcome set; the targets are mostly passing, progression, and defensive/duel metrics. It may carry some signal about overall offensive involvement that correlates with key passes and progressive runs, but it says little about passing accuracy, defensive duels, or interceptions."
+  },
+  "age_s1": {
+   "score": 0.6,
+   "reasoning": "Age in the season before the move is a meaningful predictor of midfielder output after transfer: players peak around mid-to-late twenties, and older players often show declines in pressing, duels and progressive running, while younger players may improve. It is a clean, pre-move signal that plausibly relates to several of the listed metrics, though its effect is moderate and confounded by playing style and league."
+  },
+  "minutes_s1": {
+   "score": 0.55,
+   "reasoning": "Minutes played in the prior season indicates how regularly a midfielder was trusted and available, which relates to sample reliability of per-90 metrics and to the player's established role; it does not directly measure any per-90 or percentage output, but it helps contextualise stability of the rates, so it is moderately useful across the set."
+  },
+  "matches_s1": {
+   "score": 0.3,
+   "reasoning": "Number of league appearances in the prior season measures playing time and fitness/availability rather than the quality or style of on-pitch output, so it has little direct bearing on per-90 or percentage metrics. It may weakly proxy for established starter status and reliability, which could correlate with volume metrics like passes per 90, giving it modest but limited usefulness across the full set."
+  },
+  "tier_s1": {
+   "score": 0.6,
+   "reasoning": "League tier in the season before the move captures the competitive level a midfielder has been performing at, which strongly shapes pass accuracy, duel win rates and defensive action volume that transfer to the destination. Its usefulness is limited because it is a coarse categorical proxy and ignores the destination league level and individual quality, but it is still a meaningful signal across the whole metric set."
+  },
+  "club_tier_s1": {
+   "score": 0.6,
+   "reasoning": "The strength tier of the player's pre-move club captures the quality of the environment and teammates the player has been operating in, which strongly influences per-90 output, pass accuracy and duel success, and is a sensible prior for how the player will perform after moving. It is a coarse, indirect proxy for ability and context, so it is useful across the metric set but not decisive, and it may be partly confounded with player quality already reflected in other features."
+  },
+  "mv_season_start_eur_s1": {
+   "score": 0.55,
+   "reasoning": "Market value at the start of the pre-move season is a noisy but meaningful proxy for player quality and league level, which correlates with pass accuracy, duel success and progression output. It is less directly tied to per-90 output than actual playing metrics, and it reflects reputation as much as current form, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "inj_max_days_s1": {
+   "score": 0.22,
+   "reasoning": "Longest injury spell in the prior season indicates recent fitness and durability, which may weakly signal reduced playing time or match sharpness affecting per-90 output, but it says little directly about technical or defensive quality and per-90 metrics are already normalised for minutes. Its predictive value for the destination-club output across this varied metric set is modest."
+  },
+  "pos_primary_s1": {
+   "score": 0.15,
+   "reasoning": "The population is restricted to midfielders, so the primary position label is nearly constant across rows and carries little variance to explain differences in per-90 output. Within midfield, finer sub-roles (defensive vs attacking midfielder) could matter somewhat, but a coarse primary position label likely adds only marginal information beyond the player's own recent stats."
+  },
+  "inj_count_s1": {
+   "score": 0.2,
+   "reasoning": "The number of injury spells in the season before the move is a proxy for fitness and availability, which could affect how much a player plays and therefore per-90 volume stability, but it says little about the intrinsic on-pitch quality measured by passing accuracy, duel success or progression rates. Its link to per-90 output is indirect and weak, and frequent injuries may only loosely track playing style or quality."
+  },
+  "inj_days_out_s1": {
+   "score": 0.3,
+   "reasoning": "Days out injured in the prior season is a proxy for availability and fitness risk, which may weakly signal reduced workload or likelihood of disrupted form after the move. However, it says little directly about the on-pitch quality metrics (pass accuracy, progressive actions, duel success) once a player is fit, so its predictive contribution across the outcome set is modest."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.18,
+   "reasoning": "A player's count of prior club moves is a career-mobility marker with only weak, indirect links to on-pitch output such as pass accuracy, progressive passing, or duel success. It may proxy for age or career stage and perhaps the quality of clubs a player has cycled through, but it does not measure playing style or ability directly, so its usefulness across this metric set is limited."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.22,
+   "reasoning": "A count of prior paid transfers reflects a player's career mobility and market value history, which weakly signals the quality of clubs they have played for and their perceived status, but it says little directly about per-90 passing, duel, or defensive output. Its link to the on-pitch metrics is indirect and likely weak once playing-time and quality proxies are available."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.12,
+   "reasoning": "The date of the player's highest prior transfer fee is a market-history artefact that mainly reflects when a past move occurred, not how the player performs on the pitch. It carries little direct information about per-90 passing, duel, or defensive output, though it may loosely proxy career stage or past valuation, which only weakly relates to playing style."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.3,
+   "reasoning": "Highest prior transfer fee reflects market valuation and reputation, which loosely signals quality and the level of role a player was trusted with, so it may carry some information about future output. However, it is a price tag set by clubs and agents rather than a measure of playing ability, it is confounded by age and hype, and it says little directly about per-90 passing, duel, or defensive behaviour in the new spell, so its usefulness across the full metric set is modest."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.08,
+   "reasoning": "The date of the player's most recent paid transfer before the cutoff is a contract/market-history artifact with no direct link to on-pitch output such as pass accuracy, duel success or progressive actions. At most it weakly proxies for how long a player has been at a club or market valuation, which may loosely relate to role or quality, so its usefulness across the metric set is minimal."
+  },
+  "defensive_duel_success_mean": {
+   "score": 0.72,
+   "reasoning": "Averaging a player's defensive duel success across prior seasons gives a stable estimate of a persistent defensive ability, which is directly relevant to the defensive duel and duels-won outcomes and plausibly carries over to general duel and interception output for midfielders. It is less informative for the creative passing and progression metrics, and the move-time prediction still depends on how the player's role changes at the new club."
+  },
+  "defensive_reading_ability_mean": {
+   "score": 0.6,
+   "reasoning": "Averaged historical interceptions per 90 is a stable proxy for a midfielder's defensive reading and positioning, which should carry over to the destination club and relate to defensive duels and interceptions outcomes. It is less informative for the passing and progression metrics, and it is a single-metric summary rather than a full profile, so usefulness is moderate-to-good across the outcome set."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.4,
+   "reasoning": "The fee paid for the player's previous transfer is a proxy for the market valuation and quality tier of the club that previously signed him, which loosely signals ability and the level of competition he has faced. It is only an indirect, noisy signal of on-pitch metrics like pass accuracy or defensive duel success, and it is measured before the move, so it is legitimately available, but it carries limited direct information about per-90 output."
+  },
+  "division_tier_step": {
+   "score": 0.6,
+   "reasoning": "The tier change captures the competitive level step of the move, which plausibly affects how much a midfielder's passing accuracy, duel success and defensive volume will shift in the new league. It does not capture individual quality or playing style directly, and the effect across the ten metrics is likely moderate and partly confounded with player ability, but it is a clear, relevant signal for a transfer-performance model."
+  },
+  "minutes_per_appearance_s1": {
+   "score": 0.55,
+   "reasoning": "Minutes per appearance in the prior season separates regular starters from substitutes, which plausibly relates to per-90 output stability and to the player's established role, and therefore to how often they will get on-ball actions and duels. However, per-90 metrics already normalise for playing time, so the signal is mainly about role and context rather than direct output, and it is only moderately informative across the full metric set."
+  },
+  "finishing_over_expectation_s1": {
+   "score": 0.12,
+   "reasoning": "The feature measures finishing luck (goals minus xG) for midfielders in the prior season, which is a noisy, mostly non-repeating signal and says little about passing, pass accuracy, defensive duels, or duel success, the actual outcome metrics. It is a poor proxy for the midfield playing style and quality that drive these outcomes, so its usefulness across the full set is low."
+  },
+  "pass_length_mean": {
+   "score": 0.7,
+   "reasoning": "Average pass length is a strong stylistic marker for midfielders: it correlates with passing accuracy (longer passes typically lower accuracy percentage), progressive passing, and playing style. Averaging across seasons gives a stable historical playing-style baseline that should carry over to the destination club, though it says less about defensive duels and interceptions."
+  },
+  "injury_days_out_mean": {
+   "score": 0.2,
+   "reasoning": "Average injury days lost is a durability proxy that affects how many minutes a player gets, which influences volume metrics like passes and progressive runs per 90 somewhat, but per-90 and percentage rates are largely independent of availability and injury history has weak direct bearing on quality metrics like accuracy, duel win rate, or key passes. Its usefulness is modest, mainly as a weak indicator of sample reliability or fitness-related role changes."
+  },
+  "market_value_momentum": {
+   "score": 0.4,
+   "reasoning": "Market value momentum captures how the market rated the player during the most recent season, which correlates with reputation and form, and plausibly with on-pitch involvement and quality. However, it is a valuation signal rather than a direct performance measure, is noisy, and its link to the specific per-90 and percentage metrics (especially percentages like pass accuracy and duel success) is indirect, so its usefulness across the full metric set is moderate rather than strong."
+  },
+  "aerial_duel_success_mean": {
+   "score": 0.3,
+   "reasoning": "Aerial duel success is a persistent physical trait that may carry some signal for defensive and duel-related outcomes, such as defensive duels won and duels won percentage, since aerial ability correlates loosely with overall duel contesting. However, it measures aerial contests specifically, while most target metrics concern passing, progression, and ground defensive actions, so its predictive contribution across the full set is limited and somewhat indirect."
+  },
+  "passing_security_mean": {
+   "score": 0.72,
+   "reasoning": "Average historical pass completion rate is a stable, player-specific baseline of ball security that should carry over to the destination spell, so it is directly predictive of the 'Accurate passes, %' outcome and plausibly informative for duels and possession-related metrics. It is less informative for volume and defensive outputs, and the destination club's context may shift it, but as a persistent skill measure across seasons it is a strong candidate."
+  },
+  "injury_free_season_share": {
+   "score": 0.22,
+   "reasoning": "Injury availability is a plausible proxy for player fitness and consistency, which may weakly relate to sustained output across per-90 metrics. However, it measures availability rather than playing quality or style, so its direct link to passing accuracy, duels, or defensive actions is indirect and likely modest, and it is largely redundant with average days out."
+  },
+  "defensive_duel_success_dispersion": {
+   "score": 0.3,
+   "reasoning": "Season-to-season volatility in defensive duel success is a plausible signal of how stable a midfielder's ground defending is, which bears on predicting the defensive duel and duel metrics at the new club. However, it is a second-order dispersion measure that ignores the level of performance and says nothing about passing, creativity, or progressive actions, and it is null for players with fewer than two seasons of history, limiting its coverage across the full metric set."
+  },
+  "attacking_actions_per_pass_s1": {
+   "score": 0.55,
+   "reasoning": "The feature captures prior-season attacking efficiency per pass, a style-based signal that plausibly persists across clubs and relates to key passes, progressive actions and smart passes. However, it is a ratio built from prior-season output, so it mainly informs attacking metrics and says little about defensive duels or duel win rates, limiting its breadth across the full outcome set."
+  },
+  "age_distance_from_peak_s1": {
+   "score": 0.6,
+   "reasoning": "Age strongly influences midfielder output and development trajectory, and the non-monotonic peak-distance encoding captures a plausible curve for metrics like progressive passes and duel success. However, it is a derived transform of age_s1 alone, so it adds limited information beyond raw age (which a model can learn non-linearly), and the peak location of 26 is a rough assumption that may vary by metric."
+  },
+  "defensive_duel_success_trend": {
+   "score": 0.42,
+   "reasoning": "The feature captures the historical trajectory of a midfielder's defensive duel win rate, which is a direct predictor of the same metric in the destination spell and plausibly informs defensive duels per 90 and interceptions as well. However, a slope fitted over 2-5 noisy seasons is unstable, and it says little about the passing, creative, or progressive-run metrics that make up most of the outcome set, so its usefulness across the whole set is moderate rather than high."
+  },
+  "long_pass_length_dispersion": {
+   "score": 0.22,
+   "reasoning": "Season-to-season spread in long pass length captures stylistic stability and role consistency, which may weakly signal how reliably a midfielder's passing and duel profile will carry over. However, it is an indirect proxy: it does not measure the level of any target metric (pass accuracy, progressive passes, duel win rates), it is only computable for players with at least two prior seasons, and its link to destination-club output is tenuous given the move itself may change role."
+  },
+  "volume_weighted_dribble_success": {
+   "score": 0.45,
+   "reasoning": "Dribble success is a historical skill measure of a midfielder's ability to beat opponents, which plausibly carries over to the destination club and relates to duels won and progressive runs. However, it is only one narrow dimension, and the set spans passing, defensive and duel metrics, so its coverage across the whole outcome set is partial; the volume-weighting adds stability but little new signal beyond a simple mean."
+  },
+  "final_third_entry_consistency": {
+   "score": 0.4,
+   "reasoning": "The feature captures stability of a midfielder's final-third passing volume across prior seasons, which is a plausible signal of role stability and so of how reliably the player will keep producing creative and passing output after the move. It is somewhat narrow, though: it measures only one dimension (pass volume into the final third) and is undefined for players with fewer than two observed seasons, and it says little about defensive duels or duel-win percentages, which are part of the outcome set."
+  },
+  "carry_versus_pass_progression_share": {
+   "score": 0.42,
+   "reasoning": "The feature is built entirely from pre-move season metrics (progressive runs and passes per 90 in the prior season), so it is available at prediction time and captures a player's stylistic profile. It is a ratio of two outcome-adjacent metrics that are themselves in the target set, so it may carry signal about how a player's style translates to passing accuracy and duel behaviour, but it says little directly about defensive duels or interceptions, and it is a stylistic share rather than a level, limiting its predictive power across the full metric set."
+  },
+  "valuation_to_career_peak_ratio": {
+   "score": 0.2,
+   "reasoning": "The ratio captures market sentiment about a player's value relative to past fees, which loosely reflects reputation and perceived decline, but it says little about the player's actual on-pitch output metrics like pass accuracy, duel success, or progressive actions. It is also a market-based signal rather than a performance measure, and it is likely to be noisy and partly redundant with other valuation features."
+  },
+  "chance_quality_per_key_pass": {
+   "score": 0.3,
+   "reasoning": "The feature is a pre-move, prior-season ratio of expected assists to key passes, capturing the quality of chances a midfielder creates. It is a sensible style/quality descriptor that may carry some signal for key passes and smart passes, but it has little direct bearing on pass completion, defensive duels, interceptions, or duel win rates, and it is a ratio of two outcome-related inputs that is noisy and undefined for players with zero key passes."
+  },
+  "box_touch_to_on_target_conversion": {
+   "score": 0.3,
+   "reasoning": "The feature is built from prior-season attacking metrics (box touches, shot accuracy, shot volume), which are mainly informative about attacking output (key passes, shots-related quality) and say little about the defensive duel, interception, and passing-accuracy metrics that make up much of the target set. It is also a complex multiplicative proxy that is nullable if any s1 input is missing, and the shot-share term is a crude transform, so it adds limited value beyond its raw components for a midfielder-wide, multi-metric prediction."
+  },
+  "finishing_overperformance_history": {
+   "score": 0.12,
+   "reasoning": "Finishing overperformance over goals versus xG is largely a forward-oriented, shot-based quantity with little bearing on midfielders' passing, progression, defensive duels, or duel-win rates, which make up nearly all the target metrics. Its relevance to a midfielder's future output in this set is weak, though it may loosely reflect general attacking quality or sustained skill."
+  },
+  "final_third_pass_volume_times_accuracy_by_length": {
+   "score": 0.55,
+   "reasoning": "The feature combines final-third pass volume, pass accuracy and average pass length into a controlled-progression style measure, which is a plausible stylistic signal for midfielder output across passing and progression metrics. However, it is a historical aggregate that mostly captures playing style and says little about defensive duels or duel-win rates, and the ratio construction (volume times accuracy divided by length) is somewhat ad hoc, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "accurate_long_ball_share_of_play": {
+   "score": 0.45,
+   "reasoning": "The feature captures the share of passes that are successful long balls in the season before the move, a style-of-play indicator that should carry signal for passing and distribution metrics like accurate passes % and progressive passes. It is a ratio, so it is less confounded by volume, but it says little about duels, defensive actions, or key passes, and it reads only one season, so its usefulness across the full outcome set is moderate."
+  },
+  "successful_progressive_passes_per90_history_mean": {
+   "score": 0.72,
+   "reasoning": "The feature multiplies progressive pass volume by accuracy, averaged over seasons, giving a stable measure of progressive passing ability for midfielders. It directly relates to the outcome metric 'Progressive passes per 90' and plausibly correlates with passes, accurate passes % and smart passes, though it says little about defensive duels, interceptions or duel win rates, so its usefulness across the full metric set is moderate-to-high rather than complete."
+  },
+  "defensive_action_workload_history_mean": {
+   "score": 0.68,
+   "reasoning": "A multi-season average of defensive actions per 90 captures a midfielder's stable defensive role, which is a strong predictor of their future defensive duels, interceptions and defensive-duel win rates at a new club. It is less informative for creative metrics like key or smart passes, and it measures a historical rate rather than destination context, so it is useful but not dominant across the full outcome set."
+  },
+  "interception_per_won_duel_style": {
+   "score": 0.45,
+   "reasoning": "The feature captures a midfielder's defensive style (reading the game versus contesting duels), which is fairly persistent across clubs and should help predict the defensive outcomes such as interceptions and defensive duels. It says little about passing or progression metrics, and it is a ratio of inputs that may already be partly captured by the raw per-90 history, so its value is moderate."
+  },
+  "attacking_1v1_wins_per_90": {
+   "score": 0.42,
+   "reasoning": "The feature captures attacking 1v1 dominance from offensive duels and dribbles, which is a reasonable proxy for a midfielder's ability to win duels and progress play, relevant to duels won % and progressive runs. However, it is a historical attacking-volume measure that says little about passing accuracy, defensive duels, or interceptions, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "expected_goal_contribution_change_s1_vs_s2": {
+   "score": 0.42,
+   "reasoning": "The feature captures year-on-year change in expected goal contributions for midfielders, which is a meaningful attacking-trend signal relevant to key passes, progressive passes and smart passes. However, it covers only attacking output and says little about defensive duels, interceptions, pass accuracy or duel win rates, and it is a noisy delta between two seasons that also ignores the destination context. Its usefulness is moderate and narrow across the full metric set."
+  },
+  "smart_pass_recent_deviation_from_history": {
+   "score": 0.45,
+   "reasoning": "The feature captures the player's recent change in smart passing relative to their own older baseline, which reflects form and trajectory in creative output. Since the outcomes include smart passes, key passes and progressive passes, recent deviation in creativity is informative about the destination-spell level of these metrics, though it says little about defensive duels or duel win rates, and it depends on the player's own history rather than the destination context."
+  },
+  "market_value_log_change_into_transfer": {
+   "score": 0.3,
+   "reasoning": "The feature captures the market's recent upward revision of a midfielder's valuation, which reflects perceived form and momentum that may partly correlate with on-pitch output. However, market value is a noisy proxy driven by reputation, hype and club context rather than the underlying per-90 and percentage metrics, and the change is a single-season summary that adds limited information beyond the player's own performance history."
+  },
+  "defensive_duel_win_rate_volume_weighted": {
+   "score": 0.62,
+   "reasoning": "The feature summarises a midfielder's historical defensive duel win rate, weighted by defensive volume, which is a stable skill signal that should carry over to the destination spell for the defensive duel metrics and plausibly correlate with duels won %. It is less informative for creative or passing metrics, and it is a single-feature summary of history, so its usefulness across the whole outcome set is moderate-to-good rather than top tier."
+  },
+  "workload_recency_ratio": {
+   "score": 0.4,
+   "reasoning": "The ratio captures whether the player's most recent season workload is above or below their longer-run average, which signals a rising or declining role and fitness trend. This plausibly relates to how much a midfielder will be used and how their per-90 output may shift after the move, though it says nothing directly about quality or the destination club, and per-90 metrics are already normalised for minutes, so its effect on rate metrics is indirect."
+  },
+  "injury_days_per_1000_minutes_history": {
+   "score": 0.3,
+   "reasoning": "Injury burden per 1000 minutes captures fragility and availability history, which plausibly relates to sustained playing time and consistency, but it measures injury risk rather than the on-pitch quality metrics (passing accuracy, duel success, progressive actions) that define the outcomes. Its link to per-90 output and percentage metrics is indirect, so it is a modest, weak-to-moderate predictor across the full metric set."
+  },
+  "dribble_success_consistency": {
+   "score": 0.3,
+   "reasoning": "Dispersion of past dribble success captures how stable a midfielder's one-v-one profile is, which plausibly signals consistency in duels won and possibly progressive runs after the move. However, it measures variability rather than level, so it says little about the central output levels (passes, key passes, defensive duels), and it is only defined for players with at least two prior seasons, limiting coverage and signal strength across the full metric set."
+  },
+  "completed_passes_per90_history_mean": {
+   "score": 0.72,
+   "reasoning": "The feature is the historical mean of successful passes per 90, derived from two of the outcome metrics themselves (passes per 90 and accurate passes %) in prior seasons. Since pass volume and completion rate are persistent player traits, the historical mean is a strong baseline predictor for the destination-spell passing outcomes, and it carries some signal for possession involvement that could transfer to progressive and key pass metrics. It does not directly inform defensive or duel metrics, so its usefulness across the full set is good but not complete."
+  },
+  "interception_volatility_history": {
+   "score": 0.4,
+   "reasoning": "Volatility of a player's interceptions across prior seasons captures how stable their defensive role and fitness are, which plausibly signals how reliably their per-90 output will carry over to a new club. It is relevant to the defensive metrics, but its information about passing and attacking metrics is weaker, and it is only defined for players with at least two seasons of history."
+  },
+  "aerial_duels_won_per90_history_mean": {
+   "score": 0.2,
+   "reasoning": "Aerial duels won per 90 is a historical aerial-contest measure that mainly reflects height and set-piece/aerial role, which is only weakly related to the listed outcomes (passing accuracy, progressive passing, key passes, ground duel success, interceptions). It may carry slight signal about defensive duel volume for midfielders, but it is largely orthogonal to most of the target metrics and is not a strong predictor across the full set."
+  },
+  "progressive_runs_trend_slope": {
+   "score": 0.5,
+   "reasoning": "The slope of progressive runs per 90 over prior seasons captures the player's recent trajectory in carrying the ball forward, which is a persistent, somewhat predictable trait for midfielders and relates directly to the progressive runs outcome and plausibly to duels and progressive passing. However, it is a trend over up to five seasons with a minimum of two slots required, so it is noisy for short histories, and it only partly informs the many defensive and passing outcomes in the set."
+  },
+  "offensive_duel_wins_per90_history_mean": {
+   "score": 0.5,
+   "reasoning": "Successful attacking duels per 90 is a player-profile measure of dribbling/ball-carrying involvement that carries over to a new club for midfielders, and it plausibly correlates with progressive runs and duels won, though it says little directly about passing accuracy or defensive metrics. Its history-averaged form is more stable than a single season, which helps. Usefulness is moderate, limited by weak links to the defensive and passing outcomes."
+  },
+  "box_entry_completed_per90_history_mean": {
+   "score": 0.68,
+   "reasoning": "The feature multiplies passes into the box per 90 by their accuracy and averages across prior seasons, giving a stable, player-level measure of penetrative passing quality. This directly relates to key passes, progressive passes, and accurate passes, which are among the outcome metrics, though it says little about defensive duels or interceptions, so its usefulness across the whole set is moderate-to-good rather than complete."
+  },
+  "vertical_passes_s1_vs_history_gap": {
+   "score": 0.4,
+   "reasoning": "The feature captures a recent shift in vertical passing relative to the player's own baseline, which may signal a role change before the move and plausibly carries some information about how the player will pass and progress at the new club. However, it is a narrow signal about one pass type, its link to the ten destination-spell outcomes (including defensive duel and duel win rates) is indirect, and role changes may not persist after a transfer."
+  },
+  "vertical_pass_completed_per90_history_mean": {
+   "score": 0.62,
+   "reasoning": "The feature is a historical average of completed vertical passes per 90, capturing a central-midfield penetrative quality that is a plausible persistent trait and overlaps with progressive and key passing outcomes, while being somewhat distinct from raw pass volume and accuracy. It is a reasonable predictor of several target metrics, though it is a narrower signal than general passing or duel-related history and it doesn't directly address defensive or duel outcomes."
+  },
+  "forward_pass_share_history_mean": {
+   "score": 0.6,
+   "reasoning": "A multi-season average of forward passes as a share of total passes captures a stable playing-style trait of the midfielder, which plausibly carries over to progressive passes, key passes and accurate passing percentage after the move. It is less directly informative for the defensive metrics (duels, interceptions), so its usefulness across the full outcome set is moderate-to-good rather than complete."
+  },
+  "observed_career_depth": {
+   "score": 0.3,
+   "reasoning": "The feature counts how many prior seasons have a measurable pass profile, which describes the depth of history rather than the player's actual quality or style. It can help the model calibrate how much to trust trend and consistency estimates, a reasonable meta-level signal across the outcome set, but it carries no direct information about the destination-spell per-90 metrics themselves. Its usefulness is therefore modest and indirect."
+  },
+  "xa_per90_recent_vs_prior_gap": {
+   "score": 0.55,
+   "reasoning": "Expected-assist trend relative to the player's own baseline captures recent form trajectory and creative role momentum, which plausibly carries over to key passes and progressive passing in the new club. It is less directly informative for defensive metrics and duel win rates, and it is restricted to players with at least two observed seasons, which narrows coverage somewhat."
+  },
+  "forward_pass_directness_share_s1": {
+   "score": 0.6,
+   "reasoning": "Forward pass share from the prior season captures a midfielder's playing style (direct versus recycling), which plausibly carries over to progressive passes, key passes, and progressive runs after the move. It is a ratio, so it is less confounded by raw volume, though it partly overlaps with the pass volume feature and says little about duel metrics."
+  },
+  "club_quality_step": {
+   "score": 0.55,
+   "reasoning": "Moving to a stronger or weaker club quartile plausibly shifts a midfielder's possession share, opportunity volume, and opposition quality, which affects passing, progression, and duel metrics, so the step is informative about environment change. However, it is a coarse, one-dimensional signal that does not capture player ability or role, and its effect on per-90 and percentage metrics is indirect and likely modest relative to the player's own prior output."
+  },
+  "pass_length_drift_slope": {
+   "score": 0.42,
+   "reasoning": "Pass length drift captures a player's tactical evolution toward more direct or shorter distribution, which plausibly relates to progressive passes, key passes and accurate passing percentage. However, it is a historical trend that is only loosely tied to the destination-club outputs, requires at least two seasons of data, and is a weaker signal for defensive duel and duel-win metrics, so its usefulness across the full metric set is moderate."
+  },
+  "completed_forward_passes_per90_s1": {
+   "score": 0.74,
+   "reasoning": "The feature is a season-1 measure of successful forward passes per 90, combining volume and accuracy in advancing play. Since midfielder outputs include passes per 90, accurate passes %, progressive passes and key passes, a pre-move measure of forward passing activity and quality should carry strong persistence signal into the destination spell. It is less informative for defensive duel and interception metrics, so it covers only part of the outcome set."
+  },
+  "expected_output_per_log_market_value": {
+   "score": 0.22,
+   "reasoning": "The feature mixes pre-move attacking output (xG+xA per 90) with market value, but the outcomes are mostly passing, progression, and defensive/duel metrics that xG/xA barely capture for midfielders. Dividing by log market value is a crude ratio that mainly reflects valuation noise rather than the on-pitch style or quality needed across the full metric set, though it does loosely proxy overall quality and price-to-output mispricing."
+  },
+  "box_touches_recent_vs_prior_gap": {
+   "score": 0.22,
+   "reasoning": "The feature captures the recent trend in penalty-area touches for a midfielder, which is a box-presence signal rather than a midfield-passing or defensive-duel signal, so its link to most of the target metrics (passes, pass accuracy, progressive passes, defensive duels, interceptions, duels won) is weak. It may loosely relate to key passes or progressive runs and reflects form momentum, but midfielders rarely have many box touches, making the measure noisy, and the description notes it covers a channel distinct from the xA gap, which limits its cross-metric usefulness."
+  },
+  "successful_dribbles_per90_mean": {
+   "score": 0.42,
+   "reasoning": "Successful dribbles per 90 is a historical volume-times-success measure of a midfielder's take-on ability, which plausibly carries signal about progressive runs and duels won after a move. However, it only indirectly relates to most targets (passing accuracy, defensive duels, interceptions), and the product metric is largely redundant with the component dribble features, so its marginal value across the full outcome set is moderate."
+  },
+  "accurate_passes_consistency": {
+   "score": 0.45,
+   "reasoning": "Season-to-season stability in pass accuracy is a meaningful signal of a reliable passer whose technical level is likely to carry over to the new club, which bears on the accurate passes % outcome and somewhat on other passing metrics. However, it measures only one metric's volatility, says little about the defensive or duel outcomes, and is null for players with fewer than two prior seasons, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "minutes_per_appearance_mean_observed": {
+   "score": 0.6,
+   "reasoning": "Minutes per appearance captures whether a midfielder is a regular starter or a rotation/substitute, which strongly affects per-90 metrics' reliability and typical involvement, and also correlates with role quality. Per-90 rates are less distorted for starters, and role context matters for defensive and progressive outputs. It is a historical summary feature available at transfer time, though it does not capture the new club's tactical context, so usefulness is substantial but not dominant."
+  },
+  "key_passes_per90_mean_recent_vs_history": {
+   "score": 0.4,
+   "reasoning": "The feature captures whether a midfielder's most recent season was above or below their own historical key-pass rate, a form-trend signal that can indicate momentum or regression toward mean. Since the target set includes many metrics beyond key passes (defensive duels, duel win rates, interceptions), this feature is narrow in scope and mostly informative only for the creative/attacking subset, though recent-vs-history deviation can partially reflect general role stability. Its value is moderate, weakened by being a difference that largely reflects noise in a single season."
+  },
+  "final_third_completions_per90_s1": {
+   "score": 0.68,
+   "reasoning": "Completed passes into the final third in the season before the move captures a midfielder's established territorial progression volume, which plausibly carries over to predict destination passing, progressive passing, and key/smart pass output. It is a volume-based measure of successful progression, so it relates to several outcome metrics, though it says little about defensive duels or duel win rates, which limits its breadth across the full set."
+  },
+  "minutes_share_of_full_matches_observed": {
+   "score": 0.45,
+   "reasoning": "Minutes share measures how regularly a midfielder starts and plays, which is a sensible proxy for opportunity and role stability. Per-90 outputs and accuracy percentages are conditioned on minutes, so a player's historical playing time gives some signal about the reliability of their per-90 rates and their likely role at the new club. However, it says little about the quality or style of output itself, and the destination context could change playing time, so its predictive power across these diverse metrics is moderate rather than strong."
+  },
+  "progressive_passes_per90_volatility": {
+   "score": 0.45,
+   "reasoning": "Season-to-season volatility of progressive passing captures consistency and role stability, which plausibly signals how reliably a midfielder will sustain output after a move, and it is relevant across several outcome metrics (progressive passes, accuracy, key passes). However, it is a second-order summary of one metric, and the mean level of prior output and the trend likely carry more predictive signal; it is also null for players with only one observed season, limiting coverage."
+  },
+  "completed_penalty_area_passes_per90_s1": {
+   "score": 0.55,
+   "reasoning": "The feature combines pass completion rate and volume of passes into the penalty area in the season before the move, giving a sensible measure of a midfielder's final-third passing output that is likely to carry over to the new club. It relates most directly to key passes, smart passes and accurate passing metrics, though it says little about defensive duels, interceptions or duel win rates, which limits its usefulness across the full outcome set."
+  },
+  "defensive_duel_success_peer_deviation_s1": {
+   "score": 0.55,
+   "reasoning": "The feature adjusts the prior-season defensive duel success for league tier, giving a cleaner measure of a midfielder's defensive quality that should carry over to the defensive duel and duel metrics in the destination spell. It is a relevant, leakage-free prior-season signal, but it covers only one aspect of the outcome set and says nothing about attacking output such as passing, key passes or progressive metrics, so its usefulness across the full set is moderate."
+  },
+  "long_injury_spell_flag_observed": {
+   "score": 0.2,
+   "reasoning": "A long single injury spell (60+ days) signals fragility and reduced playing time, which could plausibly lower per-90 output volume, but the outcome metrics are per-90 rates and percentages that mostly reflect style and quality rather than availability, so the link to on-pitch rates is weak. The flag is a coarse binary proxy that discards most information and only loosely connects to the specific metrics listed."
+  },
+  "fouls_per_defensive_duel_history_mean": {
+   "score": 0.3,
+   "reasoning": "Fouls per defensive duel captures a player's tackling discipline and style, which plausibly relates to defensive duel rate and win percentage, and it is a historical summary available at transfer time. However, it is a single-dimension style ratio with limited direct link to passing accuracy, progression, or key passes, so its usefulness across the full outcome set is moderate at best."
+  },
+  "accelerations_per90_recent_vs_history_gap": {
+   "score": 0.3,
+   "reasoning": "The feature captures a recent change in a player's acceleration rate relative to their own history, which may signal a shift in physical or ball-carrying tempo that could carry over to the new club. However, it is a noisy difference of per-90 values, is only one physical dimension, and says little about passing accuracy or duel percentages, so its breadth across the full outcome set is limited. Its usefulness is moderate at best."
+  },
+  "prog_passes_trend_slope": {
+   "score": 0.6,
+   "reasoning": "A slope of progressive passes per 90 across prior seasons captures trajectory in a core outcome metric, and trend in line-breaking output plausibly carries into the destination spell for midfielders. It is only one dimension though: it says little about defensive duels, duel win rates, or accuracy, and its signal relies on the trend persisting through a transfer, which is noisy with only two to five seasons."
+  },
+  "accurate_passes_volatility": {
+   "score": 0.55,
+   "reasoning": "Season-to-season volatility in pass completion captures the stability of a midfielder's technical baseline, which plausibly carries over to predicting accurate passes % at the new club and related passing metrics. It is a history-based summary available for midfielders with at least two seasons, but its signal for the many non-pass outcomes (duels, defensive actions) is weaker, and it does not capture the level of output, only its consistency."
+  },
+  "xg_peak_to_recent_gap": {
+   "score": 0.22,
+   "reasoning": "The feature captures the player's recent xG decline from their own peak, which is an attacking-output signal, while the targets are mostly passing, defensive duels, and duel-win percentages where xG is only weakly related. It is a single-season-based signal derived from a generic attacking metric, and for midfielders it adds some information about trajectory but little about the passing, progression, and defensive quality the targets measure. Its usefulness is modest and limited mainly to the key passes and progressive-run metrics."
+  },
+  "prog_runs_step_change_vs_history": {
+   "score": 0.4,
+   "reasoning": "The feature measures the change in progressive runs in the pre-move season versus the player's own older baseline, capturing a possible new role or tempo shift that may persist after the transfer. It is relevant to the progressive runs outcome and plausibly carries some signal for progressive passing and duels, but it is noisy, requires at least two seasons of history, and says little about passing accuracy or defensive metrics, so its usefulness across the full outcome set is moderate."
+  },
+  "def_actions_local_range_ratio": {
+   "score": 0.3,
+   "reasoning": "The feature captures year-to-year volatility in successful defensive actions across prior seasons, a measure of role stability for midfielders. Stable defensive roles may modestly predict whether defensive duel and interception rates carry over after the move, but the feature is a dispersion measure of one input rather than a level, and it says little about passing, progression, or creative outputs. It is also noisy with only 2 to 5 seasons, so its contribution across the full outcome set is limited."
+  },
+  "smart_passes_self_zscore_s1": {
+   "score": 0.3,
+   "reasoning": "The feature is a self-standardised z-score of the player's most recent Smart passes per 90 against their own multi-season history, so it captures whether last season was an unusual spike or dip rather than the player's typical creative level. Regression-to-mean logic suggests anomalous recent spikes may partly revert, which could weakly inform the destination-club creative metrics (key passes, smart passes, progressive passes). However, it is derived from a single metric with a noisy small-sample standard deviation (only 2 slots minimum), says nothing about the move itself or the player's typi"
+  },
+  "key_passes_s1_history_percentile": {
+   "score": 0.42,
+   "reasoning": "The feature captures the player's recent chance-creation level relative to their own history, which is a reasonable proxy for persistent creative quality and likely carries signal for key passes and related passing/progression metrics. However, it only addresses one of the ten outcomes directly, says little about defensive metrics or duel percentages, and a percentile of a single noisy metric over 2-5 seasons is fairly weak evidence for a future destination-club spell."
+  },
+  "passes_volume_discontinuity_flag": {
+   "score": 0.22,
+   "reasoning": "The feature measures the largest season-to-season relative jump in passing volume, a diagnostic of role change or data breaks in the player's history rather than a direct measure of ability. It could help flag unreliable trend features, but it does not carry a clear signal about the destination-spell per-90 and percentage outcomes, and it requires at least two seasons of history, which limits its coverage."
+  },
+  "passes_volume_local_outlier_score": {
+   "score": 0.42,
+   "reasoning": "The feature measures how the latest season's passing volume compares to the player's own historical distribution, which captures recent form relative to baseline and is a reasonable signal of likely future passing output and involvement. However, it is only computed for players with at least three seasons of history, it leans only on one metric (passes per 90) and says nothing about accuracy, defensive duels, or duel success, and its IQR-based scaling is unstable with few slots, so its usefulness across the full outcome set is moderate."
+  }
+ },
+ "elapsed_s": 29.33,
+ "workers": 8,
+ "sec_per_call_wall": 0.177,
+ "written_at": "2026-12-24T00:10:29"
+}

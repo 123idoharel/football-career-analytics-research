@@ -1,0 +1,109 @@
+  admitted destination-performance observations                          92,925  
+    depending on the minutes fallback at one end                          1,604  
+      at the SOURCE end only                                                901  
+      at the DESTINATION end only                                           681  
+      at BOTH ends                                                           22  
+
+=== Q1/Q2. the pre-correction cases, matched into the rebuilt population ===
+  pre-correction fallback-affected arrivals (j04)                        15,148  
+    1_ordering_established                                                5,431  
+    2_endpoint_uncertain_transition_defensible                            3,769  
+    3_reconstruction_probably_wrong                                       5,940  
+    4_unresolvable                                                            8  
+  j05 rows                                                               15,148  
+    j05 A_confirmed_unchanged                                             1,710  
+    j05 B_corrected_to_a_different_club                                   2,684  
+    j05 C_unsettled_keep_as_inferred                                      3,772  
+    j05 D_not_an_arrival_remove                                           6,982  
+  the 3,772 of the brief - j05 category C                                 3,772  
+    of the 3,772, present as a candidate pair in the rebuilt population      1,909  
+    of the 3,772, ADMITTED in the rebuilt population                      1,782  47.2%
+    of the 3,772, admitted AND still fallback-dependent                   1,323  
+    of the 3,772, no longer an arrival at all after the corrections       1,863  the pair does not exist once continuity ordering and the club key are applied
+  of all 15,148 pre-correction affected arrivals, admitted in the rebuilt population      2,773  
+    and still fallback-dependent                                          1,345  
+  of the fallback-dependent set, how many were in the pre-correction set of 15,148      1,345  83.9%
+    of which, category C (the 3,772)                                      1,323  
+  of the fallback-dependent set, NEW - not in the pre-correction set        259  
+
+=== Q3. where the newly fallback-dependent arrivals came from ===
+  newly fallback-dependent admitted arrivals                                259  
+  j04 measured only gap == 1 pairs; the rebuilt population also admits gap == 0 pairs that are
+  cross-calendar rather than within-season, which j04 never looked at:
+    of the new ones, gap == 0 (same season label, different real window)          0  
+    of the new ones, gap == 1                                               259  
+  the corrections that move an arrival INTO the admitted population:
+    new ones whose positional group now resolves from pre-transfer information        259  D1 - the previous build used the destination season
+    new ones admitted by the in-scope 900-minute test                       259  D4 - and 0 of them do NOT reach 900 on all competitions
+  ordering-source pairs among the new ones:
+      single_club          minutes_fallback        117
+      minutes_fallback     single_club              57
+      transfermarkt_date   minutes_fallback         45
+      continuity           minutes_fallback         17
+      minutes_fallback     season_window            13
+      season_window        minutes_fallback          4
+      minutes_fallback     continuity                3
+      minutes_fallback     minutes_fallback          2
+
+=== Q4. does the fallback set the ENDPOINTS or only the order of intermediate spells? ===
+  fallback-dependent arrivals whose DIRECTION is fixed by the real season windows      1,604  100.0% - minutes choose the endpoint club, not the direction
+    of those, the destination window opens a full season later (gap == 1)      1,604  
+    of those, the same season LABEL across a calendar boundary (gap == 0)          0  
+  fallback-dependent arrivals where the windows do NOT separate the two spells          0  here the fallback would decide the direction itself
+
+=== Q5. independent evidence for the reconstructed transition ===
+  fallback-dependent arrivals with TRANSFERMARKT evidence for the exact pair         25  1.6%
+    with evidence for one side only (corroborated)                          753  
+    with no Transfermarkt record on either side (inferred)                  826  
+  fallback-dependent arrivals corroborated by career continuity at the other club         21  
+  fallback-dependent arrivals with at least one independent support       1,604  100.0%
+
+=== Q6. what remains genuinely unsupported ===
+  fallback-dependent arrivals with NO independent support                     0  
+  fallback-dependent arrivals whose endpoint continuity CONTRADICTS           0  the named endpoint is the club the player continued from or into
+    of those, also carrying Transfermarkt evidence for the exact pair          0  a return or a loan explains these - the pair is on record
+  fallback-dependent arrivals that are LIKELY WRONG                           0  
+
+  the final breakdown of the fallback-dependent arrivals:
+    A_pair_on_record                                                         25  1.6%
+    B_corroborated_by_continuity                                             21  1.3%
+    C_direction_certain_endpoint_inferred                                 1,558  97.1%
+
+=== representative real observations ===
+
+  [A_pair_on_record]  TM109715
+      recorded transition: 2016 Lugano (Swiss Super League)  ->  2017 Chiasso (Swiss Challenge League)
+      ordering: source=minutes_fallback destination=single_club | evidence=verified | windows 2016-07-01 -> 2017-07-01
+        2016  Aarau                                733 min
+        2016  Lugano                               295 min   <= SOURCE
+        2017  Chiasso                             1867 min   <= DESTINATION
+        2018  Chiasso                             3047 min
+
+  [B_corroborated_by_continuity]  TM130195
+      recorded transition: 2018 River Plate (Uruguay Primera División)  ->  2019 Rampla Juniors (Uruguay Primera División)
+      ordering: source=transfermarkt_date destination=minutes_fallback | evidence=corroborated | windows 2018-01-01 -> 2019-01-01
+        2017  Guayaquil City                      1879 min
+        2017  Rampla Juniors                      1823 min
+        2018  Guayaquil City                       838 min
+        2018  River Plate                          744 min   <= SOURCE
+        2019  Rampla Juniors                      1243 min   <= DESTINATION
+        2019  América de Quito                     181 min
+        2019  Cobreloa                              96 min
+        2020  Cobreloa                            2298 min
+
+  [C_direction_certain_endpoint_inferred]  TM100399
+      recorded transition: 2020 Feyenoord (Eredivisie)  ->  2021 Kasımpaşa (Süper Lig)
+      ordering: source=single_club destination=minutes_fallback | evidence=corroborated | windows 2020-07-01 -> 2021-07-01
+        2019  Feyenoord                           1020 min
+        2020  Feyenoord                           1415 min   <= SOURCE
+        2021  Kasımpaşa                            917 min   <= DESTINATION
+        2021  København                            367 min
+
+=== population implications of each option ===
+    retain every fallback-dependent arrival (current)                    92,925  +0 obs, 47,386 players
+    exclude only the likely-wrong reconstructions                        92,925  +0 obs, 47,386 players
+    exclude likely-wrong and wholly unsupported                          92,925  +0 obs, 47,386 players
+    retain only where the pair is on record or continuity agrees         91,367  -1558 obs, 46,890 players
+    exclude every fallback-dependent arrival                             91,321  -1604 obs, 46,871 players
+
+wrote k03_checks.csv, k03_fallback_classification.csv, k03_category_C_tracking.csv

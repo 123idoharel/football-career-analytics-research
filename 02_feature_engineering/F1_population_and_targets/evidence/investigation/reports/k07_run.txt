@@ -1,0 +1,65 @@
+
+=== the documented construction (HANDOVER_SAGI/DATA_CONSTRUCTION.md) ===
+    DATA_CONSTRUCTION.md:161  A **spell** is one player at one club in one competition in one season.
+  the document states the spell grain                                         1  
+    DATA_CONSTRUCTION.md:190  ## 6. Aggregation to one row per (pid, season)
+  the document states the aggregation grain                                   1  
+    DATA_CONSTRUCTION.md:194  > **Aggregate only spells in the 131 approved competitions.** Minutes and metrics from youth competitions
+  the document mandates competition filtering BEFORE aggregation              1  
+    DATA_CONSTRUCTION.md:380  The ≥450 threshold is applied to **in-scope minutes only** — minutes played in youth or out-of-scope
+  the document states the 450-minute screen uses in-scope minutes only              1  
+    DATA_CONSTRUCTION.md:245  The player-season's competition is that of its **highest-minutes spell**; its tier is that competition's
+  the document defines the player-season competition                          1  
+  any mention of a CLUB-SEASON grain in the document                          0  a club-season grain is what would carry the fold
+
+=== the reconstruction scripts (measurement/revision9) ===
+  p01_pop.py - the scope filter                                               1  line 37
+  p01_pop.py - the first file read                                            1  line 38
+  p01_pop.py - filtering precedes reading                                     1  the out-of-scope export is never opened
+      groupby keys used anywhere in the script:
+        groupby(['pid', 'season'])
+  p01_pop.py - any grain that includes the club                               0  none - aggregation is (pid, season) only
+      tm = X.loc[X.tm_id.notna(), ['wy', 'tm_id']].drop_duplicates()
+      .drop_duplicates(['pid', 'season', 'comp', 'club'], keep='first'))
+  p03_panel.py - the scope filter                                             1  line 38
+  p03_panel.py - the first file read                                          1  line 39
+  p03_panel.py - filtering precedes reading                                   1  the out-of-scope export is never opened
+      groupby keys used anywhere in the script:
+        groupby(['pid', 'season'])
+  p03_panel.py - any grain that includes the club                             0  none - aggregation is (pid, season) only
+      tm = X.loc[X.tm_id.notna(), ['wy', 'tm_id']].drop_duplicates()
+      .drop_duplicates(['pid', 'season', 'comp', 'club'], keep='first'))
+
+=== the empirical consequence, measured on this project's own rebuild of that construction ===
+  spells in the PLI-equivalent layer                                    629,633  
+    outside the approved scope                                                0  must be 0
+  player-seasons aggregated from those spells                           427,327  
+    minutes contributed by any out-of-scope competition                       0  structurally impossible: the rows do not exist in the layer being aggregated
+  club-seasons in s06 - the folded layer                                911,079  
+    folding more than one competition                                     1,390  
+    whose representative flag says in-scope while holding excluded football            980  the destination-side artefact; s06 exists only to reconstruct transfers
+  player-season rows in the PLI layer built from s06                          0  the player-season panel reads s01 directly
+
+=== finding ===
+  The Professional Level Index construction has NO club-season grain. Its spell grain is
+  (pid, season, competition, club) and it aggregates straight to (pid, season); the competition
+  filter is applied when the export file is SELECTED, so an out-of-scope export is never opened.
+  The representative-flag artefact needs a layer that folds competitions under one club-season and
+  then tests a condition on the surviving label. The PLI has no such layer and no such test.
+  s06_club_seasons exists only inside this Stage 1 directory, to reconstruct a player's ordered
+  club history for the destination population, and nothing in the PLI reads it.
+  U4 is therefore CLOSED: the PLI is unaffected, and no correction needs to be communicated for it.
+
+=== a separate matter found while inspecting, NOT the folding problem ===
+  DATA_CONSTRUCTION.md section 7 documents the positional career-carry as carrying 'the player's
+  own LATEST resolved group across his other seasons', and p01_pop.py / p03_panel.py implement it
+  as groupby('pid').pos.last() over seasons sorted ascending - the player's LAST resolved season,
+  which for an early unresolved season is a FUTURE one. Stage 1 corrected this to a backward-only
+  carry under section 9 of the previous brief, so the two constructions now DIVERGE:
+  Stage 1 player-seasons resolved by the backward-only carry                132  
+    carried from a later season (the PLI behaviour)                           0  must be 0 in Stage 1
+  Stage 1 eligible player-seasons                                       427,327  the PLI gate documents 427,558 - a 231-row divergence
+  This is a documentation and reproducibility matter for the PLI owner, not a scope-contamination
+  one, and the brief forbids modifying the handover package. It is reported, not acted on.
+
+wrote k07_checks.csv, k07_pli_evidence.csv

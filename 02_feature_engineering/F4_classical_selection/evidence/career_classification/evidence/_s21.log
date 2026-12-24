@@ -1,0 +1,208 @@
+========================================================================================================
+s21 -- measurements for the approved documentation corrections
+========================================================================================================
+
+2. REDUNDANCY REMOVALS -- TWO UNITS
+
+   candidate-variable removals  129   (925 relevant -> 796 final)
+   encoded-column removals      133   (971 relevant -> 838 final)
+   of which indicator columns   4   (foot)
+   133 - 4 = 129   -- the two counts differ by exactly the pruned indicators, because dropping an
+   indicator column does not remove the categorical VARIABLE: its other levels remain encoded.
+   CHECK: both counts reconcile exactly.
+
+3. GOALKEEPER CELLS -- WHAT THE 32.4% IS AND IS NOT
+
+   relaxation    GK null     GK obs   GK ratio  GK est. FDP
+   ----------------------------------------------------------
+   0%              24.6%      57.1%       2.32        24.6%
+   15%             32.4%      61.6%       1.90        29.9%
+   30%             40.7%      66.2%       1.62        35.2%
+   50%             54.5%      75.3%       1.38        39.5%
+
+   At the adopted configuration the goalkeeper null pass rate is 32.4% and the goalkeeper
+   observed pass rate is 61.6%. The null rate is the probability that an UNINFORMATIVE feature
+   passes, not the share of the retained goalkeeper columns that is noise. The corresponding
+   estimated FDP is 29.9%, and it rests on the section 5.2 assumptions.
+
+   For comparison, outside goalkeepers: null 4.9%, observed 45.7%, estimated FDP 6.1%.
+
+4. PROFESSIONAL-DEVELOPMENT MEDIANS AGAINST EACH RUNG
+
+   scored clsA_GK_single         34 features
+   scored clsA_DEF_single        93 features
+   scored clsA_MID_single        93 features
+   scored clsA_FWD_single        91 features
+   scored clsB_GK_single         34 features
+   scored clsB_DEF_single        93 features
+   scored clsB_MID_single        93 features
+   scored clsB_FWD_single        91 features
+   scored clsA_GK_multi          65 features
+   scored clsA_DEF_multi         149 features
+   scored clsA_MID_multi         151 features
+   scored clsA_FWD_multi         150 features
+   scored clsB_GK_multi          65 features
+   scored clsB_DEF_multi         149 features
+   scored clsB_MID_multi         151 features
+   scored clsB_FWD_multi         150 features
+
+   Medians over the EIGHT MULTI-SEASON datasets (the only place historical features exist).
+
+                                     eta^2      |rho|     max|d|  n cells
+   ----------------------------------------------------------------------
+   professional development         0.0023     0.0352     0.0970      312
+   current-season candidates        0.0201     0.1326     0.2654      624
+
+   threshold at                      eta^2      |rho|     max|d|
+   --------------------------------------------------------------
+   0%                              0.01000 BELOW    0.10000 BELOW    0.14700 BELOW
+   15%                             0.00850 BELOW    0.08500 BELOW    0.12495 BELOW
+   30%                             0.00700 BELOW    0.07000 BELOW    0.10290 BELOW
+   50%                             0.00500 BELOW    0.05000 BELOW    0.07350 ABOVE
+
+   CORRECTION. The professional-development median max|d| = 0.0970 EXCEEDS the 50% threshold of
+   0.07350. It is below the other three rungs only. The earlier claim that all three medians lie
+   below EVERY threshold on the ladder is therefore wrong for Cliff`s delta at the 50% rung.
+
+   Share of professional-development cells passing EACH criterion, by rung:
+
+   relaxation   eta^2 pass   |rho| pass  max|d| pass selected 2-of-3
+   ------------------------------------------------------------------
+   0%                 8.7%         4.8%        28.5%           7.7%
+   15%               12.5%         9.3%        35.9%          13.1%
+   30%               15.7%        16.3%        47.8%          21.5%
+   50%               25.0%        33.0%        65.7%          39.1%
+
+   This is the mechanism behind the jump from 35 to 102 columns at 50%: the delta criterion
+   crosses the category`s own median there, so it begins to fire on more than half the cells and
+   carries them to a second criterion.
+
+5. RETENTION BY CATEGORY, EACH UNIT SEPARATELY
+
+   CANDIDATE VARIABLES (offered 1,692 = 1,664 numeric + 28 categorical variables)
+
+   category                      offered           0%          15%          30%          50%
+   --------------------------------------------------------------------------------------------
+   raw professional                  924    416 (45%)    473 (51%)    525 (57%)    598 (65%)
+   engineered current                156    112 (72%)    121 (78%)    127 (81%)    131 (84%)
+   economic information               32    32 (100%)    32 (100%)    32 (100%)    32 (100%)
+   other current context             172     81 (47%)     85 (49%)     87 (51%)     95 (55%)
+   economic development               48     41 (85%)     43 (90%)     44 (92%)     46 (96%)
+   professional development          312      21 (7%)     35 (11%)     55 (18%)    102 (33%)
+   other historical                   48       4 (8%)      7 (15%)     11 (23%)     18 (38%)
+   --------------------------------------------------------------------------------------------
+   TOTAL                            1692  707 (41.8%)  796 (47.0%)  881 (52.1%) 1022 (60.4%)
+   CHECK: every column totals the cand_final figure in s18_sensitivity.csv.
+
+   FEATURE COLUMNS (counts only -- no percentage, because the denominator above is in the other
+   unit; the 28 categorical variables have no fixed column count until they are encoded)
+
+   category                               0%          15%          30%          50%
+   ------------------------------------------------------------------------------------
+   raw professional                      416          473          525          598
+   engineered current                    112          121          127          131
+   economic information                   32           32           32           32
+   other current context                 123          127          129          137
+   economic development                   41           43           44           46
+   professional development               21           35           55          102
+   other historical                        4            7           11           18
+   ------------------------------------------------------------------------------------
+   TOTAL                                 749          838          923         1064
+
+6. THE PERMUTATION-STAGE APPROXIMATION -- EXTENT AT THE ADOPTED CONFIGURATION
+
+   The null figures resolve retention ties on FULL-ROW statistics; the observed figures use the
+   approved five-step rule on each pair`s COMMON rows. The two can differ only for a pair with
+   incomplete overlap.
+
+   decisions at the adopted configuration           133
+   of those, pairs with incomplete overlap          10
+   resolved on coverage (step 3)                    6
+   complete-overlap pairs, where the two rules coincide  123
+
+      lower coverage                                     6
+      lower eta2 on common rows                          4
+
+   No OBSERVED number in this study uses the approximation. It affects only the null columns of
+   the tables in sections 2.3, 2.4, 2.5, 2.6 and 3.1, and only through the 10 pairs above.
+
+7. eta^2 AGAINST omega^2 FOR THE NUMERIC CRITERION -- THE BIAS GROWS AS n FALLS
+
+   For a one-way layout with k groups and n observations the bias-corrected estimator is
+   omega^2 = (SS_b - (k-1)MS_w) / (SS_t + MS_w), and eta^2 - omega^2 is approximately
+   (k-1)(1-eta^2)/n. With k = 3 that is about 2/n, so it GROWS as the population shrinks --
+   the opposite of what an earlier draft stated.
+
+   measured clsA_GK_single         median 0.0182  max 0.0193  flips 3
+   measured clsA_DEF_single        median 0.0031  max 0.0047  flips 1
+   measured clsA_MID_single        median 0.0036  max 0.0042  flips 3
+   measured clsA_FWD_single        median 0.0050  max 0.0059  flips 3
+   measured clsB_GK_single         median 0.0094  max 0.0104  flips 3
+   measured clsB_DEF_single        median 0.0017  max 0.0027  flips 3
+   measured clsB_MID_single        median 0.0021  max 0.0025  flips 1
+   measured clsB_FWD_single        median 0.0027  max 0.0032  flips 3
+   measured clsA_GK_multi          median 0.0061  max 0.0088  flips 2
+   measured clsA_DEF_multi         median 0.0010  max 0.0015  flips 0
+   measured clsA_MID_multi         median 0.0012  max 0.0017  flips 1
+   measured clsA_FWD_multi         median 0.0016  max 0.0020  flips 2
+   measured clsB_GK_multi          median 0.0063  max 0.0093  flips 6
+   measured clsB_DEF_multi         median 0.0011  max 0.0016  flips 3
+   measured clsB_MID_multi         median 0.0013  max 0.0019  flips 1
+   measured clsB_FWD_multi         median 0.0017  max 0.0022  flips 0
+   dataset                   rows   players  median gap     max gap        ~2/n    flips
+   --------------------------------------------------------------------------------------
+   clsA_GK_single             110       110      0.0182      0.0193      0.0182        3
+   clsA_DEF_single            653       653      0.0031      0.0047      0.0031        1
+   clsA_MID_single            553       553      0.0036      0.0042      0.0036        3
+   clsA_FWD_single            398       398      0.0050      0.0059      0.0050        3
+   clsB_GK_single             211       211      0.0094      0.0104      0.0095        3
+   clsB_DEF_single           1154      1154      0.0017      0.0027      0.0017        3
+   clsB_MID_single            938       938      0.0021      0.0025      0.0021        1
+   clsB_FWD_single            733       733      0.0027      0.0032      0.0027        3
+   clsA_GK_multi              330       110      0.0061      0.0088      0.0061        2
+   clsA_DEF_multi            1981       685      0.0010      0.0015      0.0010        0
+   clsA_MID_multi            1604       608      0.0012      0.0017      0.0012        1
+   clsA_FWD_multi            1227       470      0.0016      0.0020      0.0016        2
+   clsB_GK_multi              319       160      0.0063      0.0093      0.0063        6
+   clsB_DEF_multi            1880       906      0.0011      0.0016      0.0011        3
+   clsB_MID_multi            1480       750      0.0013      0.0019      0.0014        1
+   clsB_FWD_multi            1172       607      0.0017      0.0022      0.0017        0
+   --------------------------------------------------------------------------------------
+   MEDIAN / MAX / TOTAL                          0.0024      0.0193                   35
+
+   The gap is largest exactly where the populations are smallest: 0.0182 median in clsA_GK_single
+   (110 rows) against 0.0010 in clsA_DEF_multi (1981 rows). At the adopted eta^2 threshold of 0.0085 the gap in the
+   smallest datasets is of the same order as the threshold itself, so eta^2 at the line there is
+   an optimistic estimate of the population quantity Cohen`s benchmark describes.
+
+   Substituting omega^2 for eta^2 in the numeric criterion, at the same threshold, would change
+   35 of 1652 selections. The procedure is NOT changed -- eta^2 is retained as approved -- and this
+   is recorded as a limitation of the numeric criterion in small populations.
+
+8. MARKET-VALUE PROVENANCE -- WHAT WAS ACTUALLY VERIFIED
+
+   Market-value-derived candidate cells: 96 across the 16 datasets, resolving to 8 distinct
+   columns: A1_mv_vs_peak, A2_mv_log_change, A3_mv_log_slope, A4_seasons_since_peak, F041, F042, mv_end_eur, mv_start_eur
+
+   column                 registry source                  max slot
+   --------------------------------------------------------------------
+   A1_mv_vs_peak          mv_end_eur_s1..s5                       1
+   A2_mv_log_change       mv_end_eur_s1, mv_end_eur_s2            2
+   A3_mv_log_slope        mv_end_eur_s1..s5                       1
+   A4_seasons_since_peak  mv_end_eur_s1..s5                       1
+   F041                   cutoff-season raw fields                0
+   F042                   cutoff-season raw fields                0
+   mv_end_eur             mv_end_eur                              1
+   mv_start_eur           mv_start_eur                            1
+
+   Every market-value input resolves to slots s1..s5 -- the INPUT panel, with _s1 the cutoff.
+   Across all 1692 candidate cells in the 16 registries the maximum slot referenced in any source
+   or formula is s2, and 0 candidates reference a slot beyond the input panel.
+
+   What this verifies: the two level features mv_end_eur / mv_start_eur and the four
+   A-block derivatives A1_mv_vs_peak, A2_mv_log_change, A3_mv_log_slope, A4_seasons_since_peak
+   are all built from mv_*_s1..s5, which lie at or before the cutoff. What it does NOT verify is
+   anything about the upstream valuation series itself -- whether a value stamped to a season
+   was revised later in the provider`s history is outside this layer and was not audited.
+
+written: s21_cells.csv, s21_omega_bias.csv, s21_mv_provenance.csv, s21_corrections.txt

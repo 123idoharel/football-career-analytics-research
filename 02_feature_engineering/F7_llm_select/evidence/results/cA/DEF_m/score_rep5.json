@@ -1,0 +1,512 @@
+{
+ "unit": "classification_A/DEF/multi",
+ "method": "score",
+ "repetition": 5,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 124,
+ "n_scored": 124,
+ "errors": [],
+ "scores": {
+  "height": {
+   "score": 0.4,
+   "reasoning": "Height is a static physical attribute that matters for defenders, particularly aerial duels and set-piece threat, so it carries some signal about career level. However, it is a weak predictor on its own compared with performance, minutes, and club-level indicators, and many elite defenders are not especially tall, so its marginal value is modest."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Accelerations with the ball capture explosive ball-carrying speed, a physical trait that can help defenders progress play, but for defenders it is a secondary attribute relative to defensive quality, aerial ability, and positioning. It is measured in a single cutoff season, so it is noisy, and it likely carries modest signal about long-term career level."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Forward-pass completion percentage in the cutoff season is a measure of passing quality and composure, which can be a modest signal of technical ability for defenders, but it is heavily confounded by role, position in build-up, and style, and it is a single-season rate that is noisy. Its predictive value for long-run career tier over seasons 6-10 is likely limited but not negligible."
+  },
+  "foot": {
+   "score": 0.04,
+   "reasoning": "A defender's dominant foot is a physical trait with essentially no causal link to long-run career quality; at most it may marginally correlate with positional role or squad fit (e.g., left-sided centre-backs), which is weak and unreliable. It carries little predictive signal for Regular/Elite/Superstar classification."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.22,
+   "reasoning": "Back-pass completion in the cutoff season is a narrow passing-accuracy measure that mostly reflects a defender's comfort on the ball and team style rather than sustained quality or ceiling. It is a single-season, low-variance proxy with weak link to long-term elite status, though it may carry some signal about technical composure in build-up play."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.22,
+   "reasoning": "Cross accuracy for defenders is a weak proxy for overall quality; full-backs and wing-backs use crossing more, and accuracy mostly reflects role and team style rather than elite ability. Measured only in the cutoff season, it is noisy and captures a narrow slice of defensive value, so it likely carries modest predictive signal for a long-horizon Regular/Elite/Superstar label."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.12,
+   "reasoning": "Right-flank crossing accuracy in a single cutoff season is a narrow, situational skill measure for defenders, and it is noisy with small sample sizes. Career level for defenders depends far more on overall defensive quality, consistency and availability than on one crossing percentage from one flank, so its predictive signal for long-run tier is weak."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, crossing accuracy is a minor skill compared with defensive metrics, and left-flank crossing accuracy from a single season is a narrow, noisy measure that mainly reflects fullback/wingback role and sample size. It may carry weak signal about attacking-fullback quality but is unlikely to strongly separate Regular, Elite and Superstar long-term outcomes."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Long-pass completion percentage is a meaningful passing-quality signal for defenders, reflecting distribution range and technique that scouts value in centre-backs and full-backs. However, it is a single-season rate that is partly role- and team-style dependent, and it is a noisy, narrow indicator of eventual career tier compared with broader defensive or overall quality measures."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.3,
+   "reasoning": "Final-third pass completion for defenders reflects a progression skill that is relevant to a modern defender's ability to contribute in possession, and it is a single-season snapshot that may carry some signal about quality. However, defenders rarely pass into the final third often, so the percentage is noisy, low-volume, and heavily dependent on team tactics and role, which weakens its link to long-run career tier."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "For defenders, overall pass completion in the cutoff season is a reasonable indicator of technical composure and ball-playing quality, which scouts value when judging long-term progression. However, it is a single-season snapshot, heavily influenced by team style and role, and is a weaker discriminator of elite versus regular careers than defensive or athletic metrics, so its predictive value is moderate."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.22,
+   "reasoning": "For defenders, passing into the penalty area is a secondary skill; the completion rate of such passes reflects passing quality and team style more than the defining traits of elite defending. It is measured in a single season and is noisy with small samples, and it is not a strong indicator of long-term defender stardom relative to defensive metrics or minutes/availability."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "Progressive pass completion for defenders reflects ball-playing quality and press resistance, a skill that plausibly distinguishes players who sustain higher levels. However, it is a single-season rate measured at the cutoff, so it is noisy, sample-dependent on minutes, and only a partial proxy for long-run career level compared with volume or longer-history measures."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.6,
+   "reasoning": "Short and medium pass completion is a core marker of technical security and build-up competence for defenders, and it is a stable skill that tends to persist across seasons, so it should carry real signal about whether a defender reaches a sustained regular or elite level. However, it is a single-season snapshot, is partly dependent on role and team style, and is less discriminating at the top end than progressive passing or defensive metrics, so it is useful but not decisive."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Smart passes are threading passes into the opposition's defensive lines, a creative action that is less central to defender roles than progressive or defensive metrics. Its completion rate in a single cutoff season is a noisy, partly role-driven measure, and for defenders it carries only modest information about long-run elite status, though a higher accuracy may hint at press-resistant passing quality."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.15,
+   "reasoning": "Accurate through passes percentage for defenders is a rare, low-volume measure of incisive passing and is a weak indicator of defensive quality, which dominates defender career level. It is measured only in the cutoff season, so it is noisy and captures little about long-run level, though it may hint at ball-playing ability in a few cases."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Vertical-pass completion percentage in the cutoff season is a passing-quality indicator relevant to defenders who progress play, and it is a single-season snapshot of a skill that tends to persist. However, it is a narrow measure that depends on role and team style and is only one of many passing and defensive metrics, so its predictive power for long-run career tier is moderate at best."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.45,
+   "reasoning": "Aerial duel win percentage is a core defensive quality for centre-backs and is a plausible signal of sustained defensive competence, which relates to long-run career level. However, it is a single-season rate that is noisy, sensitive to playing position and team style, and only partially captures overall defensive ability, so its predictive power for a seasons 6-10 outcome is moderate rather than strong."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Aerial duel volume per 90 in the cutoff season is a meaningful signal for centre-backs, since aerial dominance is a core defensive attribute and often correlates with physical profile and role usage at higher levels. However, it is a single-season volume metric that captures role and playing style (a team that concedes many set pieces or plays a direct style inflates it) more than quality, and it is one of many possible defensive indicators, so its predictive power for long-run career tier is moderate at best."
+  },
+  "Assists per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Assists per 90 is a chance-creation metric, which for defenders is a weak signal of quality since defenders rarely create chances; the sample of assists is small and noisy at the cutoff season, and it measures a secondary skill for the position. It may still carry some signal about attacking-minded full-backs who tend to have longer, higher-level careers, but overall it is a marginal predictor of long-run elite status for defenders."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.35,
+   "reasoning": "For defenders, average long pass length in the cutoff season reflects distribution range and playing style (e.g., ball-playing centre-backs stretching play), which is a plausible marker of technical quality and of a role at higher levels. However, it is a single-season, style-dependent metric that can be heavily shaped by team tactics and position, and it says little about defensive quality, the dominant driver of defender careers. Its predictive value for a 5-season-later career tier is therefore modest."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.3,
+   "reasoning": "Average pass length in the cutoff season captures a defender's distribution style (long vs. short passing), which can reflect role, quality of distribution and team system, but it is a single-season style metric with weak direct link to long-run career tier. Its predictive value for a 5-season-later elite/superstar classification is modest, likely mainly as a proxy for overall technical quality or playing for a strong side."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Back passes per 90 mainly reflect a team's possession style and a defender's comfort under pressure rather than individual quality; it is a weak, indirect signal of long-term career level. It is a single-season volume metric measured at the cutoff, so its link to a fixed later window of elite-versus-regular outcomes is tenuous and likely confounded by team tactics."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, crossing volume is a minor, role-dependent stat: wing-backs and attacking fullbacks cross more, but raw left-flank crossing per 90 in a single cutoff season says little about long-run quality or career tier. It is a single-side, single-season measure with high noise and weak link to eventual Regular/Elite/Superstar status compared with broader defensive or overall performance indicators."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Crosses per 90 for a defender reflects attacking-wide role and team style more than quality; some full-backs with high crossing volume may progress, but crossing volume is a weak and role-confounded signal of long-run elite status compared with defensive quality or overall performance metrics. It is measured only in the cutoff season, adding noise relative to multi-season history."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, crossing volume from the right flank in a single cutoff season is a narrow, tactically contingent measure: it mostly reflects playing role and team system (wing-back or attacking full-back usage) rather than underlying quality, and it is a single-season snapshot. Long-run career tier is more plausibly tied to broader defensive quality, consistency and overall output, so this feature carries only weak signal, though it may proxy some attacking-fullback profiles that sometimes progress."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Deep completions per 90 measures a defender's ability to progress play into the final third, which is a chance-creation skill rarely central to defender quality. It is a single-season snapshot and may be less predictive of long-run elite status for defenders than defensive metrics or sustained performance indicators, though it does capture some ball-playing and technical quality that can distinguish higher-level defenders."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Crosses into the six-yard box are a narrow, low-volume crossing action that is rarely a primary indicator of a defender's overall quality or long-term career level; it is largely a function of team style and full-back/wing-back role, and is a weak signal compared with defensive metrics, minutes, or progressive passing. Its single-season measurement at the cutoff adds noise, though it may weakly proxy for an attacking full-back profile that sometimes correlates with career progression."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.55,
+   "reasoning": "Defensive duel success rate is a core per-90 quality indicator for defenders and reflects tackling and 1v1 ability, which scouts and coaches weigh heavily when judging long-run level. However, it is a single-season rate, noisy and sensitive to role, opponent quality and playing time, and it captures only one dimension of defending, so it is a useful but moderate predictor of a five-year later career tier."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Dribbling volume is a stylistic trait that is relatively unimportant for centre-backs and full-backs compared with defensive and passing metrics, so it is a weak signal of long-run defender quality. Measured only in the single cutoff season, it is also noisy and sensitive to role and team style, though a high rate may hint at a ball-playing or attacking full-back profile that occasionally correlates with sustained success."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Deep completed crosses per 90 measures a defender's attacking delivery into the box in one cutoff season, which is a narrow, role-dependent skill (wide defenders/fullbacks on attacking teams) and says little about overall defensive quality or durability that drives Regular/Elite/Superstar status over seasons 6 to 10. It is a single-season, low-sample measure that is noisy and partly reflects team style rather than individual ability, so its predictive value for long-run career tier is modest."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Defensive duels per 90 measures defensive activity volume in the cutoff season, which is a reasonable proxy for role and playing time for defenders, but it is a volume metric heavily influenced by team style and possession (teams that concede more possession generate more defensive duels) and says little about quality. Its predictive value for long-run Regular/Elite/Superstar status is moderate at best, and it is a single-season measure rather than a multi-season summary."
+  },
+  "Duels per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Duels per 90 measures defensive activity volume in the cutoff season, which is a meaningful proxy for a defender's role and involvement, but it is a generic count that rewards both good and poor defending and is heavily influenced by team style and playing time. As a single-season snapshot it is only a moderate predictor of long-run career tier, though it is more relevant than most attacking metrics for defenders."
+  },
+  "Duels won, %_s1": {
+   "score": 0.45,
+   "reasoning": "Duels won percentage in the cutoff season is a general measure of defensive physicality and competitiveness, which is relevant for defenders and plausibly correlates with sustained high-level performance. However, it is a single-season, rate-based measure that is noisy, heavily influenced by role and team style, and only moderately predictive of long-run career tier compared with volume, consistency, or league-level indicators."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.12,
+   "reasoning": "Goal conversion for a defender in a single cutoff season is driven by tiny shot counts and noise, and defenders' finishing rarely reflects their long-run level. It is a weak, unstable signal for predicting a fixed later career tier, though it may marginally reflect attacking threat or role."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Fouls suffered per 90 for a defender reflects being targeted or drawing contact, which is loosely tied to ball-carrying and attacking involvement, but for defenders it is a weak proxy for quality and is heavily influenced by team style and role. Its link to long-term elite status over seasons 6 to 10 is likely modest compared with core defensive or progression metrics."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Fouls per 90 in the cutoff season is a single-season discipline measure that reflects playing time, team style, and tactical role as much as defensive quality; committing fouls is not a clear marker of a defender's long-run elite potential, and it is only one season of a noisy rate. It may carry weak signal (e.g., reckless or poorly positioned players), but it is unlikely to be a strong predictor of later Regular/Elite/Superstar status."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Forward passes per 90 for defenders in the cutoff season reflects progressive distribution and ball-playing ability, which scouts value in modern centre-backs and full-backs, so it plausibly signals longer-term quality. However, it is a single-season volume metric that is heavily confounded by team style and possession dominance, and it says little about defensive quality, which drives defender careers more, so its predictive value for a multi-season career tier is moderate at best."
+  },
+  "Goals per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, goals per 90 in a single cutoff season is a sparse, noisy signal of overall quality; goal output is largely incidental to a defender's role, though set-piece threat and attacking contribution can mildly indicate a higher-level or more versatile player. Its single-season measurement adds volatility, so its predictive value for a long-run Regular/Elite/Superstar outcome is limited."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 in the cutoff season is a narrow finishing-type measure for defenders, and is very noisy given low counts per season. It carries little information about overall career level (Regular vs Elite vs Superstar), which depends more on sustained performance, minutes, and general quality. Some weak signal may exist via aerial threat at set pieces, but it is largely redundant with broader attacking contribution measures."
+  },
+  "Interceptions per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Interceptions per 90 is a core defensive-quality metric for defenders, reflecting anticipation and reading of the game, which are plausibly durable traits linked to long-term career level. However, it is a single-season rate measured at the cutoff, is noisy with small minutes, and is partly confounded by team style (possession-heavy or high-line teams inflate or deflate it), so it is informative but not decisive."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Key passes per 90 measures chance creation, which is a largely attacking/midfield trait; for defenders it is a weak, mostly off-role signal of general passing quality and progression, so it carries only modest information about a defender's long-run tier. It is a single-season snapshot, adding some noise, though it may proxy for ball-playing ability that matters for full-backs and modern centre-backs."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Long passes per 90 in the cutoff season reflects a centre-back's or full-back's distribution range and switching play, which are valued traits at higher levels, so it carries some signal about future quality. However, it is a single-season volume metric heavily shaped by team style and tactical role, and it is weak on its own for predicting a long-run Regular/Elite/Superstar outcome compared with broader defensive or progression measures."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Offensive duels per 90 measures attacking ball-contest volume, which is largely a function of a player's role and team style rather than a defender's core quality; for centre-backs and full-backs it is a weak, possibly misleading signal of future elite status. Some value may exist as a proxy for ball-carrying or involvement in build-up, but it is only one season and not a strong indicator of long-run career tier."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.22,
+   "reasoning": "For defenders, non-penalty goals per 90 in the cutoff season is a weak signal of long-run career level, since goal output is a small and noisy part of defensive value and is heavily shaped by playing position and role (e.g., attacking full-backs or centre-backs on set pieces). It carries some information about attacking quality and team role, and it is measured in a single season with small sample sizes, so its predictive power for a fixed later window is limited."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.25,
+   "reasoning": "Offensive duels won percentage measures attacking 1v1 success, which is a weak proxy for a defender's career quality since defenders are primarily valued on defensive actions. It is measured only in the cutoff season, so it is noisy and small-sample prone, and it reflects a secondary skill (ball carrying or attacking involvement) for defenders. It may carry some signal about technical ability and athleticism, but likely modest predictive value for long-term Regular/Elite/Superstar classification."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.6,
+   "reasoning": "Possession-adjusted interceptions in the cutoff season capture a defender's ball-winning ability normalised for how much the team was pressed or dominated, a genuine quality signal for defenders. However it is a single-season measure, noisy and dependent on tactical context, so it is moderately informative about long-run elite status rather than a strong predictor on its own."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.4,
+   "reasoning": "Sliding tackles adjusted for opponent possession share is a per-context defensive volume measure for defenders, reflecting defensive involvement in the cutoff season. It is a single-season snapshot, so it captures only part of the signal about long-run career level, but it is a plausible indicator of defensive usage and quality. Its adjustment for possession reduces the confound of playing against dominant teams, though sliding tackles are a somewhat situational action and less reliable than broader defensive metrics."
+  },
+  "Passes per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Passing volume in the cutoff season is a meaningful signal of a defender's role in possession and team quality, and ball-playing centre-backs with high involvement often sustain long careers at higher levels. However, raw pass counts are heavily confounded by team style and playing time, and they say little about quality or defensive ability, so the signal for a 5-season-ahead career tier is moderate at best."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For defenders, passes into the final third reflect ball-progression and attacking distribution, a recognised marker of a modern, press-resistant defender at top clubs, so it plausibly signals a career trajectory toward higher levels. However, it is a single-season, role-dependent metric (full-backs and ball-playing centre-backs inflate it), and it is a narrower signal than overall quality measures, so its predictive value for long-run tier is moderate."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For defenders, passes into the penalty area are a creative action that is less central to the role than for midfielders or forwards, so it carries limited signal about long-term defensive quality. However, a centre-back or full-back who regularly progresses the ball into the box in the cutoff season may indicate technical quality and a role in a possession-oriented team, which can correlate weakly with sustained career level. Measured in a single season, it is noisy and confounded by team style and playing time."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Progressive carries per 90 measure a defender's ability to advance the ball through carrying, a skill tied to modern ball-playing defenders and a plausible signal of technical quality and team role. However, it is a single-season rate for the cutoff year only, noisy for defenders, and partly confounded by team style and playing time, so its predictive value for long-run Regular/Elite/Superstar status is moderate at best."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For defenders, progressive passing per 90 in the cutoff season is a meaningful signal of ball-playing quality and modern defensive skill, which correlates with sustained first-team selection and higher-level careers. However, it is a single-season, role-dependent metric (centre-backs on possession-heavy teams accumulate more), and it is noisy relative to multi-season history, so its marginal usefulness for a long-run Regular/Elite/Superstar label is moderate rather than high."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Received long passes per 90 reflects a defender's involvement as a target for long balls, which is more typical of centre-backs in direct or aerial systems than of a signal of elite quality. It is a single-season volume stat with limited link to long-term career tier, and is partly driven by team style and tactics rather than individual ability. Modest predictive value at best."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Received passes per 90 for a defender reflects how often team-mates involve them in build-up, which correlates with being a trusted, press-resistant, possession-playing centre-back or full-back on a good team. It is a single-season measure, so it is noisy and partly driven by team style and possession dominance rather than individual quality, but it still carries some signal about sustained ball-playing role and team level that could relate to long-run career tier."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Second assists measure the pass before an assist, a creative contribution that is rare and noisy for defenders, and is a weak signal of long-term elite status compared with more stable indicators such as defensive quality or overall minutes. Its single-season value is sparse and likely to be near zero for most defenders, giving limited discriminative power for the Regular/Elite/Superstar outcome."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "For defenders, short and medium pass volume in the cutoff season reflects possession involvement and build-up role, which is a plausible signal of quality and of being trusted by a top side, so it carries real predictive information about later career level. However, it is a single-season, volume-based metric that depends heavily on team style and playing time, so it is only a moderate-strength predictor relative to longer-run or quality-adjusted measures."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Shot assists per 90 measures passes leading to shots, a chance-creation metric. For defenders this is a secondary attribute, since their role centers on defending, but progressive passing and build-up contribution can signal technical quality and some sustained level. Its single-season measurement at cutoff adds noise, and it is weaker than defensive or overall quality indicators for predicting long-term tier."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.12,
+   "reasoning": "For defenders, shots on target percentage is a finishing-quality metric that matters little to their role; it is a noisy, low-volume measure in one season and rarely separates long-term defensive career levels. Its signal for predicting a regular, elite, or superstar defender over seasons 6 to 10 is weak, though it may loosely proxy for attacking threat or set-piece involvement."
+  },
+  "Shots blocked per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Shots blocked per 90 is a defensive action rate that reflects a centre-back's positioning and willingness to put body on shots, a plausible marker of defensive quality. However, it is a single-season, noisy, role- and team-dependent measure (teams that concede more shots inflate blocks), so its predictive power for long-run career level is modest compared to multi-season or broader quality indicators."
+  },
+  "Sliding tackles per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Sliding tackles per 90 is a defensive-action rate measured in the cutoff season, and for defenders it reflects a role and style that can correlate with ongoing involvement and quality. However, it is a narrow, style-dependent metric that is often heavily influenced by league, team tactics and defensive system, and it captures only one aspect of defending. Its predictive value for long-term career tier is therefore modest, likely less than broader performance or durability measures."
+  },
+  "Shots per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Shots per 90 is a finishing and attacking-volume metric, which for defenders is a weak proxy for overall quality; defenders rarely shoot, so the stat is noisy and mostly reflects playing role (e.g., attacking fullbacks or centre-backs who push forward) rather than sustained elite performance. Its cutoff-season measurement adds little beyond what defensive and overall performance metrics would capture, though it may weakly signal attacking ability or team style."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Smart passes per 90 is a per-90 creative metric measured in the cutoff season, and for defenders it captures progressive, penetrative distribution, which is a plausible signal of technical quality that scouts associate with higher-level play. However, it is a single-season, position-specific rate that is noisy with small minutes and is less central to defender value than defensive actions or overall passing quality, so its predictive power for long-run career tier is moderate at best."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.55,
+   "reasoning": "For defenders, successful defensive actions per 90 in the cutoff season is a direct, role-relevant measure of core defensive output (tackles, interceptions, clearances, blocks), which plausibly tracks quality and sustained first-team involvement. It is a single-season snapshot, so it is noisy and confounded by team style and playing time, but it should still carry meaningful signal about future Regular/Elite/Superstar status."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.4,
+   "reasoning": "For defenders, successful attacking actions per 90 (dribbles, passes into the box, progressive actions, etc.) in the cutoff season is a generic composite that captures ball-progression and technical quality, which can signal future quality even for a defensive role. However, it is a single-season, all-events aggregate that mixes noisy event types and is heavily influenced by playing style and team context, so its predictive power for a long-run Regular/Elite/Superstar tier is moderate at best."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.2,
+   "reasoning": "Dribble success rate is a ball-carrying skill that matters far less for defenders than for attackers, and as a single cutoff-season percentage it is noisy given small take-on volumes. It may carry a weak signal about press-resistance or technical quality in modern centre-backs and full-backs, but it is unlikely to be a strong predictor of a long-run Regular/Elite/Superstar outcome for defenders."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Third assists are an extremely sparse, noisy event for defenders, and the metric is a pass two steps before a shot, so it is rarely recorded and highly variable season to season. For a defender, it carries little signal about long-run career level compared with defensive or overall performance measures, though it may weakly indicate attacking involvement or ball-playing quality."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Through passes per 90 is a chance-creation metric that is rarely attempted by defenders, so it is a weak and noisy signal of defensive quality or career trajectory. It is measured only in the cutoff season, so it captures a single season's snapshot, and for defenders it is largely a stylistic trait (ball-playing or attacking full-back roles) rather than a strong marker of long-term elite status."
+  },
+  "Yellow cards per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Yellow cards per 90 in a single cutoff season reflects discipline and playing style more than quality; defenders who get booked often may be tactically aggressive but not necessarily more likely to become elite or superstar. It is a single noisy season measure with weak link to long-run career level, though it may weakly proxy for playing time or role intensity."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Touches in the opposition box are an attacking-involvement metric, which is a weak fit for defenders whose career level depends mainly on defensive quality, passing, and consistency. A single cutoff-season reading also gives a noisy snapshot of long-term level, and box touches are rare for centre-backs, so the signal is limited though not zero (it can flag attacking full-backs or ball-playing defenders with progressive roles)."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Vertical passes per 90 captures forward progressive passing intent, which for defenders relates to ball-playing quality and modern build-up involvement, a plausible signal of long-term career level. However, it is a single-season, volume-based metric heavily influenced by team tactics and playing style, and it is measured only at the cutoff, so it likely carries modest predictive power for a fixed later window compared with richer multi-season or defensive-quality measures."
+  },
+  "xG per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Defenders rarely generate much xG, so xG per 90 in the cutoff season is a noisy, low-volume signal for a defender, and its meaning is largely tied to attacking role and minutes rather than defensive quality. It carries some information about being a regular starter or an attacking-minded player with the potential to be a high-level contributor, but it is weak relative to defensive metrics or sustained performance measures and is measured only in one season."
+  },
+  "xA per 90_s1": {
+   "score": 0.22,
+   "reasoning": "xA per 90 measures the quality of chances a player creates, which is a offensive trait with limited relevance to defenders; defender career level is driven mainly by defensive output, aerial and tackling metrics, consistency, and team quality. Still, a creative defender (e.g., attacking full-backs) may show elevated xA that signals a valued all-round profile, so it carries some weak signal but is far from a core predictor."
+  },
+  "age_s1": {
+   "score": 0.72,
+   "reasoning": "Age at the cutoff season is strongly informative for a fixed later window of seasons 6 to 10: younger players at cutoff have more remaining career to accumulate levels, while older players face decline and retirement. Its interaction with the cutoff's history depth also matters, since the outcome window is fixed, so a player's age directly indicates how much of the window remains realistically achievable. It is not a direct measure of quality, so its usefulness is substantial but not dominant."
+  },
+  "minutes_s1": {
+   "score": 0.72,
+   "reasoning": "Minutes played in the cutoff season is a direct measure of whether a defender is a regular starter at that point, which is strongly tied to sustained career level. Its value is limited because it is a single season snapshot and may be confounded by injury or squad rotation, and it is less informative than multi-season history, but it still captures current role and playing time that plausibly predict later Regular/Elite/Superstar status."
+  },
+  "matches_s1": {
+   "score": 0.62,
+   "reasoning": "League appearances in the cutoff season directly reflect whether a defender is a first-choice starter at that point, which is a strong signal of sustained playing level and coach trust. Because the outcome is career level over seasons 6 to 10, current-season playing time is a meaningful but single-season, noisy proxy that does not capture injury history, age, or the multi-season trajectory, so it is useful but not decisive."
+  },
+  "club_tier_s1": {
+   "score": 0.72,
+   "reasoning": "Club strength tier in the cutoff season is a strong proxy for the level of competition and exposure a defender receives, which correlates well with future sustained career level. It is measured at the cutoff, so it is available for prediction, though it captures only one season and may be less informative than the full history of performance or minutes."
+  },
+  "tier_s1": {
+   "score": 0.8,
+   "reasoning": "League tier in the cutoff season is a strong proxy for the level of football a player is currently competing at, and playing in a top-tier league at the cutoff is highly predictive of sustained Regular, Elite or Superstar status several seasons later. It is measured only at one season, so it captures current rather than cumulative standing, and it is coarser than individual performance data, but it remains a very informative signal for career level."
+  },
+  "mv_end_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the cutoff season is a strong, widely validated proxy for current perceived quality and is closely tied to how clubs and scouts rate a player, which correlates with sustained career success. For defenders it captures pedigree and league level, though it is noisy and partly reflects age and hype, and it only measures the present rather than the trajectory over the outcome window."
+  },
+  "mv_start_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the start of the cutoff season is a strong, widely used proxy for a player's perceived quality and league standing, and it reflects scouts' and clubs' collective judgment, which correlates well with long-run career level. Its measurement in the cutoff season (not the fixed outcome window) keeps it legitimately pre-outcome, though it is a single-season snapshot and market values for defenders can be inflated by age and league rather than pure ability."
+  },
+  "inj_count_s1": {
+   "score": 0.3,
+   "reasoning": "Injury spell count in the cutoff season reflects fitness and availability, which plausibly relates to whether a defender sustains a long career, but it is a single-season noisy measure that mostly captures one year of fragility and is confounded by minutes played. Its predictive value for a fixed seasons 6-10 career tier is modest, likely weaker than performance or longer-run history features."
+  },
+  "inj_days_out_s1": {
+   "score": 0.35,
+   "reasoning": "Injury days in the cutoff season capture availability and physical durability, which affects how many matches a player accrues and can influence whether they stay in the squad long-term. However, it is a single-season snapshot, noisy and confounded by playing time and luck, so it is a weak-to-moderate predictor of a fixed later-window career tier."
+  },
+  "inj_max_days_s1": {
+   "score": 0.42,
+   "reasoning": "The longest injury spell in the cutoff season captures injury severity and recent durability, which plausibly signals future availability and career trajectory for defenders. However, it is a single-season snapshot of a noisy event, so its predictive power for a long-horizon career tier is likely modest and partly redundant with broader availability measures."
+  },
+  "pos_primary_s1": {
+   "score": 0.05,
+   "reasoning": "The population is defenders only, so pos_primary_s1 is essentially constant across all rows and carries no discriminative information for predicting career level. Any variation would be sub-position labels (centre-back vs full-back) which might weakly relate to longevity or market value, but within a defender-only population the signal is minimal."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.4,
+   "reasoning": "Cumulative club moves before the cutoff is a plausible signal of career trajectory: players who move frequently may be fringe or transferring to find playing time, while stable moves can reflect bigger clubs buying up talent. However, the feature is confounded by history depth (it is cumulative, so it grows with the 2-5 season window) and the direction of its effect is ambiguous, making it a moderate rather than strong predictor of seasons 6-10 level."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.68,
+   "reasoning": "The highest prior transfer fee paid for a defender is a strong market signal of how highly clubs valued the player before the cutoff, which correlates with future playing level and career trajectory. It is measured at the cutoff season, so it is available without leakage. However, it reflects only transfers, misses free transfers and loans, and is partly confounded by club wealth and inflation, so it is useful but not decisive."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.45,
+   "reasoning": "A cumulative count of fee-paid transfers is a proxy for market interest and perceived value in a player, which correlates with future career level. However, it is measured only up to the cutoff with at most five seasons of history, so it is a partial, somewhat confounded signal (it grows with time in the league and depends on club-level dynamics), and it is less informative than direct performance or valuation measures. Its moderate usefulness reflects that it is a reasonable but noisy indicator."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.2,
+   "reasoning": "The date of the highest prior transfer fee is a timing marker rather than a performance or quality signal; it indicates when a big move happened, which only weakly correlates with eventual level (a recent large fee might hint at perceived value, but the date itself adds little beyond the fee amount and tenure). It is also measured in the cutoff season and is sparse for players with few transfers, so its predictive contribution for long-run Regular/Elite/Superstar status is limited."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.72,
+   "reasoning": "The most recent paid transfer fee is a strong market valuation signal: clubs pay more for players they expect to succeed, so it correlates with future career level among defenders. It is measured at the cutoff, so it is available for prediction, though it reflects only the last move and can be stale or distorted by contract situations and club finances."
+  },
+  "defensive_duel_win_rate_consistency_std": {
+   "score": 0.3,
+   "reasoning": "Defensive duel win rate is a core defender performance metric, so its level is relevant to career quality. However, the feature is a standard deviation across seasons, capturing volatility rather than level, and it is null for players with only one observed slot, which may be a subset of short-history players. Its predictive value for long-run Regular/Elite/Superstar status is therefore modest and probably weaker than the mean level itself."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.22,
+   "reasoning": "The date of the most recent paid transfer is a weak proxy for career level: it reflects when a player last moved, which can signal club-level interest or a recent big move, but it says little about long-run quality beyond what transfer fee and market value already capture. Its cutoff-season measurement and the date format add noise, and recency of a transfer is only loosely tied to whether a defender becomes a regular, elite or superstar over seasons 6 to 10."
+  },
+  "forward_pass_share_s1": {
+   "score": 0.35,
+   "reasoning": "Forward pass share in the cutoff season captures a defender's distributional style and ball-progression tendency, which plausibly relates to quality and to the role of modern ball-playing defenders who tend to reach higher levels. However, it is a single-season, ratio-based style metric that says little about overall ability, is confounded by team tactics and position within a side, and likely carries modest predictive power for a multi-season career tier compared with volume, availability, or sustained performance measures."
+  },
+  "two_way_duel_ratio_s1": {
+   "score": 0.35,
+   "reasoning": "The feature measures a defender's attacking-to-defensive duel balance in the cutoff season only, which is a single-season, role-specific style indicator. It plausibly captures a two-way profile linked to progression, but it is noisy, depends on tactical role and team context, and is a ratio that can be unstable when defensive duels are low. It is a single-season snapshot, so it likely adds modest signal beyond the multi-season history features."
+  },
+  "interception_share_of_defensive_actions_s1": {
+   "score": 0.3,
+   "reasoning": "Interception share measures a defender's style (reading the game versus winning ball through duels) rather than volume or quality, so it is a single-season ratio that mostly reflects playing role and team context. It could carry some signal about tactical intelligence, which scouts value, but it is unlikely to strongly separate Regular, Elite and Superstar outcomes over a later window, and it is a noisy one-season measure."
+  },
+  "defensive_duel_win_log_change_s1_vs_s2": {
+   "score": 0.3,
+   "reasoning": "The feature captures one-season year-on-year change in defensive duel win rate, which is a noisy single-season delta with small sample effects and is only available for players with at least two seasons. Long-run career level is better predicted by sustained baseline performance and volume than by a one-year change, so this carries limited but non-zero signal about trajectory (improving or declining defenders). It is also computed from a single transition and is sensitive to role and minutes changes unrelated to ability."
+  },
+  "ground_duel_win_mean_observed": {
+   "score": 0.72,
+   "reasoning": "Ground duel win percentage is a core defensive quality indicator, and a career-to-date average over observed seasons gives a stable read on a defender's baseline ability, which should relate strongly to long-term career level. Its weakness is that it is averaged over a variable number of seasons (1 to 5), so shallow-history players are noisier, and it captures only one dimension of defending, but it remains a highly relevant signal."
+  },
+  "aerial_duels_won_per_90_s1": {
+   "score": 0.35,
+   "reasoning": "Aerial duels won per 90 is a sensible proxy for a defender's aerial dominance and reliability, a recognised trait of quality centre-backs, so it carries some signal about eventual level. However, it is a single-season snapshot (_s1) in the cutoff year, is noisy, heavily influenced by team style and opposition, and aerial ability alone says little about overall defensive quality relative to ball-playing, positioning, or tackling metrics."
+  },
+  "log_market_value_growth_s1_vs_s2": {
+   "score": 0.42,
+   "reasoning": "Log market value growth between the two most recent season starts captures short-term momentum in a player's valuation, which is a plausible signal of rising reputation and future level. However, it only uses two seasons and is noisy (single-season swings, injuries, transfers, contract timing), and it is a short-horizon change rather than the level of valuation or sustained trajectory, so its predictive value for a fixed 6-10 season outcome is moderate at best."
+  },
+  "club_tier_mean_observed": {
+   "score": 0.78,
+   "reasoning": "Average club tier over observed seasons captures sustained selection by strong clubs, which is a strong professional signal of future elite status for defenders. It is available from at least one season, and it summarises history across the full observed window, so it should be quite predictive, though it may be partly redundant with other tier and appearance features and is noisy with only two seasons of history."
+  },
+  "successful_progressive_passes_per90_mean": {
+   "score": 0.6,
+   "reasoning": "Successful progressive passes per 90 captures a defender's ball-playing quality, a recognised marker of modern defensive ability that scouts and clubs value and that plausibly correlates with reaching a higher career tier. It is a per-90 rate averaged over seasons, so it is less confounded by minutes, though it may partly reflect team style and playing time, and it is only one facet of defending."
+  },
+  "long_pass_accuracy_std": {
+   "score": 0.25,
+   "reasoning": "Long-pass accuracy dispersion across seasons is a noisy proxy for consistency; the level of long-pass accuracy may matter for defenders' distribution, but the standard deviation mainly reflects volatility, which is weakly tied to eventual elite status and is confounded by history length (more slots give different dispersion estimates). It may carry some signal about role stability, but is likely a weak predictor compared with mean level, minutes, or ratings."
+  },
+  "fouls_per90_mean_observed": {
+   "score": 0.3,
+   "reasoning": "Fouls per 90 is a plausible but weak proxy for defensive discipline and positioning; high fouling can reflect reactive play, yet it also correlates with playing style, league, and role, and is noisy. Averaging over observed seasons (which varies from 2 to 5) introduces inconsistency in how the feature is measured across players, and the link to long-run elite status is indirect compared with direct quality measures like tackles won, interceptions, or minutes played."
+  },
+  "ball_winning_efficiency_mean": {
+   "score": 0.6,
+   "reasoning": "Interceptions adjusted for opponent possession combined with defensive duel success is a sound proxy for a defender's clean ball-winning quality, which plausibly relates to sustained starter status and thus to Regular/Elite/Superstar outcomes. However, it is a per-season averaged composite of two measures that are individually known to be noisy, and it does not address availability, minutes or league level, so its predictive power beyond simpler volume metrics is moderate."
+  },
+  "aerial_duel_win_log_change_s1_vs_s2": {
+   "score": 0.3,
+   "reasoning": "Aerial duel win percentage is a meaningful skill indicator for centre-backs, so its level is relevant to long-run career quality. However, the feature is a log-change between only the two most recent seasons, which is noisy (aerial win rates fluctuate with role, opponent and sample size) and captures short-term trajectory rather than sustained quality. Its predictive value for a seasons 6-10 outcome is likely modest and largely redundant with the level of aerial success already in the history."
+  },
+  "peak_successful_defensive_actions_per90": {
+   "score": 0.6,
+   "reasoning": "Successful defensive actions per 90 is a direct measure of defender activity volume, and its peak across seasons captures a ceiling of ability that is plausibly predictive of later elite status. However, it is a volume metric that depends on team style and playing time, and the max over only 2 to 5 seasons is noisy and biased by how much history exists, so it is useful but not decisive."
+  },
+  "valuation_growth_per_league_step": {
+   "score": 0.42,
+   "reasoning": "Recent valuation momentum combined with a league step-up is a plausible proxy for a defender's trajectory toward a higher career level, and the tier-only construction avoids leaking club names. However, it rests on just two seasons of noisy market values, is null for many players, and probably overlaps with level-based valuation features already in the model."
+  },
+  "minutes_weighted_defensive_actions_per90": {
+   "score": 0.72,
+   "reasoning": "Successful defensive actions per 90 weighted by minutes is a direct, sustained measure of a defender's on-pitch defensive output and workload, which plausibly tracks eventual career level; its minute-weighting also filters out cameo noise. It is limited by being a volume metric (tackles/interceptions) that may reward playing for weaker or more defensively-pressed teams, and it captures only defensive activity rather than overall quality, but it is still a strong, relevant signal for defenders."
+  },
+  "club_tier_move_s1_vs_s2": {
+   "score": 0.42,
+   "reasoning": "Moving to a stronger club is a plausible signal of rising career trajectory, since clubs often recruit players who are already on an upward path. However, a one-step change over two seasons is noisy, overlaps with the market-based growth signal already in the baseline, and is likely less informative than the absolute club tier level. The sign convention also needs care to be interpretable."
+  },
+  "paid_transfer_share_of_prior_moves_s1": {
+   "score": 0.55,
+   "reasoning": "The share of paid transfers among a defender's moves is a market signal of perceived quality: clubs paying fees suggests higher valuation, which correlates with later elite status. However, it is a ratio over a small number of moves (often 1-3), is noisy, and is confounded by career stage and loan/free-transfer patterns; it also only uses the single most recent slot, so it carries less information than full history. Still, it is a plausibly meaningful, non-trivial predictor."
+  },
+  "successful_progressive_passes_per_90": {
+   "score": 0.55,
+   "reasoning": "Progressive passing volume times accuracy captures a defender's ball-playing quality, which is a plausible marker of elite defenders in modern football and is available from the cutoff season alone. However, it reflects only one season and is partly confounded by team style and possession role, so it is a moderately useful but not dominant signal for predicting long-run career tier."
+  },
+  "share_of_seasons_full_workload": {
+   "score": 0.6,
+   "reasoning": "Share of seasons with a full league workload captures consistency of selection and availability, which is a meaningful signal of a defender's established starting status and likely predicts later Regular/Elite/Superstar tiers. However, it is a rate that ignores volume and depth of history, and it is partly redundant with total minutes; with only two to five seasons observed it is noisy and may saturate for many players at 1.0."
+  },
+  "defensive_duel_win_consistency": {
+   "score": 0.3,
+   "reasoning": "Year-to-year volatility of defensive duel win percentage captures consistency, which plausibly relates to a stable, reliable defender and thus long-run quality. However, it is a noisy measure from only two to five seasons, is null for players with a single season of history, is confounded with team context and role, and its dispersion measure says little about absolute level, so the signal for Regular versus Elite versus Superstar is likely modest."
+  },
+  "share_of_seasons_in_tier_1": {
+   "score": 0.78,
+   "reasoning": "Time spent in the top competition tier is a strong, direct signal of sustained elite-level exposure, which plausibly predicts later Regular/Elite/Superstar status for defenders. Its main limitations are that it is a share over only 2 to 5 seasons, so it is noisy for short histories, and it ignores how well a player performed within that tier. It remains a clearly relevant feature."
+  },
+  "defensive_duels_won_per_90_s1": {
+   "score": 0.55,
+   "reasoning": "Ground defensive duels won per 90 is a meaningful performance indicator for defenders, and a volume-times-success composite captures both how often a defender is tested and how well he wins those contests, which relates to quality. However, it is a single-season snapshot, so it carries noise and reflects team context and playing style, and it only partially captures the broader multi-season career trajectory the outcome measures."
+  },
+  "accurate_long_passes_per_90_s1": {
+   "score": 0.42,
+   "reasoning": "Accurate long passes per 90 in the cutoff season captures a defender's distribution and ability to switch play, a plausible marker of technical quality and elite potential in modern defenders. However, it is a single-season measure of a skill that is partly role- and team-dependent, and it is a volume-times-accuracy product that largely reflects how often a defender is asked to play long balls, so its predictive power for long-run career tier is moderate rather than strong."
+  },
+  "age_band_at_cutoff": {
+   "score": 0.8,
+   "reasoning": "Age at cutoff is a strong, well-known determinant of long-run career attainment: young defenders have more development runway, while players in their late twenties and beyond have less remaining upside. Banding into career-stage categories captures the nonlinear pattern sensibly, though the outcome window is fixed (seasons 6 to 10), so age at cutoff interacts with how much of that window remains, making it highly relevant but not decisive on its own."
+  },
+  "log_workload_step_s2_to_s1": {
+   "score": 0.55,
+   "reasoning": "The feature captures recent trajectory in playing time (breakout or decline), which is plausibly predictive of whether a defender reaches a sustained regular or elite role over later seasons. However, it is a single two-season step, noisy due to injuries and squad rotation, and it is only defined when both seasons have positive minutes, so it omits players with zero minutes and may be weaker than cumulative workload measures."
+  },
+  "log_valuation_gap_to_career_peak": {
+   "score": 0.45,
+   "reasoning": "The feature compares current market value to the player's largest historical transfer fee, a signal of trajectory relative to peak that plausibly correlates with future career level for defenders. However, it is a single-season snapshot ratio that may be noisy, is null for players without fee history, and mostly reflects valuation dynamics already captured by current market value alone, so its incremental predictive value for long-run tier is moderate."
+  },
+  "duel_win_turning_points": {
+   "score": 0.12,
+   "reasoning": "The feature measures how often a defender's duel-win percentage flips between improving and declining, which is a noisy volatility signal with little plausible link to whether a player sustains a long-term Regular, Elite or Superstar career. It also needs at least three observed seasons, so it is null for players with only two seasons of history, and it is not tied to the cutoff season. Some weak signal about consistency may exist, but it is likely marginal compared with level-based duel, rating or minutes measures."
+  },
+  "valuation_regime_run_length": {
+   "score": 0.6,
+   "reasoning": "Consecutive seasons of being valued above the population median is a sensible proxy for sustained market standing, which correlates with eventual career level, and it is measured at the cutoff from the available history. Its usefulness is limited because it is a truncated run capped by the 2-5 season history and largely duplicates information in current valuation levels, but it still captures persistence that a single snapshot misses."
+  },
+  "log_progressive_pass_volume_trajectory": {
+   "score": 0.3,
+   "reasoning": "A year-over-year change in progressive passing is a plausible but noisy signal of a growing ball-playing role, and it is only a two-season snapshot. The description also conflates carries with passes, and dropping zero or null values introduces selection bias, so its predictive value for a fixed-window career outcome is modest."
+  },
+  "tackle_to_foul_aggression_s1": {
+   "score": 0.22,
+   "reasoning": "The feature is a single-season ratio of sliding tackles to fouls for defenders, which captures some tackling timing and discipline but is noisy, uses only the cutoff season, and sliding tackles are a narrow, partly situational action that poorly reflects overall defensive quality. It is also null-prone when fouls are zero, and the ratio can be unstable with small denominators. Some signal about defensive style exists, but it is weak relative to richer multi-season defensive metrics and minutes or team-quality indicators."
+  },
+  "ground_vs_aerial_contest_mix_s1": {
+   "score": 0.25,
+   "reasoning": "The feature describes playing style (ground versus aerial duel share) in the cutoff season only, which distinguishes role types but says little about quality or sustained elite performance. Ground-based and aerial defenders can both reach elite or superstar level, so the feature mainly captures style rather than career-level signal, and it is a single-season snapshot rather than the multi-season history the task emphasises."
+  },
+  "block_share_of_defensive_actions_s1": {
+   "score": 0.22,
+   "reasoning": "The feature captures playing profile (box-protecting shot blocker versus high ball-winner) in the cutoff season only, which is a single-season style ratio. It may weakly signal role and league context, but profile alone says little about whether a defender reaches elite or superstar status over seasons 6 to 10, and it is a ratio that can be noisy with small denominators."
+  }
+ },
+ "elapsed_s": 20.89,
+ "workers": 8,
+ "sec_per_call_wall": 0.168,
+ "written_at": "2026-12-22T21:23:19"
+}

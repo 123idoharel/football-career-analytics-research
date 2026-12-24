@@ -1,0 +1,174 @@
+
+========================================================================================================
+H11 -- CATEGORICAL AND STRUCTURED INPUTS (reviewer item 6)
+========================================================================================================
+
+========================================================================================================
+11.1 THE APPROVED NON-PROFESSIONAL INPUTS, PER CELL
+========================================================================================================
+   version          pos      rows     inputs   metrics    non-metric     foot   pos_primary cov(foot)
+--------------------------------------------------------------------------------------------------------
+   VA               GK        110         33        21            12        2             1    1.0000
+   VA               DEF       653         84        71            13        3            11    1.0000
+   VA               MID       553         84        71            13        3            10    1.0000
+   VA               FWD       398         81        68            13        3             5    1.0000
+   VB               GK        211         33        21            12        2             1    1.0000
+   VB               DEF      1154         84        71            13        3            11    1.0000
+   VB               MID       938         84        71            13        3            10    1.0000
+   VB               FWD       733         81        68            13        3             5    1.0000
+
+   THE OUTFIELD CELLS APPROVE 13 NON-METRIC INPUTS; GOALKEEPERS APPROVE 12. The difference is
+   `pos_primary`, which is NOT an approved predictive input for GK -- and it would carry no
+   information there in any case, since every goalkeeper's primary position is "GK" (1 level).
+   `foot` has 3 levels outfield and 2 for goalkeepers (no two-footed keeper is recorded).
+   `pos_primary` has 5 to 11 levels across the outfield groups, which is why it can only be
+   encoded WITHIN a group -- a right-back and a central midfielder are never in one model.
+
+========================================================================================================
+11.2 PREFERRED FOOT
+========================================================================================================
+   pos   level         n n Superstar rate (level) rate (other) odds ratio         q
+--------------------------------------------------------------------------------------------------------
+   DEF   left        405         11       0.0272       0.0267      1.018    1.0000
+   DEF   right       747         20       0.0268       0.0270      0.990    1.0000
+   FWD   both         10          0       0.0000       0.0470      0.000    1.0000
+   FWD   left        157         12       0.0764       0.0382      2.084    0.1383
+   FWD   right       566         22       0.0389       0.0719      0.522    0.1383
+   GK    left         28          2       0.0714       0.0656      1.096    1.0000
+   GK    right       183         12       0.0656       0.0714      0.912    1.0000
+   MID   both          6          0       0.0000       0.0258      0.000    1.0000
+   MID   left        183          1       0.0055       0.0305      0.175    0.0992
+   MID   right       749         23       0.0307       0.0053      5.956    0.0992
+
+   established level-cells (q < 0.05): 0 of 19
+   The `both` level is small everywhere (n 4 to 10), so its odds ratio is unstable and it is
+   the natural candidate to fold into a reference category rather than carry as its own term.
+
+========================================================================================================
+11.3 PRIMARY POSITION WITHIN A POSITIONAL GROUP
+========================================================================================================
+   Part II established that PC1 of every outfield cell is a ROLE axis with eta^2(sub-position)
+   0.551-0.845. The sub-position therefore explains most of the variation in the raw per-90
+   vocabulary. The question here is different and has not been asked: does it relate to the
+   CLASS, over and above explaining the metric profile?
+
+   pos   level           n n Superstar rate (level) rate (other) odds ratio         q
+--------------------------------------------------------------------------------------------------------
+   DEF   LB            252          4       0.0159       0.0299      0.523    0.6634
+   DEF   RB            252          5       0.0198       0.0288      0.682    0.6634
+   DEF   LCB           224         11       0.0491       0.0215      2.350    0.3132
+   DEF   RCB           208          7       0.0337       0.0254      1.338    0.6634
+   DEF   RCB3           53          0       0.0000       0.0282      0.000    0.6634
+   DEF   RWB            53          0       0.0000       0.0282      0.000    0.6634
+   DEF   LCB3           41          1       0.0244       0.0270      0.902    1.0000
+   DEF   LWB            41          2       0.0488       0.0261      1.917    0.6634
+   DEF   CB             19          0       0.0000       0.0273      0.000    1.0000
+   FWD   CF            414         20       0.0483       0.0439      1.106    0.8603
+   FWD   LW            120          0       0.0000       0.0555      0.000    0.0084
+   FWD   RW            116          3       0.0259       0.0502      0.502    0.5641
+   FWD   RWF            47          3       0.0638       0.0452      1.441    0.5922
+   FWD   LWF            36          8       0.2222       0.0373      7.374    0.0006
+   MID   AMF           160          2       0.0125       0.0283      0.435    0.7315
+   MID   LCMF          115          3       0.0261       0.0255      1.023    1.0000
+   MID   RCMF          114          0       0.0000       0.0291      0.000    0.3504
+   MID   DMF            96          2       0.0208       0.0261      0.793    1.0000
+   MID   RAMF           94          3       0.0319       0.0249      1.292    1.0000
+   MID   RCMF3          83          6       0.0723       0.0211      3.623    0.1469
+   MID   LAMF           77          3       0.0390       0.0244      1.622    0.7315
+   MID   LCMF3          72          4       0.0556       0.0231      2.488    0.3504
+   MID   RDMF           65          1       0.0154       0.0263      0.577    1.0000
+   MID   LDMF           62          0       0.0000       0.0274      0.000    0.7315
+
+   established level-cells (q < 0.05): 2 of 48
+     VB / FWD    LW        rate 0.0000 against 0.0555, OR 0.000, q 0.0084
+     VB / FWD    LWF       rate 0.2222 against 0.0373, OR 7.374, q 0.0006
+
+   READ THESE TWO TOGETHER BEFORE BELIEVING EITHER. Both established levels are LEFT-SIDED
+   FORWARD roles in the same positional group, and they point in OPPOSITE directions:
+   LWF at an odds ratio of 7.37 and LW at 0.00. In the source vocabulary `LW` and `LWF`
+   are adjacent codings of the same football job -- a left-sided attacker -- distinguished
+   by how advanced the recorder judged him to be. A real footballing effect would not
+   invert across that boundary while leaving CF (OR 1.11) untouched.
+   The more credible reading is that the distinction is partly a RECORDING choice, and
+   that 8 Superstars happen to sit on one side of it among only 36 LWF rows.
+   -> This is reported as a finding about the DATA, not as a football result, and it is
+      an argument for the COARSENED encoding C2-alt below rather than for level-by-level
+      indicators that would hard-code this boundary into every model.
+
+========================================================================================================
+11.4 POSITIONAL VERSATILITY, CONSTRUCTED FROM pos_list
+========================================================================================================
+   `pos_list` is class-2 raw information, so a feature may be constructed from it. Two are
+   proposed, both readable from the player's own row and neither needing any population
+   reference:
+     versatility_n      = the number of distinct positions listed
+     versatility_groups = the number of distinct POSITIONAL GROUPS (GK/DEF/MID/FWD) spanned
+
+   version          pos   feature               coverage     mean      max delta R|S           [95% CI]
+--------------------------------------------------------------------------------------------------------
+   VA               DEF   versatility_groups      1.0000     1.10        3    -0.033 [-0.101, 0.073]
+   VB               DEF   versatility_groups      1.0000     1.10        3     0.008 [-0.086, 0.124]
+   VA               FWD   versatility_groups      1.0000     1.39        3    -0.100 [-0.315, 0.174]
+   VB               FWD   versatility_groups      1.0000     1.40        3    -0.216 [-0.334,-0.071]
+   VA               GK    versatility_groups      1.0000     1.00        1     0.000 [ 0.000, 0.000]
+   VB               GK    versatility_groups      1.0000     1.00        1     0.000 [ 0.000, 0.000]
+   VA               MID   versatility_groups      1.0000     1.32        3     0.021 [-0.170, 0.210]
+   VB               MID   versatility_groups      1.0000     1.33        3    -0.075 [-0.239, 0.111]
+   VA               DEF   versatility_n           1.0000     1.73        3     0.074 [-0.148, 0.301]
+   VB               DEF   versatility_n           1.0000     1.81        3    -0.048 [-0.238, 0.148]
+   VA               FWD   versatility_n           1.0000     1.95        3    -0.253 [-0.477,-0.011]
+   VB               FWD   versatility_n           1.0000     1.95        3    -0.254 [-0.415,-0.063]
+   VA               GK    versatility_n           1.0000     1.00        1     0.000 [ 0.000, 0.000]
+   VB               GK    versatility_n           1.0000     1.00        1     0.000 [ 0.000, 0.000]
+   VA               MID   versatility_n           1.0000     2.58        3    -0.045 [-0.244, 0.168]
+   VB               MID   versatility_n           1.0000     2.59        3    -0.207 [-0.430, 0.004]
+
+   cells where the Regular|Superstar interval excludes zero: 3 of 16
+     VA / FWD   versatility_n        delta -0.253  [-0.477, -0.011]
+     VB / FWD   versatility_n        delta -0.254  [-0.415, -0.063]
+     VB / FWD   versatility_groups   delta -0.216  [-0.334, -0.071]
+
+========================================================================================================
+11.5 THE PROPOSED REPRESENTATION
+========================================================================================================
+   C1  foot            3 levels -> 2 indicator columns, `foot_left` and `foot_both`, with
+                       RIGHT as the reference level because it is the majority everywhere.
+                       An alternative the reviewer may prefer: fold `both` into `left` and
+                       carry a single `foot_not_right` indicator, since `both` is small.
+                       Coverage 1.0000 to 1.0000. Undefined is a real state and is NOT imputed here.
+
+   C2  pos_primary     K-1 indicator columns WITHIN each OUTFIELD group, K = 1 to 11,
+                       reference = the most frequent level in that group. Justified as a
+                       CONTROL for the role axis, not as a signal: see 11.3. This is the
+                       single largest addition to the vector width and the reviewer may
+                       reasonably prefer the coarser option below.
+       C2-alt          a 2-3 level COARSENING per group -- for DEF {central, wide}, for MID
+                       {defensive, central, attacking}, for FWD {wide, central} -- which
+                       captures the role axis at a fraction of the width.
+
+   C3  versatility_n   count of distinct positions in `pos_list`. Integer, from the player's
+                       own row. OUTFIELD ONLY -- constant at 1 for goalkeepers.
+   C4  versatility_groups  count of distinct positional GROUPS spanned. Integer. Outfield only.
+
+       THE EVIDENCE FOR C3 IS THE STRONGEST SINGLE RESULT IN THIS FILE, and it runs the way
+       round that a reader may not expect. For FORWARDS, versatility is NEGATIVELY associated
+       with the outcome: delta -0.253 in Version A and -0.254 in Version B, both intervals excluding
+       zero, and `versatility_groups` agrees in Version B at -0.216. SUPERSTAR FORWARDS ARE
+       SPECIALISTS. A forward listed at three positions is, in this data, less likely to
+       reach the top class than one listed at a single position -- which is what a scout
+       would say about a player good enough that nobody asks him to fill in elsewhere.
+       It is null for DEF, MID and GK, so it is a FORWARD-SPECIFIC construction.
+
+       LIMITATION ON BOTH: `pos_list` holds at most 3 positions in this data (max observed
+       = 3 in every outfield cell), so versatility_n is effectively a 1-3 ordinal and is
+       CENSORED at the top. A player listed at four positions is indistinguishable from one
+       listed at three. The reviewer should read the effect size with that ceiling in mind.
+
+   NOT PROPOSED, and why:
+     club, comp, passport_country  identity information -- a feature naming a club, a league
+                                   or a nationality is not constructed.
+     weight                        PROHIBITED by the specification (class 5).
+     tier_best                     not an approved input; introducing it would be a second
+                                   tier definition, which reviewer item 8 excludes.
+     pos_dominant_share            not an approved input, and constant at 1.0 in the
+                                   single-season setting in any case.

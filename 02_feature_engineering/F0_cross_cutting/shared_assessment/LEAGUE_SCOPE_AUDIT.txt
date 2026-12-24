@@ -1,0 +1,137 @@
+DESTINATION PERFORMANCE -- COMMON LEAGUE SCOPE AUDIT
+====================================================================================================
+
+Requirement: both the source and the destination competition must belong to the approved
+131-league universe.
+
+The approved universe is defined by s01_spells / s02_player_seasons, both of which contain
+exactly 131 competitions. The professional metric panel is built from s02, so it is
+131-restricted by construction.
+
+1. THE OUT-OF-UNIVERSE COMPETITION LABELS
+
+label                                         rows sides            source file
+Argentina Copa de la Liga                       30 comp_d,comp_s    Argentina Copa de la Liga 2024.csv
+Campeonato de Portugal                          10 comp_s           Campeonato de Portugal 21-22.csv
+Colombian Torneo BetPlay                         7 comp_s           Colombian Torneo BetPlay 2021.csv
+English National League North South              1 comp_s           English National League North South 20-21.csv
+
+None of these labels appears in s01_spells or s02_player_seasons (both 131 competitions).
+Each traces to a source file that is on disk and in the season-window map but was NOT admitted
+to the approved universe. They reach the datasets only through the _s / _d season DESCRIPTOR
+block, which was assembled from a wider file collection than the 131-league panel.
+
+2. LABELLING ERROR OR GENUINELY OUT OF UNIVERSE?
+
+For every violating row the authoritative test is the CLUB-SEASON: did the club named on that
+side of the transfer contest an in-universe competition in that season? A club-season test,
+not the player's representative spell -- a player may hold several spells in one season,
+so the representative one can sit in a different country and would mislead.
+
+pos   setting  side     violations    CORRECTABLE        EXCLUDE
+GK    multi    source            2              2              0
+GK    multi    dest              1              1              0
+DEF   single   source            4              4              0
+DEF   multi    source           15             15              0
+DEF   multi    dest              3              3              0
+MID   single   source            2              2              0
+MID   multi    source           11             11              0
+FWD   single   source            2              2              0
+FWD   multi    source            8              8              0
+ALL                             48             48              0
+
+AUTHORITATIVE TEST: the CLUB-season, not the player's representative spell. For every
+violating row the SAME CLUB has an in-universe spell in the SAME season -- 48 of 48 (1.0000).
+Every one is therefore a verified DESCRIPTOR LABELLING ERROR, and none is a genuine
+out-of-universe observation. The descriptor had selected a secondary-competition file for a
+club-season whose club also contested the approved league that season.
+
+The corrections, by label:
+
+label in the dataset                       -> authoritative club competition       rows
+Argentina Copa de la Liga                  -> Argentina LPF                          30
+Campeonato de Portugal                     -> Portuguese Liga 3                       8
+Campeonato de Portugal                     -> Portuguese Segunda Liga                 2
+Colombian Torneo BetPlay                   -> Colombian Primera A                     7
+English National League North South        -> League Two                              1
+
+The dataset tier is NULL on every violating row -- the out-of-universe label has no tier
+mapping -- and the club-season supplies it. tier_in_dataset null rate: 1.0000
+
+3. CORROBORATION: THE EXISTING SCOPE FLAGS AGREE
+
+pos   setting      rows   comp_s!inU in_scope_s F any_in_scope_s F
+GK    single       1416            0            0                0
+GK    multi        4364            2            2                0
+DEF   single       7274            4            4                0
+DEF   multi       27337           15           15                0
+MID   single       5730            2            2                0
+MID   multi       21312           11           11                0
+FWD   single       5671            2            2                0
+FWD   multi       19798            8            8                0
+
+in_scope_s is False on exactly the rows whose comp_s is outside the universe, and
+any_in_scope_s is False on ZERO rows -- every observation has at least one in-universe spell in
+its source season. That is independent confirmation that no player is actually outside the
+approved universe; only the chosen descriptor label is.
+
+4. HISTORICAL PROFESSIONAL PERFORMANCE IS ALREADY SCOPE-RESTRICTED
+
+pos   slot       occupied panel row found    IN UNIVERSE
+GK    1              4364           4364           4364
+GK    2              4364           4364           4364
+GK    3              3138           3138           3138
+GK    4              2226           2226           2226
+GK    5              1509           1509           1509
+DEF   1             27337          27337          27337
+DEF   2             27337          27337          27337
+DEF   3             20570          20570          20570
+DEF   4             14897          14897          14897
+DEF   5             10378          10378          10378
+MID   1             21312          21312          21312
+MID   2             21312          21312          21312
+MID   3             15986          15986          15986
+MID   4             11639          11639          11639
+MID   5              8234           8234           8234
+FWD   1             19798          19798          19798
+FWD   2             19798          19798          19798
+FWD   3             14522          14522          14522
+FWD   4             10434          10434          10434
+FWD   5              7193           7193           7193
+
+TOTAL occupied slots 266,348 | panel row found 266,348 | IN UNIVERSE 266,348 | missing 0
+
+Every occupied historical slot resolves to a 131-league panel season. The professional metrics
+are taken from that panel, so historical performance is restricted to the approved
+competitions by construction -- no filtering is required and none is proposed.
+
+5. RESULTING POPULATION AFTER CORRECTION
+
+pos   setting       rows       dev      test  corrections   exclusions     rows after
+GK    single       1,416     1,150       266            0            0          1,416
+GK    multi        4,364     3,461       903            3            0          4,364
+DEF   single       7,274     5,807     1,467            4            0          7,274
+DEF   multi       27,337    21,763     5,574           18            0         27,337
+MID   single       5,730     4,546     1,184            2            0          5,730
+MID   multi       21,312    17,006     4,306           11            0         21,312
+FWD   single       5,671     4,507     1,164            2            0          5,671
+FWD   multi       19,798    15,842     3,956            8            0         19,798
+ALL               92,902    74,082    18,820           48            0         92,902
+
+No observation is excluded, so the population, the player-grouped split assignments, the
+targets, the history settings and every other approved eligibility rule are unchanged.
+
+6. VERIFICATION: DO ALL TRANSFERS SATISFY THE COMMON SCOPE AFTER CORRECTION?
+
+pos   setting       rows     source in universe destination in universe
+GK    single       1,416                 1.0000                 1.0000
+GK    multi        4,364                 1.0000                 1.0000
+DEF   single       7,274                 1.0000                 1.0000
+DEF   multi       27,337                 1.0000                 1.0000
+MID   single       5,730                 1.0000                 1.0000
+MID   multi       21,312                 1.0000                 1.0000
+FWD   single       5,671                 1.0000                 1.0000
+FWD   multi       19,798                 1.0000                 1.0000
+
+ALL 8 CELLS SATISFY THE COMMON LEAGUE-SCOPE REQUIREMENT AFTER CORRECTION: True
+

@@ -1,0 +1,205 @@
+
+========================================================================================================
+   1.  THE SLOT CONVENTION -- DERIVED, NOT ASSUMED
+========================================================================================================
+
+  Claim under test: `_s1` holds the CUTOFF season and `_s{depth}` the oldest, for every column
+  family.  Test: for each multi-season row and each occupied slot k, if `slot_s{k}` equals the
+  season of that player's single-season row, then every family's `_s{k}` value must equal the
+  single-season value.  The alternative convention (`_s1` oldest) is tested at the same time by
+  counting how often the REVERSED reading agrees.
+
+  168 (position x slot x family) comparisons, 841661 matched observations
+
+                         n  min_agree  mean_agree
+family                                           
+Duels per 90         72313   1.000000    1.000000
+Passes per 90        79889   1.000000    1.000000
+club_tier            79776   1.000000    1.000000
+inj_count            79903   1.000000    1.000000
+inj_days_out         79903   1.000000    1.000000
+matches              79903   1.000000    1.000000
+minutes              79903   1.000000    1.000000
+mv_season_end_eur    79903   1.000000    1.000000
+mv_season_start_eur  57952   1.000000    1.000000
+tier                 79903   1.000000    1.000000
+xG per 90            72313   1.000000    1.000000
+
+  [PASS] every family agrees on every matched slot at 1.000  -- worst 1.000000 (mv_season_end_eur)
+
+pos     n  s1_is_cutoff  s1_is_oldest  sdepth_is_oldest  strictly_newest_first
+ GK 12264      1.000000      0.000000          1.000000               1.000000
+DEF 61241      1.000000      0.000000          1.000000               1.000000
+MID 49067      1.000000      0.000000          1.000000               1.000000
+FWD 40442      1.000000      0.000000          1.000000               1.000000
+  [PASS] slot_s1 is the cutoff season in every row
+  [PASS] slot_s{depth} is at or before slot_s1 in every row
+
+========================================================================================================
+   2.  THE WINDOW
+========================================================================================================
+pos  rows  players  rows_per_player  single_rows  median_depth  mean_depth  share_gap  median_span  depth_2  depth_3  depth_4  depth_5  target_h1  target_h2  target_h3
+ GK 12264     3708           3.3074         3993        4.0000      3.6381     0.3359       3.0000   0.2568   0.2127   0.1663   0.3643     0.9038     0.7021     0.5386
+DEF 61241    18390           3.3301        16420        4.0000      3.7686     0.2039       3.0000   0.2268   0.1948   0.1613   0.4171     0.9365     0.7282     0.5522
+MID 49067    17218           2.8498        13815        4.0000      3.7553     0.2077       3.0000   0.2312   0.1951   0.1610   0.4127     0.9392     0.7352     0.5642
+FWD 40442    14758           2.7403        12249        4.0000      3.6932     0.2362       3.0000   0.2451   0.2029   0.1657   0.3863     0.9385     0.7370     0.5663
+
+  target availability and age by depth:
+pos  depth  rows  median_age  target_h1  target_h2  target_h3
+ GK      2  3149     25.0000     0.8657     0.7164     0.6050
+ GK      3  2608     27.0000     0.8735     0.7358     0.6177
+ GK      4  2039     28.0000     0.9093     0.7410     0.5954
+ GK      5  4468     31.0000     0.9458     0.6547     0.4199
+DEF      2 13890     24.0000     0.9014     0.7597     0.6406
+DEF      3 11932     25.0000     0.9108     0.7667     0.6246
+DEF      4  9876     26.0000     0.9348     0.7601     0.6175
+DEF      5 25543     29.0000     0.9682     0.6807     0.4451
+MID      2 11344     23.0000     0.9085     0.7624     0.6507
+MID      3  9571     25.0000     0.9155     0.7758     0.6486
+MID      4  7901     26.0000     0.9375     0.7729     0.6219
+MID      5 20251     28.0000     0.9682     0.6859     0.4532
+FWD      2  9912     23.0000     0.9066     0.7619     0.6439
+FWD      3  8205     25.0000     0.9214     0.7722     0.6411
+FWD      4  6702     26.0000     0.9397     0.7768     0.6238
+FWD      5 15623     29.0000     0.9672     0.6857     0.4532
+
+  slot occupancy (share of rows where the slot carries a usable value):
+pos                       family     s1     s2     s3     s4     s5  observed_mean
+MID            mv_season_end_eur 1.0000 0.9072 0.6767 0.4909 0.3445         3.4193
+MID          mv_season_start_eur 0.9193 0.8447 0.6259 0.4556 0.3234         3.1688
+MID                      minutes 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID                      matches 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID                         tier 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID                    club_tier 0.9997 0.9986 0.7676 0.5725 0.4115         3.7500
+MID                    inj_count 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID                 inj_days_out 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID                    xG per 90 0.9999 0.9999 0.7686 0.5735 0.4124         3.7543
+MID                Passes per 90 0.9999 0.9999 0.7686 0.5735 0.4124         3.7543
+MID                 Duels per 90 0.9999 0.9999 0.7686 0.5735 0.4124         3.7543
+MID         tm_prior_max_fee_eur 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+MID tm_prior_paid_transfer_count 1.0000 1.0000 0.7688 0.5737 0.4127         3.7553
+
+========================================================================================================
+   3.  INTERNAL CONSISTENCY OF THE WINDOW
+========================================================================================================
+
+  A player's windows overlap: the row cut at season Y and the row cut at Y-1 describe the same
+  seasons.  Where both exist, the earlier row's cutoff value must be the later row's `_s2` value.
+  Any disagreement would mean the slots are not what they claim to be.
+
+pos  matched  agree_market_value  n_market_value  agree_minutes  n_minutes  agree_tier  n_tier
+ GK     8266            1.000000            8266       1.000000       8266    1.000000    8266
+DEF    40635            1.000000           40635       1.000000      40635    1.000000   40635
+MID    28185            1.000000           28185       1.000000      28185    1.000000   28185
+FWD    22538            1.000000           22538       1.000000      22538    1.000000   22538
+  [PASS] overlapping windows agree on the shared season
+
+========================================================================================================
+   4.  WHICH PROFESSIONAL METRICS HAVE DEVELOPMENT TO MEASURE
+========================================================================================================
+
+  The instruction is to avoid excessive expansion of the professional block.  Two measured
+  quantities decide which metrics earn a historical representation, and they pull in opposite
+  directions, which is what makes the pair informative:
+
+    STABILITY -- Spearman rho between the cutoff season and the previous observed season.  A
+    metric at 0.9 barely moves, so "his change since last season" is mostly noise and "his best
+    season" is mostly his level.  A metric at 0.3 moves so much that a one-season change is
+    noise of a different kind.
+
+    RELEVANCE -- the partial association of the CUTOFF LEVEL with the target, holding age and
+    the current valuation fixed.  This is the single-season evidence, restated on the
+    multi-season population so that the two are comparable.
+
+  Neither is a selection decision.  They are the evidence the historical metric set is chosen
+  from, and the choice itself is argued professionally in the proposal.
+
+  GK   21 metrics measured
+  DEF  71 metrics measured
+  MID  71 metrics measured
+  FWD  68 metrics measured
+
+  stability by family (median rho between the cutoff and the previous season):
+              n  median_stability  min_stability  max_stability
+family                                                         
+creation     48            0.5173         0.0431         0.8599
+defending    26            0.5886         0.2357         0.7782
+duels        23            0.6694         0.0281         0.8827
+finishing    29            0.3731         0.0228         0.8524
+goalkeeping   8            0.2050         0.0407         0.4224
+passing      58            0.6306         0.1512         0.8308
+progression  39            0.5786         0.0309         0.8638
+
+  the twelve metrics with the largest partial association on the multi-season population,
+  per position, with their stability:
+
+  GK
+                      metric      family  stability  rho_h1  partial_h1  partial_h3  abs_partial_max
+      Prevented goals per 90 goalkeeping    +0.0967 +0.0764     +0.1027     +0.0679          +0.1027
+                Save rate, % goalkeeping    +0.1299 +0.0645     +0.0963     +0.0690          +0.0963
+ Average long pass length, m     passing    +0.5742 +0.0704     +0.0671     +0.0904          +0.0904
+       Forward passes per 90     passing    +0.6279 +0.0669     +0.0574     +0.0862          +0.0862
+               Passes per 90     passing    +0.6319 +0.0585     +0.0417     +0.0804          +0.0804
+       Conceded goals per 90 goalkeeping    +0.2470 -0.0281     -0.0728     -0.0564          +0.0728
+                Exits per 90 goalkeeping    +0.4224 +0.0920     +0.0560     +0.0675          +0.0675
+            clean_sheet_rate goalkeeping    +0.1630 +0.0212     +0.0647     +0.0444          +0.0647
+          Long passes per 90     passing    +0.5958 +0.0652     +0.0529     +0.0632          +0.0632
+Short / medium passes per 90     passing    +0.5645 +0.0373     +0.0242     +0.0570          +0.0570
+      Vertical passes per 90     passing    +0.5853 +0.0308     +0.0179     +0.0460          +0.0460
+         Aerial duels per 90       duels    +0.3042 +0.0574     +0.0255     +0.0404          +0.0404
+
+  DEF
+                      metric      family  stability  rho_h1  partial_h1  partial_h3  abs_partial_max
+ Average long pass length, m     passing    +0.4856 +0.0175     +0.0603     +0.0735          +0.0735
+                Duels won, %       duels    +0.6499 -0.0085     +0.0558     +0.0721          +0.0721
+          PAdj Interceptions   defending    +0.5223 +0.0488     +0.0515     +0.0715          +0.0715
+         Aerial duels per 90       duels    +0.7863 +0.0236     +0.0505     +0.0681          +0.0681
+               Passes per 90     passing    +0.6101 +0.0137     +0.0629     +0.0649          +0.0675
+         Aerial duels won, %       duels    +0.5117 -0.0004     +0.0543     +0.0673          +0.0673
+      Vertical passes per 90     passing    +0.6905 -0.0048     +0.0575     +0.0671          +0.0671
+Short / medium passes per 90     passing    +0.6339 +0.0106     +0.0592     +0.0599          +0.0628
+                   xG per 90   finishing    +0.4033 +0.0262     +0.0519     +0.0619          +0.0619
+        Interceptions per 90   defending    +0.5551 +0.0423     +0.0377     +0.0607          +0.0607
+       Forward passes per 90     passing    +0.6152 +0.0043     +0.0515     +0.0589          +0.0605
+   Progressive passes per 90 progression    +0.5679 +0.0231     +0.0494     +0.0558          +0.0564
+
+  MID
+                        metric      family  stability  rho_h1  partial_h1  partial_h3  abs_partial_max
+   Average long pass length, m     passing    +0.5331 +0.0172     +0.0832     +0.0835          +0.0835
+     Progressive passes per 90 progression    +0.7178 -0.0144     +0.0668     +0.0772          +0.0772
+  Passes to final third per 90 progression    +0.7727 -0.0159     +0.0604     +0.0718          +0.0718
+                  Duels per 90       duels    +0.7860 +0.1307     +0.0520     +0.0701          +0.0701
+                 Passes per 90     passing    +0.7470 -0.0165     +0.0634     +0.0699          +0.0699
+           Smart passes per 90 progression    +0.7035 +0.0352     +0.0526     +0.0666          +0.0666
+         Forward passes per 90     passing    +0.7703 -0.0195     +0.0619     +0.0660          +0.0663
+  Short / medium passes per 90     passing    +0.7467 -0.0118     +0.0589     +0.0644          +0.0649
+        Vertical passes per 90     passing    +0.7489 -0.0135     +0.0590     +0.0623          +0.0623
+Accurate progressive passes, % progression    +0.4692 -0.0253     +0.0545     +0.0601          +0.0601
+        Received passes per 90     passing    +0.7084 -0.0293     +0.0539     +0.0583          +0.0585
+            PAdj Interceptions   defending    +0.7069 +0.0427     +0.0519     +0.0536          +0.0569
+
+  FWD
+                             metric      family  stability  rho_h1  partial_h1  partial_h3  abs_partial_max
+                       Shots per 90   finishing    +0.5526 +0.0479     +0.0890     +0.0942          +0.0942
+Successful attacking actions per 90   finishing    +0.7407 +0.1224     +0.0813     +0.0760          +0.0815
+                       Duels per 90       duels    +0.7646 +0.1069     +0.0563     +0.0782          +0.0782
+              Touches in box per 90   finishing    +0.5832 +0.0290     +0.0708     +0.0678          +0.0708
+             Offensive duels per 90       duels    +0.7648 +0.1293     +0.0615     +0.0707          +0.0707
+                Smart passes per 90 progression    +0.6567 +0.0231     +0.0594     +0.0581          +0.0672
+                Aerial duels won, %       duels    +0.5218 +0.0084     +0.0536     +0.0671          +0.0671
+            Deep completions per 90 progression    +0.4899 +0.0171     +0.0605     +0.0662          +0.0662
+                    Dribbles per 90 progression    +0.8236 +0.1423     +0.0616     +0.0579          +0.0641
+               Accelerations per 90 progression    +0.7148 +0.1251     +0.0621     +0.0457          +0.0621
+                       Duels won, %       duels    +0.6396 +0.0655     +0.0505     +0.0588          +0.0588
+        Received long passes per 90     passing    +0.4773 +0.0165     +0.0438     +0.0579          +0.0579
+
+  stability extremes (all positions pooled):
+   least stable:  Penalty conversion, % 0.023, Back passes received as GK per 90 0.041, Accurate crosses from left flank, % 0.046, Accurate smart passes, % 0.047, Accurate crosses from right flank, % 0.061, Accurate through passes, % 0.063, Third assists per 90 0.064, Accurate crosses, % 0.088
+   most stable:   Received long passes per 90 0.736, Duels per 90 0.765, Aerial duels per 90 0.770, Passes to penalty area per 90 0.770, Crosses per 90 0.798, Successful attacking actions per 90 0.828, Dribbles per 90 0.855, Offensive duels per 90 0.871
+
+========================================================================================================
+   SUMMARY
+========================================================================================================
+  5 checks, 0 failed
+
+m26 complete

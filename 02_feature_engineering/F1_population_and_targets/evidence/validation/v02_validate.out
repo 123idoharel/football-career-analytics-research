@@ -1,0 +1,161 @@
+datasets found: 32
+
+=== 1. positional assignment uses pre-transfer information only ===
+  [PASS] 1    admitted arrivals whose position came from the destination season            0 
+  [INFO] 1    positions resolved from pre-cutoff spells (within-season)             2,563 
+  [INFO] 1    positions resolved from the source season (cross-period)             90,362 
+  [PASS] 1    admitted arrivals with no positional group                                0 
+  [INFO] 1    admitted observations whose group differs from the destination-season group       12,827 these were in the wrong dataset before the correction
+  [PASS] 1    destination rows filed under the wrong position or setting                0 
+
+=== 2. each dataset carries its own approved metric and target set ===
+  [PASS] 2    destination GK/single missing approved metrics                            0 
+  [PASS] 2    destination GK/single carrying another position's metrics                 0 
+  [PASS] 2    destination GK/single target count                                        6 approved assignments total 36 across the four positions
+  [PASS] 2    destination GK/multi missing approved metrics                             0 
+  [PASS] 2    destination GK/multi carrying another position's metrics                  0 
+  [PASS] 2    destination GK/multi target count                                         6 approved assignments total 36 across the four positions
+  [PASS] 2    destination DEF/single missing approved metrics                           0 
+  [PASS] 2    destination DEF/single carrying another position's metrics                0 
+  [PASS] 2    destination DEF/single target count                                      10 approved assignments total 36 across the four positions
+  [PASS] 2    destination DEF/multi missing approved metrics                            0 
+  [PASS] 2    destination DEF/multi carrying another position's metrics                 0 
+  [PASS] 2    destination DEF/multi target count                                       10 approved assignments total 36 across the four positions
+  [PASS] 2    destination MID/single missing approved metrics                           0 
+  [PASS] 2    destination MID/single carrying another position's metrics                0 
+  [PASS] 2    destination MID/single target count                                      10 approved assignments total 36 across the four positions
+  [PASS] 2    destination MID/multi missing approved metrics                            0 
+  [PASS] 2    destination MID/multi carrying another position's metrics                 0 
+  [PASS] 2    destination MID/multi target count                                       10 approved assignments total 36 across the four positions
+  [PASS] 2    destination FWD/single missing approved metrics                           0 
+  [PASS] 2    destination FWD/single carrying another position's metrics                0 
+  [PASS] 2    destination FWD/single target count                                      10 approved assignments total 36 across the four positions
+  [PASS] 2    destination FWD/multi missing approved metrics                            0 
+  [PASS] 2    destination FWD/multi carrying another position's metrics                 0 
+  [PASS] 2    destination FWD/multi target count                                       10 approved assignments total 36 across the four positions
+
+=== 3. source and destination are distinct clubs, in the right order ===
+  [PASS] 3    admitted arrivals whose source and destination are one club identity            0 
+  [PASS] 3    admitted arrivals where the destination season precedes the source season            0 
+  [PASS] 3    admitted arrivals with a gap above 1                                      0 
+  [INFO] 3    admitted arrivals between two sides of one club family                    0 identified, not collapsed - reserve sides stay eligible
+  [INFO] 3    admitted arrivals whose order came from the minutes fallback          1,604 
+  [INFO] 3    admitted arrivals whose order came from continuity                    1,522 
+
+=== 4. temporal validity, from the real competition windows ===
+  [PASS] 4    within-season observations with no arrival date                           0 
+  [PASS] 4    observations labelled within-season whose windows are 120+ days apart            0 
+  [INFO] 4    cross-calendar observations retained                                  7,067 retained because the windows establish direction and timing
+  [PASS] 4    cross-calendar observations wrongly treated as within-season              0 
+
+=== 5. source exposure is measured before the cutoff ===
+  [PASS] 5    admitted arrivals below 450 in-scope minutes before the cutoff            0 
+  [PASS] 5    admitted arrivals whose exposure includes the destination club            0 the destination identity is excluded by construction
+  [INFO] 5    within-season observations drawing on more than one pre-cutoff club           65 no source-club threshold is imposed
+
+=== 6. the economic field refers to the period before the transfer ===
+  [PASS] 6    pre-transfer valuations dated AFTER the transfer cutoff                   0 
+  [INFO] 6    admitted arrivals carrying a pre-transfer valuation                  86,380 93.0%
+  [INFO] 6    admitted arrivals with none - preserved as missing                    6,545 
+  [INFO] 6    median lag between valuation and transfer (days)                       29.0 
+  [PASS] 6    mv_end_eur overwritten anywhere in the destination family                 0 the market value objective keeps its own definition
+
+=== 7. the destination environment is accessible, its performance is not ===
+  [PASS] 7    destination GK/single missing destination context                         0 
+  [PASS] 7    destination GK/single exposing destination exposure as context            0 
+  [PASS] 7    destination GK/single missing dst_minutes for validation                  0 
+  [PASS] 7    destination GK/multi missing destination context                          0 
+  [PASS] 7    destination GK/multi exposing destination exposure as context             0 
+  [PASS] 7    destination GK/multi missing dst_minutes for validation                   0 
+  [PASS] 7    destination DEF/single missing destination context                        0 
+  [PASS] 7    destination DEF/single exposing destination exposure as context            0 
+  [PASS] 7    destination DEF/single missing dst_minutes for validation                 0 
+  [PASS] 7    destination DEF/multi missing destination context                         0 
+  [PASS] 7    destination DEF/multi exposing destination exposure as context            0 
+  [PASS] 7    destination DEF/multi missing dst_minutes for validation                  0 
+  [PASS] 7    destination MID/single missing destination context                        0 
+  [PASS] 7    destination MID/single exposing destination exposure as context            0 
+  [PASS] 7    destination MID/single missing dst_minutes for validation                 0 
+  [PASS] 7    destination MID/multi missing destination context                         0 
+  [PASS] 7    destination MID/multi exposing destination exposure as context            0 
+  [PASS] 7    destination MID/multi missing dst_minutes for validation                  0 
+  [PASS] 7    destination FWD/single missing destination context                        0 
+  [PASS] 7    destination FWD/single exposing destination exposure as context            0 
+  [PASS] 7    destination FWD/single missing dst_minutes for validation                 0 
+  [PASS] 7    destination FWD/multi missing destination context                         0 
+  [PASS] 7    destination FWD/multi exposing destination exposure as context            0 
+  [PASS] 7    destination FWD/multi missing dst_minutes for validation                  0 
+
+=== 8. no positional routing from information after the cutoff ===
+  [PASS] 8    player-seasons whose position was carried from a LATER season             0 
+  [INFO] 8    player-seasons resolved by a backward carry                             132 
+  [PASS] 8    eligible player-seasons with no position                                  0 
+
+=== 9. no new aggregation rule was introduced ===
+  [PASS] 9    spell rows that are not unique on (player, season, competition, club)            0 
+  [INFO] 9    duplicate (player, club) groups found in the raw exports                 37 investigation j01 - the only genuine duplicates in 1,850 files
+  [PASS] 9    the 900-minute condition evaluated outside the approved scope             0 
+
+=== 10. every target resolves, and only from the destination spell ===
+  [PASS] 10   destination GK/single targets without an availability flag                0 
+  [PASS] 10   destination GK/single availability flags disagreeing with the value            0 
+  [PASS] 10   destination GK/single rows below 900 destination minutes                  0 
+  [PASS] 10   destination GK/multi targets without an availability flag                 0 
+  [PASS] 10   destination GK/multi availability flags disagreeing with the value            0 
+  [PASS] 10   destination GK/multi rows below 900 destination minutes                   0 
+  [PASS] 10   destination DEF/single targets without an availability flag               0 
+  [PASS] 10   destination DEF/single availability flags disagreeing with the value            0 
+  [PASS] 10   destination DEF/single rows below 900 destination minutes                 0 
+  [PASS] 10   destination DEF/multi targets without an availability flag                0 
+  [PASS] 10   destination DEF/multi availability flags disagreeing with the value            0 
+  [PASS] 10   destination DEF/multi rows below 900 destination minutes                  0 
+  [PASS] 10   destination MID/single targets without an availability flag               0 
+  [PASS] 10   destination MID/single availability flags disagreeing with the value            0 
+  [PASS] 10   destination MID/single rows below 900 destination minutes                 0 
+  [PASS] 10   destination MID/multi targets without an availability flag                0 
+  [PASS] 10   destination MID/multi availability flags disagreeing with the value            0 
+  [PASS] 10   destination MID/multi rows below 900 destination minutes                  0 
+  [PASS] 10   destination FWD/single targets without an availability flag               0 
+  [PASS] 10   destination FWD/single availability flags disagreeing with the value            0 
+  [PASS] 10   destination FWD/single rows below 900 destination minutes                 0 
+  [PASS] 10   destination FWD/multi targets without an availability flag                0 
+  [PASS] 10   destination FWD/multi availability flags disagreeing with the value            0 
+  [PASS] 10   destination FWD/multi rows below 900 destination minutes                  0 
+
+=== 11. every column is classified ===
+  [INFO] 11   input specification                                            absent - regenerated by i15 
+
+=== 12. the split is consistent across the rebuilt datasets ===
+  [INFO] 12   split rows                                                           79,066 
+  [INFO] 12   players carrying more than one assignment within a group                  0 
+
+=== 13. saved dataset integrity and reproducibility ===
+  [PASS] 13   classification_A/DEF/multi duplicate observation ids                      0 
+  [PASS] 13   classification_A/DEF/single duplicate observation ids                     0 
+  [PASS] 13   classification_A/FWD/multi duplicate observation ids                      0 
+  [PASS] 13   classification_A/FWD/single duplicate observation ids                     0 
+  [PASS] 13   classification_A/GK/multi duplicate observation ids                       0 
+  [PASS] 13   classification_A/GK/single duplicate observation ids                      0 
+  [PASS] 13   classification_A/MID/multi duplicate observation ids                      0 
+  [PASS] 13   classification_A/MID/single duplicate observation ids                     0 
+  [PASS] 13   destination_performance/DEF/multi duplicate observation ids               0 
+  [PASS] 13   destination_performance/DEF/single duplicate observation ids              0 
+  [PASS] 13   destination_performance/FWD/multi duplicate observation ids               0 
+  [PASS] 13   destination_performance/FWD/single duplicate observation ids              0 
+  [PASS] 13   destination_performance/GK/multi duplicate observation ids                0 
+  [PASS] 13   destination_performance/GK/single duplicate observation ids               0 
+  [PASS] 13   destination_performance/MID/multi duplicate observation ids               0 
+  [PASS] 13   destination_performance/MID/single duplicate observation ids              0 
+  [PASS] 13   market_value/DEF/multi duplicate observation ids                          0 
+  [PASS] 13   market_value/DEF/single duplicate observation ids                         0 
+  [PASS] 13   market_value/FWD/multi duplicate observation ids                          0 
+  [PASS] 13   market_value/FWD/single duplicate observation ids                         0 
+  [PASS] 13   market_value/GK/multi duplicate observation ids                           0 
+  [PASS] 13   market_value/GK/single duplicate observation ids                          0 
+  [PASS] 13   market_value/MID/multi duplicate observation ids                          0 
+  [PASS] 13   market_value/MID/single duplicate observation ids                         0 
+  [INFO] 13   total rows across all 32 datasets                                   372,761 
+  [PASS] 13   datasets written                                                         32 
+
+====================================================================================================
+  114 PASS   0 FAIL   17 INFO

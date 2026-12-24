@@ -1,0 +1,28 @@
+id,name,family,needs_ref,components,GK,DEF,MID,FWD
+A1,log season-end valuation,economic level,False,mv_season_end_eur,True,True,True,True
+A2,within-season log value change,economic trajectory,False,mv_season_end_eur + mv_season_start_eur,True,True,True,True
+A3,within-season value ratio,economic trajectory,False,mv_season_end_eur + mv_season_start_eur,True,True,True,True
+A4,log value per year of age,economic level,False,mv_season_end_eur + age,True,True,True,True
+A5,value against tier-and-season median,economic level,True,mv_season_end_eur + tier,True,True,True,True
+A6,value against age expectation,economic level,True,mv_season_end_eur + age,True,True,True,True
+A7,age against value expectation,economic level,True,age + mv_season_end_eur,True,True,True,True
+B1,minutes per match,exposure,False,minutes + matches,True,True,True,True
+B2,minutes share of the tier-season maximum,exposure,True,minutes + tier,True,True,True,True
+B3,availability,exposure,False,inj_days_out,True,True,True,True
+B4,injury days per spell,exposure,False,inj_days_out + inj_count,True,True,True,True
+C1,club standing against league level,context,False,tier + club_tier,True,True,True,True
+C2,value against club-tier median,context,True,mv_season_end_eur + club_tier,True,True,True,True
+D1,expected involvement,production,False,xG per 90 + xA per 90,False,True,True,True
+D2,goal involvement,production,False,Goals per 90 + Assists per 90,False,True,True,True
+D3,finishing above expectation,production,False,Goals per 90 + xG per 90,False,True,True,True
+D4,defensive action volume,production,False,Successful defensive actions per 90 + Interceptions per 90,False,True,True,False
+D5,progression share of passing,production,False,Progressive passes per 90 + Passes per 90,False,True,True,True
+D6,successful passes per 90,production,False,"Passes per 90 + Accurate passes, %",True,True,True,True
+D7,duels won per 90,production,False,"Duels per 90 + Duels won, %",False,True,True,True
+D8,goals prevented per 90,production,False,Prevented goals per 90,True,False,False,False
+D9,shots faced per 90,production,False,Shots against per 90,True,False,False,False
+D10,goals conceded against expectation,production,False,xG against per 90 + Conceded goals per 90,True,False,False,False
+E1,log value per 1000 minutes,cross-category,False,mv_season_end_eur + minutes,True,True,True,True
+E2,expected involvement per log value,cross-category,False,xG per 90 + xA per 90 + mv_season_end_eur,False,True,True,True
+E3,minutes times years to 35,cross-category,False,minutes + age,True,True,True,True
+E4,log value times age,cross-category,False,mv_season_end_eur + age,True,True,True,True

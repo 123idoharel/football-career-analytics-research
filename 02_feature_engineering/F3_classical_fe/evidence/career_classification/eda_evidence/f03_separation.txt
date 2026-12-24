@@ -1,0 +1,211 @@
+
+========================================================================================================
+F03 -- WHAT SEPARATES SUPERSTAR, ELITE AND REGULAR (development only)
+========================================================================================================
+
+========================================================================================================
+3.1 SEPARATION STRENGTH -- the strongest ordered signals per cell
+========================================================================================================
+   Cliff's delta: +1 means every Superstar exceeds every Regular, 0 means no separation.
+   |delta| >= 0.33 is conventionally a "medium" effect, >= 0.47 "large".
+
+   --- Version A / GK  (n=110, Superstars=7) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   Long passes per 90                        -0.539    -0.177    -0.500    -0.223     110
+   age                                       -0.537    -0.203    -0.357    -0.237     110
+   mv_end_eur                                 0.534     0.503     0.000     0.408     106
+   minutes                                   -0.470     0.246    -0.694     0.039     110
+   matches                                   -0.448     0.255    -0.689     0.050     110
+   Accurate passes, %                         0.406     0.241     0.153     0.228     110
+   Short / medium passes per 90               0.383     0.159     0.194     0.175     110
+   xG against per 90                         -0.331    -0.257    -0.041    -0.220     110
+   Exits per 90                              -0.326    -0.096    -0.194    -0.126     110
+   Vertical passes per 90                     0.310     0.138     0.138     0.147     110
+
+   --- Version A / DEF  (n=653, Superstars=21) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.709     0.432     0.276     0.336     609
+   age                                       -0.450    -0.282    -0.207    -0.213     653
+   Accurate short / medium passes, %          0.407     0.149     0.245     0.135     653
+   Vertical passes per 90                     0.401     0.199     0.198     0.161     653
+   Short / medium passes per 90               0.397     0.214     0.193     0.169     653
+   Received passes per 90                     0.396     0.188     0.218     0.155     653
+   Passes per 90                              0.396     0.220     0.215     0.172     653
+   Accurate passes, %                         0.369     0.158     0.202     0.135     653
+   mv_start_eur                               0.357     0.218     0.158     0.162     591
+   Accurate forward passes, %                 0.357     0.146     0.198     0.127     653
+
+   --- Version A / MID  (n=553, Superstars=24) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.525     0.409     0.189     0.314     515
+   mv_start_eur                               0.483     0.210     0.296     0.194     506
+   Back passes per 90                         0.331     0.107     0.245     0.115     553
+   Smart passes per 90                        0.330     0.111     0.247     0.117     553
+   tier                                      -0.314    -0.258    -0.056    -0.228     553
+   Second assists per 90                      0.303     0.094     0.205     0.105     553
+   Accurate passes to final third, %          0.296     0.166     0.125     0.140     553
+   age                                       -0.264    -0.334     0.039    -0.225     553
+   Shots blocked per 90                      -0.263    -0.176    -0.086    -0.140     553
+   Fouls per 90                              -0.262    -0.054    -0.235    -0.075     553
+
+   --- Version A / FWD  (n=398, Superstars=15) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.942     0.434     0.794     0.414     368
+   mv_start_eur                               0.845     0.280     0.717     0.304     364
+   Shots per 90                               0.795     0.133     0.697     0.195     398
+   xG per 90                                  0.743     0.069     0.691     0.148     398
+   Touches in box per 90                      0.736     0.100     0.660     0.166     398
+   Deep completions per 90                    0.723     0.249     0.478     0.257     398
+   Goals per 90                               0.665     0.137     0.617     0.180     398
+   Non-penalty goals per 90                   0.638     0.117     0.608     0.164     398
+   Second assists per 90                      0.583     0.259     0.343     0.251     398
+   Smart passes per 90                        0.581     0.171     0.362     0.188     398
+
+   --- Version B / GK  (n=211, Superstars=14) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.647     0.763     0.112     0.627     205
+   Aerial duels per 90                       -0.551    -0.030    -0.523    -0.135     211
+   tier                                      -0.524    -0.504    -0.020    -0.498     211
+   Short / medium passes per 90               0.474     0.138     0.327     0.187     211
+   Accurate passes, %                         0.473     0.254     0.259     0.261     211
+   Exits per 90                              -0.469    -0.044    -0.428    -0.127     211
+   age                                       -0.444    -0.246    -0.227    -0.251     211
+   Long passes per 90                        -0.427    -0.249    -0.187    -0.247     211
+   Vertical passes per 90                     0.383     0.142     0.258     0.171     211
+   Conceded goals per 90                     -0.365    -0.176    -0.201    -0.189     211
+
+   --- Version B / DEF  (n=1154, Superstars=31) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.878     0.630     0.370     0.483    1085
+   mv_start_eur                               0.638     0.390     0.329     0.301    1033
+   Passes per 90                              0.630     0.287     0.411     0.241    1154
+   Received passes per 90                     0.630     0.277     0.412     0.235    1154
+   Short / medium passes per 90               0.626     0.303     0.388     0.250    1154
+   Vertical passes per 90                     0.618     0.272     0.408     0.230    1154
+   Accurate forward passes, %                 0.600     0.259     0.432     0.221    1154
+   Accurate progressive passes, %             0.584     0.197     0.448     0.182    1154
+   Accurate short / medium passes, %          0.540     0.214     0.350     0.187    1154
+   Accurate passes to final third, %          0.529     0.253     0.261     0.209    1154
+
+   --- Version B / MID  (n=938, Superstars=24) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.907     0.618     0.555     0.493     889
+   mv_start_eur                               0.748     0.441     0.434     0.360     847
+   Back passes per 90                         0.629     0.264     0.407     0.232     938
+   Received passes per 90                     0.534     0.333     0.246     0.266     938
+   Deep completions per 90                    0.529     0.281     0.261     0.233     938
+   Smart passes per 90                        0.513     0.259     0.288     0.217     938
+   Passes per 90                              0.494     0.276     0.235     0.226     938
+   Short / medium passes per 90               0.491     0.285     0.209     0.231     938
+   Passes to penalty area per 90              0.464     0.194     0.270     0.170     938
+   Through passes per 90                      0.457     0.239     0.249     0.198     938
+
+   --- Version B / FWD  (n=733, Superstars=34) ---
+   metric                                  d_SS_Reg d_Eli_Reg  d_SS_Eli     trend   n_val
+   mv_end_eur                                 0.877     0.537     0.597     0.482     682
+   Touches in box per 90                      0.759     0.180     0.637     0.238     733
+   mv_start_eur                               0.755     0.431     0.532     0.396     672
+   Shots per 90                               0.677     0.124     0.589     0.190     733
+   xG per 90                                  0.621     0.122     0.534     0.179     733
+   Deep completions per 90                    0.593     0.299     0.388     0.280     733
+   Goals per 90                               0.581     0.128     0.485     0.176     733
+   Non-penalty goals per 90                   0.549     0.112     0.472     0.161     733
+   Accurate progressive passes, %             0.479     0.134     0.375     0.162     733
+   Successful attacking actions per 90        0.477     0.221     0.288     0.214     733
+
+   How many metrics clear each effect threshold (Superstar vs Regular)?
+   ver    pos     tested  |d|>=0.20  |d|>=0.33  |d|>=0.47
+   A      GK          21         11          4          1
+   A      DEF         71         19          8          0
+   A      MID         71         16          2          0
+   A      FWD         68         43         24         14
+   B      GK          21         13          8          3
+   B      DEF         71         33         16         10
+   B      MID         71         38         18          6
+   B      FWD         68         40         23          9
+
+========================================================================================================
+3.2 MONOTONICITY -- does Elite sit between Regular and Superstar?
+========================================================================================================
+   Classified from the three medians. "monotone" = Regular < Elite < Superstar (or reversed);
+   "extreme-only" = Superstar separates but Elite does not (|d_Eli_Reg| < 0.10 while
+   |d_SS_Reg| >= 0.20); "non-monotone" = Elite lies outside the Regular-Superstar interval.
+
+   ver    pos      monotone   non-monotone   extreme-only   undetermined
+   A      GK              8              9              4              0
+   A      DEF            32             36              3              0
+   A      MID            38             31              2              0
+   A      FWD            35             21             12              0
+   B      GK             14              4              3              0
+   B      DEF            34             27             10              0
+   B      MID            49             17              5              0
+   B      FWD            50             11              7              0
+
+   Metrics that separate the EXTREME ONLY (Superstars differ, Elite do not) -- these argue
+   against a single ordered feature and for an explicit Superstar-shaped term:
+   A    FWD  xG per 90                              d_SS_Reg   0.743  d_Eli_Reg   0.069
+   A    FWD  Touches in box per 90                  d_SS_Reg   0.736  d_Eli_Reg   0.100
+   A    FWD  Defensive duels per 90                 d_SS_Reg  -0.552  d_Eli_Reg   0.015
+   A    FWD  Fouls per 90                           d_SS_Reg  -0.520  d_Eli_Reg  -0.087
+   A    FWD  Accurate passes to penalty area, %     d_SS_Reg   0.511  d_Eli_Reg   0.082
+   A    FWD  Penalties taken                        d_SS_Reg   0.493  d_Eli_Reg   0.091
+   B    GK   Aerial duels per 90                    d_SS_Reg  -0.551  d_Eli_Reg  -0.030
+   B    DEF  Progressive passes per 90              d_SS_Reg   0.516  d_Eli_Reg   0.074
+   B    GK   Exits per 90                           d_SS_Reg  -0.469  d_Eli_Reg  -0.044
+   B    FWD  Defensive duels per 90                 d_SS_Reg  -0.374  d_Eli_Reg  -0.055
+   B    DEF  Passes to final third per 90           d_SS_Reg   0.352  d_Eli_Reg   0.032
+   B    DEF  Through passes per 90                  d_SS_Reg   0.349  d_Eli_Reg  -0.004
+
+========================================================================================================
+3.3 THE CONTEXT CONFOUND -- is the signal performance, or is it where and how much?
+========================================================================================================
+   Superstars are concentrated in stronger competitions and play more minutes. For each metric
+   the separation is re-estimated WITHIN strata of tier and within strata of minutes, and the
+   stratum-size-weighted average is compared with the pooled value. A large drop means the
+   pooled signal was carried by context, not by the metric.
+
+   Attenuation summary over metrics with pooled |d| >= 0.20:
+   ver    pos    metrics    median pooled median within-tier      tier atten.     minutes atten.
+   A      GK          11            0.310              0.363            0.000             -0.062
+   A      DEF         19            0.288              0.335           -0.121             -0.005
+   A      MID         16            0.258              0.199            0.258              0.005
+   A      FWD         43            0.346              0.325            0.013              0.147
+   B      GK          13            0.365              0.313            0.245             -0.139
+   B      DEF         33            0.318              0.333           -0.046              0.002
+   B      MID         38            0.308              0.262            0.250              0.154
+   B      FWD         40            0.351              0.336            0.014              0.066
+
+   Metrics whose separation COLLAPSES within tier (attenuation > 0.60) -- these are context
+   proxies and must not be read as professional quality:
+   B    GK   Average long pass length, m            pooled  -0.272 -> within-tier   0.276  (atten 2.02)
+   B    MID  Accurate crosses from left flank, %    pooled   0.289 -> within-tier  -0.029  (atten 1.10)
+   B    MID  Average long pass length, m            pooled   0.212 -> within-tier  -0.016  (atten 1.08)
+   B    MID  Aerial duels per 90                    pooled  -0.210 -> within-tier   0.009  (atten 1.04)
+   B    MID  Assists per 90                         pooled   0.226 -> within-tier   0.014  (atten 0.94)
+   B    GK   Vertical passes per 90                 pooled   0.383 -> within-tier   0.052  (atten 0.87)
+   A    MID  Accurate passes to final third, %      pooled   0.296 -> within-tier   0.040  (atten 0.86)
+   A    MID  Accurate forward passes, %             pooled   0.256 -> within-tier   0.061  (atten 0.76)
+   B    MID  Progressive passes per 90              pooled   0.219 -> within-tier   0.053  (atten 0.76)
+   A    MID  Short / medium passes per 90           pooled   0.209 -> within-tier   0.053  (atten 0.75)
+
+   Metrics that SURVIVE stratification (attenuation < 0.20 on both tier and minutes) -- these
+   are the professionally robust signals and the strongest candidates for feature construction:
+   A    FWD  Shots per 90                           pooled   0.795  within-tier   0.828  within-min   0.803
+   B    FWD  Touches in box per 90                  pooled   0.759  within-tier   0.762  within-min   0.751
+   A    FWD  xG per 90                              pooled   0.743  within-tier   0.752  within-min   0.779
+   A    FWD  Touches in box per 90                  pooled   0.736  within-tier   0.742  within-min   0.858
+   A    FWD  Deep completions per 90                pooled   0.723  within-tier   0.735  within-min   0.696
+   B    FWD  Shots per 90                           pooled   0.677  within-tier   0.704  within-min   0.660
+   A    FWD  Goals per 90                           pooled   0.665  within-tier   0.689  within-min   0.613
+   A    FWD  Non-penalty goals per 90               pooled   0.638  within-tier   0.659  within-min   0.612
+   B    DEF  Passes per 90                          pooled   0.630  within-tier   0.672  within-min   0.629
+   B    DEF  Received passes per 90                 pooled   0.630  within-tier   0.671  within-min   0.641
+   B    DEF  Short / medium passes per 90           pooled   0.626  within-tier   0.660  within-min   0.626
+   B    FWD  xG per 90                              pooled   0.621  within-tier   0.630  within-min   0.575
+   B    DEF  Vertical passes per 90                 pooled   0.618  within-tier   0.647  within-min   0.614
+   B    DEF  Accurate forward passes, %             pooled   0.600  within-tier   0.525  within-min   0.597
+
+========================================================================================================
+SUMMARY OF F03
+========================================================================================================
+   Written for the report; see the three sub-sections for the quantitative detail.

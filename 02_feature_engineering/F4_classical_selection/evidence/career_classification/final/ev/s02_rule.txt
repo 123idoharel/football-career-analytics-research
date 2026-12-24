@@ -1,0 +1,204 @@
+==================================================================================================
+s02 -- threshold calibration and the combination rule
+==================================================================================================
+
+Thresholds under test (conventional small-effect benchmarks, not tuned on this data):
+   eta^2    >= 0.01    Cohen (1988), proportion of feature variance explained by class
+   |rho|    >= 0.10    Cohen (1988), small correlation
+   |delta|  >= 0.147   Romano et al. (2006), the Cliff equivalent of Cohen small
+
+Null: the class label is shuffled BETWEEN PLAYERS (20 permutations per dataset), so repeated
+history-depth rows of one player keep their grouping and the null carries the same dependence
+as the real data. A rule that passes many features under this null is not screening.
+
+1. FALSE-PASS RATE AND OBSERVED RETENTION, BY RULE
+
+   rule                       observed %       null %       excess      ratio
+   ----------------------------------------------------------------------------
+   preliminary  F > 0.4            88.9%        71.3%        17.7%       1.25
+   any 1 of 3                      65.4%        26.3%        39.0%       2.48
+   at least 2 of 3                 49.6%         6.0%        43.7%       8.32
+   all 3 of 3                      42.2%         2.1%        40.2%      20.53
+   ANOVA eta2 alone                49.2%         6.8%        42.4%       7.26
+   Spearman alone                  44.9%         2.8%        42.1%      16.13
+   Cliff alone                     63.2%        24.8%        38.4%       2.55
+
+   The preliminary threshold passes about as much noise as signal: its null rate is the
+   two-thirds figure the F distribution predicts, so almost none of its retention is
+   evidence. Every effect-size criterion separates signal from noise by a wide margin.
+
+2. DOES EACH MEASURE DO WORK THE OTHERS DO NOT?
+
+   s01 measured eta^2 and |Spearman| at rank-correlation 0.912, which raises the question of
+   whether the ANOVA criterion is redundant. It is not, and the reason is specific: the
+   ANOVA F-test responds to ANY difference in class means, while Spearman responds only to a
+   MONOTONE ordinal trend. A feature on which Elite sits above both Regular and Superstar is
+   invisible to Spearman and visible to the F-test.
+
+   feature-cells passing ANOVA but NOT Spearman (non-monotone)    107
+   feature-cells passing Spearman but NOT ANOVA                 35
+   feature-cells passing Cliff ALONE                           234
+   feature-cells passing all three                             703
+   feature-cells passing none                                  564
+
+   Clearest non-monotone examples -- high eta^2, negligible Spearman:
+   feature                                  dataset              eta2      rho    max|d|
+   minutes                                  clsA_GK_single      0.074    0.039     0.246
+   matches                                  clsA_GK_single      0.074    0.050     0.255
+   BA_conceded_slope                        clsB_GK_multi       0.015   -0.003     0.230
+   BA_prevented_slope                       clsB_GK_multi       0.012    0.004     0.259
+   BA_prevented_slope                       clsA_GK_multi       0.012   -0.006     0.416
+   Accurate long passes, %                  clsB_GK_multi       0.017    0.012     0.258
+
+   And where Cliff's delta alone carries the signal -- a shift confined to one class
+   contrast, which an overall variance ratio dilutes:
+   Accurate through passes, %               clsB_DEF_single  eta2 0.009  rho  0.066  d R->S  0.344
+   matches                                  clsA_FWD_single  eta2 0.010  rho  0.090  d R->S  0.336
+   F046                                     clsA_FWD_single  eta2 0.009  rho  0.039  d R->S  0.327
+   BA_goals_slope                           clsA_MID_multi   eta2 0.009  rho  0.093  d R->S  0.316
+
+   All three therefore have a real role. None is reported without affecting a decision.
+
+3. HOW THE THREE CLIFF CONTRASTS SHOULD CONTRIBUTE
+
+   variant                            observed %     null %     excess
+   --------------------------------------------------------------------
+   any contrast reaches 0.147              63.6%        --         --
+   Regular->Superstar only                 57.6%        --         --
+   all three contrasts                     17.9%        --         --
+
+   Scoreability by contrast -- how often each one can be computed at all (both classes at
+   least 10 complete cases):
+      Regular->Elite         scoreable in 100.0% of feature-cells
+      Elite->Superstar       scoreable in  97.9% of feature-cells
+      Regular->Superstar     scoreable in  97.9% of feature-cells
+
+   In clsA_GK_single the Superstar class holds 7 players, so the two Superstar contrasts
+   cannot be scored there at all. A rule anchored on one specific contrast would therefore
+   be undefined in that cell. The recommended form -- ANY contrast reaching the threshold,
+   with unscoreable contrasts simply absent rather than failing -- degrades gracefully and is
+   the only one of the three that is computable everywhere.
+
+   The brief also forbids anchoring on the extremes alone, and the measurement agrees: the
+   Regular->Elite contrast is the best-determined of the three (s01: median interval width
+   0.139 against 0.293 for Elite->Superstar) because it compares the two largest classes.
+
+3b. IS "AT LEAST 2 OF 3" RESTRICTIVE, PERMISSIVE, OR RIGHT?
+
+   Measured above: 2-of-3 has the LARGEST excess over its own null (43.7 points) of any
+   variant, with a false-pass rate of 6.0%% -- close to a conventional 5%% level. Requiring
+   all three cuts the false-pass rate to 2.1%% but costs real signal, and the cost is not
+   abstract:
+
+   26 feature-cells pass Spearman AND Cliff while eta^2 falls just short. They include
+   A5_max_fee_log, the strongest single construction in the whole feature-engineering study:
+      A5_max_fee_log               clsA_FWD_multi   eta2 0.0090   rho 0.235   d R->S 0.551
+      A5_max_fee_log               clsB_MID_multi   eta2 0.0091   rho 0.213   d R->S 0.388
+      A5_max_fee_log               clsA_MID_multi   eta2 0.0052   rho 0.141   d R->S 0.462
+
+   The reason eta^2 misses is structural, not a failure of the feature: the logged maximum
+   fee has a large mass at zero (players with no documented fee), which inflates
+   within-class variance and shrinks the variance RATIO even though the rank ordering is
+   strong. That is exactly the situation a rank measure handles and a variance ratio does
+   not -- so requiring unanimity would discard a feature on the weakness of one statistic.
+
+   -> 2 of 3 is recommended. It is neither of the extremes: 1-of-3 inherits Cliff's 26%%
+      false-pass rate, 3-of-3 rejects features on a single dissenting statistic.
+
+4. REDUNDANCY REMOVAL AT |PEARSON| >= 0.90
+
+   Computed on the PAIRWISE-COMPLETE intersection of the two features, because coverage
+   differs between them. A pair whose intersection falls below 100 rows is not acted on --
+   dropping a feature on a correlation estimated from a handful of rows is not defensible.
+
+   Deterministic retention rule, applied in order:
+      1. keep the member with the higher eta^2;
+      2. if equal, keep the member with the higher coverage;
+      3. if still equal, keep the lexicographically first column name.
+   Within a dataset n is fixed, so eta^2 is a strictly increasing function of F: step 1 is
+   the preliminary study's own `anova_higher_F` rule, restated on a scale that is also
+   comparable ACROSS datasets. No concept-preference table is used, so no hand-ordering of
+   features enters the procedure.
+
+   dataset                  cand    num  unscor  relevant   redund-  selected
+   ----------------------------------------------------------------------------
+   clsA_GK_single             36     35       1        23         3        20
+   clsA_DEF_single            95     93       0        29         5        24
+   clsA_MID_single            95     93       0        29         6        23
+   clsA_FWD_single            95     93       2        64        11        53
+   clsB_GK_single             36     35       1        28         2        26
+   clsB_DEF_single            95     93       0        42         6        36
+   clsB_MID_single            95     93       0        53        10        43
+   clsB_FWD_single            95     93       2        66        10        56
+   clsA_GK_multi              68     67       2        40         3        37
+   clsA_DEF_multi            151    149       0        55         6        49
+   clsA_MID_multi            153    151       0        75        11        64
+   clsA_FWD_multi            153    151       1        76        13        63
+   clsB_GK_multi              68     67       2        39         3        36
+   clsB_DEF_multi            151    149       0        56         5        51
+   clsB_MID_multi            153    151       0        77        15        62
+   clsB_FWD_multi            153    151       1        74        13        61
+
+   totals: 1664 numeric candidates -> 826 pass relevance -> 704 after redundancy (42.3%)
+   redundancy removed 122 feature-slots, against 13 in the preliminary study.
+
+   The count is NOT imposed. It varies from 20 to 64 across the sixteen datasets purely
+   because the criteria select different numbers in each.
+
+   Most frequent redundancy drops:
+   dropped                                  in favour of                     med |r|
+   Non-penalty goals per 90                 Goals per 90                       0.975  (9x)
+   Passes per 90                            Short / medium passes per 90       0.986  (9x)
+   tier                                     tier_best                          0.996  (9x)
+   Short / medium passes per 90             Received passes per 90             0.968  (8x)
+   Accurate short / medium passes, %        Accurate passes, %                 0.938  (7x)
+   tier_best                                tier                               0.992  (7x)
+   F034                                     Smart passes per 90                0.935  (5x)
+   Passes to final third per 90             Forward passes per 90              0.927  (5x)
+   Dribbles per 90                          Offensive duels per 90             0.942  (4x)
+   Progressive passes per 90                Forward passes per 90              0.920  (4x)
+
+   3 of 122 drops removed a HISTORICAL feature in favour of a current-season one; 3 went
+   the other way. The rule contains no preference for either -- it compares eta^2 only.
+
+5. DO HISTORICAL REPRESENTATIONS SURVIVE ALONGSIDE CURRENT-SEASON INPUTS?
+
+   dataset                  selected      current   historical
+   ------------------------------------------------------------
+   clsA_DEF_multi                 49           41            8
+   clsA_FWD_multi                 63           56            7
+   clsA_GK_multi                  37           24           13
+   clsA_MID_multi                 64           53           11
+   clsB_DEF_multi                 51           44            7
+   clsB_FWD_multi                 61           56            5
+   clsB_GK_multi                  36           26           10
+   clsB_MID_multi                 62           53            9
+
+   Selected historical features by block:
+      historical A        41 selected across the 8 multi-season datasets
+      historical B        24 selected across the 8 multi-season datasets
+      historical C         3 selected across the 8 multi-season datasets
+      historical D         2 selected across the 8 multi-season datasets
+
+   The historical blocks are not wiped out by the screening, and they are not surviving by
+   duplicating the current season either: the redundancy stage would have removed them if
+   they were. This is a descriptive observation about association in development data, NOT
+   a demonstration that history improves prediction -- that question belongs to modelling.
+
+6. MINIMUM VALIDITY REQUIREMENTS (replacing the 500-observation rule)
+
+   The previously proposed 500-observation floor would exclude 5 of the 16 datasets
+   outright, including every goalkeeper cell, so it cannot be applied. What the measurements
+   here actually require is narrower:
+
+   (a) feature coverage >= 50% of the dataset rows. Below that the statistics describe a
+       self-selected subpopulation. 12 feature-cells are parked by this.
+   (b) >= 10 complete cases in BOTH classes of a Cliff contrast, else that contrast is not
+       scored and does not count against the feature. This is what keeps clsA_GK_single,
+       with 7 Superstars, computable at all.
+   (c) >= 100 rows in the pairwise-complete intersection before a redundancy drop.
+   (d) a non-constant feature on its own complete cases.
+
+   No dataset-level minimum is recommended. The goalkeeper cells are small, and the honest
+   response is to report that their selections rest on fewer players -- not to exclude them
+   or to pretend a 500-row rule makes the rest reliable.

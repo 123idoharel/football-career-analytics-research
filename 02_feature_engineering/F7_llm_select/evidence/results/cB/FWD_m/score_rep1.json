@@ -1,0 +1,548 @@
+{
+ "unit": "classification_B/FWD/multi",
+ "method": "score",
+ "repetition": 1,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 133,
+ "n_scored": 133,
+ "errors": [],
+ "scores": {
+  "Accurate back passes, %_s1": {
+   "score": 0.08,
+   "reasoning": "Back-pass completion percentage is a low-stakes, largely possession-style passing metric, mostly reflecting a player's role and team tactics rather than the quality that separates Regular, Elite and Superstar forwards. For forwards, it carries little signal about future career level compared with goal, shot, or creative output measures."
+  },
+  "height": {
+   "score": 0.22,
+   "reasoning": "Height is a static physical attribute that carries some signal for forwards (aerial ability, physical profile, and in some eras and leagues a link to selection), but it is a weak predictor of overall career tier compared with performance, age, and league-level output. It is time-invariant and says little about technical quality, so its marginal usefulness is modest."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing accuracy is a narrow technical skill that is only weakly indicative of a forward's overall career level; it is a percentage measured in one season and is sensitive to small attempt counts and positional role (wide forwards versus central strikers). Elite and superstar forwards are typically defined by goals, shot quality, and overall output rather than wing-specific crossing accuracy, so this feature is likely to carry little predictive signal beyond general quality captured elsewhere."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Accelerations with the ball per 90 captures explosive ball-carrying ability in the cutoff season, a trait scouts and models associate with attacking forwards who progress to higher levels. It is a per-90 rate measured for one season, so it is noisier than multi-season history and only partially reflects overall quality, but it is a plausible, football-relevant signal of athleticism and press-resistant dribbling for forwards."
+  },
+  "foot": {
+   "score": 0.04,
+   "reasoning": "A player's dominant foot is a physical attribute with essentially no causal bearing on whether a forward becomes a regular, elite or superstar; it is at most weakly correlated with career level through population composition (e.g., left-footed wingers versus right-footed), which is negligible once position and performance history are known. It carries little predictive signal for the outcome."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.2,
+   "reasoning": "Crossing accuracy for forwards is a fairly peripheral skill, mostly relevant to wide players and often reflecting team system and service quality rather than elite finishing or overall impact. It is a single-season percentage, so noisy, and only weakly tied to career-level outcomes for forwards, though it may carry some signal about wide attacking quality."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Forward-pass completion percentage in the cutoff season reflects technical quality and ball-playing security, which are plausibly linked to sustained professional development, but for forwards it is a narrow, partly role-dependent measure (direct, long-ball or dribbling-oriented forwards complete fewer passes) and is weaker than output metrics like goals or key passes for predicting elite status. It is a single-season snapshot with noise from minutes and context."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.15,
+   "reasoning": "Crossing accuracy from the left flank is a narrow, role-specific skill measured in a single season, and for forwards it captures only a small slice of attacking output. Career tier (Regular, Elite, Superstar) depends far more on goal output, consistency, and overall performance level than on left-side cross percentage, which is also noisy at the single-season level and reflects playing role as much as quality."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.25,
+   "reasoning": "Pass completion percentage for a forward is a weak indicator of attacking quality, since forwards are judged mainly on goals, chance creation and finishing; completion rate is largely role-driven and low-volume for strikers. It may carry some signal about general technical security and league level, but is a modest predictor of eventual Regular/Elite/Superstar status."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Progressive-pass completion in the cutoff season reflects a forward's press-breaking and ball-progression quality, a skill set plausibly linked to sustained higher-level play. However, it is a single-season rate for forwards, where passing is secondary to goal threat, and it is noisy with small samples and strongly role-dependent, so it likely offers only modest predictive value for career tier."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.15,
+   "reasoning": "Long-pass completion percentage is a passing-range accuracy stat that is of limited relevance for forwards, whose output is driven mainly by goals, shot quality, and link-up play rather than long distribution. It is measured only in the cutoff season, so it captures a single snapshot and is noisy, and it is more typical of deep-lying playmakers or defenders than of attacking players who predict career level."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.2,
+   "reasoning": "Short and medium pass completion is a general passing-quality measure, but for forwards it is a weak signal of elite career level compared with goal output, shot quality, or attacking creativity. It is measured only in the cutoff season, so it is noisy, and it mainly reflects role and team style rather than finishing or chance creation that drive forward stardom."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.42,
+   "reasoning": "Accurate passes into the penalty area as a percentage reflects the quality of a forward's final-ball delivery and link-up play, a skill that tends to persist and distinguish higher-level attackers. It is a rate measure in the cutoff season, so it captures quality rather than volume, though it is somewhat dependent on team style and role, and is a single season snapshot, which limits its predictive power for a multi-year career outcome."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.4,
+   "reasoning": "For forwards, the percentage of accurate passes into the final third reflects progression quality and technical security in advanced zones, which plausibly correlates with long-term level. However, it is a single-season rate that is heavily influenced by role, team style and possession context, and it is a passing metric rather than a direct measure of goal threat, so its predictive power for eventual Regular/Elite/Superstar status is moderate at best."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Through-pass completion rate is a chance-creation skill measure for forwards, and accuracy in threading passes can signal technical quality relevant to longer-term development. However, it is a single-season, percentage-based stat with small sample sizes (through passes are rare), is noisy, and is heavily dependent on role and team style, so its predictive value for eventual Regular/Elite/Superstar status is likely modest."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.45,
+   "reasoning": "Smart passes are through-balls-type line-breaking passes; completion rate reflects technical quality and decision-making in the final third, which correlates with future forward quality. However, it is a rate (percentage) that can be inflated by low attempt volume and role/system effects, and it is a single-season measure, so its predictive power for long-run career tier is moderate rather than strong."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel volume in the cutoff season reflects a forward's involvement in target-man or hold-up play, which is a real but role-specific signal; it says little about overall quality, and aerial volume is often driven by team tactics rather than individual talent. As a single-season, role-confounded measure it is a weak-to-moderate predictor of whether a forward becomes Regular, Elite or Superstar."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.2,
+   "reasoning": "Aerial duel win percentage is a heading-contest metric that mainly reflects physical stature and a specialist target-man role, which is a narrow part of a forward's game. It is a weak proxy for overall quality and future career level compared with output or end-product metrics, though it may carry a small signal for certain forward profiles."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Back passes per 90 is a playing-style and risk-aversion metric that is more typical of defensive midfielders and build-up roles than of forwards, so for a forward population it carries little signal about future career tier. It is a single-season volume measure with weak ties to goal threat, creativity or sustained elite quality, which are the main drivers of Regular versus Elite versus Superstar outcomes."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.22,
+   "reasoning": "Vertical-pass completion percentage in the cutoff season is a passing-accuracy measure for forwards, which is a weak proxy for attacking quality; forwards are judged mainly on goals, chance creation and finishing, and vertical passing accuracy is more typical of midfielders and is partly style-dependent. It may carry some signal about technical security and progression ability, but it is a single-season, narrow measure with likely modest predictive value for long-run career tier."
+  },
+  "Assists per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Assists per 90 in the cutoff season is a direct, role-relevant measure of end-product quality for forwards and is commonly associated with sustained first-team output, so it should carry real signal about whether a player becomes Regular, Elite or Superstar. It is a single-season, noisy measure with small samples and depends on team context and minutes, so it is useful but not decisive on its own."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.15,
+   "reasoning": "Average pass length reflects playing style (direct versus possession-based) rather than quality, and for forwards it carries little signal about future career tier. It is measured only in the cutoff season and is a stylistic descriptor that could correlate weakly with role or league, so its predictive value for Regular/Elite/Superstar outcomes is limited."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.2,
+   "reasoning": "Average long pass length in the cutoff season is a passing-style descriptor; for forwards it reflects playing style and direct-play tendencies more than finishing or elite attacking output, so it carries weak signal about eventual Regular, Elite or Superstar status. It may correlate with positional role and possibly with a creative playmaker profile, but it is unlikely to separate career tiers strongly on its own."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Left-flank crossing volume in the cutoff season is a narrow, role-specific measure: it mainly reflects playing position (left winger or left wing-back) and tactical usage rather than overall quality. Crossing volume has some weak relation to attacking output for wide forwards, but it is one-sided, noisy, and says little about long-term elite status, which depends more on goals, creativity and sustained output."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Deep completions per 90 measures a forward's ability to progress the ball into dangerous areas near goal, a recognised marker of chance-creation quality that separates good forwards from average ones. As a single-season rate it is noisier than multi-season averages and partly reflects team style and role, but it is a meaningful signal of attacking involvement for predicting long-run career tier."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Crosses per 90 for forwards reflects a team's wide-play style and role more than individual quality; it is a narrow, situational volume stat with weak link to eventual elite status, though a forward who crosses heavily may be a wide forward in a crossing system. It carries some signal about role and league context but is unlikely to discriminate Regular, Elite and Superstar strongly."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Defensive duels per 90 measures defensive workload, which is mostly a function of team style and possession share rather than a forward's attacking quality, so it carries little signal for whether a forward becomes Regular, Elite or Superstar. It may weakly reflect work rate or team context, but it is a poor proxy for the attacking output that drives elite careers."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Crosses into the six-yard box is a narrow crossing-volume metric that mainly reflects a team's wing-play style and service role rather than a forward's individual quality or ceiling. For forwards, it is a weak signal of eventual Regular/Elite/Superstar status, which depends more on goals, shot quality, and overall output. Measured only in the cutoff season, it adds little beyond broader attacking metrics."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Right-flank crossing volume in the cutoff season is a narrow, role-specific measure: it captures only wide-right usage and is noisy and tactically dependent (team system, wing assignment). Overall crossing or chance-creation metrics would carry more signal about career level for forwards, and this feature's value is largely redundant with broader attacking output, so its predictive contribution to Regular/Elite/Superstar classification is modest."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.12,
+   "reasoning": "Defensive duel success is a measure of defensive contribution that is largely irrelevant for forwards, whose career level is driven mainly by goals, chance creation and finishing. Its signal for predicting a forward's future tier is therefore weak, though it may capture general work rate or physicality that loosely correlates with overall quality."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Deep completed crosses per 90 measures a forward's crossing output in the final third, a narrow stylistic trait tied to wide play and service rather than overall quality. For forwards, career level is driven more by goal threat, chance creation, and general output, so this is at best a weak, role-specific signal of eventual level, though it may partly proxy for attacking involvement in the cutoff season."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Dribbling volume for forwards is a meaningful attacking-threat and style indicator, and in one season it captures a player's ability to beat defenders, which is relevant to forward quality. However, it is a single-season, volume-based metric that is noisy, heavily dependent on playing style and team tactics, and only weakly predictive of eventual elite status compared with output measures or multi-season history."
+  },
+  "Duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Duels per 90 measures total physical contests, which is a volume-and-involvement metric that is heavily shaped by playing style, position within forwards, and team tactics rather than pure quality. It is a single-season snapshot, so it carries limited signal about eventual elite status compared with output or efficiency metrics, though it can hint at physical intensity and regular involvement, which relates modestly to sustained playing level."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Forward passes per 90 in the cutoff season reflects progressive, vertical play and involvement in build-up, which is a plausible marker of a forward's technical quality and team role. However, it is a volume metric heavily shaped by team style and position within a team, and it does not measure finishing or end product, which are more central to forward career level. It is a moderately useful single-season signal rather than a strong predictor."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.55,
+   "reasoning": "Goal conversion in the cutoff season is a meaningful finishing-quality signal for forwards, and sustained efficiency tends to persist, so it informs future level. However, single-season conversion is noisy because of small shot counts and heavy regression to the mean, and it says little about chance creation or volume, which matter more for predicting Elite or Superstar status."
+  },
+  "Duels won, %_s1": {
+   "score": 0.35,
+   "reasoning": "Duels won percentage in the cutoff season reflects physical contesting and combative ability, which matters for forwards but is a fairly narrow, role-dependent metric that is less predictive of elite attacking output than goals, shots, or chance creation. It is measurable and available at the cutoff, so it carries some signal about a forward's physical profile and longevity at a level, but it is unlikely to separate Superstars from Regulars strongly on its own."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Fouls committed per 90 by a forward mainly reflects pressing volume and defensive involvement, which is a weak and ambiguous signal for an attacker's future level; high foul counts can indicate effort or lack of technical quality rather than elite potential. Its link to eventual Regular/Elite/Superstar status is likely minor compared with attacking output or progression metrics."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 in the cutoff season is a narrow finishing-mode rate that is noisy at single-season sample sizes and mostly reflects positional role (target men, set-piece specialists) rather than overall quality. It carries little signal about whether a forward will become a regular, elite or superstar player relative to broader production, creativity or sustained scoring metrics."
+  },
+  "Goals per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Goals per 90 in the cutoff season is a core measure of a forward's end-product and is one of the strongest single indicators of attacking quality, which largely drives whether a forward reaches elite or superstar status. Its single-season, per-90 nature adds noise from small samples and ignores penalties' context and playing time, so it is informative but not sufficient alone."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Fouls suffered per 90 reflects how often a forward is fouled when carrying or dribbling into contact, which signals direct, press-resistant ball-carrying and being a focal attacking threat, traits that plausibly correlate with eventual elite status. It is a single-season rate, so it is noisy and confounded by team style, minutes profile and league, and it is a weaker signal than goal or chance-creation metrics for career tier."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Key passes per 90 measures a forward's chance creation in the cutoff season, a skill tied to attacking quality and to sustained high-level play, so it is a meaningful signal of future level. It is a single-season, volume-based metric that can be inflated by team style or playing time, and it omits shot quality and off-ball contribution, so it is informative but not decisive."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.05,
+   "reasoning": "Sliding tackles are a defensive action rarely performed by forwards, so the stat is near-zero and noisy for this population; adjusting for opponent possession share does not make it meaningful for predicting a forward's career level. Its link to eventual elite or superstar status is weak compared with attacking output measures."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.8,
+   "reasoning": "For forwards, goal-scoring rate per 90 excluding penalties is a core indicator of attacking quality and is strongly associated with sustained top-level careers. Measured in the cutoff season, it captures current finishing ability, though single-season rates can be noisy for low-minute players and the outcome window is forward-looking, so it is a strong but not decisive predictor."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.18,
+   "reasoning": "Long passes per 90 for a forward mainly reflects deep-lying build-up or direct play rather than attacking output, so it is a weak signal of future elite status compared with goal, shot or chance-creation metrics. It may weakly proxy for team style or positional role and possibly for technical range, but it is unlikely to separate Regular, Elite and Superstar forwards well on its own."
+  },
+  "Passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Passes per 90 for a forward measures possession involvement, which is weakly related to goal threat and is a poor discriminator of elite forward quality compared with shooting or chance-creation metrics. Forwards with high pass volume are often deep-lying or link-up players, so it carries some signal about role and technical ability but is likely a modest predictor of eventual Regular/Elite/Superstar status."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Offensive duels per 90 in the cutoff season measures how often a forward contests the ball while attacking, reflecting involvement, physicality and workload in the attacking phase. It is a moderately informative proxy for a forward's current on-ball activity and role, though it is a volume-driven metric that depends heavily on team style and playing time, and it is less discriminative of elite quality than goals, xG or progressive actions."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.55,
+   "reasoning": "Offensive duel success is a meaningful indicator of a forward's physical and technical ability to beat defenders, which relates to sustained high-level performance. Measured in the cutoff season, it reflects current form rather than full history, and it is a single-season percentage that can be noisy and role-dependent, so it is useful but not decisive for predicting Regular versus Elite versus Superstar outcomes."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.15,
+   "reasoning": "Possession-adjusted interceptions are a defensive-action metric that is weakly related to a forward's attacking quality; for a forward, defensive contributions are a minor part of what separates Regular, Elite and Superstar careers. The feature is only from the cutoff season and captures one narrow, low-relevance dimension of play, so its predictive value for forwards is limited, though not zero since work-rate and pressing ability carry some signal."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For forwards, passes into the final third per 90 in the cutoff season reflects progression and involvement in advanced areas, a plausible marker of quality and team role that tends to persist as players move up levels. It is a single-season rate, so it is noisier than multi-season averages and can be inflated by team style or role, which limits its standalone predictive power."
+  },
+  "Penalties taken_s1": {
+   "score": 0.22,
+   "reasoning": "Penalties taken in the cutoff season is a role-based signal: it indicates a player is trusted as a designated taker, which correlates loosely with being a starting, high-usage forward at a major club. However, it is a narrow, sparse count driven heavily by team set-piece assignments rather than overall quality, and it is a single-season snapshot, so its predictive value for long-run career tier is modest."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Progressive carries per 90 in the cutoff season measure a forward's ability to advance the ball toward goal through dribbling, a skill tied to attacking quality and transferable across levels. As a single-season rate it is noisier than multi-season history and may be partly driven by team style and role, but it is a plausible signal of future quality for forwards."
+  },
+  "Penalty conversion, %_s1": {
+   "score": 0.15,
+   "reasoning": "Penalty conversion in the cutoff season is a narrow, noisy measure: most forwards take very few penalties, so the percentage is dominated by small samples and by set-piece role assignment rather than general quality. It carries little signal about eventual career tier compared with broader output or sustained production measures, though a designated penalty taker at a strong club may weakly correlate with status."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Received long passes per 90 captures target-man or hold-up play, which is a narrow role-specific trait rather than a general indicator of quality for forwards. It is a single-season, role-dependent volume stat that likely correlates weakly with eventual elite status, which depends more on finishing, progression, and consistent output across seasons."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.5,
+   "reasoning": "Passes into the penalty area per 90 measures a forward's involvement in chance creation and service to the box in the cutoff season, a recognised marker of attacking quality that scouts and models use. It is a single-season, per-90 rate, so it is noisier than multi-season summaries and says little about finishing or overall career trajectory, but it is still a relevant signal of a forward's creative level for predicting Regular versus Elite versus Superstar outcomes."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Progressive passes per 90 is a passing-progression metric that is less central for forwards than shot or finishing metrics, but it still signals ball-carrying and link-up quality that scouts associate with higher-level play. Measured in the cutoff season, it offers a reasonable, if moderate, indicator of future career tier for forwards, though it is likely weaker than goal-scoring or chance-creation measures."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Second assists per 90 captures the pass before an assist, a genuine measure of creative passing involvement that correlates with playmaking quality and attacking output among forwards. It is a single-season, rate-based metric and is noisier and lower-volume than direct assists or shot-creating actions, so it offers moderate rather than strong signal for separating Regular, Elite and Superstar career outcomes."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Received passes per 90 reflects how often a forward is involved in build-up play and is a proxy for team centrality and link-up involvement, which can signal a player trusted by the system. However, it is heavily driven by team style and tactical role rather than individual quality, and it says little about finishing or end-product, which matter most for forwards reaching elite or superstar status. Its signal for long-run career tier is modest, mainly useful as a supporting context variable."
+  },
+  "Shots per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Shots per 90 in the cutoff season is a strong indicator of a forward's attacking role and goal threat, which correlates with sustained elite production. It is a per-90 rate, so it is less affected by playing time, though it is one season only and volume alone does not capture shot quality."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Shot assists per 90 measures chance creation for forwards in the cutoff season, a skill that correlates with attacking quality and future output, so it is a meaningful signal of career level. It is a single-season, somewhat noisy measure with limited sample size and is partly driven by team style and playing time, so it is useful but not decisive compared with deeper history or direct output metrics."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.4,
+   "reasoning": "Shots on target percentage in the cutoff season reflects finishing quality, which is a meaningful but noisy indicator of a forward's ability; it is a single-season rate heavily influenced by shot selection and small samples, so it likely carries modest predictive signal for long-run career tier compared with volume, output and age-based features."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For forwards, short and medium pass volume mainly reflects build-up involvement and style rather than goal threat or end-product quality, which are the main separators of elite and superstar forwards. It may weakly indicate technical security and link-play ability that correlates with a higher career ceiling, but it is likely a modest predictor of long-term level compared with shooting, creation or output metrics."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Successful attacking actions per 90 in the cutoff season is a broad composite of productive attacking involvement (dribbles, passes into the box, shot-creating and goal-involvement events) for a forward, which correlates with quality and role level. It is a single-season, per-90 measure, so it captures current form and may be noisy with small minutes, but it is a sound signal of attacking output relevant to whether a forward becomes Regular, Elite or Superstar."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.5,
+   "reasoning": "Smart passes per 90 measures penetrative creativity, a skill that is relatively predictive of attacking quality for forwards and tends to persist as players move up levels. Measured in the cutoff season, it reflects current form and role, which carries signal about future career tier, though it is a single-season, per-90 rate subject to small-sample noise and role/position effects."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.6,
+   "reasoning": "Dribble success rate in the cutoff season is a meaningful indicator of a forward's technical ability to beat defenders, a skill strongly associated with progression to higher levels. It is a rate rather than volume, so it is less confounded by minutes played, though it can be noisy on small samples and is only one season of evidence."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Third assists measure a pass two steps before a shot, a rare, noisy chance-creation event that is hard to attribute to a player and has a very low per-90 sample size in a single season. It carries some signal of creative involvement for forwards, but is far less reliable and informative than shot-creating actions, expected assists, or overall attacking output for predicting long-run career tier."
+  },
+  "xA per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Expected assists per 90 measures the quality of chances a forward creates, which is a strong signal of attacking output and sustained quality, though it is more a midfield/creator trait than a core forward metric. Measured in the cutoff season, it reflects current form and role rather than long-run ability, so it is useful but partial for predicting future career tier."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Vertical passes per 90 for forwards captures progressive, penetrative distribution in the cutoff season, which is a plausible marker of technical quality and attacking involvement that tends to persist as players rise to higher levels. However, it is a single-season volume metric heavily shaped by role and team style, so its predictive power for long-run career tier is moderate rather than strong, and it is likely weaker than multi-season output or quality measures."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Touches in the box per 90 measures how often a forward gets into dangerous attacking positions, a strong marker of role quality and sustained involvement in high-value areas, which correlates with later elite status. It is measured only in the cutoff season, so it captures a single-season snapshot and may be partly confounded by team style and minutes, but it is a reasonable, football-relevant predictor of future level."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Through passes per 90 measures a specific chance-creation skill (incisive vertical passing into space behind defences) that is a meaningful marker of attacking quality for forwards and tends to be sustained as players progress. However, it is a narrow, single-season, possibly low-volume metric that depends heavily on team style and role, so it is less informative than broad output measures or multi-season patterns."
+  },
+  "xG per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Expected goals per 90 in the cutoff season is a strong, stable indicator of a forward's underlying attacking quality and chance-creation over a single season, and it is a well-established predictor of future goal output. It is measured at the cutoff, so it is available for prediction, though it is a single-season measure and may be noisy for small samples, and it captures only one dimension of a forward's career level."
+  },
+  "age_s1": {
+   "score": 0.8,
+   "reasoning": "Age in the cutoff season is strongly informative for forecasting future career level: younger players with high trajectories have more runway to reach Elite or Superstar tiers, while older players have a shrinking window and are more likely to stay at Regular level. Because the outcome window starts right after the cutoff, age directly bounds remaining career length and peak potential, making it a highly relevant, though not sufficient, predictor on its own."
+  },
+  "minutes_s1": {
+   "score": 0.78,
+   "reasoning": "League minutes in the cutoff season directly indicate whether a forward is an established starter and how much playing time coaches entrust to him, which is a strong early signal of eventual career level. It is measured at the cutoff so it is available for prediction, though it is one season's snapshot and partly confounded by team quality and injuries, so it is informative but not decisive alone."
+  },
+  "matches_s1": {
+   "score": 0.7,
+   "reasoning": "League appearances in the cutoff season measure playing time and whether a forward is a regular starter, which is a strong signal of current standing and likely future level. It is a single-season snapshot, so it captures less than multi-season history, but it is still a direct, interpretable indicator of established status at the cutoff."
+  },
+  "mv_end_eur_s1": {
+   "score": 0.82,
+   "reasoning": "Transfermarkt market value at the end of the cutoff season is a widely used, strong proxy for a player's current perceived quality and league standing, and it tends to track future career level closely for forwards. It is measured at the cutoff, so it is available for prediction, though it captures only one season and may be partly driven by hype or age rather than sustained performance."
+  },
+  "tier_s1": {
+   "score": 0.72,
+   "reasoning": "League tier in the cutoff season is a strong contextual signal of current level: forwards playing in tier 1 leagues are far more likely to progress to elite or superstar careers than those in lower tiers. It is measured at the cutoff, so it is available without leakage, though it captures only one season and may be partly confounded with club moves and loans."
+  },
+  "mv_start_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the start of the cutoff season is a strong, widely used proxy for current perceived quality and is set by scouts, clubs and the market, so it should correlate well with future career tier. Its measurement at the season start (before the cutoff-season performance) and its lag relative to the rolling post-cutoff outcome limit it somewhat, but it remains one of the most informative available signals."
+  },
+  "inj_count_s1": {
+   "score": 0.35,
+   "reasoning": "Injury frequency in the cutoff season is a plausible signal of durability and fitness, which affects whether a forward sustains a career, but it is a single-season count that is noisy and confounded by playing time and squad role. Its predictive value for elite versus regular level is modest compared with performance measures."
+  },
+  "club_tier_s1": {
+   "score": 0.7,
+   "reasoning": "Club tier in the cutoff season is a strong proxy for the level of competition and visibility a forward faces, and top clubs tend to produce and sustain elite careers. It is measured at the cutoff, so it is known at prediction time, though it captures only one season and may be partly confounded with a player's current form rather than underlying talent."
+  },
+  "inj_days_out_s1": {
+   "score": 0.35,
+   "reasoning": "Days lost to injury in the cutoff season is a plausible signal of durability and availability, which can affect whether a forward sustains a career at a given level. However, it is a single-season, largely noisy measure that mainly reflects bad luck, and it says little about underlying quality, which dominates the Regular/Elite/Superstar distinction. Its usefulness is modest, mostly as a risk or availability modifier."
+  },
+  "inj_max_days_s1": {
+   "score": 0.35,
+   "reasoning": "The longest single injury spell in the cutoff season signals injury severity and recent availability, which can reflect durability concerns that bear on whether a forward sustains a top-level career. However, it is a single-season snapshot of a noisy event, likely weaker than performance or multi-season durability measures, and it mostly captures bad luck rather than underlying quality."
+  },
+  "pos_primary_s1": {
+   "score": 0.12,
+   "reasoning": "Since the population is restricted to forwards, primary position is nearly constant and carries little variation to separate Regular, Elite and Superstar outcomes. Position sub-labels within forwards (e.g., striker versus winger) might weakly reflect role and goal output, but this is marginal and largely redundant with the performance statistics already available."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.72,
+   "reasoning": "The highest prior transfer fee paid for a player is a strong market-based signal of how highly clubs valued them before the cutoff, which correlates with talent and career trajectory and should help separate Regular, Elite and Superstar outcomes. It is measured at the cutoff season, so it is not leaky relative to the future window, though it partly reflects past rather than future performance and may be sparse or missing for players who never moved."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.2,
+   "reasoning": "The feature is a calendar date of the player's highest prior transfer fee, which is essentially a timestamp of when a big move happened. The date itself carries little information about future career level; the fee amount would be informative, but the date mainly proxies for player age or recency of a move, and only weakly signals quality. Its usefulness is limited and largely indirect."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.35,
+   "reasoning": "Number of club moves before cutoff is a career-mobility signal: frequent moves can indicate a player being sought after by bigger clubs or, conversely, a journeyman or unsettled player who failed to establish himself. Its predictive direction is ambiguous and it is partly confounded with age and career length, but it carries some real information about trajectory. The description says the count is cumulative and measured in the cutoff season, which is a slight mismatch with 'cumulative', so the feature may be less clean than ideal."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.15,
+   "reasoning": "The date of the most recent paid transfer carries little direct information about a forward's future career level; it is at most a weak proxy for recency of move or market interest, and the model already has transfer fee and value-type features that capture price signals more directly. Its time-stamp nature also risks encoding cohort or timing artefacts rather than talent, so it is of limited predictive value."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.72,
+   "reasoning": "The most recent paid transfer fee reflects clubs' valuation of the player at their last move, which is a strong market signal of perceived talent and likely future level, and it is known at the cutoff. Its measurement in the cutoff season (_s1) means it is observed before the outcome window, so it is legitimately available. It is somewhat noisy (loan-related, contract-length, and club-wealth effects distort fees), and it may partly be subsumed by other performance features, but it should still be a fairly informative predictor of Regular/Elite/Superstar tiers."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.5,
+   "reasoning": "Paid transfers signal that clubs have invested fees in a player, which tracks market interest and perceived quality, both useful for projecting career level. However, the count is partly a proxy for journeyman movement and overlaps heavily with market value and appearance features, so its marginal contribution is moderate."
+  },
+  "goal_conversion_volatility": {
+   "score": 0.3,
+   "reasoning": "Goal conversion volatility across seasons captures year-to-year finishing consistency, which plausibly relates to a striker's sustained quality, but it is a noisy second-order measure heavily driven by small shot volumes and luck. Its signal about eventual tier is likely weaker than the level of conversion or output itself, and it is confounded with sample size and role changes, so it has modest rather than strong predictive value."
+  },
+  "xg90_trend_slope": {
+   "score": 0.7,
+   "reasoning": "A slope of xG per 90 over recent seasons captures whether a forward's shot quality and chance-creation are improving, which is a meaningful signal of development trajectory and likely predictive of later elite or superstar status for forwards. It is limited by needing at least two observed seasons and by xG per 90 being noisy at low minutes, and it measures underlying chance quality rather than finishing per se, so it is a strong but not decisive predictor."
+  },
+  "xg90_mean_observed": {
+   "score": 0.78,
+   "reasoning": "Mean xG per 90 across observed seasons is a strong, sustained measure of a forward's goal-scoring chance quality, which is a core driver of elite and superstar outcomes in attacking roles. Averaging across seasons reduces single-season noise, though it is a partial view of total career potential (ignores age, minutes, league level), and it is available for players with only one observed season, which limits reliability for those cases."
+  },
+  "age_distance_from_peak": {
+   "score": 0.4,
+   "reasoning": "Age relative to the typical peak is a sensible career-stage signal, and the outcome window starts right after the cutoff, so age tells how much runway remains. However, abs(age-27) folds young and old players together, so a 19-year-old and a 35-year-old with the same distance look identical even though their futures differ sharply; a signed or raw age would carry more information. Its value is real but moderate."
+  },
+  "log1p_injury_days_mean_observed": {
+   "score": 0.45,
+   "reasoning": "Chronic injury history is a plausible durability signal affecting whether a forward sustains a long, high-level career, so it carries real predictive information about career tier. However, its effect is likely modest relative to performance and output measures, and it is averaged over a short window of 2-5 seasons, making it noisy, and it is a partial proxy for playing time rather than quality."
+  },
+  "minutes_share_of_peak_workload": {
+   "score": 0.55,
+   "reasoning": "Current minutes relative to the player's own peak captures recent form, role security and injury disruption, which are plausibly informative about whether a forward will sustain a career at Regular, Elite or Superstar level. However, it is a ratio over a short history, so it mostly reflects trajectory rather than absolute quality, and it may be noisy for players with only two seasons; it is a useful but secondary signal next to absolute output measures."
+  },
+  "dribble_success_mean_observed": {
+   "score": 0.62,
+   "reasoning": "Dribble success rate is a genuine indicator of attacking quality for forwards and is a plausible signal of future elite status, since sustained one-versus-one effectiveness is hard to fake and tends to persist. However, it is a single technical metric that is partly style- and role-dependent, can be inflated for low-volume dribblers, and is averaged over only a few seasons, so it is informative but not sufficient alone."
+  },
+  "non_penalty_scoring_consistency_cv": {
+   "score": 0.3,
+   "reasoning": "Coefficient of variation of non-penalty goals per 90 captures scoring consistency, which a scout would value as a stable level, but it is a noisy measure over only 2-5 seasons and says nothing about absolute quality, so it is a weak proxy for eventual career tier compared with raw output level, age or league context. Its low value also partly reflects playing-time stability rather than elite talent, and a mean-zero or small-sample null cuts usable rows."
+  },
+  "starter_role_index_s1": {
+   "score": 0.68,
+   "reasoning": "Minutes per appearance normalised to a full match captures whether a forward is a trusted starter versus a substitute, which is a strong signal of managerial trust and sustained first-team status that plausibly distinguishes Regular, Elite and Superstar outcomes. The cutoff-season measure is a single-season snapshot, so it is noisier than a multi-season average, but the averaged form addresses that; it is still only one aspect of quality, not a direct measure of ability."
+  },
+  "creative_trajectory_xa_slope": {
+   "score": 0.6,
+   "reasoning": "A forward's expected-assist trend across seasons captures whether chance-creation quality is improving, a plausible development signal for later career tier beyond the current level. It is somewhat redundant with raw xA level and is limited to players with at least two seasons, but trajectory information is generally valuable for forecasting long-run career outcomes."
+  },
+  "injury_burden_log_mean_observed": {
+   "score": 0.45,
+   "reasoning": "Average days lost to injury over observed seasons is a meaningful proxy for availability, and chronic unavailability plausibly limits a forward's ability to accumulate the output needed to reach Elite or Superstar status. However, injury burden is a fairly weak discriminator of ceiling talent compared with performance and quality measures, and the log transform reduces the signal from extreme absences. It is a useful supporting feature rather than a primary driver."
+  },
+  "offensive_duels_won_per90_s1": {
+   "score": 0.45,
+   "reasoning": "Offensive duels won per 90 in the cutoff season combines involvement in 1v1 contests with success rate, a meaningful attacking-output and physical-dueling indicator for forwards. It is a single-season measure, so it captures current form rather than sustained level, and duel volume partly reflects playing style and team role, but it is a reasonable proxy for a forward's ability to hold up play and beat defenders, which relates to eventual career level."
+  },
+  "box_conversion_rate_s1": {
+   "score": 0.55,
+   "reasoning": "Box conversion rate captures finishing efficiency in the cutoff season, a meaningful skill signal for forwards that separates poachers from non-finishing arrivers. However, it is a single-season ratio with noisy denominators (touches in box), so it is less stable than multi-season volume or quality measures, and it is only one component of career level, which also depends on age, league, and consistency."
+  },
+  "successful_dribbles_per90_s1": {
+   "score": 0.62,
+   "reasoning": "Completed take-ons per 90 is a meaningful attacking-quality indicator for forwards, combining volume and efficiency into a measure of one-v-one threat that scouts associate with higher-level players. It is measured only in the cutoff season, so it is a single-season snapshot and may be noisy, but it is a plausible and reasonably strong predictor of eventual Regular, Elite or Superstar status."
+  },
+  "deep_completion_penetration_rate_s1": {
+   "score": 0.45,
+   "reasoning": "Predicting a forward's long-term career tier benefits from measures of attacking productivity and style; the share of passes reaching the box normalises for involvement and captures how directly a player's team-play threatens goal, which is a plausible quality signal. However, it is a single-season, passing-based ratio that is heavily shaped by team system and position (deep-lying or wide forwards), and it says little about finishing, which matters most for forwards, so its predictive power is moderate rather than strong."
+  },
+  "market_value_log_growth": {
+   "score": 0.6,
+   "reasoning": "Market value growth over the observed window is a sensible external proxy for development trajectory, and transfermarket-style valuations tend to track future level for forwards. However, it is partly a function of the cutoff-season valuation itself and can be noisy or driven by hype, and with only two to five seasons the window is short, so it adds signal but is not decisive on its own."
+  },
+  "dribble_success_consistency": {
+   "score": 0.3,
+   "reasoning": "Standard deviation of dribble success percentage across seasons captures stability, but it is computed without regard to the mean level, so a low-volume or low-success player with low dispersion looks 'consistent' just as a high-success one does; the description's claim that low dispersion around a high mean marks a reliable threat is not encoded by the formula alone. It also depends on at least two seasons, which may be noisy for players with sparse dribble attempts. It likely carries some signal about role stability and sustained quality, but is weaker than the mean dribble success level its"
+  },
+  "finishing_overperformance_ratio": {
+   "score": 0.6,
+   "reasoning": "Sustained finishing over-performance relative to xG is a recognised marker of elite forward quality, and persistent conversion above expectation over multiple seasons tends to signal a player who sustains high output, which supports predicting elite or superstar outcomes. However, the ratio is noisy over only two to five seasons, can be inflated by small-sample low-xG seasons, and regresses toward 1 for most players, so its predictive power for career tier is moderate rather than dominant."
+  },
+  "xa_per90_career_mean": {
+   "score": 0.6,
+   "reasoning": "Expected goals assisted per 90 is a recognised measure of a forward's chance-creation quality, and averaging across seasons reduces noise, making it a meaningful signal of sustained ability relevant to future career tier. It is a creator metric rather than a finisher metric, so for forwards it captures only part of what separates Superstars from Regulars, and it is partly confounded by team quality and role."
+  },
+  "progressive_pass_share_mean": {
+   "score": 0.3,
+   "reasoning": "Progressive pass share measures how much of a forward's passing advances the ball relative to total passing, a style-of-play indicator rather than volume or quality of output. For forwards, it is a weak signal of eventual elite status, which depends more on goals, chance creation, and output relative to peers; it could still add some information about involvement in build-up, but is likely modest and partly confounded by role and position."
+  },
+  "minutes_workload_cv": {
+   "score": 0.45,
+   "reasoning": "Playing-time volatility across seasons captures whether a forward is a consistently trusted starter or has a fluctuating role or injury history, both of which are plausibly linked to eventually reaching elite or superstar status. However, it is a dispersion measure that ignores the level of playing time, so a stable bench player and a stable star look similar, and it is computed from only two to five seasons, making it noisy. It is useful as a complement to mean minutes but is not a strong standalone predictor of career tier."
+  },
+  "offensive_duel_success_trend": {
+   "score": 0.55,
+   "reasoning": "Offensive duel success percentage captures dribbling and physical attacking ability, which are relevant to forward quality, and its trend over seasons indicates development trajectory, a plausible signal for whether a young player will become elite. However, it is a single-dimension metric, noisy at low minutes, and the trend over only two to five seasons with missing values is unstable, so it is likely a moderate rather than strong predictor of career tier."
+  },
+  "step_up_productivity": {
+   "score": 0.6,
+   "reasoning": "Whether a forward's attacking output holds up after moving to a stronger league is a meaningful signal of underlying quality and likely future level, which is what separates Regular, Elite and Superstar outcomes. It is noisy, sensitive to sign conventions and small samples, and partly redundant with raw xG per 90 and league tier, so it is useful but not decisive."
+  },
+  "duels_won_consistency_std": {
+   "score": 0.25,
+   "reasoning": "Duels won percentage is a contesting metric that varies by position and role, and its cross-season standard deviation captures volatility rather than level; the description's claim that low spread signals future elite status is weakly grounded, since stability can reflect a consistent low-tier role as easily as a top one. Spread across only two to five seasons is noisy, and the feature ignores the actual level of output, so it is likely a modest, secondary signal compared with attacking output or level-based measures."
+  },
+  "league_tier_shift_vs_history": {
+   "score": 0.55,
+   "reasoning": "Movement into a stronger league relative to a player's own history is a plausible signal of rising standing and likely scouting or transfer interest, which correlates with eventual career level. However, it captures only one season's change, is noisy, and may be confounded by club-level factors, so its predictive value is moderate rather than strong."
+  },
+  "expected_goals_per_shot_s1": {
+   "score": 0.55,
+   "reasoning": "Shot quality per attempt is a recognised marker of finishing sophistication and positioning that tends to transfer across levels, so it plausibly helps separate Regular from Elite or Superstar forwards. However, it is measured only in the cutoff season (noisy single-season sample), and per-shot xG is partly driven by role and shot selection, so its incremental value over multi-season output and volume measures is moderate rather than dominant."
+  },
+  "career_moves_per_career_year": {
+   "score": 0.45,
+   "reasoning": "Club move frequency per career year captures career stability and journeyman status, which plausibly relates to whether a forward sustains Regular, Elite or Superstar level. However, it is a noisy normalisation: it assumes entry at 17, ignores youth-academy and loan moves, and is confounded by league and nationality, so its predictive power is moderate rather than strong."
+  },
+  "non_penalty_goals_per90_trend_slope": {
+   "score": 0.7,
+   "reasoning": "Non-penalty goals per 90 is a core attacking output metric for forwards, and its trajectory across seasons captures whether a player's finishing is improving or declining, which is a plausible signal of future career level. The slope is defined from two seasons onward, making it usable across the population, though a short two-to-five season window makes the slope noisy and it partly overlaps with the level of the metric itself."
+  },
+  "in_season_valuation_growth_log": {
+   "score": 0.45,
+   "reasoning": "Market valuation growth in the cutoff season captures recent momentum and breakout form, which is a plausible signal of future elite or superstar status for forwards. However, it is a single-season, noisy measure that mostly reflects short-term hype and may be partly redundant with the level of market value itself, and it is measured only at the cutoff so its predictive power over a rolling future window is limited."
+  },
+  "log_market_value_start_trend_slope": {
+   "score": 0.74,
+   "reasoning": "Market valuation trajectory is a well-established proxy for a player's expected development, and log scaling makes it comparable across players. The sign convention (recent slots get larger x) gives a rising valuation a positive slope, and it uses only information available at the cutoff. It is noisy with only two to five slots, so it is strong but not decisive."
+  },
+  "shots_per90_trend_slope": {
+   "score": 0.62,
+   "reasoning": "A rising shots-per-90 trend indicates a growing attacking role and increasing responsibility for goal threat, which plausibly signals progression toward higher career tiers, while a falling trend suggests decline or marginalisation. The feature uses only observed seasons and captures direction, which is complementary to dispersion measures, though it is a single-metric trend and may be noisy over only two to five seasons and partly redundant with level-based shooting features."
+  },
+  "minutes_per_appearance_career": {
+   "score": 0.55,
+   "reasoning": "Minutes per appearance captures whether a forward is a regular starter versus a substitute, which is a meaningful signal of coach trust and perceived quality, and thus plausibly predictive of eventual Regular/Elite/Superstar status. However, it is a rate that conflates role with ability, is correlated with other playing-time features, and pooling across seasons adds little beyond what raw minutes and appearances already convey, so its incremental value is moderate rather than dominant."
+  },
+  "xg_per_shot_mean": {
+   "score": 0.55,
+   "reasoning": "Average xG per shot measures shot quality and chance selection, a meaningful skill signal for forwards that separates finishers and penetrative players from speculative shooters, which plausibly relates to sustained elite output. However, it is a ratio that is partly redundant with raw xG and conversion measures already in a baseline, and it is noisy over only two to five seasons, so its incremental predictive value for career tier is moderate rather than large."
+  },
+  "tier_relative_np_goals_s1": {
+   "score": 0.72,
+   "reasoning": "Non-penalty goals per 90 in the cutoff season is a strong signal of a forward's quality, and centring it within league tier adjusts for the fact that the same output means different things in different leagues, which is exactly what matters for predicting career level. The main caveat is that it is a single season's rate, so it is noisy for low-minute players, and the centring uses training-frame means, which is a minor leakage-safe concern rather than a usability problem."
+  },
+  "minutes_per_match_observed_mean": {
+   "score": 0.72,
+   "reasoning": "Minutes per appearance is a strong proxy for whether a forward is a regular starter versus a substitute, which is closely tied to sustained playing level and likely progression to Regular or Elite status. It is averaged over observed seasons, so it captures history rather than one noisy season, though it may saturate for players who are already consistent starters and says little about talent ceiling for Superstar."
+  },
+  "shot_volume_cv_observed": {
+   "score": 0.35,
+   "reasoning": "Shot volume variability across seasons captures role stability, which plausibly relates to sustained forward quality, but it is a noisy proxy: it is computed only from 2-5 seasons, is null for single-season histories, and conflates injury, tactical change and selection with talent. Its signal is likely weaker than direct output-level measures such as shot volume or goal rate themselves, and it may be partly redundant with them."
+  },
+  "league_tier_ascent": {
+   "score": 0.5,
+   "reasoning": "A move to a stronger league is a plausible early signal of an upward career path and of a club or scout valuing the player, so it carries real information about eventual level. However, it is a single two-season delta that is often null and noisy, and the current tier level is likely more informative than the change."
+  },
+  "paid_move_share_of_career": {
+   "score": 0.6,
+   "reasoning": "Paid transfer share reflects repeated club investment in a player, a plausible market-based signal of perceived quality that should correlate with eventual Regular/Elite/Superstar status. However, it is a ratio over moves and may be noisy for players with few moves, and it partly overlaps with transfer fee level information; it is a useful but not dominant signal for forward career tier."
+  },
+  "availability_share_observed": {
+   "score": 0.45,
+   "reasoning": "Durability is a plausible and meaningful driver of sustained career level, since frequent injuries limit appearances and development time for forwards. However, it is a single dimension that captures availability rather than quality, so it is unlikely to separate Regular, Elite and Superstar tiers on its own, and it is measured on history rather than the outcome window."
+  },
+  "attacking_output_mean_observed": {
+   "score": 0.8,
+   "reasoning": "For forwards, sustained expected goal-plus-assist output per 90 is a core indicator of attacking quality and is a strong predictor of whether a player becomes a regular, elite, or superstar. Averaging across seasons reduces noise, making it a robust signal of underlying ability, though it omits minutes played and age trajectory, so it is not sufficient alone."
+  },
+  "goals_per90_trend_slope": {
+   "score": 0.6,
+   "reasoning": "Goals per 90 trajectory captures whether a forward's finishing output is improving or declining across recent seasons, a meaningful signal of development toward elite status or stagnation. It is computed only from observed seasons with a minimum of two, so it is available for most rows, though it is noisy with short histories and reflects only one dimension of forward quality (ignoring minutes, creativity, and league context)."
+  },
+  "finishing_over_xg_mean_observed": {
+   "score": 0.62,
+   "reasoning": "Finishing above xG is a recognised signal of elite finishing ability among forwards, and averaging it over observed seasons gives a fairly stable measure of that skill. However, its predictive power for career level is partly noisy since over-performance regresses toward zero, and it captures only one dimension of forward quality (ignoring creation, age, league, and volume), so it is a useful but not dominant input."
+  },
+  "valuation_to_career_peak_ratio": {
+   "score": 0.55,
+   "reasoning": "The ratio of current market value to the player's highest prior transfer fee captures momentum and whether valuation is rising or falling, which is a meaningful signal of how the market views a forward's trajectory and thus likely future level. However, it is a relative price ratio that may be noisy (fees are sparse and depend on transfer context), and it measures market perception rather than underlying ability, so it is a moderately useful but not decisive predictor of career tier."
+  },
+  "goals_recent_zscore_vs_history": {
+   "score": 0.3,
+   "reasoning": "The z-score captures whether the cutoff season is a scoring spike or slump relative to the player's own prior seasons, which is a noisy signal of form that regresses toward the mean rather than reliably indicating long-term level. Career tier depends mainly on sustained output and level, which the level-based features capture better; the standardisation also makes it unstable with only two or three prior seasons and discards absolute quality. It may add some marginal value for detecting breakouts, but its usefulness is limited."
+  },
+  "mv_log_growth_observed": {
+   "score": 0.72,
+   "reasoning": "Market valuation trajectory is a strong, widely used signal of a forward's progression and likely future level, since clubs and markets reprice players who are improving. It is partly confounded by age, as young players tend to be revalued upward, but that still aligns with rising career level. It is defined from only two observed valuation slots, which limits its stability."
+  },
+  "tier_ascent_observed": {
+   "score": 0.62,
+   "reasoning": "A move to a stronger league tier over the observed career is a meaningful signal of an upward trajectory, which is closely tied to eventual career level. It is only a two-point snapshot, though, and most established players show no change, so its information is partial and noisy."
+  }
+ },
+ "elapsed_s": 26.51,
+ "workers": 8,
+ "sec_per_call_wall": 0.199,
+ "written_at": "2026-12-22T21:48:38"
+}

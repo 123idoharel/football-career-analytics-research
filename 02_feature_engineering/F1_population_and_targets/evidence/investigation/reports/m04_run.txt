@@ -1,0 +1,150 @@
+=== 1. the counterfactual frame, built from the REAL s07 with the threshold literal changed ===
+  running the patched s07 (threshold 720) - this writes only m04_* artefacts
+  done - see investigation/out/m04_s07_720_run.txt; the patched copy is kept, as a .txt, at
+  investigation/out/_m04_s07_720.py.txt so the two substitutions remain auditable
+  official 900-minute admitted arrivals (before the U9 target rule)        92,925  
+  counterfactual 720-minute admitted arrivals                             103,488  
+  approved target sets recovered                                                4  DEF=10 FWD=10 GK=6 MID=10
+  official population after the U9 target rule                             92,902  the final destination population
+  counterfactual population after the same rule                           103,448  
+
+=== 2. what 720 minutes would add ===
+  additional observations at 720 minutes                                   10,546  +11.35% on the approved population
+    additional distinct players                                             9,564  
+    players who are NEW to the population entirely                          2,965  
+  total population at 720 minutes                                         103,448  50,340 players
+  observations the approved population holds that 720 would NOT                 0  must be 0 - a lower threshold can only add
+  their destination minutes, minimum                                        720.0  
+  their destination minutes, median                                         810.0  
+
+=== 3. the additional observations by position and history setting ===
+        approved_900               additional_720              increase_pct             
+setting        multi single  total          multi single total        multi single total
+pos                                                                                     
+DEF            27337   7274  34611           2480    707  3187          9.1    9.7   9.2
+FWD            19798   5671  25469           2868    870  3738         14.5   15.3  14.7
+GK              4364   1416   5780            386    147   533          8.8   10.4   9.2
+MID            21312   5730  27042           2388    700  3088         11.2   12.2  11.4
+
+  unique players added per cell:
+setting  multi  single
+pos                   
+DEF       2323     707
+FWD       2600     865
+GK         374     147
+MID       2217     699
+
+=== 4. within-season against cross-season ===
+  approved 900 - within-season                                              2,560  2.76%
+  approved 900 - cross-season                                              90,342  
+  additional 720 - within-season                                              859  8.15%
+  additional 720 - cross-season                                             9,687  
+  additional observations that are cross-calendar                           1,400  
+  additional observations that are a return to a previous club                854  
+
+  additional observations by transfer evidence: {'corroborated': 5280, 'verified': 2718, 'inferred': 2548}
+  approved population by transfer evidence:     {'corroborated': 46303, 'verified': 25836, 'inferred': 20763}
+
+=== 5. source-tier and destination-tier distribution of the additional observations ===
+C:\Users\idoha\OneDrive\שולחן העבודה\עבודות סמסטר ד'\סדנת הכנה לפרוייקט\Full Project\Final Data\research\academic_research\full_research\feature_engineering\stage_01_data_construction\investigation\m04_threshold_counterfactual.py:176: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  fr['ts'] = club_tier(fr, 'season_s', 'club_key_s')
+C:\Users\idoha\OneDrive\שולחן העבודה\עבודות סמסטר ד'\סדנת הכנה לפרוייקט\Full Project\Final Data\research\academic_research\full_research\feature_engineering\stage_01_data_construction\investigation\m04_threshold_counterfactual.py:177: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  fr['td'] = club_tier(fr, 'season_d', 'club_key_d')
+
+  additional observations, source tier x destination tier:
+td    1    2    3    4    5     6     7    8
+ts                                          
+1   226   64   48   64   13    20     4    3
+2    68  287   64  104  141    82    20    5
+3    58   71  374  100   48   117    95   15
+4    79   99  101  707  162   254   179   35
+5     9  128   55  152  776   139   189   36
+6    20   64  130  270  136  1221   197  116
+7    15   17   82  174  142   197  1184  201
+8     8    4   16   48   17   114   172  810
+
+  approved 900: upward 16,438 (17.7%)  same 56,381 (60.7%)  downward 20,083 (21.6%)  of 92,902 with both tiers
+
+  additional 720: upward 2,446 (23.2%)  same 5,585 (53.0%)  downward 2,515 (23.8%)  of 10,546 with both tiers
+
+  destination tier of the additional observations:
+td
+1.0     483
+2.0     734
+3.0     870
+4.0    1619
+5.0    1435
+6.0    2144
+7.0    2040
+8.0    1221
+
+  destination tier of the approved population, for comparison:
+td
+1.0     4443
+2.0     6457
+3.0     7155
+4.0    13173
+5.0    11598
+6.0    21382
+7.0    17383
+8.0    11311
+
+=== 6. availability of the approved targets among the additional observations ===
+pos          frame  observations  targets  mean_targets_present  rows_with_every_target  pct_with_every_target  rows_with_no_target  median_dst_minutes
+DEF   approved_900         34611       10                10.000                   34610                 100.00                    0              1880.0
+DEF additional_720          3187       10                 9.999                    3185                  99.94                    0               808.0
+FWD   approved_900         25469       10                 9.997                   25459                  99.96                    0              1654.0
+FWD additional_720          3738       10                 9.988                    3733                  99.87                    0               811.0
+ GK   approved_900          5780        6                 5.996                    5773                  99.88                    0              2137.0
+ GK additional_720           533        6                 5.994                     532                  99.81                    0               811.0
+MID   approved_900         27042       10                10.000                   27041                 100.00                    0              1754.0
+MID additional_720          3088       10                10.000                    3088                 100.00                    0               809.0
+
+=== 7. do the additions reach the cells that are currently sparse? ===
+                       approved_900  additional_720  at_720  increase_pct
+pos setting direction                                                    
+DEF multi   downward           6089             643    6732          10.6
+            same_tier         16541            1294   17835           7.8
+            upward             4707             543    5250          11.5
+    single  downward           1185             131    1316          11.1
+            same_tier          4771             425    5196           8.9
+            upward             1318             151    1469          11.5
+FWD multi   downward           4683             743    5426          15.9
+            same_tier         11600            1444   13044          12.4
+            upward             3515             681    4196          19.4
+    single  downward           1076             144    1220          13.4
+            same_tier          3548             509    4057          14.3
+            upward             1047             217    1264          20.7
+GK  multi   downward            981              73    1054           7.4
+            same_tier          2576             221    2797           8.6
+            upward              807              92     899          11.4
+    single  downward            231              23     254          10.0
+            same_tier           914              96    1010          10.5
+            upward              271              28     299          10.3
+MID multi   downward           4897             627    5524          12.8
+            same_tier         12676            1195   13871           9.4
+            upward             3739             566    4305          15.1
+    single  downward            941             131    1072          13.9
+            same_tier          3755             401    4156          10.7
+            upward             1034             168    1202          16.2
+  cells below 500 observations at 900 minutes                                   2  out of 24
+    of those, still below 500 at 720 minutes                                    2  
+  cells below 1,000 observations at 900 minutes                                 6  
+    of those, still below 1,000 at 720 minutes                                  3  
+
+  the tier-pair grid:
+  tier-pair cells empty at 900 minutes                                          0  
+    of those, still empty at 720 minutes                                        0  
+  tier-pair cells below 30 observations at 900                                  3  
+    of those, reaching 30 at 720                                                1  
+
+wrote m04_checks.csv, m04_additional_observations.parquet and the supporting tables
+The approved threshold is unchanged at 900 minutes. Nothing official was rebuilt.

@@ -1,0 +1,668 @@
+{
+ "unit": "market_value/DEF/multi",
+ "method": "score",
+ "repetition": 1,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 163,
+ "n_scored": 163,
+ "errors": [],
+ "scores": {
+  "Accurate back passes, %_s1": {
+   "score": 0.2,
+   "reasoning": "Back-pass completion in the cutoff season is a narrow passing-accuracy measure that mostly reflects a defender's risk appetite and team style rather than a clear signal of market value trajectory. It may weakly indicate composure or ball-playing ability, which scouts value, but its link to multi-year valuation change is indirect and likely small compared with age, minutes, league, or contract features."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, crossing accuracy is a minor skill indicator and mostly relevant to full-backs or wing-backs; it says little about overall market value trajectory, which is driven more by age, league, contract length, and broader performance. Its single-season snapshot adds noise, so it likely offers modest predictive value for multi-year value growth."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.15,
+   "reasoning": "Right-flank crossing accuracy is a narrow technical skill measure for defenders, reflecting playing style and positional role more than overall quality or market demand. Its link to future market value change over one to three years is weak, since value is driven mainly by age, league, contract length, and broader performance, though it may slightly capture attacking involvement from full-backs."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Accelerations with the ball are a proxy for explosive ball-carrying and dribbling athleticism, which is a meaningful attribute for defenders in modern build-up play, and it reflects current physical and technical profile that can signal future market appreciation. However, it is a per-90 rate from a single season, is noisy, and is only moderately tied to the trajectory of market value, which depends more on age, league, contract and playing time."
+  },
+  "height": {
+   "score": 0.12,
+   "reasoning": "Height is a static physical attribute that changes negligibly over a career and carries little direct information about future market value trajectory; for defenders it may weakly relate to playing style or positional demand (e.g., centre-backs valued for aerial ability), but its effect on value growth over one to three years is likely small and confounded by age, performance and league. It is a weak, mostly non-informative feature for predicting log value change."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.12,
+   "reasoning": "Left-flank crossing accuracy is a narrow, role-specific skill measure for defenders; it may hint at playing style or wide-defender profile but says little about market value trajectory, which depends more on age, league, minutes, and overall performance. Its single-season, percentage nature with likely small samples makes it noisy, and it is one of many crossing sub-metrics that add little beyond a general crossing measure."
+  },
+  "foot": {
+   "score": 0.06,
+   "reasoning": "A defender's dominant foot is a physical attribute with essentially no plausible link to how their market value grows over one to three years; it may matter marginally for position-specific roles (e.g., left-back versus centre-back demand) but that effect is weak and likely captured by other features. Its predictive value for value growth is minimal."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Forward-pass completion for defenders reflects passing quality and willingness to play progressively, which can signal technical ability and tactical suitability, but it is a rate heavily shaped by role and team style and says little directly about market value trajectory. Its predictive value for multi-year value change is modest, likely weaker than volume, age, or market-value momentum features."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Pass completion percentage for defenders is a reasonable proxy for technical quality and ball-playing ability, which scouts and clubs value, so it may carry some signal about future value trajectory. However, it is a single-season rate that is heavily tied to playing style and team system, and it says little about the market's forward-looking valuation changes, age-driven decline, or contract situation that mostly drive value growth over one to three years."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.2,
+   "reasoning": "Predicting market value growth for defenders depends mainly on age, league, reputation and recent performance trajectory; a defender's final-third pass completion percentage is a weak, noisy proxy for attacking progression that is atypical for the position and says little about future valuation changes. It may carry some signal about ball-playing quality, but it is a single-season ratio with limited bearing on value growth across one to three years."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.22,
+   "reasoning": "Predicting market value growth for defenders depends mainly on age, league, contract, and general performance trajectory; passing accuracy into the penalty area is a attacking-passing metric that is a weak signal for defenders, and its link to future value change is indirect and likely noisy. It may still proxy for technical quality and ball-playing ability, which scouts value, so it has modest relevance."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Short and medium pass completion for defenders reflects composure and ball-playing reliability, which are plausible indicators of a player's quality and tactical fit, and so of market value trajectory. However, it is a single-season accuracy rate that is heavily influenced by role and team style rather than directly by value growth, and it is only moderately differentiating for defenders, so its predictive power for multi-year log value change is likely modest."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Long-pass completion percentage for defenders reflects distribution range and technical passing quality, which can signal a player's style and ceiling, and may modestly relate to future value trajectory. However it is a single-season accuracy rate, largely driven by role and team style rather than market value momentum, and its predictive signal for multi-year value growth is likely weak relative to age, minutes, and value history."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Smart passes are penetrative passes, and completion rate for defenders reflects ball-playing quality and technical security, which may modestly signal future development and market appreciation. However, it is a narrow per-90 efficiency metric for a defensive position, is a single-season snapshot, and is likely weakly related to multi-year value change compared with age, league level, or contract status."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Progressive pass completion for defenders reflects ball-playing quality and press resistance, which can signal technical ability and suitability for higher-level or possession-based teams, plausibly influencing market value trajectory. However, it is a single-season rate that is noisy, sensitive to role and team style, and likely less predictive of multi-year value change than age, minutes, or market value history."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.12,
+   "reasoning": "Through passes are a rare, attacking action that is largely irrelevant to a defender's role, and their completion rate is a noisy, small-sample metric with little bearing on a defender's future market value. Market value growth for defenders is driven more by age, league, minutes and overall profile than by this niche chance-creation statistic, so its predictive signal is weak."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel success is a real defensive skill indicator for centre-backs, which can influence perceived quality and thus market value, but it is a narrow, single-season, percentage metric with limited bearing on future value change relative to age, league, club prestige and overall performance. Its predictive contribution to multi-year value growth is likely modest."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Vertical-pass completion percentage is a passing-quality measure for defenders that reflects progressive ability and technical security, which can signal development trajectory and role quality. However, it is a single-season percentage with modest direct link to market value changes, which are driven more by age, league, minutes and contract status, so its predictive power is likely moderate-to-weak."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel volume is a role-specific activity metric for defenders that signals positional style and some physical profile, which may weakly relate to how the market values a centre-back. However, it captures involvement rather than quality or age-driven trajectory, so its link to multi-year log value growth is modest and likely confounded by team style and league."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.2,
+   "reasoning": "Average long pass length in the cutoff season reflects a defender's passing range and playing style, which may weakly signal tactical role or versatility, but it has little direct bearing on future market value trajectory, which is driven more by age, league, contract status and performance output. Its relevance to multi-year value growth is modest and likely confounded with style rather than market momentum."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.22,
+   "reasoning": "Average pass length reflects playing style and distribution (direct versus possession-based), which may relate to a defender's tactical role and league context, but it is a weak proxy for the market value trajectory, which is driven mainly by age, performance level, contract status and club prestige. Its signal for predicting multi-year value change is likely modest and mostly indirect."
+  },
+  "Assists per 90_s1": {
+   "score": 0.22,
+   "reasoning": "For defenders, assists per 90 is a sparse, low-volume statistic that reflects attacking involvement rather than core defensive quality, which is what mainly drives market value. It may carry some signal about a player's versatility or a team's attacking full-back role, and it is measured only in the cutoff season, so its predictive power for multi-year value change is modest and likely noisy."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Back passes per 90 mainly reflect a defender's playing style and possession-retention habits rather than a clear signal of market value trajectory; it is a weak proxy for quality or age-related decline, which are the main drivers of value change. It may carry minor information about how a defender is used within a team, but its link to future valuation growth over one to three years is tenuous."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Market value growth for defenders is driven mainly by age, level of club, minutes, and general quality signals; left-flank crossing volume is a narrow, role-specific stylistic metric that only weakly reflects overall ability or marketability for defenders. It is a single-season, side-specific count with limited bearing on future value change, though it may hint at attacking full-back profiles that sometimes command premiums."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing volume is a narrow, role-specific stylistic metric for defenders; it signals a right-back's attacking involvement but says little about overall market value trajectory, which is driven more by league, age, minutes and performance breadth. Its information is partly redundant with general crossing and progression measures and it is only one season's snapshot, so its predictive value for multi-year value growth is modest."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Crosses per 90 for defenders reflects a stylistic role (attacking full-back versus centre-back) and may signal attacking involvement that some clubs value, but it is a narrow, single-action metric with weak direct link to future market value change. It is measured only in the cutoff season, so it adds limited information about trajectory over one to three years compared with age, minutes, or overall performance indicators."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Crosses into the six-yard box are a narrow, role-specific crossing metric that mainly reflects how often a defender plays as an attacking full-back or wing-back, which is a weak proxy for future market value growth. Market value trajectories for defenders are driven more by age, minutes, position versatility, league and contract status, so this single crossing volume measure is only marginally informative for a one-to-three-year log growth target."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Predicting market value growth for defenders depends mainly on age, current value level, performance trajectory, league and contract context. Deep completed crosses per 90 is a narrow crossing-specific output that is mostly relevant to wide defenders and fullbacks, and it captures little about overall quality or the direction of value change. It may carry some signal about attacking involvement that clubs value, but it is a weak and niche indicator for multi-horizon value growth."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Deep completions measure a defender's ability to progress the ball into the attacking third, a modest signal of ball-playing quality that clubs value, so it may weakly relate to future value. However, it is a single-season rate for a position where value is driven mostly by age, league, contract and general reputation, and it is noisy for defenders with few touches. Its relevance to multi-year value change is limited but not negligible."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Defensive duels per 90 measures a defender's activity and involvement in play, which is a plausible proxy for role and on-pitch usage that market values partly reflect. However, it is a volume metric that says little about quality or the trajectory of value, and it is only one season's snapshot for a multi-year growth target, so its predictive power for value change is modest."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.42,
+   "reasoning": "Defensive duel success rate is a proxy for a defender's on-pitch quality and reliability, which plausibly drives market value perception and future value growth, but it is a single-season percentage that is heavily influenced by playing style, position, and team context, and it says little about age, trajectory, or market-level signals that matter more for multi-year value change. Its predictive power for value growth is therefore moderate at best."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Dribbles per 90 is a ball-carrying and attacking-involvement metric that is atypical for defenders and carries little signal about their long-run market value trajectory. It may weakly reflect technical versatility or a modern ball-playing profile valued by clubs, but it is a single-season, role-specific measure with limited bearing on multi-year value change compared with age, minutes, or contract factors."
+  },
+  "Duels won, %_s1": {
+   "score": 0.42,
+   "reasoning": "Duel win percentage captures a defender's general physical and defensive competence, which professional scouts value and which can signal future playing level and market demand. However, it is a noisy, role-dependent measure that is only moderately tied to market value trajectories, and it is a single-season snapshot rather than a trend, so its predictive power for multi-year value growth is limited."
+  },
+  "Duels per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Duels per 90 measures defensive activity volume in the cutoff season, which is a reasonable proxy for involvement and physical defensive style that scouts value, so it carries some signal about current quality and market interest. However, it is a raw volume metric heavily influenced by playing time, team style and possession, and it says little about future value trajectory over one to three years, which depends more on age, contract and development trends."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Forward passes per 90 in the cutoff season captures a defender's progressive, attacking-oriented distribution and ball-playing style, which may signal modern, possession-based usage valued by clubs and thus relate to market value trajectory. However, it is a volume measure heavily dependent on team style and tactical role rather than individual quality, and it is only a single-season snapshot, so its predictive power for multi-year value change is likely modest."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Fouls per 90 for defenders is a weak proxy for transfer value trajectory: it reflects tactical role and team style more than quality, and high foul counts may even signal a defender lacking positional sense. It carries little direct information about future market value growth, though it may marginally indicate playing style or workload, so it is only modestly useful."
+  },
+  "Goals per 90_s1": {
+   "score": 0.17,
+   "reasoning": "For defenders, goals per 90 is a rare and noisy event in the cutoff season, carrying little information about the positional and overall quality that drives market value trajectories. It may weakly signal attacking contribution or a set-piece role, which could marginally relate to valuation, but it is largely uninformative about future value change over one to three years."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.15,
+   "reasoning": "For defenders, goals scored per shot is a noisy, low-volume finishing metric with little bearing on defensive quality, which drives market value; its signal is small and sample sizes are often tiny, so it is weakly informative about future value change. It may capture some incidental attacking contribution or set-piece threat, but this is marginal relative to defensive or age/contract/league features."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 for defenders is a very narrow, noisy finishing measure with small sample sizes and little bearing on a defender's market value trajectory, which depends more on age, league, contract and overall performance. It may carry a weak signal of attacking contribution or set-piece threat, but it is unlikely to meaningfully predict multi-year value growth."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Fouls suffered per 90 reflects a defender's ball-carrying or attacking involvement and the tendency of opponents to foul them, which is a weak proxy for on-ball profile and visibility. It has little direct link to future market value changes, which depend more on age, league, contract status, and overall performance quality, so its predictive usefulness is modest at best."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Key passes per 90 measures chance creation, which is a weak signal for defenders since their role is defensive and they rarely create chances. For predicting market value change over 1-3 years, it may carry a small signal of attacking versatility or ball-playing ability (e.g., full-backs or ball-playing centre-backs who are valued more), but it is largely noise relative to defensive metrics, age, and contract status."
+  },
+  "Interceptions per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Interceptions per 90 is a defensive performance rate that reflects a defender's reading of the game and current on-pitch quality, which plausibly relates to market value trajectory. However, it is a single-season, role-dependent metric that is only moderately predictive of multi-year value change, which is driven more by age, contract, league and market dynamics than by one season's defensive output."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Long passes per 90 for defenders captures range and switching play, which signals a ball-playing profile that clubs and markets may value, so it plausibly relates to future value trajectory. However, it is a single-season volume measure that is largely style-driven and weakly tied to market value growth over multi-year horizons, which depend more on age, league, and performance trends."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "For defenders, non-penalty goals per 90 is a rare, noisy event with little relation to positional value or market demand, so it carries weak signal about future valuation growth. It may marginally reflect attacking-defender versatility or a hint of a player being a fringe centre-back used in advanced roles, but most of the variance in valuation change is driven by age, league, contract and other factors."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Offensive duels per 90 captures a defender's involvement in attacking one-on-one contests, which is a weak proxy for ball-carrying or attacking contribution and is not a core driver of defender market value. Market value trajectories for defenders depend more on age, league, minutes, and defensive output, so this feature likely offers only modest incremental signal for multi-horizon value change."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.2,
+   "reasoning": "Offensive duels won percentage measures attacking 1v1 success, which is largely irrelevant for defenders whose value is driven by defensive output, age, and league/club prestige. It may weakly signal versatility or ball-carrying ability, which could mildly relate to market value trajectory, but it is a low-signal, role-mismatched metric for defenders, and its correlation with future value change is likely small once age and defensive metrics are considered."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.3,
+   "reasoning": "Sliding tackles adjusted for opponent possession measure defensive activity in the cutoff season, which is a plausible but indirect signal of a defender's style and quality that scouts associate with value. Its link to future value change over one to three years is weak: it captures current-season performance and is partly confounded with team context, and it says little about trajectory, age, or market momentum that drive growth-rate changes."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.42,
+   "reasoning": "Possession-adjusted interceptions capture a centre-back's or full-back's ball-winning output in the cutoff season, a meaningful proxy for defensive quality that scouts and clubs value and that can signal rising or falling market worth. However, it is a single-season, single-category metric that says little about age, league or trajectory, which mainly drive value change over one to three years, so its predictive contribution is moderate rather than high."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.35,
+   "reasoning": "For defenders, passes into the final third reflect ball-playing and progressive distribution, which can signal a modern, valued profile and recent development, giving some signal about future market value trajectory. However, it is a narrow, volume-driven measure heavily tied to team style and position in the lineup, and it says little about the market factors (age, contract, league, injuries) that mainly drive value changes over one to three years."
+  },
+  "Passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Passes per 90 for a defender indicates possession involvement and ball-playing style, which can signal how modern or technically suited a player is, and may partly track club level and squad role. However, it is a volume stat weakly tied to market value growth, which is driven more by age, league, contract length and performance trajectory, and it is confounded by team style, so its predictive value for log value change is modest."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "For defenders, progressive passing is a meaningful indicator of ball-playing quality and modern-style centre-back or fullback value, which the market often rewards, so it plausibly signals future valuation momentum. However, it is a single-season, role-dependent rate that mostly reflects playing style and team context rather than the trajectory of market value, so its predictive power for multi-year log value change is moderate at best."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Transfer value growth for defenders is driven mainly by age, league, contract length, and overall quality signals; passes into the penalty area is an attacking-oriented metric that is weakly relevant for defenders, and it is measured only in the cutoff season, so it carries limited information about future value trajectory. It may act as a minor proxy for progressive ball-playing ability, which some clubs value, giving it modest but not negligible usefulness."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Progressive carries per 90 for a defender reflect ball-carrying ability and attacking involvement, which are plausible signals of perceived quality and style that markets price, and a current-season measure captures recent form. However, its predictive power for multi-year value change is likely modest relative to age, league and market value history, and it is noisy for defenders with small minutes samples."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Received long passes per 90 reflects target-play and hold-up involvement, which is more a forward/midfield role trait than a defender one, and it says little about defensive quality or resale value. For defenders, market value growth is driven mainly by age, league, defensive output and contract status, so this feature is weakly informative for predicting value change over one to three years."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Second assists per 90 measures a defender's involvement in the pre-assist pass, a rare, noisy chance-creation event for defenders that offers little signal about future market value trajectory compared with more stable attributes like age, minutes, or position-specific defensive output. It may weakly reflect progressive passing quality, which marketability sometimes tracks, but the signal is sparse and small in sample for defenders."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Received passes per 90 mainly reflects a defender's involvement in possession and team style rather than a direct signal of market value trajectory; it is a volume-based usage measure that is only loosely tied to future value growth, which depends more on age, league, contract, and performance quality. It may carry modest information about ball-playing role and being a regular starter, which could correlate weakly with value momentum, but it is a weak standalone predictor for defenders."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Short/medium pass volume for defenders reflects possession comfort and ball-playing ability, which scouts and clubs value and which correlate with a player's tactical fit and market appeal, so it plausibly carries signal about future value trajectory. However, it is a volume metric heavily dependent on team style and possession dominance, and it says little about age, injury, or contract status, which drive most value change, so its usefulness is moderate rather than high."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Shot assists per 90 measures chance creation, which for defenders is a weak signal of attacking contribution and is secondary to positional and age factors. It may modestly reflect a defender's ball-progression quality and perceived versatility, which could relate to value trajectory, but the effect is likely small and noisy for defenders and overlaps with other passing metrics."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.12,
+   "reasoning": "For defenders, shots on target percentage is a weak indicator of value: they take few shots, so the share is noisy and small-sample, and it says little about defensive quality, which drives defender market value. It may carry minor signal about attacking versatility or a set-piece threat, but its link to future value change over one to three years is tenuous."
+  },
+  "Shots blocked per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Shots blocked per 90 is a defensive-action volume metric that reflects a defender's role and willingness to put body on shots, which can signal style and perceived quality, but it is a narrow, single-season snapshot with weak direct linkage to future market value changes. Its predictive power for value growth over one to three years is likely modest, mainly as a supporting signal alongside more informative measures like age, minutes, and league or club context."
+  },
+  "Sliding tackles per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Sliding tackles per 90 is a defensive volume metric that reflects a defender's style and involvement, which can weakly signal role and playing time, but it says little about future market value trajectory on its own. It is a single-season snapshot with limited relevance to value growth beyond what general defensive performance and age would already capture."
+  },
+  "Shots per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Shots per 90 for a defender is a weak indicator of general quality and market value, since defenders rarely shoot; it may still carry some signal about attacking involvement or set-piece threat that markets reward, and it is measured in the cutoff season so it reflects current form. Its predictive power for multi-year value change is likely limited compared with defensive or age-related features."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Smart passes per 90 measures penetrative creativity, which is a weak proxy for defenders; it is a secondary performance signal that may modestly relate to perceived quality and resale value, but for defenders market value growth is driven more by age, league, contract length and defensive output. Its predictive value for multi-year value change is therefore limited, though not negligible as a contextual indicator of technical ability."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For defenders, successful attacking actions per 90 (dribbles, successful passes into the final third, progressive carries and similar events) is a composite that partly reflects ball-playing ability and involvement in build-up, which may signal versatility and market appeal. However, it is a generic provider composite with weak direct link to defensive value, and its effect on future value change over one to three years is likely modest and confounded by team style and playing time."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Successful defensive actions per 90 in the cutoff season is a direct measure of a defender's on-ball productivity and role quality, which plausibly relates to future market value trajectory (rising reputation, bigger club moves versus decline with age). However, it is a volume metric that partly reflects playing time and team style rather than underlying quality, and it is one of many overlapping defensive measures, so its marginal predictive value for value growth is moderate."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.12,
+   "reasoning": "Successful dribble percentage is a dribbling-skill rate that matters little for defenders, whose value is driven more by age, league, aerial and defensive output, and contract situation. It is a single-season, skill-specific measure with weak expected link to future market value changes, though it may carry minor signal about technical ability and versatility in ball-playing defenders."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.08,
+   "reasoning": "Third assists are a rare, noisy chance-creation event that is almost never tracked for defenders and has weak signal on a defender's market value trajectory; the cutoff-season rate says little about future value change over one to three years beyond what broader defensive or passing measures already capture. Its per-90 rate on a single season is also highly volatile with small counts."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.2,
+   "reasoning": "For defenders, touches inside the opponent's penalty area are a weak indicator of attacking involvement and largely reflect set-piece or attacking-corner duties rather than general quality, so the signal for future market value is modest. It is a single-season measure of a position-atypical action, so its predictive power for multi-year value change is limited compared with defensive or age-related features."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Through passes per 90 is a chance-creation metric that is largely a midfielder/attacking-role indicator; for defenders it is a sparse, role-specific stat with little bearing on market value trajectory. Value change over 1-3 years for defenders is driven more by age, league, minutes, and position-general performance than by this niche per-90 creative output, though it may weakly signal ball-progression quality for ball-playing centre-backs or wing-backs."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Vertical passes per 90 for defenders captures forward progressive intent and possibly a ball-playing profile, which can signal a player's tactical value and style fit with modern build-up play, plausibly relating to market value trajectory. However, it is a single-season volume metric that is only moderately informative about future value changes compared with age, career trajectory, or market-value momentum, and it may be partly redundant with other passing features."
+  },
+  "Yellow cards per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Yellow cards per 90 in the cutoff season is a weak proxy for a defender's market value trajectory; it reflects playing style and tactical role more than quality or age-driven value change, though aggression may mildly correlate with lower perceived sophistication. Its signal for multi-year log value growth is likely small and partly confounded with minutes played."
+  },
+  "xA per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Predicting transfer value growth for defenders: xA per 90 measures chance creation, which is a weak signal for defenders since they rarely create chances, and value is driven more by age, league, and overall profile. Still, it may flag attacking-minded or progressive full-backs whose market value is rising, so it carries some modest signal."
+  },
+  "age_s1": {
+   "score": 0.92,
+   "reasoning": "Age is among the strongest known determinants of future transfer value trajectory: younger players tend to appreciate or hold value while older players depreciate, and age strongly shapes expected growth over one to three years. For defenders specifically, peak age and decline timing still vary, but age remains a primary, direct driver of the log value change across all horizons."
+  },
+  "xG per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Defenders rarely generate expected goals, so xG per 90 is a near-zero-variance, low-signal measure for them; its link to future market value change is weak and largely mediated through general attacking profile or position misclassification. Some value for identifying attacking-minded defenders or wing-backs, but limited overall."
+  },
+  "minutes_s1": {
+   "score": 0.72,
+   "reasoning": "Minutes played in the cutoff season is a strong signal of a defender's current role and first-team status, which drives market value trajectory; regular starters tend to hold or grow value while fringe players decline. It is a direct, football-meaningful measure of playing time, though it is one season only and does not capture age or quality on its own, so it is useful but not decisive for multi-year value change."
+  },
+  "matches_s1": {
+   "score": 0.72,
+   "reasoning": "League appearances in the cutoff season are a strong proxy for current playing time and form, which market valuations heavily reflect; regular starters tend to hold or grow value while rarely-used players depreciate. It is a direct, observable signal of a defender's role and availability, though it is one-season and says little about age or contract, so it is useful but not decisive for multi-year value change."
+  },
+  "tier_s1": {
+   "score": 0.6,
+   "reasoning": "League tier is a strong proxy for the level of competition and market exposure, which heavily influences how a player's valuation is set and how much it can rise or fall. Players in top-tier leagues tend to have more stable or upward-trending valuations than those in lower tiers, so this should carry meaningful predictive signal for multi-year value change, though it is a coarse categorical measure that misses player-specific trajectory."
+  },
+  "club_tier_s1": {
+   "score": 0.6,
+   "reasoning": "Club tier captures the strength of the employing club, which strongly influences market value level and trajectory: players at top clubs tend to be valued more highly and have better-supported growth or retention, while lower-tier clubs often see value decline. However, the target is a growth rate relative to current value, so tier mainly informs level rather than change, and its effect on growth may be partly captured by current value itself; it is a coarse 4-level measure of a single season."
+  },
+  "mv_season_start_eur_s1": {
+   "score": 0.55,
+   "reasoning": "The target is a log growth rate relative to the cutoff value, so the starting market value of the cutoff season is a level already embedded in the denominator-like reference; it carries information about mean reversion and size effects (very high or low valuations tend to drift toward typical levels) and is a strong anchor for interpreting growth. However, it does not directly give the cutoff value itself and is only one season back, so its information overlaps with the cutoff value and with history-based features, making it useful but not dominant."
+  },
+  "inj_count_s1": {
+   "score": 0.45,
+   "reasoning": "Number of distinct injury spells in the cutoff season is a meaningful signal of fitness and availability, which affects market value trajectory, especially for defenders where playing time drives valuation. However, it is a single-season count that may be noisy and only partially captures long-term injury-proneness, and its effect on multi-year value growth is likely modest compared with age, performance, and contract factors."
+  },
+  "inj_days_out_s1": {
+   "score": 0.45,
+   "reasoning": "Days lost to injury in the cutoff season is a genuine signal of availability and physical risk, which affects playing time, perceived reliability and thus market value trajectory for defenders. However, it is a single-season snapshot, and its effect on value growth over one to three years is likely modest and partly captured by other performance and history features, so it is useful but not dominant."
+  },
+  "pos_primary_s1": {
+   "score": 0.05,
+   "reasoning": "The population is defenders only, so pos_primary is constant across all rows and carries no discriminative information within the fitted model. Its only conceivable value would be distinguishing sub-roles (centre-back vs full-back), which could marginally matter for market value trajectories, but a single-position population makes it essentially uninformative."
+  },
+  "inj_max_days_s1": {
+   "score": 0.45,
+   "reasoning": "The longest injury spell in the cutoff season is a meaningful signal of durability and recent fitness problems, which affect playing time and therefore market value trajectory, especially for defenders whose value depends on availability. However, it is a single-season snapshot of one dimension and is likely to be partly redundant with overall minutes or games missed, and its effect on multi-year value growth is probably modest compared with age, league, and performance."
+  },
+  "mv_season_end_eur_s1": {
+   "score": 0.66,
+   "reasoning": "The cutoff-season market value is the baseline the target growth is measured against, so its level should carry strong mean-reversion signal: very high-valued defenders tend to grow less in log terms than cheap ones. It is not a direct predictor of the change, and it says little about age or trajectory on its own, so it is useful but not decisive."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.35,
+   "reasoning": "Cumulative club moves reflect career mobility, which relates to market value trajectory: frequent movers may be less settled or have had transfer fees signalling interest, while stable players at big clubs may appreciate differently. The feature is measured at cutoff, so it is known at prediction time, but its effect on value growth over 1-3 years is likely modest and confounded with age and current value, which already capture most of the signal. Its '_s1' suffix is slightly misleading since the description says cumulative, so it reflects full history rather than the single season."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.45,
+   "reasoning": "The last paid transfer fee is a strong anchor for a player's market valuation and often reflects the price paid relative to their perceived value at the time, so it carries information about valuation level and momentum. However, it is a stale, single-event measure that ignores age, performance and contract changes, and it is a transfer fee rather than a market value, so its predictive power for forward value changes across one to three years is moderate rather than high."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.4,
+   "reasoning": "The number of prior paid transfers signals how much clubs have paid for a defender, which reflects market interest and track record, and it tends to rise with age and career length, both linked to value trajectory. Its predictive power for growth over one to three years is likely moderate, since it is a cumulative count that partly overlaps with age and says little about the near-term form or contract situation that drives value changes."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.55,
+   "reasoning": "A player's highest past transfer fee is a strong anchor for how the market has priced them, and it captures signing-history context that can shape future valuation drift over one to three years. It is less direct than current market value or age, and it may mostly reflect information already in the cutoff value, so its incremental value for predicting growth is moderate."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.3,
+   "reasoning": "The date of the most recent paid transfer indicates how recently a player moved clubs, which can signal contract status, market interest, or a fresh valuation reset, and is loosely related to near-term value trajectory. However, it is a date rather than a value-based signal, its influence on multi-year log value change is indirect, and much of its information is likely captured by age, contract length, and the transfer fee history already in the model, so its marginal usefulness is modest."
+  },
+  "minutes_mean_observed": {
+   "score": 0.68,
+   "reasoning": "Average minutes played across available seasons is a strong proxy for a defender's regular starting role and availability, which drives market value and its trajectory over one to three years. Its main limitations are that it summarises history without capturing the recent trend (the cutoff-season value is separately available) and it is a backward-looking average that may partly overlap with current value. Overall it is a clearly relevant, though not dominant, input for multi-horizon value change."
+  },
+  "def_duel_win_mean_observed": {
+   "score": 0.42,
+   "reasoning": "Defensive duel win percentage is a meaningful, sustained indicator of a defender's ground 1v1 quality, which plausibly relates to market valuation and perceived ability, and averaging across seasons reduces noise. However, it is a single performance dimension that says little about age, league, or contract situation, which drive much of the future value change, and averaging over a variable number of slots (1 to 5) introduces inconsistency across rows."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.3,
+   "reasoning": "The date of the player's highest past transfer fee gives a weak signal of how long ago the market last priced them highly, which may mildly inform momentum or mean reversion in value. However, the raw date mostly duplicates information already captured by the fee amount, age and history features, and it carries little direct predictive weight for future value growth."
+  },
+  "def_duel_win_recent_minus_mean": {
+   "score": 0.3,
+   "reasoning": "The feature captures a defender's current defensive duel win rate relative to their own historical average, a form-versus-baseline signal that can plausibly indicate momentum and near-term market re-rating. However, defensive duel percentage is a noisy, role-dependent metric with weak direct link to market value changes, and for players with only two seasons the deviation is based on very little history, so its predictive power for multi-year value growth is likely modest."
+  },
+  "interceptions_consistency_cv": {
+   "score": 0.3,
+   "reasoning": "Interceptions per 90 is a genuine defensive output metric, and its across-season coefficient of variation captures role stability and consistency, which plausibly relates to market value trajectory for defenders. However, it is a volatility measure of a single stat rather than a level or trend, and it is likely a weak, indirect signal for multi-year value growth compared with age, level, or trajectory features; it also can be unstable with only two seasons and a mean near zero for some players."
+  },
+  "aerial_duel_win_mean_observed": {
+   "score": 0.35,
+   "reasoning": "Aerial duel win percentage is a genuine physical quality signal for centre-backs, and a multi-season mean gives a stable level estimate. However, it is a performance level rather than a change or trajectory, and market value growth depends more on age, momentum, and trend in performance, so its predictive power for value change is likely modest."
+  },
+  "mv_log_trend_slope_observed": {
+   "score": 0.72,
+   "reasoning": "A log-scale trend in past season-end market values directly captures momentum in valuation, which plausibly persists into future log growth rates over 1-3 years, a strong signal for this target. Caveats: it is a historical trend that may mean-revert, the slope depends on window length (2-5 seasons) and sign convention, and it ignores the cutoff-level value itself, so it is useful but not sufficient alone."
+  },
+  "interceptions_per90_mean_observed": {
+   "score": 0.42,
+   "reasoning": "Interceptions per 90 averaged across seasons is a sensible, stable measure of a defender's core skill and likely correlates with perceived quality and market value level, which matters for predicting value growth in log terms. However, it captures current ability level rather than trajectory, and market value changes are driven more by age, minutes, club prestige and contract status, so its incremental predictive power for growth rates is moderate at best."
+  },
+  "pass_security_mean_observed": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth depends heavily on age, league, performance trajectory and market momentum; pass completion is a modest proxy for possession quality, and as a career average it captures level rather than change. It may carry some signal about a defender's ball-playing profile but is unlikely to strongly predict future value change across one to three years, and it is confounded by playing style and team context."
+  },
+  "successful_def_actions_mean_observed": {
+   "score": 0.35,
+   "reasoning": "Market value growth is driven largely by age, current performance trajectory, and league/club context; a multi-season average of successful defensive actions per 90 gives a stable quality level that reflects defender ability and likely current market price, so it carries some signal about value level and possibly mean reversion, but it is a level measure rather than a trend and is only a partial proxy for what drives future value changes. Its averaging over seasons also dilutes recent form, which matters for near-term value change, and it ignores the age and contract factors that dominate valu"
+  },
+  "injury_spell_count_mean_observed": {
+   "score": 0.42,
+   "reasoning": "Injury recurrence is a plausible valuation driver: frequent separate spells signal fragility and availability risk, which markets price into future value trajectories for defenders. However, it is an average over a short history (2-5 seasons), is noisy, and overlaps with total games missed, so its marginal information for multi-horizon value change is moderate rather than strong."
+  },
+  "fouls_suffered_per90_mean_observed": {
+   "score": 0.2,
+   "reasoning": "Fouls suffered per 90 for defenders is a weak proxy for ball-carrying threat and says little about future market value growth, which is driven more by age, league, minutes, and position-specific output; the feature is also mostly a playstyle marker with limited direct link to valuation trajectory. It may add small marginal signal alongside other carrying measures but is unlikely to be a strong standalone driver."
+  },
+  "offensive_duel_win_recent_minus_mean": {
+   "score": 0.2,
+   "reasoning": "For defenders, offensive duel win rate is a weak proxy for their core value drivers; the feature measures deviation from the player's own baseline, which captures short-term form spikes that may partly mean-revert and says little about longer-run market value trajectory. It has some signal (form momentum, role change toward more attacking involvement) but is limited for defenders and noisy with 2-5 seasons of history."
+  },
+  "progressive_runs_per90_mean_observed": {
+   "score": 0.4,
+   "reasoning": "Progressive carries per 90 is a recognised measure of a defender's ball-progression style and can signal a modern, high-value profile that tends to attract transfer interest, so it plausibly relates to market value trajectory. However, it is a single-trait rate averaged over history, with no direct link to age, league, or market momentum, so its predictive power for multi-year value change is moderate at best."
+  },
+  "offensive_duel_win_mean_observed": {
+   "score": 0.3,
+   "reasoning": "For defenders, offensive duel win rate is a weak proxy for market value since transfer valuations depend mainly on defensive quality, age, league and position; offensive duel success is rarely a key driver for centre-backs or full-backs. It is a plausible but secondary signal of ball progression ability, and its mean over observed seasons adds some stability, though it says little about the growth trajectory of value over 1-3 years."
+  },
+  "defensive_action_success_density_s1": {
+   "score": 0.4,
+   "reasoning": "The feature captures current-season defensive efficiency, a performance-quality signal that plausibly relates to market value and its trajectory for defenders. However, it is a single-season ratio with no age or trajectory component, and the 'successful defensive actions' definition may be noisy and weakly tied to the multi-year value change being predicted, so its usefulness is moderate rather than high."
+  },
+  "minutes_workload_cv_observed": {
+   "score": 0.42,
+   "reasoning": "Playing-time stability is a plausible signal of market confidence and role security, which relates to future valuation trajectory for defenders. However, it is a relatively coarse proxy: the CV over only 2-5 seasons is noisy, it ignores the current level of value and age (the main drivers of growth-rate changes), and its direction of effect is ambiguous since rotation can also reflect youth development that boosts value. Its usefulness is moderate at best."
+  },
+  "injury_burden_ratio_s1": {
+   "score": 0.55,
+   "reasoning": "Injury burden in the cutoff season is a plausible signal of fragility and future availability, which affects market value trajectories for defenders. However, it is a single-season ratio that conflates minutes with injury, may be noisy or NaN for players with little play, and its predictive power over multi-year log value growth is probably modest relative to performance, age and contract features."
+  },
+  "progressive_pass_share_s1": {
+   "score": 0.35,
+   "reasoning": "Progressive pass share captures a defender's ball-progression style and modern tactical role, which plausibly relates to market appeal and perceived quality, but it is a style ratio rather than a direct driver of value change over 1-3 years. Its predictive power for log value growth is likely modest, since age, league, contract status and performance trajectory dominate, though it may add some signal beyond raw volume."
+  },
+  "duel_success_balance_s1": {
+   "score": 0.3,
+   "reasoning": "The feature captures a defender's playing profile (defensive versus ball-carrying 1v1 strength) in the cutoff season, which is informative about role and tactical versatility but has weak direct link to future market value change. Market value growth is driven more by age, league, minutes, and contract status than by this stylistic balance, so it is a modest but plausible contributor for a defender-only model. Also, the cutoff-season measure is a single snapshot and may be noisy for three horizons."
+  },
+  "age_adjusted_tier_position": {
+   "score": 0.35,
+   "reasoning": "Age is a major driver of future value growth for defenders, and this feature mixes age with league and club tier, so it captures some relevant signal. However, the product of two ordinal variables has no clear meaning, and the feature largely duplicates information already in age and tier alone, so its added value is limited."
+  },
+  "defensive_success_x_duel_win_rate_s1": {
+   "score": 0.3,
+   "reasoning": "The feature captures current-season defensive efficiency (success rate of defensive actions times ground duel win rate), a plausible proxy for on-pitch quality that market valuations for defenders partly track. However, it is a single-season snapshot of efficiency, which is a noisy and weakly predictive signal of future value change over one to three years, and it overlaps conceptually with the existing density feature, limiting incremental information."
+  },
+  "successful_def_actions_per90_slope": {
+   "score": 0.62,
+   "reasoning": "Successful defensive actions per 90 is a core defender performance metric, and its multi-season trend captures whether a player's defensive output is rising or falling, which plausibly signals development trajectory and future market value movement. The slope is computed with recency oriented correctly, though it is noisy with only 2-3 points and may be confounded by playing time or role changes, and it is partly redundant with the level of the metric itself."
+  },
+  "won_aerial_duels_per90_mean": {
+   "score": 0.3,
+   "reasoning": "Aerial duels won per 90 captures a defender's aerial dominance and involvement, a plausible proxy for defensive quality and playing style that scouts value, so it may carry some signal about market value trajectory. However, it is a narrow, single-dimension defensive metric that mostly reflects role and team style rather than the drivers of value growth (age, league, minutes, goals/assists, contract length), and averaging across seasons dampens the cutoff-season information the growth target depends on."
+  },
+  "availability_adjusted_age_load_s1": {
+   "score": 0.45,
+   "reasoning": "Availability (minutes versus injury days) is a meaningful signal for transfer value trajectory, since injury-prone players tend to lose value. However, dividing by age mixes two effects in a way that is hard to interpret: the description claims older players retain more value for the same availability, which runs against typical market behaviour where age itself drives depreciation for defenders. The ratio also ignores that minutes and injury days are only partially comparable measures, and the feature is measured only in the cutoff season, so it misses the multi-season history the population "
+  },
+  "market_valuation_momentum_mean": {
+   "score": 0.62,
+   "reasoning": "The target is future log change in market value, and this feature captures recent within-season revaluation momentum, which plausibly persists (market trends in a player's valuation tend to continue or mean-revert in predictable ways). It is directly on the same quantity as the target, though it only reflects intra-season movement and ignores between-season changes, so its predictive signal for multi-year horizons is moderate rather than dominant."
+  },
+  "competitive_step_composite_change_s2_to_s1": {
+   "score": 0.62,
+   "reasoning": "Moving to a stronger league or higher-ranked club is a well-known driver of market value jumps, so a joint step-up measure should carry real predictive signal for multi-year value growth. It is somewhat crude, since it weights league and club steps by arbitrary normalisers and ignores the current level, which likely matters as much as the change."
+  },
+  "accurate_progressive_passes_pct_mean": {
+   "score": 0.35,
+   "reasoning": "Progressive pass completion rate is a genuine ability signal for ball-playing defenders and may modestly relate to future market value via perceived quality and style fit with elite clubs. However, it is a rate averaged over seasons, so it captures reliability rather than the volume, age, or league-level drivers that dominate transfer value changes, and its predictive lift over simpler features is likely limited."
+  },
+  "fouls_per_successful_def_action_mean": {
+   "score": 0.2,
+   "reasoning": "Fouls per successful defensive action is a discipline/efficiency ratio that plausibly relates to perceived quality, but it is a weak proxy for market value growth, which is driven more by age, league, position-specific output, and club prestige. Its mean over seasons is a stable style measure, likely with modest predictive power for value change over 1-3 years and some noise from small denominators."
+  },
+  "aerial_duel_win_trend_slope": {
+   "score": 0.4,
+   "reasoning": "Aerial duel win trajectory is a plausible signal of a defender's developing physical and positional quality, which can influence market value momentum, and the slope captures direction over multiple seasons. However, it is a single performance metric among many, likely correlated with existing ground-duel and interception trends, and market value changes are driven heavily by age, contract status, league and injuries, so its incremental predictive power is moderate at best."
+  },
+  "club_tier_change_since_oldest": {
+   "score": 0.72,
+   "reasoning": "Club-level tier movement (moving up or down the club hierarchy) is a strong, economically meaningful signal of a defender's market value trajectory: upward club moves typically accompany value increases and downward moves signal decline. It is a sensible, interpretable trend feature for multi-horizon value growth, though it overlaps with the league-level tier change and only captures one dimension of career momentum."
+  },
+  "def_duel_win_instability_cv": {
+   "score": 0.3,
+   "reasoning": "Market value change depends heavily on age, performance level, and trajectory; a normalised dispersion of defensive duel success captures consistency rather than level or trend, so it offers modest signal about reliability that scouts and clubs may price in. However, it ignores direction of improvement, is noisy with only two to five seasons, and is partly redundant with the level and trend features likely included alongside it."
+  },
+  "competitive_standing_mean_observed": {
+   "score": 0.45,
+   "reasoning": "The feature averages a normalised club-tier and league-tier score over the player's observed seasons, capturing the long-run competitive environment, which plausibly relates to market value trajectory (players at top clubs in top leagues tend to retain or grow value). However, it is a level measure rather than a change or momentum signal, and it is averaged over history, so it may be weakly informative about forward growth beyond what current value and cutoff-season tier already convey."
+  },
+  "tier_adjusted_def_output_mean": {
+   "score": 0.4,
+   "reasoning": "Defensive output adjusted for league tier is a plausible proxy for a defender's on-pitch quality and market standing, which can drive value movement. However, it is a level measure rather than a trend, it mixes in a crude tier multiplier, and it says little about the growth from the cutoff value that the target measures."
+  },
+  "aerial_duel_win_recent_minus_mean": {
+   "score": 0.22,
+   "reasoning": "Aerial duel win percentage is a plausible defender-specific quality signal, and deviation of the latest season from the player's own multi-season mean captures recent form change. However, its link to future market value growth over 1-3 years is likely weak: market value is driven mainly by age, league, club, and overall performance, and a single-season deviation in a noisy percentage stat with only 2-5 seasons of history is small and noisy. It is also partly redundant with the trend slope the description mentions. Modest usefulness is expected."
+  },
+  "availability_loss_share_mean_observed": {
+   "score": 0.45,
+   "reasoning": "Chronic injury-related availability loss is a meaningful signal of fragility, which affects playing time, perceived reliability and thus market value trajectory over multi-year horizons. However, it is a ratio of injury days to minutes and does not directly capture the player's age, quality, or contract situation, which are typically stronger drivers of value change; its predictive power for value growth is moderate and it is computed from history rather than the cutoff season."
+  },
+  "tier_adjusted_def_duel_output_mean": {
+   "score": 0.42,
+   "reasoning": "Defensive duel success and successful defensive action volume are genuine indicators of a defender's quality, and league tier is a meaningful proxy for market value, so the combined measure plausibly captures signal for value growth. However, it is a multiplicative composite averaged over history, which mixes volume and rate in a way that may be redundant with its components and may be dominated by playing time, and the value-change target depends more on age, trajectory and market context than on a single averaged defensive score."
+  },
+  "padj_interceptions_trend_slope": {
+   "score": 0.4,
+   "reasoning": "The feature captures the trend in possession-adjusted interceptions for defenders, a plausible proxy for improving defensive quality and development trajectory, which may relate to future market value growth. However, interceptions are a noisy, role-dependent metric, the slope over 2-5 seasons is fragile with few points, and market value is driven heavily by age, league, and contract factors that this feature does not capture directly."
+  },
+  "league_tier_movement": {
+   "score": 0.68,
+   "reasoning": "League tier trajectory is a strong signal of competitive-level momentum: players moving up to stronger leagues tend to see market value rise, while drops signal declining value. The sign convention is clear and it captures information about direction of travel that level alone does not, though it is coarser than club or performance data and only reflects league, not individual quality."
+  },
+  "aerial_wins_per90_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial wins per 90 is a meaningful defensive skill indicator for centre-backs, and market value is driven partly by perceived quality and output, so it may carry some signal. However, it is a single-season snapshot of a narrow attribute, and value change over 1-3 years is driven more by age, league, club, contract and overall performance than by one aerial metric, so its predictive power for growth rates is modest."
+  },
+  "def_duel_win_consistency_std": {
+   "score": 0.3,
+   "reasoning": "Season-to-season volatility in defensive duel win percentage could signal role instability or inconsistent form, which may relate to market value trajectory, but it is a secondary signal compared with level, age, minutes and market value history that drive value growth. Its population is restricted to 2-5 seasons, and the std with ddof=0 on few points is noisy, so its predictive contribution is likely modest."
+  },
+  "successful_progressive_passes_per90_s1": {
+   "score": 0.3,
+   "reasoning": "Successful progressive passes per 90 is a sensible on-ball progression metric for defenders, capturing both involvement and accuracy in a single cutoff-season snapshot. However, it is a single-season performance measure and transfer value growth over one to three years depends more on age, trajectory, league, and market dynamics than on one season's progressive passing, so its predictive power for value change is modest, though it may contribute as a quality proxy."
+  },
+  "aerial_duel_win_slope_per_volume": {
+   "score": 0.33,
+   "reasoning": "Aerial won-duel volume is a meaningful defensive trait, and a rising trend could plausibly signal development that markets reward. However, it captures only one narrow skill, ignores age, league, minutes and club context that drive value changes, and the slope is noisy when based on only two or three seasons."
+  },
+  "defensive_workload_trend_slope": {
+   "score": 0.45,
+   "reasoning": "A slope of defensive duels per 90 across seasons captures the direction of a defender's workload, which plausibly signals rising role and future valuation momentum, so it is a meaningful signal for growth-rate prediction. However, it is a single-dimension, noisy measure (duels depend on playing style and team tactics, not just quality), and it is only defined with at least two seasons, limiting coverage and making it weaker than richer trend or performance features for multi-horizon valuation change."
+  },
+  "shots_blocked_mean_observed": {
+   "score": 0.2,
+   "reasoning": "Predicting multi-year log growth in market value for defenders depends mainly on age, current level, performance trajectory and league/club context; blocks per 90 is a minor performance trait that is only weakly tied to perceived quality or future value growth. It may add some signal about defensive profile but is largely redundant with other defensive volume metrics and says little about value appreciation directly."
+  },
+  "def_duel_win_drawdown_from_peak": {
+   "score": 0.45,
+   "reasoning": "The feature captures decline from a player's own peak in defensive duel win rate, a performance-trajectory signal that plausibly relates to future market value changes, since market value tends to track recent form and perceived decline. However, it is a single performance metric for defenders, noisy at the percentage-point level, and market value is driven heavily by age, contract length, league and club context that this feature does not capture; its usefulness is moderate and may be mostly redundant with the current level and trend features."
+  },
+  "mv_growth_per_age_year_observed": {
+   "score": 0.72,
+   "reasoning": "Past market value momentum is a strong predictor of future valuation change, and normalising growth by age captures whether a player is on a rising or stalling trajectory relative to typical career arcs, which is directly relevant to forecasting log value change at 1, 2 and 3 year horizons. Its min-slot requirement of 2 fits the 2-5 season history population, though the computation is somewhat noisy and partially redundant with simpler growth measures."
+  },
+  "inj_days_out_mean_observed": {
+   "score": 0.62,
+   "reasoning": "Injury days out is a well-established driver of transfer valuation: chronic unavailability depresses perceived value and affects future market value trajectory, so a mean over observed seasons captures durability better than a single season. Its usefulness is tempered by overlap with other availability features and by the fact that averaging over variable-length windows (1 to 5 slots) makes it noisier across rows, but it is still a clearly relevant signal for a defender's value change."
+  },
+  "successful_progressive_passes_per90_mean": {
+   "score": 0.4,
+   "reasoning": "Successful progressive passes per 90 combines volume and accuracy of forward ball progression, a recognised marker of a modern ball-playing defender's quality and style, which scouts and clubs value. It is plausibly related to market value level, but its link to future value growth over 1-3 years is indirect, since growth depends more on age, minutes, league and trajectory than on a single style metric. It is a reasonable but not strong predictor of value change."
+  },
+  "club_tier_step_recent": {
+   "score": 0.45,
+   "reasoning": "A recent move to a stronger club is a plausible momentum signal for future market value growth, since clubs and exposure drive valuations. However, it captures only the most recent single step, uses a coarse within-league quartile scale, and likely overlaps with the league-level tier features already in the set."
+  },
+  "aerial_wins_per90_mean": {
+   "score": 0.4,
+   "reasoning": "Aerial wins per 90 is a meaningful defensive quality metric, especially for central defenders, and is a plausible proxy for a player's on-pitch profile and style that clubs value. However, its link to future market value change (growth rate over 1-3 years) is indirect; value changes are driven more by age, league, contract length and performance trajectory than by a single defensive stat. It is a reasonable but moderate-strength candidate, and averaging over slots adds some stability."
+  },
+  "career_peak_fee_to_current_mv_log": {
+   "score": 0.6,
+   "reasoning": "The log ratio of a player's historical peak transfer fee to current market value captures how far below past valuations a player now sits, which plausibly relates to mean reversion or continued decline in market value over 1-3 years. It is a sensible, scale-free, single-slot feature available for all defenders, though its predictive power for the growth rate may be modest and partly redundant with current value and age-based features."
+  },
+  "interception_share_of_defensive_actions_mean": {
+   "score": 0.3,
+   "reasoning": "The feature captures a defender's style (anticipatory interceptions versus tackling share), which is a plausible proxy for tactical intelligence and positional quality that scouts value. However, it is a style ratio rather than a volume, age, or performance-level measure, so its direct link to future market value change is weak; it likely matters mainly as a secondary descriptor, and the averaging over slots adds noise for players with only two seasons."
+  },
+  "long_ball_share_mean": {
+   "score": 0.22,
+   "reasoning": "Long-ball share describes a defender's passing style, which can relate to positional profile and tactical role, but market value change over one to three years is driven mainly by age, league, performance output, and contract situation rather than passing distribution. It is a plausible but weak contextual signal, somewhat more useful for explaining value level than its trajectory."
+  },
+  "elite_defensive_duel_seasons_count": {
+   "score": 0.4,
+   "reasoning": "Elite defensive duel success counted across seasons is a plausible signal of a defender's reputation and sustained quality, which tends to drive market value trajectories, so it carries real information about value growth. However, it is a count of a single performance metric with a crude threshold, is highly correlated with simpler averages of the same stat, and says little about age, league, or market dynamics that dominate value changes over 1-3 years."
+  },
+  "effective_long_passes_per90_mean": {
+   "score": 0.3,
+   "reasoning": "Long passing volume times accuracy captures a defender's successful long distribution, a style and role trait that can signal technical quality and possibly positional versatility, which the market partly prices. However, it is a per-90 stat with limited direct link to transfer value trajectory over 1-3 years, which depends more on age, league, contract, and minutes; the feature is likely a weak-to-moderate predictor."
+  },
+  "tier_adjusted_def_actions_s1": {
+   "score": 0.45,
+   "reasoning": "Transfer value growth is strongly tied to recent performance and league prestige, so a league-weighted defensive output measure in the cutoff season is a plausible signal for defenders. However, it is a single-season, partly redundant combination of volume and tier, with the tier weighting being a crude linear proxy, and it ignores the multi-season history the task offers, so its marginal predictive value over simpler features is moderate."
+  },
+  "interceptions_recent_minus_mean": {
+   "score": 0.35,
+   "reasoning": "Recent deviation of interceptions per 90 from a player's career mean captures short-term form and possible role changes, which can plausibly signal near-term value movement for defenders. However, it is a single, noisy defensive metric that is only partly tied to market value drivers (age, league, goals, contract length), and it is null for players with only one season, limiting coverage."
+  },
+  "aerial_share_of_all_duels_mean": {
+   "score": 0.2,
+   "reasoning": "Predicting multi-year market value growth for defenders depends mainly on age, performance level, league and contract context; aerial share of duels is a style ratio that says little about future value trajectory or market price momentum, though a dominant aerial profile might mildly signal a target-man-style centre-back valued differently. Its effect is likely weak and largely captured by other performance features."
+  },
+  "tackle_to_interception_ratio_mean": {
+   "score": 0.15,
+   "reasoning": "The tackle-to-interception ratio captures a defender's playing style, which may weakly relate to positional versatility or market appeal, but it says little about future market value growth, which is driven mainly by age, league, contract, performance level and market trends. Ratios of two volatile per-90 counts are also noisy, and style alone is unlikely to explain value trajectory over one to three years."
+  },
+  "interception_context_ratio_s1": {
+   "score": 0.12,
+   "reasoning": "The feature is a ratio of possession-adjusted to raw interceptions for a single season, mainly capturing team possession context rather than the defender's underlying quality or market trajectory. Market value growth over one to three years depends more on age, performance trends, league, contract status and multi-season output, so this single-season contextual ratio is likely to carry little predictive signal and is mostly noise for value change."
+  },
+  "mv_drawdown_from_observed_peak_log": {
+   "score": 0.72,
+   "reasoning": "Log drawdown from own observed peak captures mean reversion and momentum in market value, a well-known driver of future valuation changes; it directly relates the current value to the player's own trajectory, which is central to predicting multi-year log growth. Limitations: depends on history depth (2-5 seasons) so peak is noisy for short histories, and it is partly redundant with the current value level and recent growth features."
+  },
+  "fouls_per_defensive_duel_s1": {
+   "score": 0.2,
+   "reasoning": "Predicting multi-year market value change is driven mainly by age, performance level, league, and contract situation; a defender's foul-to-duel ratio is a niche discipline measure with weak, indirect links to value growth. It is a reasonable scouting signal for tactical style but likely adds little beyond volume and quality metrics, and it is only a single-season snapshot."
+  },
+  "defensive_volume_cv_observed": {
+   "score": 0.35,
+   "reasoning": "Market value change over 1-3 years depends heavily on age, performance trajectory, contract status and league context; a consistency measure of defensive output captures some ability stability that may matter for valuation, but it is a relative volatility measure that ignores level, trend and age, and is computed over short histories (2-5 seasons) so it is noisy. Its signal for future value growth is modest but plausibly non-trivial."
+  },
+  "minutes_trend_observed": {
+   "score": 0.55,
+   "reasoning": "Growing playing time for a defender is a plausible leading signal of rising market value, and dividing by the mean makes the slope scale-free across players. However, it is noisy with only two seasons of history, and market value is driven mainly by age, league, and contract factors that minutes trend only partly captures."
+  },
+  "league_tier_step_recent": {
+   "score": 0.4,
+   "reasoning": "A move to a stronger league is a plausible driver of market repricing, so the feature carries real signal for value growth. However, the sign convention is internally contradictory: with tier 1 as strongest, tier_s2 minus tier_s1 is negative for a move up, not positive. It also captures only the most recent change and says nothing about age, form or contract, which dominate multi-year value trajectories."
+  },
+  "competitive_standing_index_s1": {
+   "score": 0.72,
+   "reasoning": "Transfer value growth for defenders is strongly tied to club and league prestige, so a composite of club tier and league tier in the cutoff season captures relative standing that drives market value and its trajectory. Its main limitation is that it is a single-season snapshot and mixes club and league levels into one score, so it may miss within-tier dynamics and the momentum signals in multi-season history; it is still a clearly relevant input across all three horizons."
+  },
+  "defensive_activity_trend_slope": {
+   "score": 0.6,
+   "reasoning": "Transfer value growth for defenders is driven heavily by age, playing-time trajectory, league and contract status; a trend in defensive duels per 90 captures rising role and involvement, which plausibly signals future value gains. However, it is a normalised slope from only 2-5 seasons, noisy, and partly confounded with team style and position, so its predictive power is moderate rather than dominant."
+  },
+  "log_mv_per_minute_s1": {
+   "score": 0.45,
+   "reasoning": "The feature combines current market value with playing time, capturing whether a defender is priced high relative to usage, which is a plausible signal for future valuation movement (regression toward usage-justified value or bench-role decline). However, it is a single-season snapshot, is heavily affected by the minutes denominator (low minutes inflate the ratio and create noisy extremes), and its predictive power for multi-year log value change is likely modest once current value level and age are already included."
+  },
+  "pooled_def_duel_win_rate_minutes_weighted": {
+   "score": 0.42,
+   "reasoning": "Ground 1v1 defensive duel success is a meaningful performance signal for defenders and, pooled over multiple seasons with exposure weighting, gives a more stable read on quality than single-season figures. However, market value change depends heavily on age, contract, league and reputation, so defensive duel win rate is only a moderate contributor to predicting value growth, and it may be partly redundant with other performance features."
+  },
+  "attacking_duel_volume_success_s1": {
+   "score": 0.35,
+   "reasoning": "Offensive duel volume times win rate captures a defender's ball-carrying involvement and success, which plausibly relates to market valuation as a proxy for versatility and attacking contribution. However, it is a single-season snapshot, is partly redundant with raw offensive duel counts, and its link to future value change (growth over 1-3 years) is indirect, so its predictive power is moderate rather than strong."
+  },
+  "final_third_penetration_share_mean": {
+   "score": 0.35,
+   "reasoning": "Forward progression style is a plausible but indirect driver of defender market value; it mainly signals ball-playing quality rather than the trajectory of value over one to three years, which depends more on age, league, performance level and contract status. The feature is a per-season averaged ratio and likely carries modest explanatory power for value growth, though it may help distinguish player profiles that the market prices differently."
+  },
+  "xg_threat_mean_observed": {
+   "score": 0.3,
+   "reasoning": "Predicting log change in market value for defenders benefits from attacking contribution signals, since offensive output for a defender is scarce and can drive valuation premiums. However, xG per 90 averaged over career is a noisy, sparse measure for defenders (low sample of shots), it is a historical average rather than a trend, and it mostly reflects team tactics and position rather than future value change, so its predictive power for growth over one to three years is moderate at best."
+  },
+  "age_peak_window_flag_s1": {
+   "score": 0.55,
+   "reasoning": "Age is a strong determinant of future market value trajectory for footballers, and a regime flag for the typical peak window captures non-linear age effects that a linear age term may miss. However, it is a coarse binary transformation of age_s1, which is already available as a raw feature, so the marginal information is limited, and the model can learn non-linearity from age directly; the flag mainly aids interpretability and simple models."
+  }
+ },
+ "elapsed_s": 30.28,
+ "workers": 8,
+ "sec_per_call_wall": 0.186,
+ "written_at": "2026-12-22T22:02:15"
+}

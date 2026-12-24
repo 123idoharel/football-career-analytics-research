@@ -1,0 +1,198 @@
+
+========================================================================================================
+G06 -- THE FOUR LEVELS OF EVIDENCE, MEASURED SEPARATELY
+========================================================================================================
+   Development rows only. Diagnostic models are instruments, not model development -- see the
+   header of _deep.py. Target throughout: Superstar against Elite and Regular combined.
+
+========================================================================================================
+6.1 THE FOUR LEVELS, BY BLOCK AND CELL
+========================================================================================================
+   marginal AUC  : the block alone, out of fold (0.500 = no separation)
+   added-last    : AUC gain when the block is added to ALL the other blocks
+   permuted      : the deviance gain the same addition produces with the block's values shuffled
+   verdict       : INCREMENTAL only if the real deviance gain exceeds the permuted 95th centile
+
+   VA / GK     n = 110, Superstars = 7
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      AGE             1       0.7027   0.1176 [ 0.087, 0.139]     -0.0008   -
+      CONTEXT         2       0.6707   0.0042 [-0.015, 0.027]     -0.0390   INCREMENTAL
+      EXPOSURE        2       0.6663   0.0254 [ 0.000, 0.048]     -0.0080   -
+      PERFORMANCE     5       0.6000  -0.0811 [-0.119,-0.045]     -0.0249   -
+      ECON            2       0.4941   0.0204 [-0.007, 0.048]     -0.0368   -
+      INJURY          3       0.3012  -0.0212 [-0.049, 0.002]     -0.0301   -
+      PHYSICAL        2       0.2440  -0.0662 [-0.101,-0.022]     -0.0229   -
+
+   VA / DEF    n = 653, Superstars = 21
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.8098   0.0237 [ 0.005, 0.035]     -0.0027   -
+      AGE             1       0.6895   0.0358 [ 0.020, 0.045]     -0.0023   INCREMENTAL
+      CONTEXT         2       0.6821  -0.0094 [-0.034, 0.003]     -0.0051   -
+      PERFORMANCE     5       0.6609  -0.0011 [-0.009, 0.008]     -0.0094   INCREMENTAL
+      EXPOSURE        2       0.5277  -0.0160 [-0.027,-0.009]     -0.0001   -
+      INJURY          3       0.4825  -0.0189 [-0.029,-0.006]     -0.0032   -
+      PHYSICAL        2       0.3930  -0.0044 [-0.012,-0.000]     -0.0019   -
+
+   VA / MID    n = 553, Superstars = 24
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.7165   0.0180 [-0.004, 0.033]     -0.0093   -
+      CONTEXT         2       0.6879   0.0022 [-0.017, 0.020]     -0.0044   -
+      PERFORMANCE     5       0.6334  -0.0417 [-0.072,-0.007]     -0.0157   -
+      EXPOSURE        2       0.6055   0.0032 [-0.010, 0.013]     -0.0056   -
+      AGE             1       0.5873   0.0547 [ 0.028, 0.070]     -0.0009   -
+      PHYSICAL        2       0.4816  -0.0112 [-0.027, 0.002]     -0.0046   -
+      INJURY          3       0.4376  -0.0184 [-0.033,-0.007]     -0.0069   -
+
+   VA / FWD    n = 398, Superstars = 15
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.9462  -0.0086 [-0.019, 0.002]     -0.0204   -
+      PERFORMANCE     5       0.8988  -0.0016 [-0.028, 0.017]     -0.0134   -
+      CONTEXT         2       0.8967   0.0284 [ 0.017, 0.043]     -0.0027   INCREMENTAL
+      EXPOSURE        2       0.7107   0.0165 [ 0.009, 0.024]     -0.0083   INCREMENTAL
+      INJURY          3       0.6173  -0.0073 [-0.025, 0.002]     -0.0083   -
+      AGE             1       0.5353  -0.0019 [-0.012, 0.008]     -0.0057   INCREMENTAL
+      PHYSICAL        2       0.4228  -0.0087 [-0.020,-0.002]     -0.0057   -
+
+   VB / GK     n = 211, Superstars = 14
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      PERFORMANCE     5       0.7290  -0.0111 [-0.020, 0.007]     -0.0349   -
+      ECON            2       0.6942   0.0905 [ 0.069, 0.115]     -0.0102   INCREMENTAL
+      CONTEXT         2       0.6910  -0.0063 [-0.024, 0.004]     -0.0093   -
+      AGE             1       0.6578   0.0354 [ 0.007, 0.077]     -0.0070   INCREMENTAL
+      PHYSICAL        2       0.6009  -0.0002 [-0.008, 0.009]     -0.0086   -
+      EXPOSURE        2       0.5558   0.0283 [ 0.006, 0.039]     -0.0129   INCREMENTAL
+      INJURY          3       0.5156  -0.0053 [-0.022, 0.005]     -0.0232   -
+
+   VB / DEF    n = 1,154, Superstars = 31
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.8735   0.0270 [ 0.019, 0.036]     -0.0048   INCREMENTAL
+      PERFORMANCE     5       0.7893   0.0317 [ 0.024, 0.044]     -0.0046   INCREMENTAL
+      CONTEXT         2       0.7697  -0.0141 [-0.038,-0.001]     -0.0018   -
+      AGE             1       0.5741   0.0183 [ 0.012, 0.022]     -0.0019   INCREMENTAL
+      INJURY          3       0.5455  -0.0106 [-0.016,-0.005]     -0.0005   -
+      EXPOSURE        2       0.5296  -0.0002 [-0.009, 0.006]     -0.0014   -
+      PHYSICAL        2       0.4358  -0.0023 [-0.006, 0.001]     -0.0013   -
+
+   VB / MID    n = 938, Superstars = 24
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.8647   0.0210 [ 0.012, 0.035]     -0.0082   INCREMENTAL
+      CONTEXT         2       0.8160  -0.0043 [-0.013, 0.002]     -0.0052   INCREMENTAL
+      PERFORMANCE     5       0.7798  -0.0019 [-0.006, 0.001]     -0.0045   -
+      INJURY          3       0.6366  -0.0090 [-0.020,-0.002]     -0.0053   -
+      EXPOSURE        2       0.6186  -0.0014 [-0.019, 0.010]     -0.0019   -
+      PHYSICAL        2       0.5999   0.0136 [ 0.010, 0.018]     -0.0012   INCREMENTAL
+      AGE             1       0.4084   0.0284 [ 0.022, 0.033]     -0.0008   INCREMENTAL
+
+   VB / FWD    n = 733, Superstars = 34
+      block           k marginal AUC added-last d_AUC [rep]    permuted   verdict
+      ECON            2       0.9043  -0.0002 [-0.004, 0.004]     -0.0109   INCREMENTAL
+      PERFORMANCE     5       0.8904   0.0449 [ 0.035, 0.052]     -0.0084   INCREMENTAL
+      CONTEXT         2       0.8612   0.0125 [ 0.005, 0.019]     -0.0044   INCREMENTAL
+      INJURY          3       0.6632  -0.0003 [-0.002, 0.002]     -0.0056   -
+      EXPOSURE        2       0.5905  -0.0042 [-0.009, 0.000]     -0.0024   -
+      PHYSICAL        2       0.4214  -0.0023 [-0.005,-0.001]     -0.0014   -
+      AGE             1       0.3952   0.0028 [-0.000, 0.008]     -0.0021   -
+
+
+========================================================================================================
+6.2 POOLED OVER THE EIGHT CELLS -- WHICH BLOCKS CARRY WHAT
+========================================================================================================
+   block          mean marg AUC  mean added-last cells it helps   INCREMENTAL   reading
+--------------------------------------------------------------------------------------------------------
+   AGE                   0.5688           0.0364        7 of 8          5 of 8     weak alone, COMPLEMENTARY
+   ECON                  0.7879           0.0240        4 of 8          4 of 8     strong and complementary
+   CONTEXT               0.7594           0.0016        3 of 8          4 of 8     strong alone, REDUNDANT last
+   EXPOSURE              0.6006           0.0064        2 of 8          2 of 8     strong and complementary
+   PHYSICAL              0.4499          -0.0102        1 of 8          1 of 8     weak throughout
+   INJURY                0.5249          -0.0114        0 of 8          0 of 8     weak throughout
+   PERFORMANCE           0.7477          -0.0077        3 of 8          3 of 8     strong alone, REDUNDANT last
+
+========================================================================================================
+6.3 THE REDUNDANCY-VERSUS-COMPLEMENTARITY PICTURE
+========================================================================================================
+   The two quantities disagree, and that disagreement is the point:
+
+   Blocks that separate the classes WELL ON THEIR OWN:
+     ECON          marginal AUC 0.7879   but adds only +0.0240 when entered last
+     CONTEXT       marginal AUC 0.7594   but adds only +0.0016 when entered last
+     PERFORMANCE   marginal AUC 0.7477   but adds only -0.0077 when entered last
+     EXPOSURE      marginal AUC 0.6006   but adds only +0.0064 when entered last
+
+   Blocks that ADD when entered last (the complementary ones):
+     AGE           adds +0.0364 last, from a marginal AUC of only 0.5688
+     ECON          adds +0.0240 last, from a marginal AUC of only 0.7879
+     EXPOSURE      adds +0.0064 last, from a marginal AUC of only 0.6006
+
+   WHAT THIS MEANS. The information in these eight datasets is heavily SHARED. Several blocks
+   each separate the classes on their own, and then add almost nothing once the others are
+   present, because they are all measuring the same latent thing -- how good the player is and
+   how good his surroundings are. For feature engineering this is the single most consequential
+   result in the investigation:
+     * expanding the feature count is not the way to improve this problem;
+     * the gain must come from representing the SHARED signal more efficiently -- fewer, better
+       conditioned quantities -- not from adding more views of it;
+     * and a feature must be judged by what it adds LAST, never by its own separation.
+
+========================================================================================================
+6.4 DOES THE PICTURE DEPEND ON POSITION OR VERSION?
+========================================================================================================
+   block              GK added-last     DEF added-last     MID added-last     FWD added-last
+--------------------------------------------------------------------------------------------------------
+   AGE                       0.0765             0.0270             0.0416             0.0005
+   CONTEXT                  -0.0011            -0.0118            -0.0010             0.0204
+   ECON                      0.0554             0.0253             0.0195            -0.0044
+   EXPOSURE                  0.0268            -0.0081             0.0009             0.0061
+   INJURY                   -0.0133            -0.0148            -0.0137            -0.0038
+   PERFORMANCE              -0.0461             0.0153            -0.0218             0.0217
+   PHYSICAL                 -0.0332            -0.0033             0.0012            -0.0055
+
+   By version (consistency under the label rule, NOT replication -- see g01.3):
+     AGE           A   0.0516   B   0.0213   difference  -0.0303
+     CONTEXT       A   0.0063   B  -0.0031   difference  -0.0094
+     ECON          A   0.0134   B   0.0346   difference   0.0212
+     EXPOSURE      A   0.0073   B   0.0056   difference  -0.0016
+     INJURY        A  -0.0165   B  -0.0063   difference   0.0101
+     PERFORMANCE   A  -0.0314   B   0.0159   difference   0.0473
+     PHYSICAL      A  -0.0226   B   0.0022   difference   0.0248
+
+========================================================================================================
+6.5 THE CONTROLLED EXPERIMENT THIS DESIGN CANNOT REPLACE -- SUBMITTED FOR APPROVAL
+========================================================================================================
+   Everything above is diagnostic. It uses a FIXED linear instrument on the development split,
+   which is deliberately conservative but means a genuine gain could be missed in three ways:
+     (a) the relationship is not linear in the inputs the instrument was given;
+     (b) a proposed feature is informative only in combination with another proposed feature;
+     (c) the regularisation strength, fixed at C = 1.0, is wrong for this many columns.
+
+   PROPOSED EXPERIMENT -- "does the engineered feature set beat the raw candidate set?"
+     DESIGN           paired comparison on identical folds: RAW candidate inputs against RAW +
+                      the approved engineered features, nothing else different.
+     POPULATION       the development split only. The test split stays sealed until the single
+                      final evaluation.
+     PROTOCOL         repeated stratified k-fold (5 x 10) nested inside the development split,
+                      with the regularisation chosen INSIDE each training fold, so the
+                      comparison is not contaminated by tuning.
+     OUTCOME MEASURE  out-of-fold deviance and AUC for Superstar-vs-rest, plus the ordinal
+                      three-class log-loss, reported per position and per version.
+     DECISION RULE    a feature family is retained only if the paired gain is positive in the
+                      MAJORITY OF POSITIONS, since position is the only genuine replication
+                      axis available (g01.3). Version agreement does not count as replication.
+     CONTROL          the same comparison with the engineered features permuted, to quantify
+                      the gain attributable to extra columns alone.
+     WHAT IT CANNOT   it still cannot prove generalisation beyond this sample. It bounds the
+     SETTLE           in-sample optimism; the sealed test split remains the only clean estimate.
+
+   THIS EXPERIMENT IS NOT RUN HERE. Running it means fitting models to compare feature sets,
+   which is the stage the brief withholds. It is specified so it can be approved or amended
+   before anyone runs it.
+
+========================================================================================================
+WHAT G06 ESTABLISHES
+========================================================================================================
+   1. Marginal strength and conditional contribution DISAGREE systematically in these data.
+      ECON: alone 0.788, last +0.0240; CONTEXT: alone 0.759, last +0.0016; PERFORMANCE: alone 0.748, last -0.0077
+   2. 19 of 56 block-cells show an INCREMENTAL contribution above the permuted null.
+   3. The information is heavily shared, so the construction goal is EFFICIENCY OF
+      REPRESENTATION, not coverage. This is the finding that governs the decision table.
+   4. The controlled experiment that would settle what remains is specified in 6.5 and awaits
+      approval. It is not run.

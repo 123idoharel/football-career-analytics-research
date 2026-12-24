@@ -1,0 +1,83 @@
+h04 -- multi-output profiles for the level forms
+========================================================================================================================
+
+1. TEMPORAL CHECK -- every averaged slot must precede the destination season
+
+   GK    12379 populated slots, 201 at or after the destination season, largest (slot - season_d) +0
+   DEF   79887 populated slots, 1296 at or after the destination season, largest (slot - season_d) +0
+   MID   62748 populated slots, 1120 at or after the destination season, largest (slot - season_d) +0
+   FWD   57429 populated slots, 1115 at or after the destination season, largest (slot - season_d) +0
+
+2. BLOCK B -- the window mean, multi-output profile per position and metric
+
+   pos   metric                            peak2   median   balanc  n_pos  two strongest positive targets
+   GK    Accurate passes, %               0.1525   0.0584   0.1055    4/6   Accurate passes, % +0.2217; Passes per 90 +0.0834
+   GK    Conceded goals per 90            0.0950   0.0455   0.0702    6/6   Conceded goals per 90 +0.1102; Shots against per 90 +0.0798
+   GK    Exits per 90                     0.1272   0.0249   0.0761    2/6   Exits per 90 +0.2459; Forward passes per 90 +0.0085
+   GK    Forward passes per 90            0.2779   0.0286   0.1532    6/6   Forward passes per 90 +0.3146; Passes per 90 +0.2412
+   GK    Passes per 90                    0.2961   0.0457   0.1709    5/6   Passes per 90 +0.3159; Forward passes per 90 +0.2763
+   GK    Shots against per 90             0.1061   0.0459   0.0760    6/6   Shots against per 90 +0.1177; Conceded goals per 90 +0.0946
+
+   DEF   Accurate passes, %               0.2308   0.0827   0.1568    7/10  Accurate passes, % +0.3494; Defensive duels won, % +0.1122
+   DEF   Aerial duels per 90              0.3148   0.1223   0.2186    7/10  Aerial duels per 90 +0.4106; Aerial duels won, % +0.2190
+   DEF   Aerial duels won, %              0.3764   0.1956   0.2860    8/10  Aerial duels won, % +0.3774; Aerial duels per 90 +0.3754
+   DEF   Defensive duels per 90           0.2187   0.0836   0.1512    3/10  Defensive duels per 90 +0.3491; Sliding tackles per 90 +0.0884
+   DEF   Defensive duels won, %           0.3099   0.1861   0.2480    7/10  Defensive duels won, % +0.3183; Aerial duels per 90 +0.3015
+   DEF   Forward passes per 90            0.2721   0.1625   0.2173    8/10  Forward passes per 90 +0.3214; Passes per 90 +0.2229
+   DEF   Interceptions per 90             0.3373   0.1437   0.2405    9/10  Interceptions per 90 +0.3604; Aerial duels per 90 +0.3142
+   DEF   Passes per 90                    0.2507   0.0740   0.1623    7/10  Passes per 90 +0.2906; Forward passes per 90 +0.2108
+   DEF   Progressive passes per 90        0.2826   0.0444   0.1635    9/10  Progressive passes per +0.3109; Forward passes per 90 +0.2542
+   DEF   Sliding tackles per 90           0.2311   0.0304   0.1308    7/10  Sliding tackles per 90 +0.3754; Interceptions per 90 +0.0868
+
+   MID   Accurate passes, %               0.2931   0.1390   0.2160    7/10  Accurate passes, % +0.3745; Passes per 90 +0.2117
+   MID   Defensive duels per 90           0.3205   0.1383   0.2294    7/10  Defensive duels per 90 +0.3806; Interceptions per 90 +0.2604
+   MID   Defensive duels won, %           0.2404   0.1447   0.1926    7/10  Duels won, % +0.2490; Defensive duels won, % +0.2318
+   MID   Duels won, %                     0.3724   0.1957   0.2840    7/10  Duels won, % +0.4010; Interceptions per 90 +0.3437
+   MID   Interceptions per 90             0.3454   0.1826   0.2640    7/10  Interceptions per 90 +0.4105; Duels won, % +0.2803
+   MID   Key passes per 90                0.3666   0.2204   0.2935    3/10  Key passes per 90 +0.3985; Progressive runs per 9 +0.3348
+   MID   Passes per 90                    0.3233   0.1510   0.2371    7/10  Passes per 90 +0.3693; Progressive passes per +0.2773
+   MID   Progressive passes per 90        0.3584   0.1843   0.2714    8/10  Progressive passes per +0.3870; Passes per 90 +0.3298
+   MID   Progressive runs per 90          0.2813   0.1596   0.2204    2/10  Progressive runs per 9 +0.3569; Key passes per 90 +0.2057
+   MID   Smart passes per 90              0.2823   0.1186   0.2005    5/10  Smart passes per 90 +0.3570; Key passes per 90 +0.2077
+
+   FWD   Dribbles per 90                  0.3291   0.1297   0.2294    6/10  Dribbles per 90 +0.3497; Progressive runs per 9 +0.3084
+   FWD   Goals per 90                     0.3852   0.2840   0.3346    4/10  xG per 90 +0.4315; Goals per 90 +0.3389
+   FWD   Key passes per 90                0.2916   0.1699   0.2307    6/10  xA per 90 +0.3013; Key passes per 90 +0.2819
+   FWD   Offensive duels per 90           0.2778   0.0584   0.1681   10/10  Offensive duels per 90 +0.3512; Dribbles per 90 +0.2044
+   FWD   Offensive duels won, %           0.3555   0.2029   0.2792    6/10  Offensive duels won, % +0.4109; Progressive runs per 9 +0.3000
+   FWD   Progressive runs per 90          0.2996   0.1157   0.2077    6/10  Progressive runs per 9 +0.3805; Dribbles per 90 +0.2187
+   FWD   Shots per 90                     0.3124   0.1461   0.2293    4/10  Shots per 90 +0.3372; xG per 90 +0.2877
+   FWD   Touches in box per 90            0.3246   0.1728   0.2487    4/10  Touches in box per 90 +0.3399; xG per 90 +0.3094
+   FWD   xA per 90                        0.2944   0.1892   0.2418    6/10  xA per 90 +0.3196; Key passes per 90 +0.2691
+   FWD   xG per 90                        0.3515   0.2565   0.3040    4/10  xG per 90 +0.4087; Goals per 90 +0.2943
+
+3. SUMMARY BY POSITION
+
+   pos      peak2   median balanced    cover    n_pos
+   GK      0.1399   0.0456   0.0908   0.9999    5.5/6
+   DEF     0.2773   0.1029   0.1904   1.0000    7.0/10
+   MID     0.3219   0.1553   0.2333   1.0000    7.0/10
+   FWD     0.3185   0.1714   0.2363   1.0000    6.0/10
+
+   hist_mean | minutes (block D level form):
+      GK    peak2 0.0793  median 0.0600  balanced 0.0697  (Forward passes per 90 +0.0857; Passes per 90 +0.0729)
+      DEF   peak2 0.0805  median 0.0627  balanced 0.0716  (Accurate passes, % +0.0855; Aerial duels per 90 +0.0754)
+      MID   peak2 0.1066  median 0.0755  balanced 0.0910  (Passes per 90 +0.1151; Progressive passes per 9 +0.0980)
+      FWD   peak2 0.0433  median 0.0425  balanced 0.0429  (xG per 90 +0.0433; Key passes per 90 +0.0433)
+
+4. STRONGEST NEGATIVE PARTIALS -- block B, for the role reading
+
+   pos   metric                       target                         partial
+   MID   Key passes per 90            Interceptions per 90           -0.3441
+   FWD   xG per 90                    Progressive runs per 90        -0.3050
+   FWD   Goals per 90                 Progressive runs per 90        -0.3044
+   MID   Duels won, %                 Key passes per 90              -0.2766
+   FWD   Offensive duels won, %       xG per 90                      -0.2699
+   MID   Progressive runs per 90      Interceptions per 90           -0.2586
+   FWD   Touches in box per 90        Offensive duels won, %         -0.2517
+   MID   Interceptions per 90         Progressive runs per 90        -0.2280
+   DEF   Aerial duels won, %          Defensive duels per 90         -0.1850
+   MID   Progressive passes per 90    Progressive runs per 90        -0.1845
+
+========================================================================================================================
+h04 complete.

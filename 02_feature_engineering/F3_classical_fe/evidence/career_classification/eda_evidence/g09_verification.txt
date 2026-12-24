@@ -1,0 +1,227 @@
+
+========================================================================================================
+G09 -- VERIFICATION OF REPORT_PART_II.md
+========================================================================================================
+
+========================================================================================================
+0. THE FAST RANK ENGINE AGREES WITH THE PART I IMPLEMENTATION
+========================================================================================================
+   [PASS] fast_delta matches _common.cliffs_delta on 40 random samples (max abs diff got 0.0000 want 0.0000
+
+========================================================================================================
+1. SAMPLE, POWER, VERSIONS, CLUB TIER
+========================================================================================================
+   [PASS] A/DEF n                                                                    got 653 want 653
+   [PASS] A/DEF Superstars                                                           got 21 want 21
+   [PASS] B/DEF n                                                                    got 1154 want 1154
+   [PASS] B/FWD Superstars                                                           got 34 want 34
+   [PASS] A/GK n                                                                     got 110 want 110
+   [PASS] Elite|Superstar power floor, minimum                                       got 0.3052 want 0.3050
+   [PASS] Elite|Superstar power floor, maximum                                       got 0.6932 want 0.6930
+   [PASS] Regular|Superstar power floor, minimum                                     got 0.2864 want 0.2860
+   [PASS] every Version A player is in Version B (min share)                         got 1.0000 want 1.0000
+   [PASS] GK label-change rate                                                       got 0.4091 want 0.4091
+   [PASS] DEF label-change rate                                                      got 0.2205 want 0.2205
+   [PASS] MID label-change rate                                                      got 0.2152 want 0.2152
+   [PASS] FWD label-change rate                                                      got 0.2513 want 0.2513
+   [PASS] club_tier coverage is 1.0000 in all 8 cells (minimum)                      got 1.0000 want 1.0000
+   [PASS] tier takes exactly 2 distinct values in every cell (max)                   got 2 want 2
+   [PASS] rho(tier, club_tier) minimum                                               got -0.0775 want -0.0775
+   [PASS] rho(tier, club_tier) maximum                                               got 0.0290 want 0.0290
+   [PASS] club_tier sd minimum                                                       got 1.0088 want 1.0088
+   [PASS] club_tier sd maximum                                                       got 1.0948 want 1.0948
+   [PASS] club_tier contrasts established                                            got 14 want 14
+   [PASS] club_tier Elite|Superstar results established                              got 3 want 3
+   [PASS] club_tier A/FWD Elite|Superstar                                            got -0.5739 want -0.5740
+   [PASS] club_tier B/DEF Elite|Superstar                                            got -0.3247 want -0.3250
+   [PASS] every established club_tier effect has the expected sign (stronger class,  got True want None
+   [PASS] budget: metric-cells                                                       got 462 want 462
+
+========================================================================================================
+2. STRUCTURE OF THE PROFESSIONAL SPACE
+========================================================================================================
+   [PASS] PC1 eta2(sub-position) minimum, outfield                                   got 0.5515 want 0.5510
+   [PASS] PC1 eta2(sub-position) maximum, outfield                                   got 0.8452 want 0.8450
+   [PASS] PC1 is a ROLE axis in all 6 outfield cells                                 got 6 want 6
+   [PASS] A/DEF PC2 |delta|                                                          got 0.4338 want 0.4340
+   [PASS] A/MID PC2 |delta|                                                          got 0.2874 want 0.2870
+   [PASS] A/FWD PC2 |delta|                                                          got 0.7938 want 0.7940
+   [PASS] B/DEF PC2 |delta|                                                          got 0.7222 want 0.7220
+   [PASS] B/MID PC2 |delta|                                                          got 0.6151 want 0.6150
+   [PASS] B/FWD PC2 |delta|                                                          got 0.6813 want 0.6810
+   [PASS] B/GK PC1 |delta| (GK quality is on PC1, not PC2)                           got 0.5433 want 0.5430
+   [PASS] PC2 is the established QUALITY axis in 5 of 6 outfield cells               got 5 want 5
+   [PASS] A/DEF PC1 variance share                                                   got 0.2699 want 0.2700
+   [PASS] A/FWD PC1 variance share                                                   got 0.2804 want 0.2800
+   [PASS] cluster silhouette minimum                                                 got 0.1957 want 0.1950
+   [PASS] cluster silhouette maximum                                                 got 0.2825 want 0.2810
+   [PASS] profile distinctiveness: established contrast-cells                        got 0 want 0
+
+========================================================================================================
+3. THE THREE CONTRASTS
+========================================================================================================
+   [PASS] tests run                                                                  got 1386 want 1386
+   [PASS] raw p<0.05                                                                 got 429 want 429
+   [PASS] q<0.05 after BH-FDR                                                        got 291 want 291
+   [PASS] established after all three guards                                         got 231 want 231
+   [PASS] raw hits that do not survive                                               got 198 want 198
+   [PASS] shape: MONOTONE                                                            got 11 want 11
+   [PASS] shape: ELITE-STEP                                                          got 98 want 98
+   [PASS] shape: SUPERSTAR-ONLY                                                      got 17 want 17
+   [PASS] shape: NON-MONOTONE                                                        got 0 want 0
+   [PASS] shape: flat                                                                got 336 want 336
+   [PASS] Elite|Superstar established results                                        got 28 want 28
+   [PASS]   of which FWD                                                             got 16 want 16
+   [PASS]   of which DEF                                                             got 11 want 11
+   [PASS]   of which GK                                                              got 1 want 1
+   [PASS] A/FWD Shots per 90, Elite|Superstar                                        got 0.6971 want 0.6970
+   [PASS] A/FWD Touches in box per 90, Elite|Superstar                               got 0.6601 want 0.6600
+   [PASS] A/FWD Defensive duels per 90, Elite|Superstar                              got -0.5681 want -0.5680
+   [PASS] B/DEF Accurate progressive passes %, Elite|Superstar                       got 0.4480 want 0.4480
+   [PASS] B/GK Aerial duels per 90, Elite|Superstar                                  got -0.5232 want -0.5230
+   [PASS] DEF circulation area signature                                             got 0.4152 want 0.4150
+   [PASS] FWD attacking_actions area signature                                       got 0.4686 want 0.4690
+
+========================================================================================================
+4. FUNCTIONAL FORM AND CONTEXT
+========================================================================================================
+   [PASS] functional form: metric-cells tested                                       got 64 want 64
+   [PASS] quartile form WINS in                                                      got 6 want 6
+   [PASS] quartile form LOSES in                                                     got 58 want 58
+   [PASS] descriptively threshold-shaped                                             got 49 want 49
+   [PASS] median bins_win (deviance)                                                 got -0.0101 want -0.0101
+   [PASS] mean |strong-weak difference|                                              got 0.1996 want 0.2000
+   [PASS] sign flips between strata                                                  got 19 want 19
+   [PASS] metric x context interaction helps in                                      got 2 want 2
+   [PASS] metric x context mean d_AUC                                                got -0.0013 want -0.0013
+
+========================================================================================================
+5. CROSS-CATEGORY RELATIONSHIPS
+========================================================================================================
+   [PASS] rho(level, growth) minimum                                                 got -0.6065 want -0.6070
+   [PASS] rho(level, growth) maximum                                                 got -0.4722 want -0.4720
+   [PASS] growth marginal: intervals excluding zero                                  got 0 want 0
+   [PASS] mv coverage minimum                                                        got 0.8492 want 0.8490
+   [PASS] mv coverage maximum                                                        got 0.9364 want 0.9360
+   [PASS] TEST A: second valuation, cells helped                                     got 7 want 7
+   [PASS] TEST A: second valuation, mean d_AUC                                       got 0.0883 want 0.0883
+   [PASS] TEST B: growth parameterisation, cells helped                              got 2 want 2
+   [PASS] TEST B: growth parameterisation, mean d_AUC                                got 0.0164 want 0.0164
+   [PASS] performance beats the permuted null in                                     got 3 want 3
+   [PASS] performance over economics, mean d_AUC                                     got -0.0080 want -0.0080
+   [PASS] young at strong clubs: Superstars                                          got 44 want 44
+   [PASS] young at strong clubs: players                                             got 685 want 685
+   [PASS] young at weak clubs: Superstars                                            got 23 want 23
+   [PASS] older at strong clubs: Superstars                                          got 33 want 33
+   [PASS] older at strong clubs: players                                             got 519 want 519
+   [PASS] older at weak clubs: Superstars                                            got 7 want 7
+   [PASS] older at weak clubs: players                                               got 748 want 748
+   [PASS] older strong/weak rate ratio                                               got 6.7944 want 6.7900
+   [PASS] young strong/weak rate ratio                                               got 1.9773 want 1.9800
+   [PASS] older odds ratio (Fisher)                                                  got 7.1878 want 7.1900
+   [PASS] older Fisher p < 0.00001                                                   got True want None
+   [PASS] older direction holds in 8 of 8 cells                                      got 8 want 8
+   [PASS] rho(age, club_tier) minimum                                                got -0.0318 want -0.0320
+   [PASS] rho(age, club_tier) maximum                                                got 0.1117 want 0.1120
+   [PASS] exposure: |delta| rises in                                                 got 4 want 4
+   [PASS] mean |delta|, volume metrics                                               got 0.2426 want 0.2430
+   [PASS] mean |delta|, efficiency metrics                                           got 0.1899 want 0.1900
+   [PASS] volume beats efficiency in                                                 got 6 want 6
+   [PASS] height coverage is 1.0000 everywhere (minimum)                             got 1.0000 want 1.0000
+   [PASS] height separates classes in                                                got 1 want 1
+   [PASS] rho(height, aerial %) minimum, outfield                                    got 0.4216 want 0.4220
+   [PASS] rho(height, aerial %) maximum, outfield                                    got 0.4951 want 0.4950
+   [PASS] injury adds over exposure in                                               got 4 want 4
+   [PASS] injury mean d_AUC                                                          got 0.0145 want 0.0145
+   [PASS] role purity: A/FWD Elite|Superstar delta                                   got -0.5072 want -0.5070
+   [PASS] role purity: B/FWD Elite|Superstar delta                                   got -0.3763 want -0.3760
+   [PASS] role purity improves on its parts in                                       got 1 want 1
+   [PASS] role purity mean d_AUC over parts                                          got -0.0016 want -0.0016
+
+========================================================================================================
+6. THE FOUR LEVELS
+========================================================================================================
+   [PASS] ECON marginal AUC                                                          got 0.7879 want 0.7879
+   [PASS] ECON added-last d_AUC                                                      got 0.0240 want 0.0240
+   [PASS] ECON cells helped                                                          got 4 want 4
+   [PASS] CONTEXT marginal AUC                                                       got 0.7594 want 0.7594
+   [PASS] CONTEXT added-last d_AUC                                                   got 0.0016 want 0.0016
+   [PASS] CONTEXT cells helped                                                       got 3 want 3
+   [PASS] PERFORMANCE marginal AUC                                                   got 0.7477 want 0.7477
+   [PASS] PERFORMANCE added-last d_AUC                                               got -0.0077 want -0.0077
+   [PASS] PERFORMANCE cells helped                                                   got 3 want 3
+   [PASS] EXPOSURE marginal AUC                                                      got 0.6006 want 0.6006
+   [PASS] EXPOSURE added-last d_AUC                                                  got 0.0064 want 0.0064
+   [PASS] EXPOSURE cells helped                                                      got 2 want 2
+   [PASS] AGE marginal AUC                                                           got 0.5688 want 0.5688
+   [PASS] AGE added-last d_AUC                                                       got 0.0364 want 0.0364
+   [PASS] AGE cells helped                                                           got 7 want 7
+   [PASS] INJURY marginal AUC                                                        got 0.5249 want 0.5249
+   [PASS] INJURY added-last d_AUC                                                    got -0.0114 want -0.0114
+   [PASS] INJURY cells helped                                                        got 0 want 0
+   [PASS] PHYSICAL marginal AUC                                                      got 0.4499 want 0.4499
+   [PASS] PHYSICAL added-last d_AUC                                                  got -0.0102 want -0.0102
+   [PASS] PHYSICAL cells helped                                                      got 1 want 1
+   [PASS] block-cells incremental above the permuted null                            got 19 want 19
+   [PASS] AGE is the largest added-last contributor                                  got AGE want AGE
+   [PASS] PERFORMANCE marginal AUC exceeds EXPOSURE, AGE, INJURY and PHYSICAL        got True want None
+   [PASS] AGE added-last for GK                                                      got 0.0765 want 0.0765
+   [PASS] AGE added-last for DEF                                                     got 0.0270 want 0.0270
+   [PASS] AGE added-last for MID                                                     got 0.0416 want 0.0416
+   [PASS] AGE added-last for FWD                                                     got 0.0005 want 0.0005
+   [PASS] PERFORMANCE added-last for GK                                              got -0.0461 want -0.0461
+   [PASS] PERFORMANCE added-last for DEF                                             got 0.0153 want 0.0153
+   [PASS] PERFORMANCE added-last for MID                                             got -0.0218 want -0.0218
+   [PASS] PERFORMANCE added-last for FWD                                             got 0.0217 want 0.0217
+   [PASS] CONTEXT added-last for FWD                                                 got 0.0204 want 0.0204
+   [PASS] ECON added-last for GK                                                     got 0.0554 want 0.0554
+
+========================================================================================================
+7. CANDIDATE FEATURES
+========================================================================================================
+   [PASS] candidates tested                                                          got 10 want 10
+   [PASS] SUPPORTED                                                                  got 2 want 2
+   [PASS] MIXED                                                                      got 2 want 2
+   [PASS] NOT SUPPORTED                                                              got 6 want 6
+   [PASS] C2 progression share: over parts                                           got 4 want 4
+   [PASS] C2 progression share: mean d_AUC                                           got 0.0072 want 0.0072
+   [PASS] C2 progression share: verdict                                              got SUPPORTED want SUPPORTED
+   [PASS] C2 for MID                                                                 got 0.0152 want 0.0152
+   [PASS] C7 age x club tier: over parts                                             got 5 want 5
+   [PASS] C7 age x club tier: mean d_AUC                                             got 0.0043 want 0.0043
+   [PASS] C7 age x club tier: added last                                             got 5 want 5
+   [PASS] C7 for DEF                                                                 got 0.0083 want 0.0083
+   [PASS] C7 for MID                                                                 got 0.0092 want 0.0092
+   [PASS] C1 performance/age: over parts (Part I correction)                         got 0 want 0
+   [PASS] C1 performance/age: mean d_AUC                                             got -0.0002 want -0.0002
+   [PASS] C1 performance/age: verdict                                                got NOT SUPPORTED want NOT SUPPORTED
+   [PASS] C1 marginal cells (why Part I saw it)                                      got 6 want 6
+   [PASS] C4 goals minus xG: over parts                                              got 0 want 0
+   [PASS] C9 mv growth for GK                                                        got 0.0841 want 0.0841
+   [PASS] C9 mv growth is negative for all three outfield positions                  got True want None
+   [PASS] C3 shots per box touch: mean d_AUC (worst candidate)                       got -0.0112 want -0.0112
+   [PASS] C8 binary interaction: over parts                                          got 1 want 1
+
+========================================================================================================
+8. SCOPE GUARDS -- THE CONSTRAINTS THIS STAGE WAS GIVEN
+========================================================================================================
+   [PASS] no career-history column exists in the single-season setting               got 0 want 0
+   [PASS] the test split is never present in a loaded frame                          got 0 want 0
+   [PASS] club_tier is NOT counted as a professional metric                          got True want None
+   [PASS] approved metric set sizes preserved: DEF                                   got 71 want 71
+   [PASS] approved metric set sizes preserved: GK                                    got 21 want 21
+   [PASS] approved metric set sizes preserved: FWD                                   got 68 want 68
+   [PASS] no figure or table reads a percentile reference population                 got True want None
+
+========================================================================================================
+9. EMITTING THE DECISION TABLE
+========================================================================================================
+   written: g09_decision_table.csv -- 20 decisions
+   ADOPT 7  REJECT 5  EXPERIMENT 5  KEEP RAW 3
+   [PASS] decision table rows                                                        got 20 want 20
+   [PASS] every decision carries all nine fields                                     got True want None
+
+========================================================================================================
+RESULT
+========================================================================================================
+   VERIFIED 176 claims   PASSED 176   FAILED 0

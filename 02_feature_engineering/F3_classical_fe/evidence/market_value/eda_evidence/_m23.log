@@ -1,0 +1,151 @@
+
+========================================================================================================
+   1  WHAT EACH RULE RETAINS
+========================================================================================================
+
+  Four rules, at each candidate threshold, over the 825 measured cells:
+
+    MARGINAL      |Spearman rho| alone -- the classification framework's ordinal criterion
+    PARTIAL       |partial Spearman rho| alone, conditioning on age and log current valuation
+    UNION         either criterion passes
+    INTERSECTION  both criteria pass
+
+  A cell whose feature IS one of the conditioning variables is scored on the marginal only; there
+  are 36 such cells and the rule treats them explicitly rather than letting a meaningless partial
+  decide them.
+
+ threshold  marginal  partial  union  intersection  union_share  partial_only  marginal_only
+    0.0300       402      490    645           247       0.7818           243            155
+    0.0400       334      399    549           184       0.6655           215            150
+    0.0500       248      304    425           127       0.5152           177            121
+    0.0600       202      227    328           101       0.3976           126            101
+    0.0700       161      164    250            75       0.3030            89             86
+    0.0850       111       93    147            57       0.1782            36             54
+    0.1000        86       52     98            40       0.1188            12             46
+    0.1200        65       40     69            36       0.0836             4             29
+
+  by position, at |rho| >= 0.085 (distinct INPUTS passing at some horizon, not cells):
+pos  n_inputs  marginal  partial  union  intersection  union_share
+ GK        32        11        7     13             5       0.4062
+DEF        82        12       12     19             5       0.2317
+MID        82        12       10     15             7       0.1829
+FWD        79        14       14     19             9       0.2405
+
+  what the union adds, by input category:
+    professional                 33 cells
+    context                       3 cells
+    TOTAL                        36 cells  (the union's whole addition)
+
+========================================================================================================
+   2  THE NULL PASS RATE OF EACH RULE
+========================================================================================================
+
+  The target is permuted and both statistics are recomputed FROM THE SAME PERMUTATION, so the
+  union is evaluated on the same draw rather than on two independent ones.  That matters: the two
+  criteria are nearly independent on the observed data, and if they were also independent under
+  the null the union's rate would be close to the sum of the two.
+
+  GK   permuted
+  DEF  permuted
+  MID  permuted
+  FWD  permuted
+
+  6000 paired null draws
+  correlation between the two statistics UNDER THE NULL: 0.9430
+ threshold  marginal_null  partial_null  union_null  intersection_null  sum_of_rates
+  0.030000       0.029333      0.029667    0.033000           0.026000      0.059000
+  0.040000       0.011167      0.010333    0.012167           0.009333      0.021500
+  0.050000       0.002167      0.002667    0.002833           0.002000      0.004833
+  0.060000       0.000167      0.000333    0.000333           0.000167      0.000500
+  0.070000       0.000000      0.000000    0.000000           0.000000      0.000000
+  0.085000       0.000000      0.000000    0.000000           0.000000      0.000000
+  0.100000       0.000000      0.000000    0.000000           0.000000      0.000000
+  0.120000       0.000000      0.000000    0.000000           0.000000      0.000000
+
+  observed-to-null ratio for the union, where the null rate is non-zero:
+    0.030   retains 0.7818, null 0.033000, ratio     23.7
+    0.040   retains 0.6655, null 0.012167, ratio     54.7
+    0.050   retains 0.5152, null 0.002833, ratio    181.8
+    0.060   retains 0.3976, null 0.000333, ratio   1192.7
+    0.070   retains 0.3030, null 0.000000, ratio UNDEFINED -- no null draw reaches it
+    0.085   retains 0.1782, null 0.000000, ratio UNDEFINED -- no null draw reaches it
+    0.100   retains 0.1188, null 0.000000, ratio UNDEFINED -- no null draw reaches it
+    0.120   retains 0.0836, null 0.000000, ratio UNDEFINED -- no null draw reaches it
+
+========================================================================================================
+   3  WOULD A THIRD CRITERION CHANGE ANYTHING?
+========================================================================================================
+
+  m21 measured that distance correlation and Pearson each move about 5% of rate-matched decisions
+  against the marginal Spearman, while the partial moves 21%.  The question left is whether adding
+  one of them to the two-criterion rule changes the SET that rule selects.
+
+    dcor           at 0.0952 adds  14 cells to the 147 the two-criterion union already has (9.5%)
+    abs_pearson    at 0.0768 adds  15 cells to the 147 the two-criterion union already has (10.2%)
+    abs_tau_b      at 0.0620 adds   5 cells to the 147 the two-criterion union already has (3.4%)
+
+  the cells a third criterion would add, listed -- a third criterion is only worth
+  adopting if these are professionally coherent rather than a tail of the measure:
+    dcor:
+      MID  h3 Offensive duels per 90                     rho 0.0720 partial 0.0740 dcor 0.1138
+      DEF  h2 Accurate smart passes, %                   rho 0.0748 partial 0.0060 dcor 0.1138
+      DEF  h2 Accurate back passes, %                    rho 0.0581 partial 0.0291 dcor 0.1117
+      DEF  h1 Accurate back passes, %                    rho 0.0680 partial 0.0417 dcor 0.1089
+      MID  h3 Average long pass length, m                rho 0.0748 partial 0.0663 dcor 0.1071
+      MID  h3 Accelerations per 90                       rho 0.0825 partial 0.0611 dcor 0.1068
+    abs_pearson:
+      MID  h3 Accelerations per 90                       rho 0.0825 partial 0.0611 abs_pearson 0.0965
+      GK   h1 height                                     rho 0.0804 partial 0.0577 abs_pearson 0.0870
+      DEF  h1 Passes per 90                              rho 0.0687 partial 0.0849 abs_pearson 0.0860
+      DEF  h1 Received passes per 90                     rho 0.0679 partial 0.0690 abs_pearson 0.0847
+      MID  h2 Accelerations per 90                       rho 0.0777 partial 0.0647 abs_pearson 0.0843
+      DEF  h3 Accelerations per 90                       rho 0.0586 partial 0.0315 abs_pearson 0.0817
+
+========================================================================================================
+   4  THE CATEGORICAL CRITERION
+========================================================================================================
+
+  The classification framework assesses an unordered categorical on group omega^2 >= 0.010.  That
+  statistic does NOT transfer, because the roles swap: there, eta^2 decomposes the FEATURE's
+  variance between the target's classes; here the categorical is the feature and the target is
+  continuous, so the same arithmetic decomposes THE TARGET's variance between the feature's levels.
+  Different quantity, so the 0.010 benchmark is not available.
+
+  Measured instead on the CORRELATION RATIO eta = sqrt(omega^2), which is bounded in [0, 1],
+  reduces to |r| for a two-level categorical with a linear relationship, and is therefore on the
+  same scale as the numeric criteria and governed by the same published benchmark.  omega^2 rather
+  than eta^2 because eta^2 is biased upward with the number of levels.
+
+pos      column  horizon     n  levels     eta2   omega2      eta  null_p95_eta2  null_p95_eta
+ GK        foot        1  3033       4 0.001669 0.000680 0.026084       0.002886      0.053725
+ GK        foot        2  2599       4 0.004708 0.003556 0.059632       0.003676      0.060626
+ GK        foot        3  2221       4 0.001663 0.000312 0.017651       0.003451      0.058744
+DEF        foot        1 13239       4 0.002049 0.001822 0.042689       0.000581      0.024109
+DEF        foot        2 11320       4 0.002021 0.001756 0.041902       0.000654      0.025582
+DEF        foot        3  9787       4 0.001927 0.001621 0.040263       0.000790      0.028102
+DEF pos_primary        1 14460      11 0.003515 0.002825 0.053155       0.001190      0.034497
+DEF pos_primary        2 12013      11 0.003189 0.002359 0.048567       0.001496      0.038681
+DEF pos_primary        3 10211      11 0.003415 0.002438 0.049373       0.001775      0.042125
+MID        foot        1 11309       4 0.002555 0.002290 0.047858       0.000640      0.025299
+MID        foot        2  9646       4 0.002087 0.001777 0.042149       0.000848      0.029114
+MID        foot        3  8364       4 0.002943 0.002585 0.050847       0.000890      0.029825
+MID pos_primary        1 12258      10 0.001249 0.000515 0.022695       0.001421      0.037702
+MID pos_primary        2 10165      10 0.000960 0.000074 0.008624       0.001724      0.041526
+MID pos_primary        3  8700      10 0.002538 0.001505 0.038794       0.002130      0.046149
+FWD        foot        1  9774       4 0.001947 0.001641 0.040506       0.000803      0.028345
+FWD        foot        2  8561       4 0.004095 0.003746 0.061203       0.000763      0.027619
+FWD        foot        3  7390       4 0.003808 0.003403 0.058336       0.001134      0.033672
+FWD pos_primary        1 10689       5 0.000875 0.000500 0.022372       0.000843      0.029026
+FWD pos_primary        2  9067       5 0.002361 0.001921 0.043825       0.001093      0.033059
+FWD pos_primary        3  7675       5 0.001514 0.000993 0.031518       0.001131      0.033628
+
+  max eta^2 0.004708, max omega^2 0.003746, max correlation ratio eta 0.061203
+  cells where eta^2 exceeds its own permutation p95: 17 of 21
+  cells reaching omega^2 >= 0.010, the classification threshold: 0
+  cells reaching eta >= 0.085, the proposed threshold:          0
+
+  the two strongest cells:
+    FWD  foot         h2  eta^2 0.0041  omega^2 0.0037  eta 0.0612  floor(eta^2) 0.0008
+    GK   foot         h2  eta^2 0.0047  omega^2 0.0036  eta 0.0596  floor(eta^2) 0.0037
+
+m23 complete

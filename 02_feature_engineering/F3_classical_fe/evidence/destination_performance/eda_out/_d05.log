@@ -1,0 +1,99 @@
+d05 -- transfer context, economics, age and availability
+============================================================================================================
+
+1. ARE THE LINKAGE COLUMNS USABLE?
+
+   A column that takes one value on the development population cannot support a feature.
+
+   minority share (0 = constant); a column needs at least 1% in the minority to be usable
+pos                       GK    DEF    MID    FWD
+column                                           
+arrival_dated         0.0496 0.0475 0.0466 0.0568
+cross_calendar        0.0461 0.0637 0.0629 0.0677
+ev_in                 0.4643 0.4651 0.4633 0.4651
+ev_out                0.4713 0.4582 0.4531 0.4484
+ev_pair               0.2157 0.2359 0.2206 0.2250
+gap                   0.0461 0.0425 0.0387 0.0477
+internal_club_move    0.0000 0.0000 0.0000 0.0000
+is_return             0.0226 0.0258 0.0260 0.0300
+same_club_family      0.0000 0.0000 0.0000 0.0000
+same_period           0.0243 0.0150 0.0165 0.0202
+start_gap_days        0.3896 0.4369 0.4628 0.4282
+stratum               0.0000 0.0000 0.0000 0.0000
+transfer_cutoff       0.8296 0.7949 0.7593 0.8061
+transfer_evidence     0.4765 0.4946 0.4659 0.4761
+within_season_datable 0.0000 0.0000 0.0000 0.0000
+
+   NOT usable on this population: internal_club_move, same_club_family, stratum, within_season_datable
+   usable: arrival_dated, cross_calendar, ev_in, ev_out, ev_pair, gap, is_return, same_period, start_gap_days, transfer_cutoff, transfer_evidence
+
+2. CONTEXT, ECONOMIC AND AVAILABILITY CONSTRUCTIONS
+
+   C1  mid-season arrival           same_period            (the source season still running)
+   C2  calendar-format change       fmt_d != fmt_s         (a changed season calendar)
+   C3  returning to a former club   is_return
+   C4  days between season starts   start_gap_days
+   C5  destination club not a first team   club_level_d != "first"
+   M1  pre-transfer valuation       log(1 + mv_pre_transfer_eur)
+   M2  valuation against the destination league   log1p(mv) - median log1p(mv) of the
+                                    destination competition's PRIOR season
+   A1  age at the transfer          age
+   A2  age squared                  (age - 27)^2        (a stated centre, not a fitted one)
+   V1  injury days lost             inj_days_out
+   V2  injury episodes              inj_count
+   V3  longest single absence       inj_max_days
+
+   median |PARTIAL Spearman| over each position's targets, controlling the source value
+pos                                    GK    DEF    MID    FWD
+construction                                                  
+A1 age at transfer                 0.0441 0.0525 0.0419 0.0409
+A2 age distance from 27            0.0409 0.0271 0.0369 0.0336
+C1 mid-season arrival              0.0246 0.0448 0.0604 0.0467
+C2 calendar-format change          0.0367 0.0381 0.0595 0.0346
+C3 returning club                  0.0151 0.0444 0.0660 0.0453
+C4 days between season starts      0.0178 0.0178 0.0289 0.0457
+C5 destination not first team      0.0237 0.0449 0.0651 0.0505
+M1 pre-transfer valuation          0.0660 0.0299 0.0546 0.0348
+M2 valuation vs destination league 0.0938 0.0522 0.0557 0.0715
+V1 injury days lost                0.0154 0.0324 0.0341 0.0418
+V2 injury episodes                 0.0156 0.0327 0.0341 0.0421
+V3 longest absence                 0.0155 0.0324 0.0341 0.0419
+
+   coverage
+pos                                    GK    DEF    MID    FWD
+construction                                                  
+A1 age at transfer                 0.9983 0.9997 1.0000 0.9991
+A2 age distance from 27            0.9983 0.9997 1.0000 0.9991
+C1 mid-season arrival              1.0000 1.0000 1.0000 1.0000
+C2 calendar-format change          1.0000 1.0000 1.0000 1.0000
+C3 returning club                  1.0000 1.0000 1.0000 1.0000
+C4 days between season starts      1.0000 1.0000 1.0000 1.0000
+C5 destination not first team      1.0000 1.0000 1.0000 1.0000
+M1 pre-transfer valuation          0.8643 0.8462 0.8583 0.8498
+M2 valuation vs destination league 0.8000 0.7844 0.7976 0.7777
+V1 injury days lost                1.0000 1.0000 1.0000 1.0000
+V2 injury episodes                 1.0000 1.0000 1.0000 1.0000
+V3 longest absence                 1.0000 1.0000 1.0000 1.0000
+
+   the twelve strongest (position, target, construction) partials:
+pos                  target                       construction     rho  partial_rho    n
+ GK    Shots against per 90 M2 valuation vs destination league -0.1783      -0.1724  917
+FWD Progressive runs per 90                 A1 age at transfer -0.3110      -0.1704 4438
+ GK   Conceded goals per 90 M2 valuation vs destination league -0.1579      -0.1497  917
+MID Progressive runs per 90                 A1 age at transfer -0.2943      -0.1478 4495
+DEF           Passes per 90 M2 valuation vs destination league  0.1724       0.1448 4530
+ GK           Passes per 90                 A1 age at transfer -0.2342      -0.1270 1143
+FWD Progressive runs per 90            A2 age distance from 27  0.2000       0.1244 4438
+FWD            Shots per 90 M2 valuation vs destination league  0.1574       0.1172 3457
+FWD   Touches in box per 90 M2 valuation vs destination league  0.1524       0.1168 3457
+FWD            Goals per 90 M2 valuation vs destination league  0.1513       0.1163 3471
+MID  Defensive duels per 90      C4 days between season starts -0.0327      -0.1121 4495
+ GK      Accurate passes, % M2 valuation vs destination league  0.1164       0.1104  917
+
+3. ARE `minutes per match` AND `playing-time share` THE SAME FEATURE?
+
+   Spearman between them: 1.000000 on 4546 rows -- they differ by the constant factor 90, so they
+   are one feature, not two. Only `minutes per match` is proposed.
+
+============================================================================================================
+d05 complete.

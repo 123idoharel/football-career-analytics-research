@@ -1,0 +1,268 @@
+d08 -- round two: economic, professional and contextual constructions
+====================================================================================================================
+
+35 constructions measured over 36 (position, target) pairs.
+
+1. SUMMARY -- median |partial rho| (controlling the same-named source metric)
+
+pos                                                         DEF    FWD     GK    MID  max_dup
+category     construction                                                                    
+composition  GK4 long-distribution share                 0.0821 0.1206 0.0228 0.1125   0.8939
+             PR15 progressive-run share of progression   0.1423 0.0354    NaN 0.1908   0.9316
+             PR16 forward-pass share                     0.1077 0.0945 0.0375 0.1249   0.8269
+             PR17 long-pass share                        0.0821 0.1206 0.0228 0.1125   0.8939
+             PR18 progressive share of passing           0.0338 0.1887    NaN 0.0557   0.8403
+             PR19 box-touch share of involvement         0.0137 0.2111    NaN 0.1913   0.8927
+             PR20 defensive share of actions             0.1788    NaN    NaN 0.1717   0.9513
+contextual   CT1 minutes relative to league norm         0.0145 0.0448 0.0289 0.0426   0.9372
+             CT2 age x minutes per match                 0.0600 0.0278 0.0340 0.0491   0.9552
+             CT3 appearances per age year                0.0422 0.0428 0.0366 0.0340   0.9385
+             CT4 age relative to the destination league  0.0518 0.0488 0.0464 0.0442   0.9150
+             CT5 height (valid only)                     0.1944 0.1898 0.0120 0.0873   1.0000
+economic     EC1 within-season valuation change          0.0480 0.0364 0.0691 0.0458   0.4249
+             EC2 valuation x age                         0.0546 0.0457 0.0310 0.0494   0.9029
+             EC3 valuation per year of age               0.0491 0.0372 0.0632 0.0292   0.8668
+             EC4 valuation staleness                     0.0282 0.0225 0.0521 0.0358   0.2016
+             EC5 valuation vs source club tier           0.0305 0.0421 0.0628 0.0486   0.7056
+professional GK1 shot-stopping over expectation per shot    NaN    NaN 0.0286    NaN   0.9495
+             GK2 expected concession per shot faced         NaN    NaN 0.0375    NaN   0.5687
+             GK3 sweeping per shot faced                    NaN    NaN 0.0179    NaN   0.7457
+             PR1 successful duels per 90                 0.0210 0.0345    NaN 0.0343   0.8593
+             PR10 goals and assists per 90               0.0349 0.0669    NaN 0.1306   0.8607
+             PR11 expected involvement per 90            0.0811 0.0909    NaN 0.1623   0.9047
+             PR12 shot quality (xG per shot)             0.0966 0.1381    NaN 0.0885   0.7109
+             PR13 creation quality (xA per key pass)     0.0165 0.0557    NaN 0.0422   0.3723
+             PR14 total progression per 90               0.0462 0.2635    NaN 0.0583   0.9487
+             PR2 aerial duels won per 90                 0.1720 0.2150 0.0157 0.0864   0.9632
+             PR21 fouls per defensive duel               0.0256 0.2006    NaN 0.0193   0.7375
+             PR3 defensive duels won per 90              0.0416 0.1685    NaN 0.0924   0.9272
+             PR4 offensive duels won per 90              0.1756 0.0901    NaN 0.1550   0.9561
+             PR5 successful dribbles per 90              0.1719 0.1786    NaN 0.1589   0.9637
+             PR6 accurate passes per 90                  0.0461 0.2118 0.0177 0.1029   0.9875
+             PR7 accurate forward passes per 90          0.0550 0.2180    NaN 0.1510   0.9634
+             PR8 accurate long passes per 90             0.0953 0.1737 0.0306 0.1546   0.9471
+             PR9 accurate progressive passes per 90      0.0193 0.2562    NaN 0.0885   0.9727
+
+   `max_dup` is the largest |Pearson| of the construction against ANY approved candidate
+   input, over all positions. Above ~0.95 the construction is effectively a restatement.
+
+2. COVERAGE
+
+pos                                             GK    DEF    MID    FWD
+construction                                                           
+CT1 minutes relative to league norm         1.0000 1.0000 1.0000 1.0000
+CT2 age x minutes per match                 0.9983 0.9997 1.0000 0.9991
+CT3 appearances per age year                0.9974 0.9997 0.9998 0.9987
+CT4 age relative to the destination league  0.9983 0.9997 1.0000 0.9991
+CT5 height (valid only)                     0.9235 0.8900 0.8986 0.8951
+EC1 within-season valuation change          0.6052 0.5707 0.5937 0.5662
+EC2 valuation x age                         0.8348 0.8290 0.8407 0.8265
+EC3 valuation per year of age               0.8348 0.8290 0.8407 0.8265
+EC4 valuation staleness                     0.8643 0.8462 0.8583 0.8498
+EC5 valuation vs source club tier           0.8296 0.8262 0.8344 0.8229
+GK1 shot-stopping over expectation per shot 0.9957    NaN    NaN    NaN
+GK2 expected concession per shot faced      0.9957    NaN    NaN    NaN
+GK3 sweeping per shot faced                 0.9957    NaN    NaN    NaN
+GK4 long-distribution share                 0.9957 0.9941 0.9888 0.9862
+PR1 successful duels per 90                    NaN 0.9941 0.9888 0.9862
+PR10 goals and assists per 90                  NaN 0.9941 0.9888 0.9862
+PR11 expected involvement per 90               NaN 0.9941 0.9888 0.9862
+PR12 shot quality (xG per shot)                NaN 0.9401 0.9738 0.9774
+PR13 creation quality (xA per key pass)        NaN 0.6781 0.8469 0.8926
+PR14 total progression per 90                  NaN 0.9941 0.9888 0.9862
+PR15 progressive-run share of progression      NaN 0.9940 0.9886 0.9847
+PR16 forward-pass share                     0.9957 0.9941 0.9888 0.9862
+PR17 long-pass share                        0.9957 0.9941 0.9888 0.9862
+PR18 progressive share of passing              NaN 0.9941 0.9888 0.9862
+PR19 box-touch share of involvement            NaN 0.9941 0.9888 0.9862
+PR2 aerial duels won per 90                 0.9704 0.9924 0.9866 0.9838
+PR20 defensive share of actions                NaN 0.9941 0.9888    NaN
+PR21 fouls per defensive duel                  NaN 0.9940 0.9888 0.9854
+PR3 defensive duels won per 90                 NaN 0.9940 0.9888 0.9854
+PR4 offensive duels won per 90                 NaN 0.9902 0.9886 0.9862
+PR5 successful dribbles per 90                 NaN 0.9668 0.9853 0.9840
+PR6 accurate passes per 90                  0.9957 0.9941 0.9888 0.9862
+PR7 accurate forward passes per 90             NaN 0.9941 0.9888 0.9849
+PR8 accurate long passes per 90             0.9957 0.9933 0.9864 0.9609
+PR9 accurate progressive passes per 90         NaN 0.9940 0.9883 0.9822
+
+3. DUPLICATION -- the constructions that restate an existing input
+
+pos                                construction                               other  pearson
+MID                     CT5 height (valid only)                              height   1.0000
+FWD                     CT5 height (valid only)                              height   1.0000
+DEF                     CT5 height (valid only)                              height   1.0000
+ GK                     CT5 height (valid only)                              height   1.0000
+MID                  PR6 accurate passes per 90        Short / medium passes per 90   0.9875
+DEF                  PR6 accurate passes per 90        Short / medium passes per 90   0.9836
+FWD                  PR6 accurate passes per 90        Short / medium passes per 90   0.9800
+ GK                  PR6 accurate passes per 90                       Passes per 90   0.9752
+FWD      PR9 accurate progressive passes per 90           Progressive passes per 90   0.9727
+MID      PR9 accurate progressive passes per 90           Progressive passes per 90   0.9727
+DEF              PR5 successful dribbles per 90                     Dribbles per 90   0.9637
+MID          PR7 accurate forward passes per 90               Forward passes per 90   0.9634
+ GK                 PR2 aerial duels won per 90                 Aerial duels per 90   0.9632
+FWD          PR7 accurate forward passes per 90               Forward passes per 90   0.9610
+DEF              PR4 offensive duels won per 90              Offensive duels per 90   0.9561
+MID              PR5 successful dribbles per 90                     Dribbles per 90   0.9558
+ GK                 CT2 age x minutes per match                                 age   0.9552
+DEF             PR20 defensive share of actions Successful attacking actions per 90   0.9513
+DEF      PR9 accurate progressive passes per 90           Progressive passes per 90   0.9496
+ GK GK1 shot-stopping over expectation per shot              Prevented goals per 90   0.9495
+DEF               PR14 total progression per 90           Progressive passes per 90   0.9487
+MID               PR14 total progression per 90           Progressive passes per 90   0.9487
+ GK             PR8 accurate long passes per 90                  Long passes per 90   0.9471
+DEF                 PR2 aerial duels won per 90                 Aerial duels per 90   0.9460
+FWD              PR5 successful dribbles per 90                     Dribbles per 90   0.9451
+DEF          PR7 accurate forward passes per 90               Forward passes per 90   0.9436
+ GK                CT3 appearances per age year                             minutes   0.9385
+FWD         CT1 minutes relative to league norm                             minutes   0.9372
+MID             PR8 accurate long passes per 90                  Long passes per 90   0.9358
+DEF                CT3 appearances per age year                             matches   0.9354
+MID         CT1 minutes relative to league norm                             minutes   0.9342
+MID              PR4 offensive duels won per 90              Offensive duels per 90   0.9341
+DEF         CT1 minutes relative to league norm                             minutes   0.9338
+DEF   PR15 progressive-run share of progression             Progressive runs per 90   0.9316
+FWD                 PR2 aerial duels won per 90                 Aerial duels per 90   0.9314
+FWD                CT3 appearances per age year                             matches   0.9293
+MID                CT3 appearances per age year                             matches   0.9275
+FWD              PR3 defensive duels won per 90              Defensive duels per 90   0.9272
+FWD               PR14 total progression per 90           Progressive passes per 90   0.9263
+FWD             PR8 accurate long passes per 90                  Long passes per 90   0.9212
+MID              PR3 defensive duels won per 90              Defensive duels per 90   0.9207
+DEF  CT4 age relative to the destination league                                 age   0.9150
+DEF             PR8 accurate long passes per 90                  Long passes per 90   0.9104
+MID             PR20 defensive share of actions Successful attacking actions per 90   0.9101
+FWD  CT4 age relative to the destination league                                 age   0.9080
+FWD            PR11 expected involvement per 90                           xG per 90   0.9047
+DEF              PR3 defensive duels won per 90              Defensive duels per 90   0.9046
+ GK                         EC2 valuation x age                                 age   0.9029
+
+4. CORRELATION WITH CONSTITUENTS
+
+                                                                                 pearson
+construction                                other                                       
+CT1 minutes relative to league norm         minutes                               0.9372
+CT2 age x minutes per match                 age                                   0.9552
+                                            matches                               0.3527
+                                            minutes                               0.6594
+CT3 appearances per age year                age                                   0.2413
+                                            matches                               0.9354
+CT4 age relative to the destination league  age                                   0.9150
+CT5 height (valid only)                     height                                1.0000
+EC1 within-season valuation change          mv_pre_transfer_eur                   0.2091
+                                            mv_season_start_eur                   0.2310
+EC2 valuation x age                         age                                   0.9029
+                                            mv_pre_transfer_eur                   0.2991
+EC3 valuation per year of age               age                                   0.8668
+                                            mv_pre_transfer_eur                   0.3754
+EC4 valuation staleness                     mv_pre_transfer_lag_days              1.0000
+EC5 valuation vs source club tier           club_tier                             0.0838
+                                            mv_pre_transfer_eur                   0.6693
+GK1 shot-stopping over expectation per shot Prevented goals per 90                0.9495
+                                            Shots against per 90                  0.0226
+GK2 expected concession per shot faced      Shots against per 90                  0.0913
+                                            xG against per 90                     0.5512
+GK3 sweeping per shot faced                 Exits per 90                          0.7457
+                                            Shots against per 90                  0.4442
+GK4 long-distribution share                 Long passes per 90                    0.8939
+                                            Passes per 90                         0.3665
+PR1 successful duels per 90                 Duels per 90                          0.8593
+                                            Duels won, %                          0.4539
+PR10 goals and assists per 90               Assists per 90                        0.7948
+                                            Goals per 90                          0.8607
+PR11 expected involvement per 90            xA per 90                             0.7853
+                                            xG per 90                             0.9047
+PR12 shot quality (xG per shot)             Shots per 90                          0.1192
+                                            xG per 90                             0.7109
+PR13 creation quality (xA per key pass)     Key passes per 90                     0.2467
+                                            xA per 90                             0.3723
+PR14 total progression per 90               Progressive passes per 90             0.9487
+                                            Progressive runs per 90               0.6464
+PR15 progressive-run share of progression   Progressive passes per 90             0.5854
+                                            Progressive runs per 90               0.9316
+PR16 forward-pass share                     Forward passes per 90                 0.7461
+                                            Passes per 90                         0.3742
+PR17 long-pass share                        Long passes per 90                    0.8939
+                                            Passes per 90                         0.3665
+PR18 progressive share of passing           Passes per 90                         0.4620
+                                            Progressive passes per 90             0.8403
+PR19 box-touch share of involvement         Received passes per 90                0.6801
+                                            Touches in box per 90                 0.8927
+PR2 aerial duels won per 90                 Aerial duels per 90                   0.9632
+                                            Aerial duels won, %                   0.6292
+PR20 defensive share of actions             Successful attacking actions per 90   0.9513
+                                            Successful defensive actions per 90   0.7354
+PR21 fouls per defensive duel               Defensive duels per 90                0.4873
+                                            Fouls per 90                          0.7375
+PR3 defensive duels won per 90              Defensive duels per 90                0.9272
+                                            Defensive duels won, %                0.4571
+PR4 offensive duels won per 90              Offensive duels per 90                0.9561
+                                            Offensive duels won, %                0.5924
+PR5 successful dribbles per 90              Dribbles per 90                       0.9637
+                                            Successful dribbles, %                0.3818
+PR6 accurate passes per 90                  Accurate passes, %                    0.7153
+                                            Passes per 90                         0.9826
+PR7 accurate forward passes per 90          Accurate forward passes, %            0.6417
+                                            Forward passes per 90                 0.9634
+PR8 accurate long passes per 90             Accurate long passes, %               0.4645
+                                            Long passes per 90                    0.9471
+PR9 accurate progressive passes per 90      Accurate progressive passes, %        0.6717
+                                            Progressive passes per 90             0.9727
+
+5. THE STRONGEST SIGNED ASSOCIATIONS PER CONSTRUCTION
+
+   --- economic
+pos                  target                       construction     rho  partial_rho    n
+FWD Progressive runs per 90                EC2 valuation x age -0.3099      -0.1720 3673
+MID Progressive runs per 90                EC2 valuation x age -0.2535      -0.1437 3778
+ GK      Accurate passes, %      EC3 valuation per year of age  0.1625       0.1303  956
+FWD Progressive runs per 90      EC3 valuation per year of age  0.2407       0.1151 3673
+DEF           Passes per 90      EC3 valuation per year of age  0.1508       0.1139 4788
+ GK           Passes per 90 EC1 within-season valuation change  0.1202       0.1102  692
+ GK           Passes per 90      EC3 valuation per year of age  0.1951       0.1090  956
+MID Progressive runs per 90      EC3 valuation per year of age  0.2677       0.1086 3778
+FWD            Goals per 90                EC2 valuation x age  0.1564       0.1075 3688
+DEF      Accurate passes, %  EC5 valuation vs source club tier  0.1948       0.1043 4773
+
+   --- professional
+pos                 target                           construction     rho  partial_rho    n
+FWD Offensive duels won, %          PR14 total progression per 90  0.5752       0.3509 4442
+DEF    Aerial duels won, %            PR2 aerial duels won per 90  0.5588       0.3362 5762
+FWD              xG per 90          PR14 total progression per 90 -0.5181      -0.3354 4442
+MID      Key passes per 90       PR11 expected involvement per 90  0.5172       0.3202 4495
+FWD           Goals per 90          PR14 total progression per 90 -0.3928      -0.3184 4445
+MID      Key passes per 90         PR5 successful dribbles per 90  0.4674       0.3162 4479
+FWD Offensive duels won, % PR9 accurate progressive passes per 90  0.5134       0.2972 4424
+FWD              xG per 90 PR9 accurate progressive passes per 90 -0.4617      -0.2950 4424
+FWD              xA per 90          PR14 total progression per 90  0.4122       0.2926 4442
+FWD           Goals per 90         PR3 defensive duels won per 90 -0.3806      -0.2897 4441
+
+   --- composition
+pos                 target                              construction     rho  partial_rho    n
+MID      Key passes per 90           PR20 defensive share of actions -0.5697      -0.4113 4495
+MID           Duels won, %           PR20 defensive share of actions  0.5702       0.3224 4495
+FWD Offensive duels won, %       PR19 box-touch share of involvement -0.4811      -0.3131 4442
+DEF    Aerial duels won, %           PR20 defensive share of actions  0.4246       0.2888 5762
+MID      Key passes per 90       PR19 box-touch share of involvement  0.4421       0.2874 4495
+FWD           Goals per 90       PR19 box-touch share of involvement  0.3894       0.2836 4445
+FWD              xG per 90         PR18 progressive share of passing -0.4390      -0.2735 4442
+DEF Defensive duels won, %           PR20 defensive share of actions  0.3828       0.2713 5772
+FWD           Goals per 90         PR18 progressive share of passing -0.3396      -0.2707 4445
+MID      Key passes per 90 PR15 progressive-run share of progression  0.3981       0.2662 4494
+
+   --- contextual
+pos                 target            construction     rho  partial_rho    n
+DEF    Aerial duels won, % CT5 height (valid only)  0.4640       0.3119 5125
+FWD Offensive duels won, % CT5 height (valid only) -0.4325      -0.2837 3976
+DEF Defensive duels won, % CT5 height (valid only)  0.3528       0.2589 5134
+DEF     Accurate passes, % CT5 height (valid only)  0.3860       0.2362 5135
+FWD              xG per 90 CT5 height (valid only)  0.3655       0.2254 3976
+DEF    Aerial duels per 90 CT5 height (valid only)  0.5327       0.2231 5135
+FWD           Goals per 90 CT5 height (valid only)  0.2569       0.2038 3993
+DEF  Forward passes per 90 CT5 height (valid only)  0.2893       0.1950 5135
+FWD              xA per 90 CT5 height (valid only) -0.2699      -0.1940 3976
+DEF   Interceptions per 90 CT5 height (valid only)  0.3170       0.1938 5135
+
+====================================================================================================================
+d08 complete.

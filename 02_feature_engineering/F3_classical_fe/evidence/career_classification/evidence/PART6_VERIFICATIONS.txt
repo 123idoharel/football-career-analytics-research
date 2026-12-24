@@ -1,0 +1,75 @@
+====================================================================================================
+PART 6 VERIFICATIONS  (read-only)
+====================================================================================================
+
+6.1  JOIN SUCCESS IS NOT DOCUMENTED COMPLETENESS
+     The transfer fields are a Transfermarkt enrichment. A row with no Transfermarkt
+     identity still joins, and still reads 0, because 0 means "nothing documented".
+
+     in-scope spells                               : 47539
+     spells that joined a source row               : 47539 (1.0000)
+     spells with NO Transfermarkt identity (tm_id) : 362 (0.0076)
+     of those, tm_prior_move_count == 0            : 362 of 362 (1.0000)
+     of the rest, tm_prior_move_count == 0         : 376 of 47177 (0.0080)
+
+     the same, at the classification cells (slot 1):
+       classification_A   single n=2101   with a Transfermarkt identity: 0.9995
+       classification_A   multi  n=6303   with a Transfermarkt identity: 0.9995
+       classification_B   single n=3754   with a Transfermarkt identity: 0.9989
+       classification_B   multi  n=5958   with a Transfermarkt identity: 0.9995
+
+6.2  WHAT THE SOURCE PERMITS - AND WHAT IT DOES NOT
+     the three states the two counts DO separate, on 47539 spells:
+       move_count == 0                      : 0.0155   no documented movement of any kind
+       move_count > 0 and paid_count == 0   : 0.3829   movement with NO documented positive fee
+       paid_count > 0                       : 0.6016   at least one documented positive fee
+
+     the middle state is ONE bucket. The source carries no column that splits it into
+     a genuine free transfer, an undisclosed fee, a loan or loan return, a youth move,
+     or a transfer whose fee Transfermarkt never recorded. It must be named for what it
+     is: "no documented positive fee", not "free or undisclosed".
+
+6.3  FEE / DATE PAIR COHERENCE UNDER CONSOLIDATION
+     spells with at least one documented paid transfer: 28601
+     last fee  <  max fee  (the two are genuinely different): 4548 (0.1590 of those)
+     last date <  max date (the max is NOT the most recent): 0 (0.0000)
+     -> replacing the last fee by the maximum would corrupt 15.9% of paid rows.
+
+     the consolidation that preserves the pairs: take ALL SEVEN fields from the single
+     spell with the latest transfer_history_cutoff within the player-season.
+     player-seasons built from >1 in-scope spell: 1274 of 46264 (0.0275)
+     of those, spells DISAGREE on any transfer field: 1
+     of those, the spells carry DIFFERENT transfer_history_cutoffs: 0
+
+6.4  transfer_history_cutoff AND THE PREDICTION CUTOFF
+     files in scope                                   : 88
+     transfer_history_cutoff - season_start (days)    : min 62  median 62  max 62
+     cutoff strictly before that season end           : 88 of 88
+     window_source = rule / manual                    : {'rule': 88}
+
+     A classification prediction cutoff is the END of the input window (end of the
+     slot-depth season). For a slot-k record:
+        slot-k cutoff  =  slot-k season_start + 62 d  <  slot-k season_end
+                       <=  end of the input window  =  the prediction cutoff
+     Consequence to record: a transfer completed DURING a season is not in that
+     season record; it first appears in the next season. The representation lags,
+     it never leads. For slot s1 that means the most recent move may be invisible.
+     rows whose last_paid_date exceeds their own cutoff: 0  (must be 0)
+     rows whose max_fee_date  exceeds their own cutoff: 0  (must be 0)
+
+6.5  INJURY FIELDS AND THE SEASON-END CUTOFF
+     Combined Data defines the four fields on records OVERLAPPING the season, with
+     inj_days_out the union of injury intervals clipped to days INSIDE the season.
+     The testable consequence: no field may exceed the season length.
+     season length (days): min 365  median 365  max 366
+     inj_days_out  > season length : 0 of 47539  (must be 0)
+     inj_max_days  > season length : 0  (must be 0)
+     inj_max_days  > inj_days_out  : 0  (must be 0)
+     inj_games_missed > matches of the season : 5238 (0.1102)
+       note: games_missed counts fixtures the player MISSED, so exceeding his own
+       appearances is expected and is not a cutoff violation.
+     nulls: {'inj_count': 0.0, 'inj_days_out': 0.0, 'inj_games_missed': 0.0, 'inj_max_days': 0.0}
+
+     Verdict: every injury field is bounded inside its own season window, which ends
+     at or before the prediction cutoff at every depth. No injury field reads a date
+     after the season it is attached to.

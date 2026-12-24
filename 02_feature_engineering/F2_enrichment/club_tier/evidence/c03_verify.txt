@@ -1,0 +1,90 @@
+========================================================================================================
+C03 -- VERIFYING THE DOCUMENTED FIGURES
+========================================================================================================
+
+-- the resource ------------------------------------------------------------------------
+   [PASS] rows (club-season-competition cells)                     got 21,711         expected 21,711
+   [PASS] distinct competitions                                    got 131            expected 131
+   [PASS] distinct clubs                                           got 3,529          expected 3,529
+   [PASS] cells carrying a club tier                               got 21,571         expected 21,571
+   [PASS] coverage of the resource                                 got 0.9936         expected 0.9936
+   [PASS] realised share, tier 1                                   got 0.1220         expected 0.1221
+   [PASS] realised share, tier 2                                   got 0.2559         expected 0.2559
+   [PASS] realised share, tier 3                                   got 0.3013         expected 0.3012
+   [PASS] realised share, tier 4                                   got 0.3207         expected 0.3207
+
+-- fallback usage ----------------------------------------------------------------------
+   [PASS] cells ranked on squad market value                       got 17,286         expected 17,286
+   [PASS] cells ranked on goal difference                          got 3,738          expected 3,738
+   [PASS] cells on the relaxed-coverage value                      got 272            expected 272
+   [PASS] cells with no tier                                       got 140            expected 140
+   [PASS] share ranked on a monetary measure                       got 0.8140         expected 0.8140
+
+-- the measure decision ----------------------------------------------------------------
+   [PASS] competition-seasons                                      got 1,287          expected 1,287
+   [PASS] ranked on value                                          got 1,048          expected 1,048
+   [PASS] ranked on goal difference                                got 219            expected 219
+   [PASS] with no usable measure                                   got 2              expected 2
+   [PASS] value used at marginal coverage                          got 3              expected 3
+
+-- the coverage threshold (C00) --------------------------------------------------------
+   [PASS] value persistence, coverage [0.00,0.30)                  got 0.3005         expected 0.3005
+   [PASS] GD persistence, coverage [0.00,0.30)                     got 0.4259         expected 0.4259
+   [PASS] value persistence, coverage [0.95,1.01)                  got 0.8118         expected 0.8118
+   [PASS] GD persistence, coverage [0.95,1.01)                     got 0.5576         expected 0.5576
+   [PASS] value-vs-GD agreement, coverage [0.00,0.30)              got 0.2700         expected 0.2700
+   [PASS] value-vs-GD agreement, coverage [0.95,1.01)              got 0.6074         expected 0.6074
+   [PASS] crossover bin where value first out-persists GD          got 0.2500         expected 0.2500
+
+-- reliability -------------------------------------------------------------------------
+   [PASS] tier 1 goal difference per match                         got 0.7416         expected 0.7420
+   [PASS] tier 4 goal difference per match                         got -0.4832        expected -0.4830
+   [PASS] tier 1 to tier 4 gap                                     got 1.2248         expected 1.2250
+   [PASS] goal difference is monotone across tiers                 monotone decreasing
+   [PASS] consecutive same-competition pairs                       got 15,345         expected 15,345
+   [PASS] tier unchanged year-on-year                              got 0.7051         expected 0.7046
+   [PASS] tier within one year-on-year                             got 0.9802         expected 0.9812
+
+-- mapping across all 32 datasets ------------------------------------------------------
+   [PASS] total club references                                    got 1,242,142      expected 1,242,142
+   [PASS] references resolving into the resource                   got 1,242,142      expected 1,242,142
+   [PASS] references carrying a tier                               got 1,239,692      expected 1,239,692
+   [PASS] overall mapping rate                                     got 0.9980         expected 0.9980
+   [PASS] classification_A / single                                got 1.0000         expected 1.0000
+   [PASS] classification_A / multi                                 got 1.0000         expected 1.0000
+   [PASS] classification_B / single                                got 1.0000         expected 1.0000
+   [PASS] classification_B / multi                                 got 1.0000         expected 1.0000
+   [PASS] market_value / single                                    got 0.9980         expected 0.9980
+   [PASS] market_value / multi                                     got 0.9984         expected 0.9984
+   [PASS] destination_performance / single                         got 0.9919         expected 0.9919
+   [PASS] destination_performance / multi                          got 0.9977         expected 0.9977
+
+-- the identity defect that the country + tier rule fixes -------------------------------
+   [PASS] Premier League 2023 tier 1                               Arsenal, Liverpool, Manchester City
+   [PASS] Liverpool 2023 windowed squad value (EUR millions)       got 45.5170        expected 45.5200
+
+-- club identity, the goals-scored measure and complete rows ----------------------------
+   [PASS] competitions covered by the country mapping              got 131            expected 131
+   [PASS] distinct countries after normalising China PR            got 78             expected 78
+   [PASS] competitions where reference and spells league tier agree got 131            expected 131
+   [PASS] every resource row carries a country                     got 0              expected 0
+   [PASS] club display names appearing in more than one country    got 37             expected 37
+   [PASS] cells carrying a colliding club name                     got 533            expected 533
+   [PASS] adjacent-season candidate pairs spanning two countries   got 2,520          expected 2,520
+   [PASS] of those, pairs tier proximity alone cannot separate     got 174            expected 174
+   [PASS] cells ranked on goals scored                             got 275            expected 275
+   [PASS] competition-seasons ranked on goals scored               got 18             expected 18
+   [PASS] goals-scored cells with an independent goal difference   got 79             expected 79
+   [PASS] that independent goal difference is monotone across the goals-scored tiers got 1              expected 1
+   [PASS] goals-scored tier 1 independent goal difference          got 0.0808         expected 0.0810
+   [PASS] goals-scored tier 4 independent goal difference          got -0.3888        expected -0.3890
+   [PASS] goals scored is monotone across the goals-scored tiers   got 1              expected 1
+   [PASS] goals-scored agreement with the independent value signal got 0.2782         expected 0.2782
+   [PASS] goals-scored tier persistence (unchanged)                got 0.5217         expected 0.5217
+   [PASS] observations with EVERY required club reference tiered   got 0.9937         expected 0.9937
+   [PASS] complete-row rate, classification objectives             got 1.0000         expected 1.0000
+   [PASS] resource column count                                    got 12             expected 12
+
+========================================================================================================
+C03 PASSED -- all 67 documented figures reproduce.
+========================================================================================================

@@ -1,0 +1,187 @@
+d02 -- the change of competitive environment
+============================================================================================================
+
+1. DOES THE DESTINATION ENVIRONMENT ADD BEYOND THE SOURCE VALUE?
+
+   For each (position, target): the plain Spearman of the destination descriptor with the
+   target, and the PARTIAL Spearman after rank-residualising on the source value of the same
+   metric. A destination descriptor that only restated the source value would partial to ~0.
+
+   median |rho| and median |partial rho| over each position's targets
+            partial_rho                         rho                     
+pos                 DEF    FWD     GK    MID    DEF    FWD     GK    MID
+descriptor                                                              
+club_tier        0.0339 0.0257 0.0431 0.0341 0.0191 0.0273 0.0365 0.0269
+club_tier_d      0.0853 0.1296 0.2110 0.0497 0.0785 0.1604 0.2105 0.0879
+tier             0.0352 0.0604 0.0637 0.0612 0.0746 0.0674 0.0651 0.0859
+tier_d           0.0357 0.0352 0.0431 0.0324 0.0377 0.0385 0.0477 0.0551
+
+   per target, the destination league tier (the single most important descriptor):
+   GK
+               target     rho  partial_rho    n
+ Shots against per 90 -0.0595      -0.0611 1145
+Conceded goals per 90 -0.0359      -0.0467 1145
+   Accurate passes, % -0.0256      -0.0079 1145
+Forward passes per 90 -0.0089       0.0374 1145
+        Passes per 90  0.0596       0.0396 1145
+         Exits per 90  0.0719       0.0639 1145
+
+   DEF
+                   target     rho  partial_rho    n
+       Accurate passes, % -0.1634      -0.0672 5773
+     Interceptions per 90 -0.1305      -0.0643 5773
+   Sliding tackles per 90 -0.1246      -0.0528 5773
+            Passes per 90 -0.0854      -0.0272 5773
+   Defensive duels per 90 -0.0428      -0.0198 5773
+    Forward passes per 90 -0.0235       0.0233 5773
+Progressive passes per 90 -0.0326       0.0261 5773
+      Aerial duels won, % -0.0143       0.0273 5762
+   Defensive duels won, %  0.0247       0.0440 5772
+      Aerial duels per 90  0.0210       0.0629 5773
+
+   MID
+                   target     rho  partial_rho    n
+       Accurate passes, % -0.1145      -0.0554 4495
+        Key passes per 90 -0.0782      -0.0340 4495
+      Smart passes per 90 -0.2433      -0.0226 4495
+            Passes per 90 -0.0613       0.0079 4495
+     Interceptions per 90  0.0009       0.0207 4495
+             Duels won, %  0.0489       0.0301 4495
+   Defensive duels per 90  0.0047       0.0307 4495
+Progressive passes per 90 -0.0129       0.0615 4495
+  Progressive runs per 90  0.0357       0.0747 4495
+   Defensive duels won, %  0.0966       0.0814 4495
+
+   FWD
+                 target     rho  partial_rho    n
+      Key passes per 90 -0.0709      -0.0534 4442
+              xA per 90 -0.0457      -0.0077 4442
+ Offensive duels won, % -0.0233      -0.0048 4442
+           Goals per 90 -0.0083       0.0208 4461
+  Touches in box per 90 -0.0304       0.0215 4442
+        Dribbles per 90 -0.0723       0.0332 4442
+ Offensive duels per 90 -0.0492       0.0371 4442
+              xG per 90 -0.0312       0.0418 4442
+Progressive runs per 90  0.0657       0.0469 4442
+           Shots per 90 -0.0161       0.0549 4442
+
+2. THE SHIFT, BY TIER MOVEMENT
+
+   The ratio of the destination value to the source value, by direction of the league move.
+   Ratios are reported as the median over rows with a strictly positive source value, so a
+   zero source does not produce an undefined or infinite ratio.
+
+move                              up   same   down  up_vs_down
+pos target                                                    
+DEF Accurate passes, %        1.0008 1.0047 1.0061      0.9947
+    Aerial duels per 90       0.9188 0.9591 0.9882      0.9298
+    Aerial duels won, %       0.9531 1.0046 1.0421      0.9146
+    Defensive duels per 90    0.9786 0.9552 0.8992      1.0883
+    Defensive duels won, %    0.9865 1.0016 1.0243      0.9631
+    Forward passes per 90     0.9339 1.0012 1.0440      0.8945
+    Interceptions per 90      0.9461 0.9295 0.9009      1.0503
+    Passes per 90             0.9652 1.0123 1.0505      0.9188
+    Progressive passes per 90 0.9122 0.9921 1.0333      0.8827
+    Sliding tackles per 90    0.9212 0.8636 0.7702      1.1961
+FWD Dribbles per 90           0.8351 0.8997 1.0474      0.7972
+    Goals per 90              0.6667 0.8810 1.2353      0.5397
+    Key passes per 90         0.9272 0.9474 1.0526      0.8809
+    Offensive duels per 90    0.8994 0.9422 1.0092      0.8912
+    Offensive duels won, %    1.0020 1.0028 1.0397      0.9638
+    Progressive runs per 90   0.9199 0.9922 1.1875      0.7747
+    Shots per 90              0.8659 0.9831 1.1429      0.7577
+    Touches in box per 90     0.9078 1.0000 1.1179      0.8120
+    xA per 90                 0.9000 1.0000 1.2500      0.7200
+    xG per 90                 0.8537 1.0000 1.2414      0.6877
+GK  Accurate passes, %        0.9945 1.0064 1.0269      0.9685
+    Conceded goals per 90     1.1417 0.8990 0.7551      1.5119
+    Exits per 90              0.9364 0.9615 1.0374      0.9026
+    Forward passes per 90     0.9573 0.9820 0.9625      0.9946
+    Passes per 90             0.9774 1.0119 1.0709      0.9128
+    Shots against per 90      1.0596 0.9260 0.8517      1.2442
+MID Accurate passes, %        1.0056 1.0044 1.0007      1.0049
+    Defensive duels per 90    0.9445 0.9407 0.8887      1.0628
+    Defensive duels won, %    0.9916 1.0109 1.0249      0.9675
+    Duels won, %              0.9995 1.0104 1.0253      0.9748
+    Interceptions per 90      0.9828 0.9741 0.9330      1.0533
+    Key passes per 90         0.7719 0.9000 1.1026      0.7001
+    Passes per 90             0.9528 1.0008 1.0612      0.8979
+    Progressive passes per 90 0.8918 0.9874 1.1018      0.8095
+    Progressive runs per 90   0.8571 1.0272 1.2267      0.6987
+    Smart passes per 90       0.6019 0.7120 0.7526      0.7998
+
+   `up_vs_down` below 1 means the metric is SUPPRESSED by moving to a stronger league and
+   inflated by moving to a weaker one, relative to the player's own source value.
+   Across all 36 (position, target) pairs: median 0.9137, and 28 of 36 are below 1.
+
+3. LEAGUE-SEASON NORMS -- ESTIMABLE, AND CUTOFF-RESPECTING?
+
+   A league norm must be built from seasons at or BEFORE the transfer cutoff, otherwise it
+   would carry information from the destination period itself. The source side of this very
+   dataset supplies such a panel: every row contributes its own source season, observed in
+   (comp_s, season_s) and dated before the cutoff by construction.
+
+pos  rows  n_comp_source  n_comp_dest  dest_comp_in_source_panel  dest_comp_observed_earlier  median_rows_per_comp_season
+ GK  1150            129          131                     0.9948                      0.9400                       1.0000
+DEF  5807            131          131                     1.0000                      0.9489                       3.0000
+MID  4546            131          131                     1.0000                      0.9481                       2.0000
+FWD  4507            131          131                     1.0000                      0.9445                       3.0000
+
+   NOTE the per-position panel is thin. A norm must therefore be POOLED ACROSS POSITIONS --
+   and the right panel for that is the full player-season table, not this transfer file.
+   Whether a league norm is worth building is tested in d03 against the tier descriptors,
+   which are already available and need no estimation.
+
+4. SOURCE AND DESTINATION ENVIRONMENT, RELATED
+
+pos  rho_tier  rho_club_tier  rho_tier_s_clubtier_s  rho_tier_d_clubtier_d  tier_change_sd  club_tier_change_sd
+ GK    0.7070        -0.0202                -0.0368                -0.0151          1.4603               1.4101
+DEF    0.7443         0.0701                -0.0030                -0.0236          1.4247               1.3544
+MID    0.7537         0.0188                -0.0196                -0.0133          1.3786               1.4066
+FWD    0.7289         0.0280                -0.0211                -0.0456          1.4368               1.3940
+
+   League tier is largely PRESERVED across a transfer (rho ~0.71-0.75): most moves are
+   within the same division level. Club tier is almost INDEPENDENT (rho ~-0.02 to 0.07):
+   the standing of the club a player joins is close to new information. The two descriptors
+   are therefore not substitutes, and within a tier they are nearly uncorrelated with each
+   other on the destination side as well.
+
+5. REGRESSION TOWARDS THE DESTINATION ENVIRONMENT
+
+   For each target, the source value is split into quintiles and the median destination
+   value reported per quintile, separately for upward and downward league moves. If the
+   destination environment pulls output towards its own level, the two curves separate at
+   the extremes rather than running parallel.
+
+   median destination/source ratio by source quintile and move direction (pooled over
+   each position's targets)
+move             up   down     gap
+pos quintile                      
+DEF 0        1.1089 1.2059  0.0970
+    1        1.0270 1.0569  0.0298
+    2        0.9518 0.9987  0.0469
+    3        0.9073 0.9718  0.0645
+    4        0.8309 0.8951  0.0642
+FWD 0        1.2189 1.6125  0.3937
+    1        1.0016 1.3058  0.3042
+    2        0.9200 1.0831  0.1630
+    3        0.8557 0.9823  0.1267
+    4        0.7872 0.8451  0.0579
+GK  0        1.3922 1.2145 -0.1778
+    1        1.0807 1.0639 -0.0169
+    2        1.0250 0.9768 -0.0481
+    3        0.8598 0.8937  0.0340
+    4        0.8177 0.8213  0.0036
+MID 0        1.0852 1.1860  0.1008
+    1        1.0199 1.0563  0.0363
+    2        0.9396 1.0131  0.0735
+    3        0.9219 0.9986  0.0767
+    4        0.8538 0.9162  0.0623
+
+   A positive `gap` at every quintile means a downward move inflates the metric relative to
+   an upward move throughout the distribution; a gap that WIDENS with the quintile means the
+   effect is strongest for the highest performers, which is the signature of regression
+   towards the destination environment rather than a constant multiplicative shift.
+
+============================================================================================================
+d02 complete.

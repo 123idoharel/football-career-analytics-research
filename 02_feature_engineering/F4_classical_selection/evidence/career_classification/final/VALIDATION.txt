@@ -1,0 +1,126 @@
+================================================================================================================
+verify -- independent verification of the frozen selection
+================================================================================================================
+
+1. THE APPROVED TOTALS
+   [PASS] 796 candidate variables selected                                 796
+   [PASS] 838 feature columns                                              838
+   [PASS] 787 numeric + 51 indicators = 838                                
+   [PASS] 1,692 candidates offered = 1,664 numeric + 28 categorical variables 
+   [PASS] 925 relevant candidate variables, 971 relevant feature columns   
+   [PASS] 129 candidate-variable removals vs 133 encoded-column removals, reconciling via 4 indicators 
+   [PASS] 12 parked at the validity gate (4 coverage, 8 constant)          12 parked
+   [PASS] retention 47.0% of candidate variables                           
+   [PASS] 9 of 28 categorical variables selected -> 55 indicators encoded, 51 retained 
+
+2. EXPECTED DIMENSIONS, EVERY DATASET
+   [PASS]    clsA_GK_single         cand/rel/var/colrel/col/num/ind        (36, 25, 22, 25, 22, 22, 0) vs expected (36, 25, 22, 25, 22, 22, 0)
+   [PASS]    clsA_DEF_single        cand/rel/var/colrel/col/num/ind        (95, 35, 30, 35, 30, 30, 0) vs expected (95, 35, 30, 35, 30, 30, 0)
+   [PASS]    clsA_MID_single        cand/rel/var/colrel/col/num/ind        (95, 44, 38, 44, 38, 38, 0) vs expected (95, 44, 38, 44, 38, 38, 0)
+   [PASS]    clsA_FWD_single        cand/rel/var/colrel/col/num/ind        (95, 73, 62, 79, 67, 60, 7) vs expected (95, 73, 62, 79, 67, 60, 7)
+   [PASS]    clsB_GK_single         cand/rel/var/colrel/col/num/ind        (36, 30, 27, 30, 27, 27, 0) vs expected (36, 30, 27, 30, 27, 27, 0)
+   [PASS]    clsB_DEF_single        cand/rel/var/colrel/col/num/ind        (95, 50, 44, 50, 44, 44, 0) vs expected (95, 50, 44, 50, 44, 44, 0)
+   [PASS]    clsB_MID_single        cand/rel/var/colrel/col/num/ind        (95, 58, 48, 58, 48, 48, 0) vs expected (95, 58, 48, 58, 48, 48, 0)
+   [PASS]    clsB_FWD_single        cand/rel/var/colrel/col/num/ind        (95, 70, 59, 74, 63, 58, 5) vs expected (95, 70, 59, 74, 63, 58, 5)
+   [PASS]    clsA_GK_multi          cand/rel/var/colrel/col/num/ind        (68, 39, 36, 39, 36, 36, 0) vs expected (68, 39, 36, 39, 36, 36, 0)
+   [PASS]    clsA_DEF_multi         cand/rel/var/colrel/col/num/ind        (151, 61, 55, 61, 55, 55, 0) vs expected (151, 61, 55, 61, 55, 55, 0)
+   [PASS]    clsA_MID_multi         cand/rel/var/colrel/col/num/ind        (153, 82, 70, 82, 70, 70, 0) vs expected (153, 82, 70, 82, 70, 70, 0)
+   [PASS]    clsA_FWD_multi         cand/rel/var/colrel/col/num/ind        (153, 86, 73, 96, 82, 71, 11) vs expected (153, 86, 73, 96, 82, 71, 11)
+   [PASS]    clsB_GK_multi          cand/rel/var/colrel/col/num/ind        (68, 43, 38, 44, 38, 37, 1) vs expected (68, 43, 38, 44, 38, 37, 1)
+   [PASS]    clsB_DEF_multi         cand/rel/var/colrel/col/num/ind        (151, 65, 58, 65, 58, 58, 0) vs expected (151, 65, 58, 65, 58, 58, 0)
+   [PASS]    clsB_MID_multi         cand/rel/var/colrel/col/num/ind        (153, 82, 67, 97, 82, 66, 16) vs expected (153, 82, 67, 97, 82, 66, 16)
+   [PASS]    clsB_FWD_multi         cand/rel/var/colrel/col/num/ind        (153, 82, 69, 92, 78, 67, 11) vs expected (153, 82, 69, 92, 78, 67, 11)
+
+3. THE FINAL DATASETS ON DISK
+   [PASS] every dataset holds exactly its input list, in order             [] []
+   [PASS] every dataset holds every row of every split                     []
+   [PASS] total feature columns on disk = 838                              
+
+4. POPULATIONS, IDENTIFIERS, TARGETS AND SPLITS PRESERVED
+   [PASS] every metadata column (identifiers, target, split, slots) identical row-for-row in all 16 []; 20-25 metadata columns per dataset
+   [PASS] the 16 source datasets exist and were read, not rewritten        
+   [PASS] shared raw infrastructure untouched: source registries and input lists still present 
+
+5. AGREEMENT WITH THE INDEPENDENT RESEARCH-PIPELINE GROUND TRUTH (ev/s18_selected.csv)
+   [PASS]    ground truth itself totals 838 columns                        
+   [PASS] every count agrees, and the selected sets agree in 15 of 16 datasets 1 dataset(s) differ
+   [PASS]    the only difference is the documented clsB_MID_multi tied pair [('clsB_MID_multi', ['BA_key_passes_slope'], ['BA_key_passes_vs_mean_prior'])]
+
+6. THE DECISION RECORD IS COMPLETE AND CONSISTENT
+   [PASS] relevance.csv holds exactly one row per candidate cell (1,692)   
+   [PASS]    every candidate appears with an outcome                       ['SELECTED', 'below threshold', 'parked', 'removed as redundant']
+   [PASS]    outcomes reconcile: 796 selected, 133 - 4 = 129 redundant, 12 parked, 755 below 796 / 129 / 12 / 755
+   [PASS]    the 2-of-3 rule reproduces every numeric relevance flag from the stored statistics 
+   [PASS] redundancy.csv names the retained counterpart and a reason for all 133 removals 
+   [PASS]    per dataset, relevant minus removed equals final, and no removed column survives []
+   [PASS]    the five steps resolve 5 / 60 / 6 / 57 / 5                    [5, 60, 6, 57, 5]
+   [PASS]    the documented discrepancy with the pipeline is exactly 8 decisions, step 1 -> step 4 pipeline step 1 = 13, frozen step 1 = 5
+   [PASS] categorical.csv specifies pooling and encoding for all 28 variable-cells 
+   [PASS]    only selected variables carry indicator columns               
+
+7. THE ENCODING AS WRITTEN TO DISK
+   [PASS] indicator columns hold only 0, 1 or NaN, and never more than one 1 per row []
+   [PASS] missing stays missing: NaN rows match the source variable exactly []
+   [PASS] no indicator was encoded for an unselected variable              
+
+8. EVERY SELECTION DECISION WAS FITTED ON DEVELOPMENT ROWS ONLY
+      refit clsA_GK_single          22 variables /  22 columns
+      refit clsA_DEF_single         30 variables /  30 columns
+      refit clsA_MID_single         38 variables /  38 columns
+      refit clsA_FWD_single         62 variables /  67 columns
+      refit clsB_GK_single          27 variables /  27 columns
+      refit clsB_DEF_single         44 variables /  44 columns
+      refit clsB_MID_single         48 variables /  48 columns
+      refit clsB_FWD_single         59 variables /  63 columns
+      refit clsA_GK_multi           36 variables /  36 columns
+      refit clsA_DEF_multi          55 variables /  55 columns
+      refit clsA_MID_multi          70 variables /  70 columns
+      refit clsA_FWD_multi          73 variables /  82 columns
+      refit clsB_GK_multi           38 variables /  38 columns
+      refit clsB_DEF_multi          58 variables /  58 columns
+      refit clsB_MID_multi          67 variables /  82 columns
+      refit clsB_FWD_multi          69 variables /  78 columns
+   [PASS] refitting from source on development rows reproduces all 16 selections exactly 
+   [PASS]    and reproduces 796 / 838 in total                             
+   [PASS] every stored statistic recomputes exactly from the DEVELOPMENT rows of the frozen data 787 statistics, max absolute difference 9.89e-17
+   [PASS]    spec.json records the development row count as the fitting population for all 16 
+   [PASS]    and the approved thresholds, unmodified                       
+   [PASS] the frozen datasets nevertheless carry every split, so the test rows remain available 
+
+9. THE FOLD-REFIT PATH (API smoke test on development rows; no model, no evaluation)
+   [PASS] a fold fit on 70% of PLAYERS produces its own, different selection fold 78 columns vs full-development 82
+   [PASS]    transform applies the fold spec to held-out rows with no refit and no error 
+   [PASS]    the two folds share no player                                 
+   [PASS]    an unseen categorical level is encoded without error          
+   [PASS]    spec.to_dict() round-trips the thresholds and the column list 
+
+10. CROSS-IMPLEMENTATION CHECK AGAINST THE ORIGINAL REDUNDANCY CODE
+   [PASS]    clsA_MID_single        numeric survivor COUNT identical (38)  orig 38 vs clsfs 38
+   [PASS]    clsA_MID_single        identities agree, bar the documented step-1 pair orig-only [] / clsfs-only []
+   [PASS]    clsB_FWD_multi         numeric survivor COUNT identical (67)  orig 67 vs clsfs 67
+   [PASS]    clsB_FWD_multi         identities agree, bar the documented step-1 pair orig-only [] / clsfs-only []
+   [PASS]    clsA_GK_multi          numeric survivor COUNT identical (36)  orig 36 vs clsfs 36
+   [PASS]    clsA_GK_multi          identities agree, bar the documented step-1 pair orig-only [] / clsfs-only []
+   [PASS]    clsB_MID_multi         numeric survivor COUNT identical (66)  orig 66 vs clsfs 66
+   [PASS]    clsB_MID_multi         identities agree, bar the documented step-1 pair orig-only ['BA_key_passes_slope'] / clsfs-only ['BA_key_passes_vs_mean_prior']
+
+11. DOCUMENTS AND ARTEFACTS
+   [PASS] final/METHODOLOGY.md is byte-identical to feature_selection/PROPOSAL.md 74122 vs 74122 bytes
+   [PASS]    README.md present                                             
+   [PASS]    REPORT.md present                                             
+   [PASS]    BUILD.txt present                                             
+   [PASS]    decide/spec.json present                                      
+   [PASS] sensitivity-analysis evidence carried into final/ev/             
+   [PASS] the full ladder is preserved (0 / 15 / 30 / 50%)                 
+   [PASS]    REPORT.md quotes the measured row totals                      18,116 rows / 14,743 development
+   [PASS]    REPORT.md and README.md quote 796 / 838 / 129 / 133 / 12 consistently 
+   [PASS]    the goalkeeper / outfield ratios quoted in METHODOLOGY are 1.90 and 9.41 1.90 / 9.41
+
+12. SCOPE BOUNDARY OF THE IMPLEMENTATION
+   [PASS] no estimator / resampling / imputation / scaling identifier in final/select/ 3 files scanned; no hits
+   [PASS] clsfs.py depends only on numpy, pandas and scipy                 
+   [PASS] every written path is inside the Windows limit                   255 chars: ...ection\final\ev\s01_categorical_indicators.csv
+
+================================================================================================================
+   79 checks, 79 passed, 0 FAILED
+================================================================================================================

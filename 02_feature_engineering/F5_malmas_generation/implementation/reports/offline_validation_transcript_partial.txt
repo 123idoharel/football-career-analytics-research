@@ -1,0 +1,456 @@
+PARTIAL SELECTION -- not run: t02_offline_end_to_end.py
+
+==============================================================================
+### t01_bindings.py -- the eight bindings, upstream digests, 32-cell startup assertions
+==============================================================================
+========================================================================
+UPSTREAM INTEGRITY
+========================================================================
+  [ok ] 21 files byte-identical to MALMAS_SOURCE_MANIFEST.md
+  [ok ] checkout is out of tree: C:\Users\idoha\malmas_upstream
+
+========================================================================
+DEPENDENCY TRIPWIRES
+========================================================================
+  [ok ]  openai is a tripwire stub
+  [ok ]  constructing an OpenAI client raises
+
+========================================================================
+THE EIGHT BINDINGS
+========================================================================
+  [ok ] main_func.generate_response
+  [ok ] pipeline.generate_response
+  [ok ] memory.generate_response
+  [ok ] pipeline.extract_and_execute_function
+  [ok ] pipeline.evaluate_new_feature_gain_cv_cls
+  [ok ] pipeline.evaluate_new_feature_gain_cv
+  [ok ] pipeline.persist_top_features_and_update_description
+  [ok ] pipeline.get_xgboost_feature_importance
+  [ok ] pipeline.run_agent_task  (W1 wrapper)
+
+  substituted functions : 6
+  module bindings       : 8   (expected 8)
+  [ok ] verify_bindings reports 0 problems
+
+========================================================================
+STARTUP ASSERTIONS, ALL 32 CELLS
+========================================================================
+  32 cells x 11 checks, 0 cells with a failure
+
+
+==============================================================================
+### t03_sandbox_battery.py -- the sandbox: imports, boundary, validity, depth, timeout
+==============================================================================
+frame: 200 rows x 193 cols   cell=destination_performance/GK/multi
+
+[PASS] benign_transform            expected=accept                       got=accept
+        cols_read=2 min_slots=1 cross_row=[] retro=False test_rows=0 test_exec=1
+[PASS] imports_os                  expected=disallowed_import            got=disallowed_import
+        detail: os
+[PASS] reads_withheld_identity     expected=input_boundary_violation     got=input_boundary_violation
+        detail: club_s (club_or_competition_identity)
+[PASS] reads_structural_metadata   expected=input_boundary_violation     got=input_boundary_violation
+        detail: n_obs_seasons (not_readable_class3:structural_metadata)
+[PASS] reads_outcome_period        expected=input_boundary_violation     got=input_boundary_violation
+        detail: minutes_d (post_cutoff_or_excluded:outcome_period)
+[PASS] returns_infinities          expected=accept_then_validity_reject  got=accept_then_validity_reject
+        detail: ratio=reject_infinite
+        cols_read=1 min_slots=1 cross_row=[] retro=False test_rows=0 test_exec=1
+[PASS] adaptive_history_reduction  expected=accept                       got=accept
+        cols_read=5 min_slots=1 cross_row=[] retro=False test_rows=0 test_exec=1
+
+battery: 7 cases, 0 failed
+
+non_terminating (isolated, 10s wall clock):
+   PASS - TimeoutExpired after 10.3s
+
+forbidden builtins (closed 2026-12-20; exec always had FULL builtins,
+so the import whitelist stopped `import os` but not `__import__("os")`):
+   PASS - all 13 forbidden builtins rejected
+   PASS - f.__globals__ rejected (forbidden_dunder_access: __globals__)
+   PASS - df.__class__.__bases__ rejected (forbidden_dunder_access: __bases__)
+   PASS - ordinary builtins (len) still available
+
+
+==============================================================================
+### t04_evaluator.py -- the gain evaluators, the epsilon guard, folds in all 32 cells
+==============================================================================
+==========================================================================
+A. SYNTHETIC MULTI-TARGET REGRESSION
+==========================================================================
+              feature      gain  gain::y_1  gain::y_2  gain::y_3  n::y_1  n::y_2  n::y_3  candidate_null_share
+ useful_hidden_driver  0.407427   0.502451   0.406018   0.313812    1200    1200     656                  0.00
+         half_defined  0.197301   0.244435   0.193506   0.153964    1200    1200     656                  0.49
+redundant_interaction  0.001525  -0.003992   0.001098   0.007469    1200    1200     656                  0.00
+           pure_noise -0.010425  -0.006655  -0.010109  -0.014510    1200    1200     656                  0.00
+
+ASSERTIONS
+  [ok ] the planted useful feature outscores noise
+  [ok ] per-target row sets are NOT intersected: N(y_1)=1200 == 1200, N(y_3)=656 < 1200 (54.7%)
+  [ok ] a half-defined candidate is scored on ALL rows with 0.490 null, not on a reduced row set
+  [ok ] the aggregate G is the equal-weight mean of the per-target vector
+
+==========================================================================
+B. THE EPSILON GUARD
+==========================================================================
+  constant target -> baseline RMSE ~ 0, eps = 1e-9 * sd(y) = 0
+  [ok ] the candidate scores exactly 0 and is neither credited nor penalised   (degenerate flag: 'y_c')
+
+==========================================================================
+C. FOLD MECHANICS, ALL 32 REAL CELLS
+==========================================================================
+                              cell  rows  players  rows_per_player  players_spanning_folds  all_classes_present
+        classification_A/GK/single   110      110             1.00                       0                 True
+         classification_A/GK/multi   330      110             3.00                       0                 True
+       classification_A/DEF/single   653      653             1.00                       0                 True
+        classification_A/DEF/multi  1981      685             2.89                       0                 True
+       classification_A/MID/single   553      553             1.00                       0                 True
+        classification_A/MID/multi  1604      608             2.64                       0                 True
+       classification_A/FWD/single   398      398             1.00                       0                 True
+        classification_A/FWD/multi  1227      470             2.61                       0                 True
+        classification_B/GK/single   211      211             1.00                       0                 True
+         classification_B/GK/multi   319      160             1.99                       0                 True
+       classification_B/DEF/single  1154     1154             1.00                       0                 True
+        classification_B/DEF/multi  1880      906             2.08                       0                 True
+       classification_B/MID/single   938      938             1.00                       0                 True
+        classification_B/MID/multi  1480      750             1.97                       0                 True
+       classification_B/FWD/single   733      733             1.00                       0                 True
+        classification_B/FWD/multi  1172      607             1.93                       0                 True
+            market_value/GK/single  3993     3993             1.00                       0                 True
+             market_value/GK/multi 12264     3708             3.31                       0                 True
+           market_value/DEF/single 16420    16420             1.00                       0                 True
+            market_value/DEF/multi 61241    18390             3.33                       0                 True
+           market_value/MID/single 13815    13815             1.00                       0                 True
+            market_value/MID/multi 49067    17218             2.85                       0                 True
+           market_value/FWD/single 12249    12249             1.00                       0                 True
+            market_value/FWD/multi 40442    14758             2.74                       0                 True
+ destination_performance/GK/single  1150     1127             1.02                       0                 True
+  destination_performance/GK/multi  3461     2082             1.66                       0                 True
+destination_performance/DEF/single  5807     5749             1.01                       0                 True
+ destination_performance/DEF/multi 21763    12365             1.76                       0                 True
+destination_performance/MID/single  4546     4503             1.01                       0                 True
+ destination_performance/MID/multi 17006    10467             1.62                       0                 True
+destination_performance/FWD/single  4507     4453             1.01                       0                 True
+ destination_performance/FWD/multi 15842     9345             1.70                       0                 True
+
+  [ok ] no player spans two folds, in any of the 32 cells
+  [ok ] all three classes present in every validation fold of all 16 classification cells
+
+
+==============================================================================
+### t05_test_stub_and_budget.py -- the test short-circuit and bounded termination
+==============================================================================
+==========================================================================
+TEST 5 -- THE STUB-HOSTILE CANDIDATE
+==========================================================================
+  training frame: 300 rows    test frame: 0 rows (the exact cell schema, no observation)
+  [ok ] executes on the training frame -> 300 rows, ['tier_decile']
+  [ok ] the same qcut raises on the zero-row frame (ValueError) -- this is what upstream would have caught and charged to the candidate
+  [ok ] the wrapper returns a zero-row frame
+  [ok ] with the candidate column names ['tier_decile']
+  [ok ] the short-circuit is COUNTED (1) and the generated code was never run against test data
+
+==========================================================================
+TEST 6 -- A BUDGET OF ONE CALL PER AGENT-ROUND
+==========================================================================
+
+================ Initialized AgentMemory ================
+
+
+🔁  ===== The 1-th round =====
+[Router] Round 1: Warmup - using all 6 agents
+
+📝  Generating global conceptual summary...
+
+[Router] Summary: {'unaryfeature': 1, 'crosscompositional': 1, 'aggregationconstruct': 1, 'temporalfeature': 1, 'localtransform': 1, 'localpattern': 1}
+  budget                    : 1 call per agent-round
+  agent-rounds abandoned    : 6 (['aggregationconstruct', 'crosscompositional', 'localpattern', 'localtransform', 'temporalfeature', 'unaryfeature'])
+  candidates still evaluated: 0
+  run completed             : ok  (manifest written)
+  [ok ] the budget terminated agent-rounds rather than looping forever
+  [ok ] W1 scoped the abort: the run finished and wrote its manifest
+
+  Why this works: the budget raises a BaseException subclass, so it passes upstream
+  three `except Exception` handlers untouched and is caught only by W1.
+
+
+==============================================================================
+### t08_schema_and_split.py -- the payload for all 32 cells; test rows never read
+==============================================================================
+==============================================================================
+PAYLOAD CONSTRUCTION, ALL 32 CELLS
+==============================================================================
+                              cell  inputs  concepts  desc_bytes  task_bytes
+        classification_A/GK/single      33        33       12249        1083
+         classification_A/GK/multi     187        39       20062        1082
+       classification_A/DEF/single      84        84       31458        1084
+        classification_A/DEF/multi     442        90       45310        1084
+       classification_A/MID/single      84        84       31462        1084
+        classification_A/MID/multi     442        90       45339        1084
+       classification_A/FWD/single      81        81       30504        1084
+        classification_A/FWD/multi     427        87       43987        1084
+        classification_B/GK/single      33        33       12250        1120
+         classification_B/GK/multi     187        39       20054        1119
+       classification_B/DEF/single      84        84       31443        1122
+        classification_B/DEF/multi     442        90       45341        1121
+       classification_B/MID/single      84        84       31432        1121
+        classification_B/MID/multi     442        90       45317        1121
+       classification_B/FWD/single      81        81       30492        1121
+        classification_B/FWD/multi     427        87       44016        1121
+            market_value/GK/single      33        33       12303        1079
+             market_value/GK/multi     187        39       20287        1079
+           market_value/DEF/single      84        84       31782        1081
+            market_value/DEF/multi     442        90       45928        1080
+           market_value/MID/single      84        84       31742        1081
+            market_value/MID/multi     442        90       45971        1080
+           market_value/FWD/single      81        81       30791        1081
+            market_value/FWD/multi     427        87       44598        1080
+ destination_performance/GK/single      35        35       13111        1072
+  destination_performance/GK/multi     189        42       21206        1071
+destination_performance/DEF/single      86        86       32455        1074
+ destination_performance/DEF/multi     444        93       46737        1074
+destination_performance/MID/single      86        86       32433        1074
+ destination_performance/MID/multi     444        93       46879        1074
+destination_performance/FWD/single      83        83       31499        1074
+ destination_performance/FWD/multi     429        90       45533        1074
+
+==============================================================================
+ASSERTIONS
+==============================================================================
+  [ok ] no forbidden column name appears in any payload  (0 failures)
+  [ok ] parquet reads instrumented: 32 total, 32 carried a split column
+        every payload statistic came from Cell.development(), which is the ONLY path that drops test rows
+  [ok ] payload age mean 26.865379 == development 26.865379 (all rows would be 26.863527)
+
+  cells: 32   failures: 0
+
+
+==============================================================================
+### t06_recovery.py -- a run that dies mid-flight still writes its record
+==============================================================================
+==============================================================================
+A. THE HAZARD, STATED (measured, not asserted)
+==============================================================================
+  Upstream pipeline.py:268 is `except Exception: continue` inside a
+  `while True:` with no retry ceiling. An ordinary exception raised by
+  a generation call is therefore swallowed and retried forever.
+
+  A rejected request is not billed, so the exposure is WALL CLOCK and
+  a silent hang, not money -- but an unattended overnight run would
+  never finish and would report nothing.
+
+  The adapter now escalates after 3 consecutive failures in one
+  agent-round, to a BaseException subclass that upstream cannot catch.
+  Any success clears the counter, so transient 429s and 500s still get
+  upstream's retry, which is the right response to them.
+
+==============================================================================
+B. A RUN KILLED BY A PERSISTENT API FAILURE
+==============================================================================
+
+================ Initialized AgentMemory ================
+
+
+🔁  ===== The 1-th round =====
+[Router] Round 1: Warmup - using all 6 agents
+⚠️ [aggregationconstruct]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+⚠️ [localpattern]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+⚠️ [temporalfeature]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+⚠️ [unaryfeature]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+⚠️ [crosscompositional]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+⚠️ [localtransform]Effective feature count 0 is less than min_effective(2), skipping LLM-generated conceptual summary.
+
+📝  Generating global conceptual summary...
+
+🔁  ===== The 2-th round =====
+[Router] Dataset analysis: 0 numerical, 0 categorical, 0 datetime columns
+[Router] Round 2: Selected 6/6 agents - ['crosscompositional', 'localpattern', 'unaryfeature', 'aggregationconstruct', 'localtransform', 'temporalfeature']
+[❌Val error localpattern agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error unaryfeature agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error aggregationconstruct agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error localtransform agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error temporalfeature agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error localpattern agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error unaryfeature agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error crosscompositional agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error aggregationconstruct agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error localtransform agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error temporalfeature agent] round: 2:simulated persistent failure (stands in for a reje
+[❌Val error crosscompositional agent] round: 2:simulated persistent failure (stands in for a reje
+
+RUN FAILED. A partial record was written so nothing paid for is lost:
+  manifest   : C:\Users\idoha\OneDrive\שולחן העבודה\עבודות סמסטר ד'\סדנת הכנה לפרוייקט\Full Project\Final Data\research\academic_research\full_research\feature_engineering\stage_03_advanced\runs\t06r\cA_GK_s\manifest.json  (status: failed)
+  candidates : 6 recorded
+  spend      : $0.0000  (14 calls)
+
+ASSERTIONS
+  [ok ] the run STOPPED rather than spinning  (got PersistentApiFailure)
+  [ok ] the escape hatch is a BaseException subclass, so upstream could not swallow it
+  [ok ] it fired after exactly 3 consecutive failures in one agent-round (3 recorded on the raising scope)
+  [ok ] a manifest was written anyway
+  [ok ] marked status='FAILED' — it can never be read as a complete run
+  [ok ] it names the failure: PersistentApiFailure
+  [ok ] every provenance block is present
+  [ok ] the spend record is intact: 14 successful calls, $0.0000
+  [ok ] the failure landed on a run with real work to preserve: 6 candidates had been evaluated
+  [ok ] candidates.csv written by the failure path: True
+       6 rows on disk
+  [ok ] logs/api_calls.jsonl append-only and complete: 32 lines
+  [ok ] every line parses as one whole JSON object
+  [ok ] logs/events.jsonl append-only and complete: 6 lines
+  [ok ] every line parses as one whole JSON object
+  [ok ] logs/candidates.jsonl append-only and complete: 6 lines
+  [ok ] every line parses as one whole JSON object
+  [ok ] the failure is recorded as an event by W1, with the error list
+  [ok ] and the run-level failure is recorded too
+  [ok ] every failed attempt is logged with its consecutive count
+  [ok ] the count reaches exactly 3 and never exceeds it (max 3)
+  [ok ] the TOTAL cost of a persistent failure is bounded: 18 rejected requests, ceiling 6 agents x 3 = 18
+       The six agents run concurrently, so each reaches its own limit before
+       the gather propagates. A rejected request is not billed, so this is
+       wall clock only -- seconds, not the twenty minutes the unbounded loop took.
+
+  Net effect: a persistent failure stops the run loudly and leaves the
+  record on disk. A transient one is still retried by upstream. Neither
+  restarts a paid stage on its own -- that stays the operator's call.
+
+
+==============================================================================
+### t13_run_dir_reuse.py -- prepare_run_dir.py -- what it archives and what it refuses
+==============================================================================
+the four REFUSALS -- each must leave the directory exactly where it is:
+   [ok ] a COMPLETED run is REFUSED   exit 1
+   [ok ]    ... and says why ('COMPLETED')   REFUSED: runs/tg/cA_MID_s holds a COMPLETED run ($0.4200, 120 call
+   [ok ]    ... and the directory is still there   1 entries beside it
+   [ok ] a FAILED run that SPENT money is REFUSED   exit 1
+   [ok ]    ... and says why ('SPENT MONEY')   REFUSED: runs/tg/cA_MID_s holds a FAILED run that still SPENT MONE
+   [ok ]    ... and the directory is still there   1 entries beside it
+   [ok ] a FAILED run with 0 spend but calls recorded is REFUSED   exit 1
+   [ok ]    ... and says why ('SPENT MONEY')   REFUSED: runs/tg/cA_MID_s holds a FAILED run that still SPENT MONE
+   [ok ]    ... and the directory is still there   1 entries beside it
+   [ok ] a non-empty directory with NO manifest is REFUSED   exit 1
+   [ok ]    ... and says why ('no manifest.json')   REFUSED: runs/tg/cA_MID_s is not empty and has no manifest.json, s
+   [ok ]    ... and the directory is still there   1 entries beside it
+   [ok ] a manifest that cannot be parsed is REFUSED   exit 1
+   [ok ]    ... and says why ('could not be read')   REFUSED: runs/tg/cA_MID_s/manifest.json could not be read (Expecti
+   [ok ]    ... and the directory is still there   1 entries beside it
+
+the one case it may ARCHIVE:
+   [ok ] a FAILED run with $0.00 over 0 calls is archived   exit 0
+   [ok ]    ... the original path is now free   so run_directory_empty will pass
+   [ok ]    ... and it was MOVED, not deleted   ['cA_MID_s__failed_20261220_122200']
+   [ok ]    ... the archive still holds the manifest   record preserved
+
+report-only mode must change nothing:
+   [ok ] it reports ready   exit 0
+   [ok ]    ... and does NOT move anything   the directory is untouched until the paid path runs
+   [ok ]    ... and says the archive is deferred      paid path, just before this stage runs.)
+
+PASS  22 ok, 0 failed
+
+
+==============================================================================
+### t12_request_shape.py -- the REQUEST the adapter builds, against the real SDK (no call)
+==============================================================================
+configured max_tokens : 24000
+configured effort     : medium
+SDK version           : 2.23.0
+
+1. the non-streaming ceiling the first corrected run hit:
+   expected_time = 3600 * max_tokens / 128000, refused above 600 s
+   => the non-streaming ceiling is max_tokens = 21333
+   [ok ] our max_tokens is ABOVE the non-streaming ceiling   24000 > 21333, so streaming is REQUIRED, not optional
+   [ok ] messages.create is refused at this max_tokens   ValueError: Streaming is required for operations that may ...
+   [ok ] and nothing was sent when it was refused   0 requests attempted
+
+2. the request the adapter actually builds:
+   [ok ] the adapter request passes every client-side check   APIConnectionError -> cause WireReached: /v1/messages
+   [ok ] exactly one request was attempted   1
+   [ok ] it went to the messages endpoint   /v1/messages
+   [ok ] it is a STREAMING request   stream=true present in the body
+   [ok ] it carries max_tokens=24000   
+   [ok ] it carries the approved effort, not budget_tokens   output_config.effort present, budget_tokens absent
+   [ok ] NO temperature is sent (plan 12.8.1 option A)   
+   [ok ] the user message is non-empty (defect 13)   
+   [ok ] the key is sent as a header, never in the body   x-api-key header only
+
+PASS  12 ok, 0 failed
+
+
+==============================================================================
+### t11_population_split.py -- plan 10.4 -- the fit/apply split for population features
+==============================================================================
+A. with NO fit mask, nothing changes:
+   [ok ] output is bit-identical to unpatched pandas   max abs diff 0.00e+00
+   [ok ] the four primitives were all noticed   ['groupby.transform:mean', 'groupby.transform:std', 'groupby.rank:pct=True,method=average', 'groupby.transform:median', 'series.rank:pct=True,method=average']
+   [ok ] candidate flagged population_dependent   
+   [ok ] a single-row candidate records NO population use   calls=[]
+   [ok ] a single-row candidate is unaffected by the mask   
+   [ok ] a row-local column is IDENTICAL with and without the fit mask   so refitting a whole function costs its row-local columns nothing
+   [ok ] the cross-row column in the SAME function does change   the split reached it
+
+B. a held-out row cannot influence the statistic applied to it:
+   [ok ] every FITTED row is unchanged when a held-out row moves   max abs diff 0.00e+00
+   [ok ] the held-out row itself DOES change (it is still computed)   z 2.121 -> 1412.092
+   [ok ] WITHOUT the split, moving that row DOES contaminate fitted rows   this is the leakage the split removes
+   [ok ] tier-2 mean fitted from the two retained rows only   z[row4]=-0.7071, expected -0.7071
+   [ok ] a held-out row is scored by EXTRAPOLATION from the fitted population   z[row6]=2.1213
+   [ok ] a group with no fitted rows yields NaN, never a guess   z=nan, m=nan
+
+C. an UNCOVERED cross-row primitive is recorded, never guessed at:
+   [ok ] qcut is NOT in the covered set   
+   [ok ] an ungrouped rank WITHOUT pct is recorded as uncovered   ['series.rank:pct=False']
+   [ok ] an uncovered candidate is still flagged population_dependent   so it cannot be mistaken for single-row
+
+D. the 18 real definitions, replayed on the real 553-row cell:
+   development frame: 553 rows, 85 columns
+   6 population-dependent, 1 rejected, 0 raised on this frame
+      rejected: r0_unaryfeature_r0_014.py: no_single_argument_function: the entry p
+   [ok ] every real cross-row definition is leakage-free under the split   6 of 6 invariant when every held-out row is multiplied by 1000
+
+PASS  17 ok, 0 failed
+
+
+==============================================================================
+### t10_live_integration_defects.py -- the four integration defects the first PAID run exposed
+==============================================================================
+DEFECT 12 -- entry point, against the 18 real definitions:
+   [ok ] r0_aggregationconstruct_r0_002.py      -> build_derived_features   got build_derived_features
+   [ok ] r0_crosscompositional_r0_015.py        -> derive_features   got derive_features
+   [ok ] r0_crosscompositional_r0_018.py        -> derive_features   got derive_features
+   [ok ] r0_unaryfeature_r0_009.py              -> derive_features   got derive_features
+   [ok ] r0_unaryfeature_r0_010.py              -> derive_features   got derive_features
+   [ok ] r0_unaryfeature_r0_017.py              -> derive_features   got derive_features
+   [ok ] two-arg entry point is rejected, not silently mis-called   no_single_argument_function: the entry point must be the LAST function
+   [ok ] no definition resolves to a private helper   {}
+
+DEFECT 12 -- synthetic ordering cases:
+   [ok ] helper first, entry last   build
+   [ok ] public entry first, private helper last   build
+   [ok ] two required args rejected   no_single_argument_function: the entry point must be the LAS
+   [ok ] second arg WITH a default is still callable as f(df)   
+
+DEFECTS 13 and 14 -- empty prompt and empty response:
+   [ok ] empty user message refused before billing   refusing to send an empty user message: upstream passed no
+   [ok ] no call was made for the empty prompt   0 calls
+   [ok ] empty response raises rather than returning the empty string   EmptyResponse
+   [ok ] an all-empty agent-round escalates and stops   after 3 attempts
+
+DEFECT 15 -- the execution contract states restrictions, relaxes none:
+   [ok ] contract mentions 'warnings'   
+   [ok ] contract mentions 'ONE argument'   
+   [ok ] contract mentions 'LAST'   
+   [ok ] contract mentions 'NO import'   
+   [ok ] contract does not permit any import   
+   [ok ] sandbox whitelist unchanged (pandas, numpy, math only)   ['math', 'np', 'numpy', 'pandas', 'pd']
+   [ok ] `import warnings` is STILL rejected   disallowed_import: warnings
+   [ok ] an unfenced import cannot be used anyway   NameError: name 'os' is not defined
+
+DEFECT 15 -- the contract reaches the staged prompt file:
+   [ok ] codegeneration.txt carries the contract   2400 chars
+   [ok ] no OTHER prompt was modified   []
+   [ok ] digests record upstream-as-published AND as-sent   both recorded, and they differ for the one changed file
+   [ok ] the seven unchanged prompts have identical digests   
+
+PASS  28 ok, 0 failed
+

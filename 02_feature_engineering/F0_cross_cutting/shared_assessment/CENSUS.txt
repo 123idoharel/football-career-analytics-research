@@ -1,0 +1,82 @@
+METRIC SETS -- are the approved sets preserved in every objective?
+
+  GK   approved  21 | clas EXACT | clas EXACT | mark EXACT | dest EXACT
+  DEF  approved  71 | clas EXACT | clas EXACT | mark EXACT | dest EXACT
+  MID  approved  71 | clas EXACT | clas EXACT | mark EXACT | dest EXACT
+  FWD  approved  68 | clas EXACT | clas EXACT | mark EXACT | dest EXACT
+
+  Targets are drawn FROM the approved set, so no objective carries extra metrics:
+    GK    6 targets, all inside the approved metric set: True
+    DEF  10 targets, all inside the approved metric set: True
+    MID  10 targets, all inside the approved metric set: True
+    FWD  10 targets, all inside the approved metric set: True
+
+====================================================================================================
+
+PROPOSED RAW CANDIDATE INPUT COUNTS  (identical rule in all four families)
+
+  single = metrics + 11 non-metric + pos_primary (DEF/MID/FWD only)
+  multi  = 2 static (height, foot) + depth x (metrics + 9 slotted + pos_primary + 6 transfer)
+
+  pos    metrics      single   depth2   depth3   depth5
+  GK     21               32       74      110      182
+  DEF    71               83      176      263      437
+  MID    71               83      176      263      437
+  FWD    68               80      170      254      422
+
+  Destination performance adds NO contextual inputs: the destination league, club and tier are
+  preserved as raw information, not designated as approved predictive inputs.
+
+====================================================================================================
+
+COMPLETE DATASET SCHEMA vs RAW CANDIDATE INPUT COUNT, all 32 cells
+
+  objective                pos   setting       rows       dev    schema candidate   targets
+  classification_A         GK    single         135       110        98        32         1
+  classification_A         GK    multi          405       330       364       182         1
+  classification_A         DEF   single         795       653       198        83         1
+  classification_A         DEF   multi        2,417     1,981       864       437         1
+  classification_A         MID   single         681       553       198        83         1
+  classification_A         MID   multi        1,977     1,604       864       437         1
+  classification_A         FWD   single         490       398       192        80         1
+  classification_A         FWD   multi        1,504     1,227       834       422         1
+  classification_B         GK    single         255       211        89        32         1
+  classification_B         GK    multi          395       319       361       182         1
+  classification_B         DEF   single       1,431     1,154       189        83         1
+  classification_B         DEF   multi        2,293     1,880       861       437         1
+  classification_B         MID   single       1,156       938       189        83         1
+  classification_B         MID   multi        1,826     1,480       861       437         1
+  classification_B         FWD   single         912       733       183        80         1
+  classification_B         FWD   multi        1,444     1,172       831       422         1
+  market_value             GK    single       4,978     3,993        97        32         3
+  market_value             GK    multi       15,432    12,264       319       182         3
+  market_value             DEF   single      20,546    16,420       197        83         3
+  market_value             DEF   multi       76,634    61,241       819       437         3
+  market_value             MID   single      17,239    13,815       197        83         3
+  market_value             MID   multi       61,194    49,067       819       437         3
+  market_value             FWD   single      15,294    12,249       191        80         3
+  market_value             FWD   multi       50,426    40,442       789       422         3
+  destination_performance  GK    single       1,416     1,150       214        32         6
+  destination_performance  GK    multi        4,364     3,461       432       182         6
+  destination_performance  DEF   single       7,274     5,807       322        83        10
+  destination_performance  DEF   multi       27,337    21,763       940       437        10
+  destination_performance  MID   single       5,730     4,546       322        83        10
+  destination_performance  MID   multi       21,312    17,006       940       437        10
+  destination_performance  FWD   single       5,671     4,507       316        80        10
+  destination_performance  FWD   multi       19,798    15,842       910       422        10
+
+  "candidate" is the depth-5 count for multi; depths 2 and 3 are in the table above.
+
+====================================================================================================
+
+PLAYER-GROUPED SPLITS -- is any player in both development and test?
+
+  classification_A         single   players   2,101   in BOTH splits: 0
+  classification_A         multi    players   2,300   in BOTH splits: 0
+  classification_B         single   players   3,754   in BOTH splits: 0
+  classification_B         multi    players   2,985   in BOTH splits: 0
+  market_value             single   players  58,057   in BOTH splits: 0
+  market_value             multi    players  67,591   in BOTH splits: 0
+  destination_performance  single   players  19,871   in BOTH splits: 0
+  destination_performance  multi    players  42,822   in BOTH splits: 0
+

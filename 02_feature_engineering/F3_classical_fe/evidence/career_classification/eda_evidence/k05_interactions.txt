@@ -1,0 +1,269 @@
+
+========================================================================================================
+k05 -- CATEGORY 6: the four cross-category products
+========================================================================================================
+
+1. EXACT DEFINITIONS AND THE CODING OF THE TIER VARIABLES
+
+   tier        takes [1, 2]   -- LOWER IS STRONGER (1 = strongest)
+   club_tier   takes [1, 2, 3, 4]   -- LOWER IS STRONGER (1 = strongest)
+   age         years at the season midpoint
+   minutes     league minutes played in the season
+
+   F007  = age x tier
+   F008  = age x club_tier
+   NEW1  = minutes x tier
+   F039  = minutes x club_tier
+
+2. WORKED EXAMPLES, AND WHAT A LARGER PRODUCT MEANS
+   The reviewer's objection, stated as arithmetic rather than as a measurement:
+
+   player                              minutes   tier    product
+   --------------------------------------------------------------
+   heavy starter, STRONGEST league        3000      1       3000
+   heavy starter, weaker league           3000      2       6000
+   rotation player, STRONGEST league      1500      1       1500
+   rotation player, weaker league         1500      2       3000
+
+   THE COLLISION IS EXACT: 3000 x 1 = 1500 x 2 = 3000. A full season in the strongest league
+   and a half season in a weaker one receive the SAME value of NEW1. The product is therefore
+   NOT an ordering of players by quality, and must never be read as one.
+
+   What a larger product means, stated precisely: with minutes held fixed the product rises
+   as the environment WEAKENS; with tier held fixed it rises as exposure grows. On its own it
+   confounds the two. Its legitimate role is different -- carried ALONGSIDE both components, a
+   linear model reads the product's coefficient as the amount by which the minutes slope
+   DIFFERS between tiers. That is the only thing it is being asked to express. Reading it as a
+   standalone quality score is the error the collision above makes visible.
+
+   The same collision afflicts F039 (club_tier has four levels, so 4x more of it), and F007
+   and F008 in the age direction: age 30 in tier 1 and age 15 in tier 2 both give 30.
+
+3. HOW MUCH AMBIGUITY THE COLLISION CAUSES IN THE ACTUAL DATA
+   For each product, players are placed in deciles of the product. Within a decile the product
+   is nearly constant, so any remaining variation in class rate is variation the product does
+   NOT capture. A large within-decile spread in the Superstar rate means the product alone
+   orders players poorly -- which is the collision, measured.
+
+   id     mean within-decile span of the  what it means
+          first component, as a share of
+                        its full range
+   --------------------------------------------------------------------------------------
+   F007                          0.193  the product nearly pins the component down
+   F008                          0.512  the component still varies widely at a fixed product
+   F039                          0.520  the component still varies widely at a fixed product
+   NEW1                          0.315  the component still varies widely at a fixed product
+
+4. THE CONDITIONAL RELATIONSHIP -- THE ONLY THING THAT CAN MOTIVATE AN INTERACTION
+   For each product, the association between the ORIGINAL variable and the class is measured
+   SEPARATELY INSIDE each tier. An interaction is motivated when those associations genuinely
+   differ: that is what a product term lets a linear model express and what no pair of main
+   effects can express on its own.
+
+   Bootstrap intervals are reported because a difference of two noisy slopes is noisier than
+   either. Where the intervals overlap, the interaction is SUGGESTED, not established.
+
+   A    DEF  F007   rho(age, class) by tier:
+        tier 1:  -0.222  [ -0.313,  -0.126]  p 0.000  n=412
+        tier 2:  -0.270  [ -0.356,  -0.181]  p 0.000  n=241
+        spread across tiers = 0.049 ; extreme intervals overlap
+   A    DEF  F008   rho(age, class) by club_tier:
+        tier 1:  -0.225  [ -0.396,  -0.050]  p 0.025  n=99
+        tier 2:  -0.178  [ -0.322,  -0.030]  p 0.016  n=182
+        tier 3:  -0.175  [ -0.302,  -0.037]  p 0.015  n=192
+        tier 4:  -0.263  [ -0.384,  -0.123]  p 0.000  n=180
+        spread across tiers = 0.087 ; extreme intervals overlap
+   A    DEF  NEW1   rho(minutes, class) by tier:
+        tier 1:   0.043  [ -0.045,   0.143]  p 0.380  n=412
+        tier 2:  -0.044  [ -0.164,   0.075]  p 0.498  n=241
+        spread across tiers = 0.087 ; extreme intervals overlap
+   A    DEF  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.129  [ -0.064,   0.310]  p 0.205  n=99
+        tier 2:   0.068  [ -0.066,   0.208]  p 0.364  n=182
+        tier 3:  -0.061  [ -0.192,   0.071]  p 0.402  n=192
+        tier 4:  -0.037  [ -0.158,   0.105]  p 0.618  n=180
+        spread across tiers = 0.189 ; extreme intervals overlap
+   A    MID  F007   rho(age, class) by tier:
+        tier 1:  -0.257  [ -0.343,  -0.154]  p 0.000  n=342
+        tier 2:  -0.292  [ -0.410,  -0.153]  p 0.000  n=211
+        spread across tiers = 0.034 ; extreme intervals overlap
+   A    MID  F008   rho(age, class) by club_tier:
+        tier 1:  -0.214  [ -0.382,  -0.010]  p 0.029  n=105
+        tier 2:  -0.363  [ -0.477,  -0.240]  p 0.000  n=173
+        tier 3:  -0.178  [ -0.326,  -0.033]  p 0.028  n=152
+        tier 4:  -0.080  [ -0.230,   0.076]  p 0.381  n=123
+        spread across tiers = 0.283 ; extreme intervals overlap
+   A    MID  NEW1   rho(minutes, class) by tier:
+        tier 1:  -0.019  [ -0.121,   0.094]  p 0.733  n=342
+        tier 2:  -0.003  [ -0.156,   0.149]  p 0.963  n=211
+        spread across tiers = 0.015 ; extreme intervals overlap
+   A    MID  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.015  [ -0.154,   0.215]  p 0.878  n=105
+        tier 2:  -0.112  [ -0.250,   0.032]  p 0.144  n=173
+        tier 3:   0.000  [ -0.181,   0.177]  p 0.995  n=152
+        tier 4:   0.059  [ -0.102,   0.200]  p 0.515  n=123
+        spread across tiers = 0.171 ; extreme intervals overlap
+   A    FWD  F007   rho(age, class) by tier:
+        tier 1:  -0.121  [ -0.253,   0.013]  p 0.057  n=250
+        tier 2:  -0.259  [ -0.383,  -0.114]  p 0.001  n=148
+        spread across tiers = 0.139 ; extreme intervals overlap
+   A    FWD  F008   rho(age, class) by club_tier:
+        tier 1:  -0.112  [ -0.360,   0.139]  p 0.359  n=69
+        tier 2:  -0.177  [ -0.349,   0.021]  p 0.065  n=109
+        tier 3:  -0.030  [ -0.227,   0.181]  p 0.774  n=93
+        tier 4:  -0.206  [ -0.358,  -0.045]  p 0.020  n=127
+        spread across tiers = 0.176 ; extreme intervals overlap
+   A    FWD  NEW1   rho(minutes, class) by tier:
+        tier 1:   0.159  [  0.001,   0.288]  p 0.012  n=250
+        tier 2:   0.159  [ -0.010,   0.309]  p 0.054  n=148
+        spread across tiers = 0.000 ; extreme intervals overlap
+   A    FWD  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.018  [ -0.201,   0.255]  p 0.884  n=69
+        tier 2:   0.079  [ -0.115,   0.239]  p 0.415  n=109
+        tier 3:   0.271  [  0.073,   0.451]  p 0.009  n=93
+        tier 4:   0.233  [  0.066,   0.405]  p 0.008  n=127
+        spread across tiers = 0.253 ; extreme intervals overlap
+   B    GK   F007   rho(age, class) by tier:
+        tier 1:  -0.420  [ -0.554,  -0.253]  p 0.000  n=118
+        tier 2:  -0.357  [ -0.514,  -0.206]  p 0.000  n=93
+        spread across tiers = 0.063 ; extreme intervals overlap
+   B    GK   F008   rho(age, class) by club_tier:
+        tier 3:  -0.245  [ -0.463,   0.010]  p 0.060  n=60
+        tier 4:  -0.331  [ -0.521,  -0.097]  p 0.008  n=64
+        spread across tiers = 0.086 ; extreme intervals overlap
+   B    GK   NEW1   rho(minutes, class) by tier:
+        tier 1:   0.081  [ -0.128,   0.273]  p 0.382  n=118
+        tier 2:  -0.151  [ -0.344,   0.039]  p 0.150  n=93
+        spread across tiers = 0.232 ; extreme intervals overlap
+   B    GK   F039   rho(minutes, class) by club_tier:
+        tier 3:   0.064  [ -0.195,   0.336]  p 0.625  n=60
+        tier 4:  -0.160  [ -0.415,   0.081]  p 0.207  n=64
+        spread across tiers = 0.224 ; extreme intervals overlap
+   B    DEF  F007   rho(age, class) by tier:
+        tier 1:  -0.124  [ -0.199,  -0.044]  p 0.001  n=689
+        tier 2:  -0.254  [ -0.315,  -0.173]  p 0.000  n=465
+        spread across tiers = 0.131 ; extreme intervals overlap
+   B    DEF  F008   rho(age, class) by club_tier:
+        tier 1:   0.023  [ -0.125,   0.194]  p 0.781  n=147
+        tier 2:  -0.084  [ -0.199,   0.029]  p 0.143  n=309
+        tier 3:  -0.247  [ -0.340,  -0.152]  p 0.000  n=333
+        tier 4:  -0.078  [ -0.199,   0.034]  p 0.136  n=365
+        spread across tiers = 0.270 ; extreme intervals overlap
+   B    DEF  NEW1   rho(minutes, class) by tier:
+        tier 1:   0.149  [  0.082,   0.211]  p 0.000  n=689
+        tier 2:   0.014  [ -0.079,   0.110]  p 0.768  n=465
+        spread across tiers = 0.136 ; extreme intervals overlap
+   B    DEF  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.227  [  0.087,   0.379]  p 0.006  n=147
+        tier 2:   0.144  [  0.039,   0.251]  p 0.012  n=309
+        tier 3:   0.015  [ -0.088,   0.115]  p 0.786  n=333
+        tier 4:   0.072  [ -0.031,   0.171]  p 0.168  n=365
+        spread across tiers = 0.212 ; extreme intervals overlap
+   B    MID  F007   rho(age, class) by tier:
+        tier 1:  -0.114  [ -0.201,  -0.030]  p 0.007  n=547
+        tier 2:  -0.213  [ -0.307,  -0.101]  p 0.000  n=391
+        spread across tiers = 0.098 ; extreme intervals overlap
+   B    MID  F008   rho(age, class) by club_tier:
+        tier 1:   0.008  [ -0.176,   0.219]  p 0.932  n=128
+        tier 2:  -0.094  [ -0.200,   0.030]  p 0.113  n=285
+        tier 3:  -0.144  [ -0.258,  -0.033]  p 0.020  n=259
+        tier 4:  -0.099  [ -0.197,   0.006]  p 0.106  n=266
+        spread across tiers = 0.152 ; extreme intervals overlap
+   B    MID  NEW1   rho(minutes, class) by tier:
+        tier 1:   0.108  [  0.029,   0.186]  p 0.012  n=547
+        tier 2:  -0.043  [ -0.156,   0.064]  p 0.394  n=391
+        spread across tiers = 0.151 ; extreme intervals overlap
+   B    MID  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.216  [  0.046,   0.391]  p 0.014  n=128
+        tier 2:   0.108  [ -0.001,   0.222]  p 0.069  n=285
+        tier 3:  -0.038  [ -0.165,   0.104]  p 0.545  n=259
+        tier 4:   0.076  [ -0.037,   0.194]  p 0.215  n=266
+        spread across tiers = 0.254 ; extreme intervals overlap
+   B    FWD  F007   rho(age, class) by tier:
+        tier 1:  -0.032  [ -0.112,   0.073]  p 0.511  n=432
+        tier 2:  -0.218  [ -0.304,  -0.133]  p 0.000  n=301
+        spread across tiers = 0.186 ; extreme intervals DISJOINT
+   B    FWD  F008   rho(age, class) by club_tier:
+        tier 1:  -0.012  [ -0.234,   0.191]  p 0.904  n=101
+        tier 2:  -0.085  [ -0.238,   0.058]  p 0.234  n=196
+        tier 3:   0.109  [ -0.048,   0.260]  p 0.135  n=190
+        tier 4:  -0.168  [ -0.284,  -0.044]  p 0.008  n=246
+        spread across tiers = 0.277 ; extreme intervals overlap
+   B    FWD  NEW1   rho(minutes, class) by tier:
+        tier 1:   0.199  [  0.102,   0.296]  p 0.000  n=432
+        tier 2:   0.165  [  0.059,   0.270]  p 0.004  n=301
+        spread across tiers = 0.034 ; extreme intervals overlap
+   B    FWD  F039   rho(minutes, class) by club_tier:
+        tier 1:   0.140  [ -0.038,   0.344]  p 0.161  n=101
+        tier 2:   0.235  [  0.095,   0.372]  p 0.001  n=196
+        tier 3:   0.228  [  0.100,   0.360]  p 0.002  n=190
+        tier 4:   0.077  [ -0.053,   0.201]  p 0.230  n=246
+        spread across tiers = 0.158 ; extreme intervals overlap
+
+5. DO THE CONDITIONAL RELATIONSHIPS MOTIVATE THE INTERACTION?
+
+   id    variable   cells    median  disjoint  reading
+                             spread intervals
+   --------------------------------------------------------------------------------------
+   F007  age            7     0.098    1 of 7  suggested, not established
+   F008  age            7     0.176    0 of 7  suggested, not established
+   F039  minutes        7     0.212    0 of 7  suggested, not established
+   NEW1  minutes        7     0.087    0 of 7  suggested, not established
+
+6. THE PRODUCT COMPARED WITH ITS COMPONENTS
+   On identical valid rows, in every cell.
+
+   id    rho_prod    rho_a    rho_b    rho(p,a)  rho(p,b)   cells where |rho_p| is largest
+   ------------------------------------------------------------------------------------------------
+   F007    -0.316   -0.176   -0.254       0.423     0.847   7 of 8
+   F008    -0.273   -0.176   -0.229       0.355     0.943   8 of 8
+   F039    -0.117    0.040   -0.229       0.768     0.632   0 of 8
+   NEW1    -0.072    0.040   -0.254       0.840     0.554   0 of 8
+
+   rho(product, first component) is the number that matters here: where it is near 1 the
+   product is close to a rescaling of that component and carries little that is new on its
+   own -- its value, if any, is as an interaction basis rather than as a quantity.
+
+6b. WHY EACH PRODUCT TRACKS ONE COMPONENT SO CLOSELY -- the mechanism, predicted then tested
+
+    A product of two variables is numerically dominated by whichever varies MORE IN RELATIVE
+    TERMS. age spans roughly 16-40 around a mean near 25, so it varies by a few per cent;
+    club_tier spans 1-4 and minutes span nearly 0-3400, so they vary by much more. The
+    product then moves almost entirely with the wider-varying factor.
+
+    PREDICTED BEFORE MEASURING: in each product, rho(product, component) is larger for the
+    component with the larger coefficient of variation, in every cell.
+
+    id    component a component b   CV(a)   CV(b)  wider varies product tracks
+    --------------------------------------------------------------------------------------
+    F007  age       tier          0.134   0.351  tier        tier         8 of 8 cells agree
+    F008  age       club_tier     0.134   0.381  club_tier   club_tier    8 of 8 cells agree
+    F039  minutes   club_tier     0.470   0.381  minutes     minutes      8 of 8 cells agree
+    NEW1  minutes   tier          0.470   0.351  minutes     minutes      8 of 8 cells agree
+
+    -> SUPPORTED: the prediction holds in 32 of 32 cells overall.
+
+    This is a property of the arithmetic, not of football. The usual remedy is to centre each
+    factor before multiplying, which removes the domination and makes the product a clean
+    interaction. CENTRING IS NOT AVAILABLE HERE: it subtracts a population mean, and the brief
+    excludes population-based transformations at this stage. The products must therefore be
+    judged as raw products, and as raw products they are largely restatements of their wider
+    factor.
+
+7. THE club_tier SPACING PROBLEM, CARRIED FORWARD
+   F008 and F039 multiply by club_tier, which treats the four levels as EQUALLY SPACED.
+   Measured in the previous round and unchanged: the Superstar rate by club tier is
+   0.126 / 0.050 / 0.019 / 0.013, so the 1->2 step is about 3.6x each later step. The
+   equal-spacing assumption is false in the data. The approved Club Tier resource is
+   preserved exactly as it stands, with its retrospective limitation; the issue is only how
+   the four labels enter an arithmetic product. F007 and NEW1 are free of this because tier
+   is binary, where no spacing assumption exists.
+
+   pooled over the cells measured here:
+      club tier 1: Superstar rate 0.1233  (n=649 across 6 cells)
+      club tier 2: Superstar rate 0.0343  (n=1311 across 7 cells)
+      club tier 3: Superstar rate 0.0141  (n=1279 across 7 cells)
+      club tier 4: Superstar rate 0.0117  (n=1371 across 7 cells)
+
+written: k05_ambiguity.csv, k05_conditional.csv, k05_product_vs_components.csv,
+         k05_clubtier_spacing.csv

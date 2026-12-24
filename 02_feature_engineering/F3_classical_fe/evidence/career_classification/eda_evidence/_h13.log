@@ -1,0 +1,224 @@
+
+========================================================================================================
+H13 -- THE FINAL SINGLE-SEASON CANDIDATE POOL
+========================================================================================================
+   CONSTRUCTIONS PROPOSED : 105   (nothing is withheld for a weak association)
+   tier counts            : A 7 · B 33 · C 10 · D 55
+
+   information category                total      A      B      C      D
+--------------------------------------------------------------------------------------------------------
+   categorical and structured              5      2      0      0      3
+   conditional / cross-category           11      2      3      0      6
+   curvature representation               17      0      6      0     11
+   economic level and change               4      1      0      3      0
+   economic representation                 2      0      0      0      2
+   exposure and availability               4      0      2      0      2
+   performance aggregate                   6      0      4      0      2
+   performance composition                21      1      6      3     11
+   performance intensity                  15      0      1      3     11
+   performance over expectation            3      0      0      0      3
+   performance volume x efficiency        17      1     11      1      4
+   TOTAL                                 105      7     33     10     55
+
+   by family:
+     S      composition shares             21 constructions  (A1 B6 C3 D11)
+     V      successful volume              17 constructions  (A1 B11 C1 D4)
+     R      intensity ratios               15 constructions  (B1 C3 D11)
+     D      observed minus expected         3 constructions  (D3)
+     A      same-unit aggregates            6 constructions  (B4 D2)
+     E      exposure shape                  4 constructions  (B2 D2)
+     M      economic shape                  4 constructions  (A1 C3)
+     T      economic representation         2 constructions  (D2)
+     X      interactions                   11 constructions  (A2 B3 D6)
+     Q      curvature                      17 constructions  (B6 D11)
+     C      categorical and structured      5 constructions  (A2 D3)
+
+========================================================================================================
+TIER A -- REPLICATED CONSTRUCTION EVIDENCE
+========================================================================================================
+   F001  C: versatility_n
+        definition   count of distinct positions listed in pos_list
+        motivated by pos_list is class-2 raw information, explicitly available to construct features from; never built before this round
+        evidence     h11.4: FORWARDS delta -0.253 (VA) and -0.254 (VB), both intervals excluding zero -- superstar forwards are SPECIALISTS. Null for DEF, MID and GK
+        decision     CONSTRUCT -- a replicated, position-specific association measured in h11
+
+   F002  C: versatility_groups
+        definition   count of distinct positional GROUPS spanned by pos_list
+        motivated by the same motivation at a coarser grain -- spanning two groups is a different fact from two positions inside one
+        evidence     h11.4: FWD delta -0.216 in VB, interval excluding zero; null elsewhere
+        decision     CONSTRUCT -- a replicated, position-specific association measured in h11
+
+   F003  M: value per year of age
+        definition   mv_end_eur / age
+        motivated by valuation reached relative to career stage
+        evidence     common-row |delta| 0.775 against best ingredient 0.752; gain 0.0226 [-0.095, 0.044]
+                     novelty 0.006; coverage 0.9428; established on 19 of 24 contrast-cells
+        decision     CONSTRUCT -- beats its best ingredient on common rows, on average, in 3 of the 4 positions (DEF, GK, MID)
+
+   F004  S: offensive duels share of duels
+        definition   Offensive duels per 90 / Duels per 90
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     common-row |delta| 0.275 against best ingredient 0.182; gain 0.0934 [-0.169, 0.179]
+                     novelty 0.124; coverage 1.0000; established on 6 of 18 contrast-cells
+        decision     CONSTRUCT -- beats its best ingredient on common rows, on average, in 3 of the 4 positions (DEF, FWD, MID)
+
+   F005  V: offensive duels won per 90
+        definition   Offensive duels per 90 x Offensive duels won, % / 100
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     common-row |delta| 0.182 against best ingredient 0.158; gain 0.0239 [-0.165, 0.062]
+                     novelty 0.069; coverage 1.0000; established on 3 of 18 contrast-cells
+        decision     CONSTRUCT -- beats its best ingredient on common rows, on average, in 3 of the 4 positions (DEF, FWD, MID)
+
+   F006  X: age x league_tier
+        definition   age x tier
+        motivated by the same mechanism on the other context field; tier is binary here so the term is coarse
+        evidence     common-row |delta| 0.515 against best ingredient 0.427; gain 0.0880 [-0.116, 0.207]
+                     novelty 0.155; coverage 1.0000; established on 13 of 24 contrast-cells
+        decision     CONSTRUCT -- beats its best ingredient on common rows, on average, in 3 of the 4 positions (DEF, GK, MID)
+
+   F007  X: age x club_tier
+        definition   age x club_tier
+        motivated by Part II 5.3: club strength separates outcomes 6.79x at age >= 26 against 1.98x at age <= 21
+        evidence     common-row |delta| 0.591 against best ingredient 0.544; gain 0.0471 [-0.134, 0.106]
+                     novelty 0.055; coverage 1.0000; established on 18 of 24 contrast-cells
+        decision     CONSTRUCT -- beats its best ingredient on common rows, on average, in 3 of the 4 positions (DEF, GK, MID)
+
+
+========================================================================================================
+TIER B -- POSITION-SPECIFIC CONSTRUCTION EVIDENCE  (33)
+========================================================================================================
+   id     candidate                                      category                     gain  novelty
+--------------------------------------------------------------------------------------------------------
+   F008   A: expected involvement                        performance aggregate      0.0410    0.163
+   F009   A: goal involvement                            performance aggregate      0.0098    0.173
+   F010   A: progressive actions                         performance aggregate      0.0021    0.063
+   F011   A: incisive passes                             performance aggregate     -0.0028    0.075
+   F012   E: mean injury length                          exposure and availabilit  -0.0323    0.142
+   F013   E: minutes per match                           exposure and availabilit  -0.0350    0.380
+   F014   Q: Penalty conversion, % squared [FWD]         curvature representation        .    0.000
+   F015   Q: Shots per 90 squared [FWD]                  curvature representation        .    0.000
+   F016   Q: Touches in box per 90 squared [FWD]         curvature representation        .    0.000
+   F017   Q: xG per 90 squared [FWD]                     curvature representation        .    0.000
+   F018   Q: xG against per 90 squared [GK]              curvature representation        .    0.000
+   F019   Q: Accurate short / medium passes, % squared [ curvature representation        .    0.000
+   F020   R: drawn-foul rate                             performance intensity     -0.0623    0.261
+   F021   S: aerial duels share of duels                 performance composition   -0.0118    0.081
+   F022   S: shots blocked share of defensive actions    performance composition   -0.0214    0.046
+   F023   S: defensive duels share of duels              performance composition   -0.0404    0.293
+   F024   S: forward passes share of passes              performance composition   -0.0797    0.477
+   F025   S: long passes share of passes                 performance composition   -0.1215    0.191
+   F026   S: vertical passes share of passes             performance composition   -0.1604    0.239
+   F027   V: shots on target per 90                      performance volume x eff   0.0085    0.185
+   F028   V: successful dribbles per 90                  performance volume x eff  -0.0002    0.030
+   F029   V: accurate through passes per 90              performance volume x eff  -0.0005    0.192
+   F030   V: accurate crosses per 90                     performance volume x eff  -0.0092    0.085
+   F031   V: accurate vertical passes per 90             performance volume x eff  -0.0128    0.014
+   F032   V: accurate back passes per 90                 performance volume x eff  -0.0205    0.007
+   F033   V: accurate passes to box per 90               performance volume x eff  -0.0219    0.067
+   F034   V: accurate smart passes per 90                performance volume x eff  -0.0239    0.090
+   F035   V: aerial duels won per 90                     performance volume x eff  -0.0536    0.071
+   F036   V: accurate passes per 90                      performance volume x eff  -0.0639    0.021
+   F037   V: accurate progressive passes per 90          performance volume x eff  -0.1435    0.027
+   F038   X: age x leading metric                        conditional / cross-cate  -0.0725    0.074
+   F039   X: club_tier x minutes                         conditional / cross-cate  -0.1631    0.232
+   F040   X: club_tier x leading metric                  conditional / cross-cate  -0.2219    0.232
+
+========================================================================================================
+TIER C -- CONSTRUCTED ON NOVELTY, NOT ON EFFECT SIZE  (10)
+========================================================================================================
+   id     candidate                                      category                     gain  novelty
+--------------------------------------------------------------------------------------------------------
+   F041   M: market-value change                         economic level and chang  -0.2913    0.460
+   F042   M: market-value ratio                          economic level and chang  -0.6404    0.459
+   F043   M: market-value growth (log)                   economic level and chang  -0.6414    0.458
+   F044   R: final-third penetration                     performance intensity     -0.1875    0.240
+   F045   R: box threat density                          performance intensity     -0.2281    0.417
+   F046   R: chance quality                              performance intensity     -0.2320    0.272
+   F047   S: dribbles share of attacking actions         performance composition   -0.0878    0.476
+   F048   S: progressive passes share of passes          performance composition   -0.2273    0.354
+   F049   S: passes to final third share of passes       performance composition   -0.2814    0.241
+   F050   V: duels won per 90                            performance volume x eff  -0.0816    0.179
+
+========================================================================================================
+TIER D -- IN THE POOL, ASSOCIATION RECORDED, NOTHING DECIDED  (55)
+========================================================================================================
+   Definable, professionally meaningful quantities whose association is weak, or whose
+   statistic cannot assess them. RETAINED under the approved construction principle.
+
+   id     candidate                                      category                     gain  novelty
+--------------------------------------------------------------------------------------------------------
+   F051   A: flank crosses                               performance aggregate     -0.0825    0.301
+   F052   A: defensive interventions                     performance aggregate     -0.0962    0.040
+   F053   C: foot indicators                             categorical and structur        .        .
+   F054   C: pos_primary indicators                      categorical and structur        .        .
+   F055   C: pos_primary coarsened                       categorical and structur        .        .
+   F056   D: assists over expected                       performance over expecta  -0.1736    0.362
+   F057   D: goals over expected                         performance over expecta  -0.1991    0.386
+   F058   D: non-penalty goals over expected             performance over expecta  -0.2607    0.431
+   F059   E: injury concentration                        exposure and availabilit  -0.0659    0.629
+   F060   E: injuries per match                          exposure and availabilit  -0.0782    0.021
+   F061   Q: Accurate back passes, % squared [DEF]       curvature representation        .    0.000
+   F062   Q: Deep completions per 90 squared [FWD]       curvature representation        .    0.000
+   F063   Q: Penalties taken squared [FWD]               curvature representation        .    0.000
+   F064   Q: Second assists per 90 squared [FWD]         curvature representation        .    0.000
+   F065   Q: Smart passes per 90 squared [FWD]           curvature representation        .    0.000
+   F066   Q: Accurate long passes, % squared [GK]        curvature representation        .    0.000
+   F067   Q: Accurate passes, % squared [GK]             curvature representation        .    0.000
+   F068   Q: Accurate vertical passes, % squared [GK]    curvature representation        .    0.000
+   F069   Q: Prevented goals per 90 squared [GK]         curvature representation        .    0.000
+   F070   Q: Short / medium passes per 90 squared [GK]   curvature representation        .    0.000
+   F071   Q: Shot assists per 90 squared [MID]           curvature representation        .    0.000
+   F072   R: foul rate per contest                       performance intensity     -0.0358    0.148
+   F073   R: card severity                               performance intensity     -0.0916    0.221
+   F074   R: chance quality created                      performance intensity     -0.1651    0.585
+   F075   R: assist over-delivery                        performance intensity     -0.2000    0.220
+   F076   R: creative conversion                         performance intensity     -0.2117    0.237
+   F077   R: finishing ratio                             performance intensity     -0.2245    0.253
+   F078   R: passing danger                              performance intensity     -0.2829    0.108
+   F079   R: box decisiveness                            performance intensity     -0.3259    0.451
+   F080   R: carry propensity                            performance intensity     -0.3671    0.130
+   F081   R: burst propensity                            performance intensity     -0.4128    0.086
+   F082   R: receiving location                          performance intensity     -0.4350    0.139
+   F083   S: sliding tackles share of defensive actions  performance composition   -0.0555    0.053
+   F084   S: interceptions share of defensive actions    performance composition   -0.0568    0.445
+   F085   S: progressive runs share of attacking actions performance composition   -0.1746    0.361
+   F086   S: smart passes share of passes                performance composition   -0.1927    0.083
+   F087   S: through passes share of passes              performance composition   -0.2131    0.108
+   F088   S: passes to penalty area share of passes      performance composition   -0.2730    0.140
+   F089   S: key passes share of passes                  performance composition   -0.2829    0.108
+   F090   S: shots share of attacking actions            performance composition   -0.3111    0.398
+   F091   S: crosses share of passes                     performance composition   -0.3156    0.065
+   F092   S: touches in box share of attacking actions   performance composition   -0.3165    0.293
+   F093   S: back passes share of passes                 performance composition   -0.3473    0.444
+   F094   T: log mv_end_eur                              economic representation    0.0000    0.000
+   F095   T: log mv_start_eur                            economic representation    0.0000    0.000
+   F096   V: accurate passes to final third per 90       performance volume x eff  -0.0865    0.054
+   F097   V: defensive duels won per 90                  performance volume x eff  -0.0921    0.066
+   F098   V: accurate long passes per 90                 performance volume x eff  -0.0956    0.056
+   F099   V: accurate forward passes per 90              performance volume x eff  -0.0978    0.036
+   F100   X: age x market value                          conditional / cross-cate  -0.0295    0.007
+   F101   X: height x aerial duels won                   conditional / cross-cate  -0.0472    0.014
+   F102   X: club_tier x market value                    conditional / cross-cate  -0.0681    0.078
+   F103   X: age x minutes                               conditional / cross-cate  -0.1034    0.032
+   F104   X: minutes x market value                      conditional / cross-cate  -0.1196    0.074
+   F105   X: minutes x leading metric                    conditional / cross-cate  -0.1217    0.150
+
+========================================================================================================
+VALIDITY FLAGS CARRIED BY INDIVIDUAL CONSTRUCTIONS
+========================================================================================================
+   dimensionally unsound      : 0
+   cardinality assumption     : 5 -- a product treating ordinal club_tier as equally spaced
+     F006   X: age x league_tier
+     F007   X: age x club_tier
+     F039   X: club_tier x minutes
+     F040   X: club_tier x leading metric
+     F102   X: club_tier x market value
+   overlap caveat             : 1 -- the summands can describe the same event
+     F011   A: incisive passes
+   coverage below 0.75        : 3
+     F012   E: mean injury length                          coverage 0.4473
+     F014   Q: Penalty conversion, % squared [FWD]         coverage 0.2685
+     F059   E: injury concentration                        coverage 0.4473
+
+written: h13_decisions.txt
+   h13 complete: 105 constructions

@@ -1,0 +1,82 @@
+
+=== 9.1 source and population reconciliation ===
+  [9.1] construction checks against a published figure that MATCH           77 
+  [9.1] construction checks against a published figure that DIFFER           29 
+  [9.1] eligible player-seasons                                       427,327 PASS
+  [9.1] eligible players                                              111,935 PASS
+  [9.1] eligible player-seasons DEF                                   160,701 PASS
+  [9.1] eligible player-seasons MID                                   125,687 PASS
+  [9.1] eligible player-seasons FWD                                   107,194 PASS
+  [9.1] eligible player-seasons GK                                     33,745 PASS
+
+=== 9.2 observation integrity ===
+  [9.2] datasets on disk                                                   32 PASS
+  [9.2] classification_A duplicate observation keys                         0 PASS
+  [9.2] classification_A observations across its eight datasets         8,404 
+  [9.2] classification_B duplicate observation keys                         0 PASS
+  [9.2] classification_B observations across its eight datasets         9,712 
+  [9.2] market_value duplicate observation keys                             0 PASS
+  [9.2] market_value observations across its eight datasets           261,743 
+  [9.2] destination_performance duplicate observation keys                  0 PASS
+  [9.2] destination_performance observations across its eight datasets       92,902 
+  [9.2] classification_A observations shared between the two settings            0 PASS
+  [9.2] classification_B observations shared between the two settings            0 PASS
+  [9.2] market_value observations shared between the two settings            0 PASS
+  [9.2] destination_performance observations shared between the two settings            0 PASS
+  [9.2] in-scope player-seasons holding more than one club spell       38,948 
+
+=== 9.3 raw metric integrity ===
+  [9.3] approved metric columns missing from any dataset                    0 PASS
+  [9.3] columns whose name matches an operational/engineered pattern            0 PASS
+  [9.3] percentage metrics with a value below 0                             0 PASS
+  [9.3] percentage metrics with a value above 100                           0 PASS
+  [9.3] non-percentage metrics with a negative value                       24 
+
+=== 9.4 temporal integrity and leakage prevention ===
+  [9.4] market value: slot s1 differs from the anchor season                0 PASS
+  [9.4] market value: a history slot at or after the anchor season            0 PASS
+  [9.4] destination: an arrival whose destination season precedes its source season            0 PASS
+  [9.4] destination: an arrival outside the approved gap rule               0 PASS
+  [9.4] destination: a history slot at or after the source season            0 PASS
+  [9.4] classification A: a history slot at or after the newest input season            0 PASS
+  [9.4] eligible player-seasons whose position comes from the career carry          132 
+  [9.4] of those, the carry comes from a LATER season                       0 
+
+=== 9.5 target verification ===
+  [9.5] canonical keys serving more than one frozen Wyscout id              0 PASS
+  [9.5] classification A rows that could not recover a Wyscout id            0 PASS
+  [9.5] classification A rows with no frozen counterpart                    0 PASS
+  [9.5] classification A labels disagreeing with the frozen file            0 PASS
+  [9.5] classification A players whose label varies across depths            0 PASS
+  [9.5] classification B rows with no label row                             0 PASS
+  [9.5] classification B labels disagreeing with their label table            0 PASS
+  [9.5] market value: +1y log targets that do not recompute from the two valuations            0 PASS
+  [9.5] market value: a target valuation that is zero or negative            0 PASS
+  [9.5] destination targets that do not equal the destination spell value            0 PASS
+  [9.5] destination: admitted spells under 900 minutes WITHIN the common scope            0 
+  [9.5] destination: admitted arrivals under 900 minutes on the club spell itself            0 PASS
+
+=== 9.6 completeness and missingness ===
+  [9.6] metric columns measured for missingness                         5,544 
+  [9.6] metric columns that are entirely absent of values                   0 
+  [9.6] mean missing share classification_A multi                      0.3385 
+  [9.6] mean missing share classification_A single                     0.0083 
+  [9.6] mean missing share classification_B multi                      0.4300 
+  [9.6] mean missing share classification_B single                     0.0086 
+  [9.6] mean missing share destination_performance multi               0.2775 
+  [9.6] mean missing share destination_performance single              0.0211 
+  [9.6] mean missing share market_value multi                          0.2610 
+  [9.6] mean missing share market_value single                         0.0121 
+
+=== 9.7 Development / Test integrity ===
+  [9.7] players assigned a side in more than one way within a group            0 PASS
+  [9.7] players appearing on both sides inside one dataset                  0 PASS
+  [9.7] players whose side differs between the two settings of a cell            0 PASS
+
+=== 9.8 reproducibility ===
+  [9.8] datasets whose row count on disk matches the manifest              32 PASS
+  [9.8] datasets that could not be read back                                0 PASS
+  [9.8] artifacts fingerprinted                                            45 
+
+==========================================================================================
+  PASS 41   FAIL 0   INFO 22

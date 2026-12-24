@@ -1,0 +1,391 @@
+========================================================================================================
+FINAL RAW INPUT QUALITY AND COVERAGE REVIEW   (read-only; development split unless stated)
+========================================================================================================
+
+
+========================================================================================================
+PART A - STAGE 1 NON-PERFORMANCE FIELDS: COVERAGE AND VALIDITY
+========================================================================================================
+
+A.1  STATIC FIELDS (single value per player; identical in both settings)
+     "valid" excludes the placeholder zero that Combined Data writes for a missing
+     height or weight, and excludes an unparseable nationality string.
+
+     cell               field                  rows non-null     valid   nuniq
+     A/GK               height                  110   1.0000    1.0000      19
+     A/GK               weight                  110   1.0000    0.9909      29
+     A/GK               foot                    110   1.0000    1.0000       2
+     A/GK               birth_country           110   1.0000    1.0000      29
+     A/GK               passport_country        110   1.0000    1.0000      44
+     A/DEF              height                  653   1.0000    1.0000      34
+     A/DEF              weight                  653   1.0000    0.9954      40
+     A/DEF              foot                    653   1.0000    1.0000       3
+     A/DEF              birth_country           653   1.0000    1.0000      56
+     A/DEF              passport_country        653   1.0000    1.0000     173
+     A/MID              height                  553   1.0000    1.0000      31
+     A/MID              weight                  553   1.0000    0.9982      34
+     A/MID              foot                    553   1.0000    1.0000       3
+     A/MID              birth_country           553   1.0000    1.0000      64
+     A/MID              passport_country        553   1.0000    1.0000     170
+     A/FWD              height                  398   1.0000    1.0000      34
+     A/FWD              weight                  398   1.0000    0.9925      39
+     A/FWD              foot                    398   1.0000    1.0000       3
+     A/FWD              birth_country           398   1.0000    1.0000      60
+     A/FWD              passport_country        398   1.0000    1.0000     145
+     B/GK               height                  211   1.0000    1.0000      22
+     B/GK               weight                  211   1.0000    0.9905      30
+     B/GK               foot                    211   1.0000    1.0000       2
+     B/GK               birth_country           211   1.0000    1.0000      40
+     B/GK               passport_country        211   1.0000    1.0000      71
+     B/DEF              height                 1154   1.0000    1.0000      34
+     B/DEF              weight                 1154   1.0000    0.9965      42
+     B/DEF              foot                   1154   1.0000    1.0000       3
+     B/DEF              birth_country          1154   1.0000    1.0000      72
+     B/DEF              passport_country       1154   1.0000    1.0000     261
+     B/MID              height                  938   1.0000    1.0000      31
+     B/MID              weight                  938   1.0000    0.9968      39
+     B/MID              foot                    938   1.0000    1.0000       3
+     B/MID              birth_country           938   1.0000    1.0000      80
+     B/MID              passport_country        938   1.0000    1.0000     248
+     B/FWD              height                  733   1.0000    1.0000      36
+     B/FWD              weight                  733   1.0000    0.9945      41
+     B/FWD              foot                    733   1.0000    1.0000       3
+     B/FWD              birth_country           733   1.0000    1.0000      77
+     B/FWD              passport_country        733   1.0000    1.0000     231
+
+A.2  THE PLACEHOLDER ZERO IN height / weight - every cell, both settings
+     classification_A   single  height==0:    0 /  1714 (0.0000)   weight==0:    8 /  1714 (0.0047)
+     classification_A   multi   height==0:    0 /  5142 (0.0000)   weight==0:   22 /  5142 (0.0043)
+     classification_B   single  height==0:    0 /  3036 (0.0000)   weight==0:   13 /  3036 (0.0043)
+     classification_B   multi   height==0:    0 /  4851 (0.0000)   weight==0:   20 /  4851 (0.0041)
+
+A.3  SLOTTED FIELDS, PER OCCUPIED SLOT
+     Denominator for slot k = rows whose depth >= k.  Structurally absent slots excluded.
+     "valid" for a market value excludes null; for minutes/matches excludes <= 0.
+
+     --- classification_A ---
+     single GK   n=110    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9727  mv_end 0.9636
+     single DEF  n=653    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9051  mv_end 0.9326
+     single MID  n=553    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9150  mv_end 0.9313
+     single FWD  n=398    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9146  mv_end 0.9246
+     multi  GK   s1 n=330    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9970  mv_end 0.9636
+     multi  GK   s2 n=330    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9818  mv_end 0.9667
+     multi  GK   s3 n=220    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9864  mv_end 0.9636
+     multi  GK   s4 n=110    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9909  mv_end 0.9364
+     multi  GK   s5 n=110    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9727  mv_end 0.9636
+     multi  DEF  s1 n=1981   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9904  mv_end 0.9525
+     multi  DEF  s2 n=1981   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9626  mv_end 0.9475
+     multi  DEF  s3 n=1322   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9501  mv_end 0.9433
+     multi  DEF  s4 n=665    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9820  mv_end 0.9113
+     multi  DEF  s5 n=665    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9083  mv_end 0.9293
+     multi  MID  s1 n=1604   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9844  mv_end 0.9557
+     multi  MID  s2 n=1604   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9570  mv_end 0.9495
+     multi  MID  s3 n=1064   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9445  mv_end 0.9333
+     multi  MID  s4 n=530    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9755  mv_end 0.9264
+     multi  MID  s5 n=530    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9057  mv_end 0.9245
+     multi  FWD  s1 n=1227   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9845  mv_end 0.9552
+     multi  FWD  s2 n=1227   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9617  mv_end 0.9462
+     multi  FWD  s3 n=822    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9538  mv_end 0.9428
+     multi  FWD  s4 n=409    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9780  mv_end 0.9242
+     multi  FWD  s5 n=409    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9218  mv_end 0.9389
+
+     --- classification_B ---
+     single GK   n=211    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9479  mv_end 0.9716
+     single DEF  n=1154   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.8951  mv_end 0.9402
+     single MID  n=938    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9030  mv_end 0.9478
+     single FWD  n=733    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9168  mv_end 0.9304
+     multi  GK   s1 n=319    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9937  mv_end 0.9530
+     multi  GK   s2 n=319    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9687  mv_end 0.9592
+     multi  GK   s3 n=159    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9811  mv_end 0.9686
+     multi  GK   s4 n=49     age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 1.0000  mv_end 0.9796
+     multi  GK   s5 n=49     age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9592  mv_end 1.0000
+     multi  DEF  s1 n=1880   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9878  mv_end 0.9436
+     multi  DEF  s2 n=1880   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9468  mv_end 0.9394
+     multi  DEF  s3 n=992    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9375  mv_end 0.9405
+     multi  DEF  s4 n=335    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9881  mv_end 0.8866
+     multi  DEF  s5 n=335    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9284  mv_end 0.9194
+     multi  MID  s1 n=1480   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9824  mv_end 0.9480
+     multi  MID  s2 n=1480   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9405  mv_end 0.9432
+     multi  MID  s3 n=785    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9325  mv_end 0.9299
+     multi  MID  s4 n=251    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9801  mv_end 0.9283
+     multi  MID  s5 n=251    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9243  mv_end 0.9283
+     multi  FWD  s1 n=1172   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9829  mv_end 0.9488
+     multi  FWD  s2 n=1172   age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9471  mv_end 0.9394
+     multi  FWD  s3 n=621    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9420  mv_end 0.9404
+     multi  FWD  s4 n=208    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9856  mv_end 0.8942
+     multi  FWD  s5 n=208    age 1.0000  minutes 1.0000  matches 1.0000  tier 1.0000  tier_best 1.0000  n_comps 1.0000  mv_start 0.9423  mv_end 0.9423
+
+A.4  DISTRIBUTIONAL CHARACTERISTICS AND IMPLAUSIBILITY  (pooled development, slot 1 / season)
+     age            n=4750   min       16.0  p05       19.0  median       23.0  p95       30.0  max         36.0
+     height         n=4750   min      163.0  p05      171.0  median      183.0  p95      193.0  max        203.0
+     weight         n=4729   min       53.0  p05       65.0  median       76.0  p95       88.6  max        103.0
+     minutes        n=4750   min      450.0  p05      587.0  median     1896.0  p95     3514.8  max       4728.0
+     matches        n=4750   min        5.0  p05       10.0  median       26.0  p95       39.0  max         49.0
+     mv_start_eur   n=4320   min    25000.0  p05   150000.0  median  1500000.0  p95 18525000.0  max  120000000.0
+     mv_end_eur     n=4459   min   100000.0  p05   500000.0  median  4000000.0  p95 27000000.0  max  120000000.0
+
+     implausibility screens (pooled single-season development, n=4750):
+       minutes > 120 * matches                 : 0
+       matches == 0 while minutes > 0           : 0
+       height outside 150-215 cm (excl. 0)      : 0
+       weight outside 50-110 kg (excl. 0)       : 0
+       BMI outside 17-30 (both valid)           : 0
+       mv_end_eur == 0                          : 0
+       age outside 15-45                        : 0
+
+A.5  MARKET VALUE - WHAT THE MISSINGNESS IS
+     mv is resolved from the Transfermarkt valuation series inside a dated window.
+     A null therefore means "no valuation resolved in that window", never "worth zero".
+     classification_A   single  mv_start 0.9148   mv_end 0.9323   (n=1714)
+     classification_A   multi   mv_start 0.9876   mv_end 0.9549   (n=5142)
+     classification_B   single  mv_start 0.9065   mv_end 0.9424   (n=3036)
+     classification_B   multi   mv_start 0.9854   mv_end 0.9468   (n=4851)
+     both present (needed for a within-season change): computed per cell below
+       classification_A   GK   single  both present 0.9364
+       classification_A   DEF  single  both present 0.8530
+       classification_A   MID  single  both present 0.8626
+       classification_A   FWD  single  both present 0.8543
+       classification_B   GK   single  both present 0.9194
+       classification_B   DEF  single  both present 0.8492
+       classification_B   MID  single  both present 0.8625
+       classification_B   FWD  single  both present 0.8581
+
+
+========================================================================================================
+PART B - ENRICHMENT FIELDS, THE RECONSIDERED FIELDS, AND THE INJURY AUDIT
+========================================================================================================
+
+B.1  POSITIONAL INFORMATION - pos_primary AND pos_list
+     measured on the consolidated player-season layer restricted to the development cells.
+
+     cell                 n   prim nn   list nn   prim uq   list uq
+     A/GK               110    1.0000    1.0000         1         1
+     A/DEF              653    1.0000    1.0000        11       155
+     A/MID              553    1.0000    1.0000        10       289
+     A/FWD              398    1.0000    1.0000         5       137
+     B/GK               211    1.0000    1.0000         1         1
+     B/DEF             1154    1.0000    1.0000        11       241
+     B/MID              938    1.0000    1.0000        10       399
+     B/FWD              733    1.0000    1.0000         5       190
+
+     Does pos_list add information beyond pos_primary?  (all in-scope player-seasons)
+       player-seasons                                  : 46264
+       pos_list distinct values                        : 3255
+       pos_primary distinct values                     : 27
+       number of positions listed: ==1 0.3610 | ==2 0.2794 | >=3 0.3586
+       pos_primary == first element of pos_list        : 1.0000
+       pos_primary appears anywhere in pos_list        : 1.0000
+       pos_list == pos_primary exactly (adds nothing)  : 0.3619
+
+B.2  INJURY FIELDS - DOCUMENTED ABSENCE versus ABSENT SOURCE INFORMATION
+     Combined Data writes 0, never null, when nothing is documented. The accepted
+     meaning on record is "no documented injury information for this player-season",
+     NOT proven absence of injury.
+
+     in-scope player-seasons                          : 46264
+     all four fields zero                             : 23331 (0.5043)
+     of those, the player has NO Transfermarkt identity: 361 (0.0155 of the all-zero rows)
+     of the rows with >=1 documented injury            : 22933 (0.4957)
+
+     -> a zero therefore means one of two different things, and the two are
+        separable only by the Transfermarkt identity, which is NOT a predictive field.
+
+     A/GK           single  n=110    all-zero injury 0.5727   >=1 documented 0.4273
+     A/DEF          single  n=653    all-zero injury 0.5360   >=1 documented 0.4640
+     A/MID          single  n=553    all-zero injury 0.5606   >=1 documented 0.4394
+     A/FWD          single  n=398    all-zero injury 0.5201   >=1 documented 0.4799
+     B/GK           single  n=211    all-zero injury 0.6303   >=1 documented 0.3697
+     B/DEF          single  n=1154   all-zero injury 0.5251   >=1 documented 0.4749
+     B/MID          single  n=938    all-zero injury 0.5437   >=1 documented 0.4563
+     B/FWD          single  n=733    all-zero injury 0.5334   >=1 documented 0.4666
+
+B.3  inj_games_missed - SOURCE CALCULATION AUDIT  (the Part 4 question)
+     Documented rule (SOURCES_MERGE_PLAN.md 4.4):
+         prorated_games   = games_missed x overlap_days / full_injury_days
+         full_injury_days = (until - from) + 1
+         inj_games_missed = round( sum over groups of max(prorated within group) )
+
+     Both the numerator `games_missed` and the denominator `full_injury_days` are
+     properties of the WHOLE injury spell. For an injury still unresolved at the
+     season end, `until` lies in the future and `games_missed` counts fixtures played
+     AFTER the prediction cutoff. The pro-rating scales a post-cutoff total; it does
+     not remove the post-cutoff information.
+
+     dated injury records in the source               : 202596
+     records overlapping an in-scope league-season    : 43348
+     of those, the injury ENDS AFTER that season end  : 1898 (0.0438)
+       i.e. `until`, `days_out` and `games_missed` for these records were not
+       knowable at the season-end prediction cutoff.
+     among the records that end after the season end:
+       median full injury length (days)               : 156
+       median days of it INSIDE the season            : 75
+       median source games_missed (whole spell)       : 15
+       records whose span crosses into a LATER season : 1898
+
+     player-seasons with inj_games_missed > 0         : 22059
+     of those, at least one contributing record ends after the season end: 1825 (0.0827)
+     share of ALL in-scope player-seasons so affected : 0.0394
+
+     The same test for the other three fields:
+       inj_count    counts records OVERLAPPING the season. A record overlaps once it
+                    has begun, so membership is decided by `from` alone. SAFE.
+       inj_days_out is the union of intervals CLIPPED to days inside the season, so an
+                    unresolved injury contributes only its observed days. SAFE.
+       inj_max_days is the largest single-record CLIPPED overlap. SAFE.
+       inj_games_missed is the only one of the four that reads the resolved end of the
+                    injury. NOT SAFE.
+     classification_A   single development: games_missed>0 on 736 rows; contaminated 56 (0.0761 of them)
+     classification_B   single development: games_missed>0 on 1326 rows; contaminated 95 (0.0716 of them)
+
+B.4  HISTORICAL TRANSFER FIELDS - per occupied slot, development multi cells
+     "documented" = tm_prior_move_count > 0. "paid" = tm_prior_paid_transfer_count > 0.
+
+     A/GK           s1 n=330    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6939  fee>0 0.6939
+     A/GK           s2 n=330    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6394  fee>0 0.6394
+     A/GK           s3 n=220    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6273  fee>0 0.6273
+     A/GK           s4 n=110    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6273  fee>0 0.6273
+     A/GK           s5 n=110    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.5727  fee>0 0.5727
+     A/DEF          s1 n=1981   joined 1.0000  has_tm 1.0000  documented 0.9985  paid 0.6875  fee>0 0.6875
+     A/DEF          s2 n=1981   joined 1.0000  has_tm 1.0000  documented 0.9985  paid 0.6148  fee>0 0.6148
+     A/DEF          s3 n=1322   joined 1.0000  has_tm 1.0000  documented 0.9985  paid 0.5976  fee>0 0.5976
+     A/DEF          s4 n=665    joined 1.0000  has_tm 1.0000  documented 0.9985  paid 0.6015  fee>0 0.6015
+     A/DEF          s5 n=665    joined 1.0000  has_tm 1.0000  documented 0.9985  paid 0.5113  fee>0 0.5113
+     A/MID          s1 n=1604   joined 1.0000  has_tm 1.0000  documented 0.9925  paid 0.7300  fee>0 0.7300
+     A/MID          s2 n=1604   joined 1.0000  has_tm 1.0000  documented 0.9925  paid 0.6509  fee>0 0.6509
+     A/MID          s3 n=1064   joined 1.0000  has_tm 1.0000  documented 0.9925  paid 0.6156  fee>0 0.6156
+     A/MID          s4 n=530    joined 1.0000  has_tm 1.0000  documented 0.9925  paid 0.6226  fee>0 0.6226
+     A/MID          s5 n=530    joined 1.0000  has_tm 1.0000  documented 0.9925  paid 0.5094  fee>0 0.5094
+     A/FWD          s1 n=1227   joined 1.0000  has_tm 0.9976  documented 0.9951  paid 0.8028  fee>0 0.8028
+     A/FWD          s2 n=1227   joined 1.0000  has_tm 0.9976  documented 0.9951  paid 0.7213  fee>0 0.7213
+     A/FWD          s3 n=822    joined 1.0000  has_tm 0.9976  documented 0.9951  paid 0.7044  fee>0 0.7044
+     A/FWD          s4 n=409    joined 1.0000  has_tm 0.9976  documented 0.9951  paid 0.7335  fee>0 0.7335
+     A/FWD          s5 n=409    joined 1.0000  has_tm 0.9976  documented 0.9951  paid 0.6039  fee>0 0.6039
+     B/GK           s1 n=319    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6740  fee>0 0.6740
+     B/GK           s2 n=319    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6113  fee>0 0.6113
+     B/GK           s3 n=159    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6478  fee>0 0.6478
+     B/GK           s4 n=49     joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6939  fee>0 0.6939
+     B/GK           s5 n=49     joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6531  fee>0 0.6531
+     B/DEF          s1 n=1880   joined 1.0000  has_tm 0.9995  documented 0.9984  paid 0.6686  fee>0 0.6686
+     B/DEF          s2 n=1880   joined 1.0000  has_tm 0.9995  documented 0.9984  paid 0.5846  fee>0 0.5846
+     B/DEF          s3 n=992    joined 1.0000  has_tm 1.0000  documented 0.9990  paid 0.5837  fee>0 0.5837
+     B/DEF          s4 n=335    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6299  fee>0 0.6299
+     B/DEF          s5 n=335    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.5522  fee>0 0.5522
+     B/MID          s1 n=1480   joined 1.0000  has_tm 1.0000  documented 0.9932  paid 0.7000  fee>0 0.7000
+     B/MID          s2 n=1480   joined 1.0000  has_tm 1.0000  documented 0.9926  paid 0.6122  fee>0 0.6122
+     B/MID          s3 n=785    joined 1.0000  has_tm 1.0000  documented 0.9924  paid 0.5975  fee>0 0.5975
+     B/MID          s4 n=251    joined 1.0000  has_tm 1.0000  documented 0.9920  paid 0.6574  fee>0 0.6574
+     B/MID          s5 n=251    joined 1.0000  has_tm 1.0000  documented 0.9920  paid 0.5299  fee>0 0.5299
+     B/FWD          s1 n=1172   joined 1.0000  has_tm 0.9983  documented 0.9966  paid 0.7688  fee>0 0.7688
+     B/FWD          s2 n=1172   joined 1.0000  has_tm 0.9983  documented 0.9966  paid 0.6732  fee>0 0.6732
+     B/FWD          s3 n=621    joined 1.0000  has_tm 0.9984  documented 0.9968  paid 0.6812  fee>0 0.6812
+     B/FWD          s4 n=208    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.7788  fee>0 0.7788
+     B/FWD          s5 n=208    joined 1.0000  has_tm 1.0000  documented 1.0000  paid 0.6442  fee>0 0.6442
+
+B.5  COMPETITIVE AND CLUB CONTEXT - cardinality on the development cells
+     cell                 n  comp uq  club uq
+     A/GK               110        8       92
+     A/DEF              653        8      183
+     A/MID              553        8      172
+     A/FWD              398        8      160
+     B/GK               211        8      143
+     B/DEF             1154        8      215
+     B/MID              938        8      205
+     B/FWD              733        8      207
+
+
+========================================================================================================
+PART C - THE RECONSIDERED FIELDS, AND THE AVAILABILITY INDICATORS
+========================================================================================================
+
+C.1  height AND weight - IS THE VALUE CONTEMPORANEOUS WITH THE SEASON?
+     Test: a player observed in >=3 distinct calendar seasons. Real adult weight moves
+     a few kg a year; adult height does not move at all. If both are near-constant AND
+     vary at the same rate, the variation is source revision, not measurement.
+
+     Combined Data writes 0 for an unknown height or weight, so "non-null" is not
+     coverage. On the 47539 in-scope spells:
+       Height == 0 : 1054 (0.0222)   Weight == 0 : 1488 (0.0313)   either null: 0
+
+     excluding the placeholder zeros, players in >=3 distinct seasons: 6385 (36941 spells)
+       Height  constant across all his seasons: 0.9594   varies: 0.0406   when it varies, range median 2.0  p95 8.0  max 15.0
+       Weight  constant across all his seasons: 0.9627   varies: 0.0373   when it varies, range median 4.0  p95 12.0  max 23.0
+
+       Height  varies for 0.0738 of players aged <=19 at some observed season, and 0.0346 of those always >=20
+       Weight  varies for 0.0717 of players aged <=19 at some observed season, and 0.0311 of those always >=20
+
+     Reading: adult height cannot change, so every Height change is a source revision.
+     Weight changes at a similar rate and with a similar age pattern, so the Weight
+     series is not a per-season measurement either. Both behave as ONE value per player,
+     revised occasionally, and carried unchanged into every season file.
+
+C.2  birth_country AND passport_country
+     Stage 1 stores both as the Python repr of the source value, so passport_country is
+     the string of a LIST, e.g. "['Angola', 'Portugal']", and birth_country carries
+     its own quote characters.
+
+     cell          n birth uq passp raw uq passp parsed  one pass   b==first  b in list
+     A/GK        110      29         44           36    0.7545     1.0000     1.0000
+     A/DEF       653      56        173           89    0.5957     1.0000     1.0000
+     A/MID       553      64        170           88    0.5895     1.0000     1.0000
+     A/FWD       398      60        145           80    0.5452     1.0000     1.0000
+     B/GK        211      40         71           49    0.7536     1.0000     1.0000
+     B/DEF      1154      72        261          107    0.6075     1.0000     1.0000
+     B/MID       938      80        248          103    0.6077     1.0000     1.0000
+     B/FWD       733      77        231          106    0.5471     1.0000     1.0000
+
+     -> birth_country is the first listed passport on 1.0000 of rows and appears somewhere
+        in the passport list on 1.0000. As raw categoricals the two are near-duplicates,
+        and passport_country in its stored form is a list string, not a category.
+
+C.3  foot
+     A/GK     n=110    right 93 (0.845)  left 17 (0.155)
+     A/DEF    n=653    right 421 (0.645)  left 230 (0.352)  both 2 (0.003)
+     A/MID    n=553    right 444 (0.803)  left 107 (0.193)  both 2 (0.004)
+     A/FWD    n=398    right 299 (0.751)  left 95 (0.239)  both 4 (0.010)
+     B/GK     n=211    right 183 (0.867)  left 28 (0.133)
+     B/DEF    n=1154   right 747 (0.647)  left 405 (0.351)  both 2 (0.002)
+     B/MID    n=938    right 749 (0.799)  left 183 (0.195)  both 6 (0.006)
+     B/FWD    n=733    right 566 (0.772)  left 157 (0.214)  both 10 (0.014)
+
+C.4  METRIC AVAILABILITY INDICATORS - how many actually vary?
+     A flag that is constant on a cell carries no information there. Measured on the
+     development split of each single-season cell.
+
+     cell           n   n_flags   constant     vary <1%    vary >=1%
+     A/GK         110        21         20            1            0
+     A/DEF        653        71         62            2            7
+     A/MID        553        71         64            4            3
+     A/FWD        398        68         60            3            5
+     B/GK         211        21         20            1            0
+     B/DEF       1154        71         62            2            7
+     B/MID        938        71         64            5            2
+     B/FWD        733        68         60            3            5
+
+     the flags that genuinely vary, with their valid share (A/FWD single, the clearest):
+       Penalty conversion, %                                      0.2764
+       Accurate crosses from left flank, %                        0.9673
+       Accurate crosses from right flank, %                       0.9799
+       Accurate through passes, %                                 0.9849
+       Accurate smart passes, %                                   0.9899
+       Average long pass length, m                                0.9925
+       Accurate long passes, %                                    0.9925
+       Accurate crosses, %                                        0.9950
+
+C.5  tier_best AND n_comps - DO THEY CARRY ANYTHING BEYOND tier?
+     Both exist to describe the rare player-season spanning two in-scope competitions.
+
+     cell          n   tier==best   n_comps==1   tier uq
+     A/GK        110       1.0000       1.0000         2
+     A/DEF       653       0.9969       0.9923         2
+     A/MID       553       0.9964       0.9855         2
+     A/FWD       398       0.9950       0.9899         2
+     B/GK        211       1.0000       1.0000         2
+     B/DEF      1154       0.9983       0.9957         2
+     B/MID       938       0.9979       0.9904         2
+     B/FWD       733       0.9959       0.9918         2
+
+     classification_A multi: tier_best differs from tier on 64 of 17140 occupied slots (0.0037)
+     classification_B multi: tier_best differs from tier on 48 of 13945 occupied slots (0.0034)
+
+     -> on the GK cells both are CONSTANT. Elsewhere they move on under 1.5% of rows.
+        They describe how the row was built, not the player.

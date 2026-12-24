@@ -1,0 +1,221 @@
+============================================================================================================
+s20 -- verifying PROPOSAL.md (consolidated) against evidence/
+============================================================================================================
+
+1. THE ADOPTED CONFIGURATION
+   [PASS] thresholds 0.0085 / 0.085 / 0.12495                            
+   [PASS] 1,692 candidate variables                                      
+   [PASS] 1,664 numeric + 28 categorical variables                       
+   [PASS] 796 selected candidates (47.0%)                                
+   [PASS] 838 feature columns                                            
+   [PASS] 787 numeric + 51 indicators = 838                              
+   [PASS] 9 categorical variables selected -> 55 indicators              
+   [PASS] no "838 of 1,692" unit-mixing outside the warning that names it 1 occurrence(s)
+
+2. LITERATURE-BASED STARTING POINT
+   [PASS] Cohen / Romano / Hall cited                                    
+   [PASS] conventions distinguished from validated FS thresholds         
+   [PASS] 0.147 ~ 57% of cross-pairs                                     
+   [PASS] 216 Elite->Superstar-only cells, 80 selected, 53 fail Spearman 216 / 80 / 53
+   [PASS] two GK features with rho ~ 0 and Cliff 0.230 / 0.259           deltas [0.235, 0.259]
+
+3. THE DECISION RULE
+   [PASS] 1-of-3 (R5) = 980 columns, null 26.5 / 23.3, ratio 2.41        980 26.5 23.3 2.41
+   [PASS] 2-of-3 (R1) = 749 columns, null 6.0 / 5.4, ratio 7.81          749 6.0 5.4 7.81
+   [PASS] IUT (R3) = 763 columns, null 6.6 / 5.9, ratio 7.24             763 6.6 5.9 7.24
+   [PASS] 2-of-3 at -15% (R2) = 838 columns, null 9.1 / 8.2, ratio 5.84  838 9.1 8.2 5.84
+   [PASS] R4 (Fisher+BH) = 837 columns, null 0.2%                        
+   [PASS] relevance-stage ratios also quoted (2.47 / 8.24 / 7.60 / 6.06) 
+   [PASS] IUT escape route admits 14 of 1,652 cells (0.85%)              14 cells = 0.85%
+   [PASS] R4/R1 ranges 0.50 (clsA_GK_single, 110 rows) to 1.50 (clsB_DEF_single, 1,154 rows) 0.50 (clsA_GK_single) .. 1.50 (clsB_DEF_single)
+   [PASS] R4/R1 correlates 0.879 with population size, 0.735 with pool size 0.879 / 0.735
+   [PASS] A5_max_fee_log named as the 3-of-3 casualty                    
+   [PASS] BH described as FDR <= q, NOT as an FDP estimate               
+
+4. SENSITIVITY LADDER
+   [PASS] 0%: candidates 829 relevant / 707 final                        829 / 707
+   [PASS] 0%: columns 875 relevant / 126 removed / 749 final             875 / 126 / 749
+   [PASS] 15%: candidates 925 relevant / 796 final                       925 / 796
+   [PASS] 15%: columns 971 relevant / 133 removed / 838 final            971 / 133 / 838
+   [PASS] 30%: candidates 1022 relevant / 881 final                      1022 / 881
+   [PASS] 30%: columns 1068 relevant / 145 removed / 923 final           1068 / 145 / 923
+   [PASS] 50%: candidates 1183 relevant / 1022 final                     1183 / 1022
+   [PASS] 50%: columns 1229 relevant / 165 removed / 1064 final          1229 / 165 / 1064
+   [PASS] indicator count constant at 51 across the ladder               
+
+   block retention
+   [PASS]    raw professional 924 -> 416/473/525/598                     (np.int64(924), np.int64(416), np.int64(473), np.int64(525), np.int64(598))
+   [PASS]    engineered current 156 -> 112/121/127/131                   (np.int64(156), np.int64(112), np.int64(121), np.int64(127), np.int64(131))
+   [PASS]    economic information 32 -> 32/32/32/32                      (np.int64(32), np.int64(32), np.int64(32), np.int64(32), np.int64(32))
+   [PASS]    other current context 172 -> 123/127/129/137                (np.int64(172), np.int64(123), np.int64(127), np.int64(129), np.int64(137))
+   [PASS]    economic development 48 -> 41/43/44/46                      (np.int64(48), np.int64(41), np.int64(43), np.int64(44), np.int64(46))
+   [PASS]    professional development 312 -> 21/35/55/102                (np.int64(312), np.int64(21), np.int64(35), np.int64(55), np.int64(102))
+   [PASS]    other historical 48 -> 4/7/11/18                            (np.int64(48), np.int64(4), np.int64(7), np.int64(11), np.int64(18))
+   [PASS]    block offered totals sum to 1,692                           
+   [PASS] raw professional gains +57, professional development +14 at 15% 
+
+   permutation null and the trade-off
+   [PASS] 0%: null 6.0/5.4 obs 49.6/42.3 ratio 7.81 fdp 7.8              6.0 5.4 49.6 42.3 7.81 7.8
+   [PASS] 15%: null 9.1/8.2 obs 55.4/47.6 ratio 5.84 fdp 9.8             9.1 8.2 55.4 47.6 5.84 9.8
+   [PASS] 30%: null 14.2/12.5 obs 61.3/52.8 ratio 4.21 fdp 12.8          14.2 12.5 61.3 52.8 4.21 12.8
+   [PASS] 50%: null 26.9/23.5 obs 71.1/61.3 ratio 2.60 fdp 19.4          26.9 23.5 71.1 61.3 2.60 19.4
+   [PASS] excess 36.8 / 39.5 / 40.3 / 37.8                               36.8 39.5 40.3 37.8
+   [PASS] marginal pass-rate gap +2.7 / +0.8 / -2.5                      
+   [PASS] the gap is NOT presented as a quantity of genuine signal       
+   [PASS] ratio falls monotonically                                      
+
+   per-dataset ladder table
+   [PASS] every per-dataset "columns / null" cell appears in the document []
+
+   goalkeeper limitation
+   [PASS] 0%: GK 114 / 24.6%  other 635 / 2.8%                           114 24.6 635 2.8
+   [PASS] 15%: GK 123 / 32.4%  other 715 / 4.9%                          123 32.4 715 4.9
+   [PASS] 30%: GK 132 / 40.7%  other 791 / 8.7%                          132 40.7 791 8.7
+   [PASS] 50%: GK 150 / 54.5%  other 914 / 19.3%                         150 54.5 914 19.3
+   [PASS] GK populations 110-211 distinct players                        
+
+5. JUSTIFICATION FOR THE RELAXATION
+   [PASS] strictly nested: 0 features lost                               0 lost
+   [PASS] Jaccard 0.887                                                  0.8869
+   [PASS] 96 gained at relevance, 89 survive, 7 displaced                96 / 89
+   [PASS] +89 columns (749 -> 838)                                       
+   [PASS] professional development median eta2 0.0023 / rho 0.035 / cliff 0.097 0.0023 0.035 0.097
+   [PASS] raw professional median eta2 0.0149 / rho 0.115 / cliff 0.250  0.0149 0.115 0.250
+   [PASS] NO claim that the relaxation improves predictive performance   
+   [PASS] explicit: excluded features are not shown to be uninformative  
+
+6. ASSOCIATION MEASURES
+   [PASS] eps2: corr 0.9351, agrees 92.1%, 61 selections change (3.69%)  0.9351 92.1% 61
+   [PASS] all 61 eps2-affected cells passed >= 1 rank criterion anyway   
+   [PASS] MI rank corr 0.6808 (NOT 0.902) and rejected on the threshold, not on agreement 0.6808
+   [PASS] 120 non-monotonic cells; dCor flags 6 (5.0%); 2-of-3 selects 16 (13.3%) 120 / 6 / 16
+   [PASS] clustering named as not a measure problem                      
+   [PASS] adding a 4th criterion to 2-of-m makes selection strictly easier 
+
+   Somers D correction
+   [PASS] Somers' D(Y|X) formula stated as (C - D) / (n0 - Tx)           
+   [PASS] tau-b / tau-c / Somers distinguished as different coefficients 
+   [PASS]    median |Somers' D| = 0.0465                                 0.0465
+   [PASS]    median |tau-c| = 0.0648                                     0.0648
+   [PASS]    median |tau-b| = 0.0726                                     0.0726
+   [PASS]    median |rho| = 0.0881                                       0.0881
+   [PASS] Somers' D rank corr with rho = 0.9707 (NOT 0.9934)             0.9707
+   [PASS] tau-c rank corr with rho = 0.9934                              
+   [PASS] rate-matched substitution moves 8 of 1,652 (0.48%)             8
+   [PASS] Somers/tau-c lack a published small-effect benchmark (stated)  
+
+7. CATEGORICAL PROCEDURE
+   [PASS] order of operations: pool -> assess -> select -> encode        
+   [PASS]    level-count null k=2: eta2 0.0% / omega2 0.0%               0.0 / 0.0
+   [PASS]    level-count null k=10: eta2 12.3% / omega2 0.3%             12.3 / 0.3
+   [PASS]    level-count null k=15: eta2 41.3% / omega2 0.7%             41.3 / 0.7
+   [PASS]    level-count null k=20: eta2 77.3% / omega2 2.3%             77.3 / 2.3
+   [PASS]    level-count null k=26: eta2 96.3% / omega2 3.7%             96.3 / 3.7
+   [PASS] 9 of 28 variable-cells select                                  
+   [PASS] every selected categorical omega2 matches the document         
+   [PASS] defenders select neither variable                              
+   [PASS] pooling costs 256 of 19,825 observations (1.3%)                256
+   [PASS] Cramer's V rejected: order discarded, min expected 0.1, null 91.5% 
+   [PASS] single-criterion rule for categoricals stated as such          
+
+8. REDUNDANCY PROCEDURE
+   [PASS] 133 redundancy decisions at the adopted configuration          
+   [PASS]    step 1 resolves 5 decisions (frozen implementation)         5
+   [PASS]    step 2 resolves 60 decisions (frozen implementation)        60
+   [PASS]    step 3 resolves 6 decisions (frozen implementation)         6
+   [PASS]    step 4 resolves 57 decisions (frozen implementation)        57
+   [PASS]    step 5 resolves 5 decisions (frozen implementation)         5
+   [PASS] the pipeline/frozen discrepancy is documented: 13 vs 5 at step 1, 8 decisions moved 
+   [PASS] the one resulting selection difference is named exactly        
+   [PASS] without step 4, 62 of 133 would fall to the alphabet; with it, 5 
+   [PASS] step 1 examples match the frozen record (r = 0.952 / 0.913 / 0.924 / 0.916 / 0.907) [0.907, 0.913, 0.916, 0.924, 0.952]
+   [PASS] 4 indicator columns pruned, all foot, r 0.973 to 1.000         
+   [PASS] pair floor non-binding: 0 blocked, min 102 rows / 102 players  
+   [PASS] ETA2_MATERIAL = 0.005 = half the relevance threshold           
+   [PASS] 10 of 133 decisions have incomplete overlap (6 coverage, 4 material eta2) 
+   [PASS] step 4 named an ordering device, not a significance claim      
+
+9. THE PERMUTATION NULL
+   [PASS] single-season: restricted 12.0% vs naive 11.4%                 12.0 / 11.4
+   [PASS] multi-season: restricted 7.6% vs naive 3.1% (2.5x)             7.6 / 3.1
+   [PASS] effect sizes alone do not neutralise clustering (stated)       
+   [PASS] null pass rate and FDP defined as DIFFERENT quantities         
+   [PASS] Storey pi0 formula and all three assumptions stated            
+   [PASS] 8.2% (null) and 9.8% (FDP) both present and labelled           
+
+10. POSITION AND CATEGORY DIAGNOSTICS
+   [PASS] shared outfield candidates 87-88; FWD median eta2 0.0258 vs DEF 0.0048 n=87  0.0258 / 0.0050
+   [PASS] FWD per-criterion on SHARED 69.0/63.2/79.3 vs DEF 34.5/29.9/50.6 69.0/63.2/79.3  34.5/29.9/50.6
+   [PASS] full-set rates 70.3/64.8/80.2 vs 33.3/29.0/49.5, labelled as the full set 70.3/64.8/80.2  33.3/29.0/49.5
+   [PASS] FWD 398 rows vs DEF 653 (fewer rows, larger effects)           
+   [PASS] within-player variance (multi-season): prof devel 45.0% vs raw 22.2% 45.0 / 22.2
+   [PASS] player-collapse ratio A: 2.14 (prof devel) vs 1.47 (raw); B: 1.32 vs 1.27 2.14 1.47 1.32 1.27
+   [PASS] variance test labelled a DIAGNOSTIC, not a proposal            
+   [PASS] professional development retained at 11% at the adopted configuration 
+
+11. MARKET VALUE: CONSTRUCT OVERLAP, NOT LEAKAGE
+   [PASS] mv eta2 range 0.044 to 0.479 (multi 0.247-0.479), rho 0.719, cliff 0.951 0.044-0.479  0.719  0.951
+   [PASS] mv selected in all 16 datasets; economic information 32/32     
+   [PASS] s08 exists and defines the outcome window as ys[5:10] / ys[H:H+5] 
+   [PASS] document cites the correct s08 line numbers for the window     lines [256, 281]
+   [PASS] temporal-validity claim stated AND scoped to the inputs actually verified 
+   [PASS] the eight market-value-derived candidates are named            
+   [PASS] construct overlap and criterion overlap both named             
+   [PASS] 311 single-criterion Elite, 151 (48.6%) market value alone     
+   [PASS] market-value inputs RETAINED as approved                       
+   [PASS] A1-A4 named with ordinary associations 0.010-0.104             
+   [PASS] mv provenance measured: 8 distinct columns, 96 cells, no slot beyond the input panel 8 columns / 96 cells
+
+12. FINAL DIMENSIONS TABLE
+   [PASS] every dataset row matches the measurement                      []
+   [PASS] totals row 1692 / 925 / 796 / 971 / 838 / 787 / 51             
+   [PASS] 12 parked (4 coverage, 8 constant)                             
+   [PASS] final dimensions range 22 to 82                                
+
+13. HISTORICAL OPERATORS
+   [PASS] 408 historical candidates offered across the 8 multi-season datasets 
+   [PASS] 312 of them are professional development                       
+   [PASS]    slope          offered 80 -> 10/15/25/36                    offered 80, [10, 15, 25, 36]
+   [PASS]    vs_peak        offered 82 -> 5/10/15/30                     offered 82, [5, 10, 15, 30]
+   [PASS]    vs_mean_prior  offered 70 -> 6/9/12/25                      offered 70, [6, 9, 12, 25]
+   [PASS]    vs_prev        offered 80 -> 0/1/3/11                       offered 80, [0, 1, 3, 11]
+   [PASS] vs_prev is the weakest at EVERY rung of the ladder             
+   [PASS] 35 professional-development columns span 25 distinct raw metrics 35 cols / 25 metrics
+   [PASS] single-season datasets contain no historical features by construction 
+
+14. FAST PRUNER EQUIVALENCE (exactness of s05b)
+   [PASS]    clsA_MID_single identical (38 kept, 6 dropped)              
+   [PASS]    clsB_FWD_multi identical (67 kept, 13 dropped)              
+   [PASS]    clsA_GK_multi identical (36 kept, 3 dropped)                
+
+15. SCOPE BOUNDARY
+   [PASS] no estimator / resampling / imputation / scaling call in any script 24 scripts scanned; no hits
+   [PASS] every parquet loader filters to the development split          8 loaders, offenders []
+   [PASS] nesting discipline stated (refit inside each CV fold)          
+   [PASS] no stray %% format artefacts in the document                   
+   [PASS] no forbidden element claimed (fixed count / position thresholds / quotas) 
+   [PASS] 14 limitations present                                         
+
+16. THE APPROVED DOCUMENTATION CORRECTIONS
+   [PASS] 1. eta2 is a decomposition of the FEATURE, not of class membership 
+   [PASS]    descriptive estimation separated from ANOVA inference; old claim withdrawn 
+   [PASS] 2. 129 candidate removals vs 133 column removals, reconciled by 4 indicators 
+   [PASS]    the arithmetic holds at every rung (126-4=122, 145-4=141, 165-4=161) 
+   [PASS] 3. GK null labelled P(pass | uninformative), separated from the 29.9% estimated FDP GK fdp 29.9, outfield 6.1
+   [PASS]    GK observed pass rates 57.1 / 61.6 / 66.2 / 75.3 quoted     
+   [PASS] 4. professional-development median max|delta| 0.097 EXCEEDS the 50% threshold 0.0735 median 0.0970 vs 0.0735
+   [PASS]    per-rung criterion pass rates for the category are stated   
+   [PASS] 5. the category table is split into the two units; other-context 81/85/87/95 
+   [PASS]    the two tables differ only in that row, by the indicator expansion 
+   [PASS] 6. the permutation-stage approximation is disclosed beside the null tables 
+   [PASS]    the observed-minus-null difference is renamed a pass-rate gap 
+   [PASS]    the FDP is labelled assumption-dependent wherever it is quoted 
+   [PASS] 7. eta2 - omega2 gap is ~2/n and LARGEST in the smallest dataset (0.0182) GK 0.0182 vs DEF_multi 0.0010
+   [PASS]    omega2 substitution would move 35 of 1,652 selections; procedure unchanged 35 flips
+   [PASS] 8. market-value conclusion scoped; what it does not cover is stated 
+   [PASS] 9. nothing was removed: ladder, literature, measures, rules, limitations all present 
+   [PASS] 10. the step-1 threshold inconsistency found by the freeze is recorded 
+
+============================================================================================================
+   172 checks, 172 passed, 0 FAILED
+============================================================================================================

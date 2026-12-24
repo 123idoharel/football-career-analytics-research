@@ -1,0 +1,60 @@
+========================================================================================================
+s19 -- Somers' D, computed and named correctly
+========================================================================================================
+
+   1652 of 1652 feature-cells scored on all four ordinal coefficients.
+
+1. THE THREE COEFFICIENTS ARE NOT THE SAME STATISTIC
+
+                              median       mean        max
+   --------------------------------------------------------
+   Spearman |rho|             0.0881     0.1126     0.7188
+   Somers' |D(Y|X)|           0.0465     0.0651     0.5297
+   Stuart |tau-c|             0.0648     0.0868     0.6733
+   Kendall |tau-b|            0.0726     0.0931     0.5977
+
+   Somers' D(Y|X) excludes pairs tied on the FEATURE. With a continuous feature and a
+   three-level target almost no pairs are tied on the feature and most are tied on the target,
+   so D(Y|X) is close to Kendall tau-a and runs systematically SMALLER than Spearman rho, which
+   is computed on midranks. Stuart tau-c rescales for the table shape and runs smaller still.
+   Reporting any of them against the 0.10 benchmark that Cohen states for a CORRELATION would
+   be a category error.
+
+2. HOW THEY RANK FEATURES
+
+   pair                               Spearman rank correlation
+   ----------------------------------------------------
+   |rho| vs Somers' |D(Y|X)|                         0.9707
+   |rho| vs Stuart |tau-c|                           0.9934
+   |rho| vs Kendall |tau-b|                          0.9989
+   Somers' |D| vs Stuart |tau-c|                     0.9532
+
+   All four order the features almost identically. They differ in SCALE, not in ranking.
+
+3. WOULD SUBSTITUTING ONE CHANGE A SELECTION?
+
+   A substitution needs a threshold. Since no published small-effect benchmark exists for
+   Somers D or Stuart tau-c, the only defensible comparison is to ask what threshold would
+   reproduce the same criterion pass rate as |rho| >= 0.10, and then whether selections move.
+
+   |rho| >= 0.10 passes 45.2% of cells.
+   Somers' |D(Y|X)|     matched threshold 0.0528 -> 8 of 1652 selections change (0.48%)
+   Stuart |tau-c|       matched threshold 0.0735 -> 14 of 1652 selections change (0.85%)
+
+   At the rate-matched threshold the substitution is close to a relabelling. The reason to keep
+   Spearman is therefore not that it performs better on these data -- it is that |rho| >= 0.10
+   is a published benchmark for a correlation coefficient (Cohen 1988), and the alternatives
+   would require a threshold chosen from our own data, which is exactly what the methodology
+   is trying to avoid for the relevance criteria.
+
+4. WHAT THE PREVIOUS ROUND REPORTED
+
+   The figure previously printed as "Somers D, rank correlation 0.9934 with rho" was Stuart
+   tau-c. The correct values are:
+
+      Stuart tau-c      vs |rho|   rank correlation 0.9934
+      Somers' D(Y|X)    vs |rho|   rank correlation 0.9707
+
+   The substantive conclusion is unchanged: every monotone ordinal coefficient ranks these
+   features the same way, and none of them has a published small-effect benchmark that Spearman
+   lacks. The name and the number are now correct.

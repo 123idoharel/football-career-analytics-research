@@ -1,0 +1,94 @@
+
+========================================================================================================
+C04 -- CLUB IDENTITY ACROSS ADJACENT SEASONS
+========================================================================================================
+
+========================================================================================================
+4.1 THE COMPETITION -> COUNTRY MAPPING
+========================================================================================================
+   reference: professional_level/HANDOVER_SAGI/reference/leagues.csv
+   rows 131 | competitions in the spells table 131
+   competitions covered by the mapping : 131 of 131
+   distinct countries                  : 78 (from 79 raw labels after normalising {'China PR': 'China'})
+   competitions with NO country        : 0 
+
+   CROSS-CHECK -- the reference league tier against the spells table:
+      competitions where the tier agrees exactly : 131 of 131 (1.0000)
+
+   The mapping is independent of the spells table, so exact tier agreement on every
+   competition is evidence that it describes the same 131 competitions.
+
+   WHY THE CHINA NORMALISATION MATTERS -- it is not cosmetic. The Chinese Super League and
+   China League One are a promotion/relegation pair, so clubs move between them. Counting the
+   two labels as different countries would have treated every such move as a different club:
+      club names spanning >1 country, RAW labels        : 59 (666 cells)
+      club names spanning >1 country, NORMALISED labels : 37 (533 cells)
+      -> 22 club names (133 cells) are Chinese clubs moving between the two Chinese divisions,
+         not same-named clubs in different countries. The normalisation keeps their windows
+         intact. Figures below use the normalised labels.
+
+========================================================================================================
+4.2 CLUB DISPLAY NAMES SHARED ACROSS COUNTRIES
+========================================================================================================
+   distinct club display names            : 3,529
+   names appearing in MORE THAN ONE country: 37  (0.0105)
+   club-season-competition cells involved : 533  (0.0245 of all cells)
+
+   The colliding names, with their countries:
+      Al Ahli                    Qatar (tier 5, 11 cells) | Saudi Arabia (tier 4, 10 cells)
+      Al Ain                     Saudi Arabia (tier 4, 1 cells) | United Arab Emirates (tier 5, 11 cells)
+      Al Ittihad                 Egypt (tier 5, 8 cells) | Saudi Arabia (tier 4, 11 cells)
+      Al Mokawloon               Egypt (tier 5, 7 cells) | Saudi Arabia (tier 4, 1 cells)
+      Al Shabab                  Saudi Arabia (tier 4, 11 cells) | United Arab Emirates (tier 5, 2 cells)
+      Alianza                    Colombia (tier 4, 10 cells) | El Salvador (tier 8, 9 cells) | Panama (tier 8, 9 cells)
+      Alta                       Norway (tier 8, 7 cells) | USA (tier 8, 1 cells)
+      Aris                       Cyprus (tier [5, 8], 9 cells) | Greece (tier 3, 8 cells)
+      Arsenal                    Argentina (tier [3, 7], 10 cells) | Belarus (tier 6, 1 cells) | England (tier 1, 11 cells)
+      Athletic Club              Brazil (tier [5, 7], 2 cells) | Spain (tier 1, 1 cells)
+      Atlético Nacional          Colombia (tier 4, 10 cells) | Panama (tier 8, 1 cells)
+      Aurora                     Bolivia (tier 7, 8 cells) | Guatemala (tier 8, 1 cells)
+      Barcelona                  Ecuador (tier 5, 10 cells) | Spain (tier 1, 11 cells)
+      Everton                    Chile (tier 6, 10 cells) | England (tier 1, 11 cells)
+      ... and 23 more
+
+   WOULD TIER PROXIMITY ALONE RESOLVE THEM?
+   For each colliding name, the question is whether the countries it spans sit at DIFFERENT
+   league tiers. Where two countries place the same name at the SAME tier, tier proximity has
+   nothing to choose on and picks by minutes -- i.e. arbitrarily.
+
+      colliding names where two countries share a league tier : 6 of 37
+         Alianza                    {'Colombia': np.int64(4), 'El Salvador': np.int64(8), 'Panama': np.int64(8)}
+         Alta                       {'Norway': np.int64(8), 'USA': np.int64(8)}
+         Fram                       {'Iceland': np.int64(8), 'Norway': np.int64(8)}
+         Independiente              {'Argentina': np.int64(3), 'El Salvador': np.int64(8), 'Panama': np.int64(8)}
+         Sandviken                  {'Norway': np.int64(8), 'Sweden': np.int64(8)}
+         Santa Cruz                 {'Bolivia': np.int64(7), 'Brazil': np.int64(5)}
+
+      -> tier proximity alone leaves 6 club names it cannot resolve. The country constraint
+         resolves every collision, because a club does not change country between seasons.
+
+   ADJACENT-SEASON IMPACT -- candidate pairs within +/-3 seasons that share a club name but
+   belong to different countries, i.e. pairs the window must never average together:
+      candidate pairs within the window      : 113,071
+      pairs spanning different countries     : 2,520  (0.0223)
+      of those, pairs at the SAME league tier: 174  <- invisible to tier proximity
+      of those, within +/-1 league tier      : 950
+
+========================================================================================================
+4.3 THE IDENTITY RULE THE BUILD APPLIES
+========================================================================================================
+   A row in an adjacent season is accepted as the SAME CLUB as the target cell only if:
+      1. the club display name is identical, AND
+      2. the competition belongs to the SAME COUNTRY as the target cell competition.
+   Among the accepted candidates for each adjacent season, the one whose league tier is
+   closest to the target is taken, with total minutes breaking ties -- this follows a club
+   through promotion and relegation inside its own pyramid.
+
+   The country constraint is a hard filter and the tier rule only orders what survives it.
+   Club identity cannot be verified more strongly than this from the available data: the
+   spells table carries no club key, only a display name, so country plus competition plus
+   league tier is the full extent of the identity information in the layer.
+
+========================================================================================================
+END OF C04 -- identity evidence only; no tier assigned.
+========================================================================================================

@@ -1,0 +1,113 @@
+g02b -- complementarity of the two relevance measures
+================================================================================================
+
+0  CALIBRATION -- the implementation, on relations whose answer is known
+
+            relation  abs_rho    eta  difference
+linear, |rho| ~ 0.29   0.2780 0.2867      0.0087
+linear, |rho| ~ 0.08   0.0810 0.0821      0.0011
+        pure U-shape   0.0165 0.6855      0.6690
+         independent   0.0008 0.0000     -0.0008
+
+  linear agreement: True | U-shape detected: True | independence reads near zero: True
+  The bias correction matters here: at ten bins and n = 20,000 the UNCORRECTED ratio under
+  independence is sqrt((k-1)/(n-1)) = 0.0212, which is already an appreciable fraction of the
+  0.050 threshold; the corrected statistic reads 0.0000 instead.
+
+1  AGREEMENT across the real candidate variables
+
+  2574 numeric (dataset, variable, horizon) cells.
+  Spearman between |rho| and eta across cells: 0.8653
+  Pearson  between |rho| and eta across cells: 0.9279
+  eta exceeds |rho| in 62.3% of cells; median eta - |rho| = +0.0036
+
+  by block (median of each measure):
+                            abs_rho    eta   dcor  abs_partial
+block                                                         
+A economic development       0.1993 0.1965 0.1900       0.0359
+B professional development   0.0473 0.0831 0.0724       0.0218
+C league-level development   0.0624 0.0745 0.0703       0.0279
+E playing-time development   0.0642 0.1114 0.0939       0.0260
+raw input                    0.0290 0.0364 0.0436       0.0340
+single-season engineered     0.0828 0.0835 0.0852       0.0599
+
+2  DISAGREEMENT AT THE THRESHOLD (per-variable, pass at any horizon)
+
+ threshold  variables  rho_only  eta_only  both  neither  either_total  both_total
+     0.100        878         8        55   180      635           243         180
+     0.085        878        12        66   223      577           301         223
+     0.070        878        18        84   282      494           384         282
+     0.050        878        13        99   404      362           516         404
+
+  `eta_only` is what the second measure ADDS; `rho_only` is what it would lose if it
+  replaced Spearman. Both numbers matter and they are not symmetric.
+
+3  IS THE DISAGREEMENT REAL?  Curvature of the variables the ratio admits alone
+
+                                              count    mean     std      min     50%     90%     max
+kind     label                                                                                      
+eta_only admitted by the ratio alone       83.00000 0.00656 0.00642  0.00000 0.00296 0.01521 0.01921
+rho_pass admitted by Spearman (reference) 160.00000 0.00114 0.00263 -0.00000 0.00025 0.00257 0.01323
+
+  median curvature: ratio-only 0.00296 vs Spearman-admitted 0.00025  (ratio 11.87x)
+  share with curvature above 0.001: ratio-only 73.5%, Spearman-admitted 20.0%
+
+  The variables the ratio admits alone, ordered by what it sees:
+setting pos                         variable  abs_rho    eta  curvature
+  multi DEF            HB[Goals per 90]slope   0.0245 0.2146     0.0074
+  multi FWD HB[Progressive runs per 90]slope   0.0691 0.1981     0.0177
+  multi DEF                              HE8   0.0552 0.1951     0.0189
+  multi DEF            HB[Duels won, %]slope   0.0575 0.1902     0.0170
+  multi DEF     HB[Aerial duels won, %]slope   0.0538 0.1880     0.0185
+  multi DEF          HB[Assists per 90]slope   0.0413 0.1876     0.0040
+  multi DEF   HB[Touches in box per 90]slope   0.0548 0.1873     0.0192
+  multi  GK            HB[Save rate, %]slope   0.0446 0.1865     0.0142
+  multi FWD            HB[Duels won, %]slope   0.0403 0.1846     0.0151
+  multi FWD       HB[Key passes per 90]slope   0.0514 0.1833     0.0148
+  multi  GK  HB[Prevented goals per 90]slope   0.0563 0.1822     0.0149
+  multi DEF               HB[xG per 90]slope   0.0311 0.1809     0.0161
+  multi FWD               HB[xA per 90]slope   0.0586 0.1800     0.0142
+  multi DEF      HB[Accurate passes, %]slope   0.0416 0.1782     0.0172
+  multi FWD          HB[Assists per 90]slope   0.0461 0.1768     0.0125
+  multi FWD                              HE8   0.0691 0.1759     0.0128
+  multi FWD      HB[Accurate passes, %]slope   0.0119 0.1750     0.0151
+  multi MID      HB[Accurate passes, %]slope   0.0371 0.1739     0.0153
+  multi DEF HB[Progressive runs per 90]slope   0.0621 0.1737     0.0147
+  multi MID            HB[Duels won, %]slope   0.0393 0.1732     0.0152
+
+4  THE UNORDERED CATEGORICALS
+
+  14 (dataset, variable) pairs over foot, pos_primary.
+setting pos    variable  abs_rho    eta
+  multi DEF        foot      NaN 0.0249
+  multi DEF pos_primary      NaN 0.0487
+  multi FWD        foot      NaN 0.0318
+  multi FWD pos_primary      NaN 0.0712
+  multi  GK        foot      NaN 0.0000
+  multi MID        foot      NaN 0.0395
+  multi MID pos_primary      NaN 0.0414
+ single DEF        foot      NaN 0.0427
+ single DEF pos_primary      NaN 0.0532
+ single FWD        foot      NaN 0.0612
+ single FWD pos_primary      NaN 0.0438
+ single  GK        foot      NaN 0.0596
+ single MID        foot      NaN 0.0508
+ single MID pos_primary      NaN 0.0388
+
+  |Spearman| is UNDEFINED for every one of them -- an unordered categorical has no ranks to
+  correlate. Any rule that requires BOTH measures therefore excludes every unordered
+  categorical variable by construction, whatever its relationship to the target. That is a
+  property of the rule, not a finding about the data.
+
+5  DISTANCE CORRELATION -- measured, preserved, NOT used as a criterion
+
+  The distance-correlation measurements for all eight datasets are preserved in
+  g01_measures.csv and in g01_dcor_stability.csv. They are NOT a criterion in any of the
+  three configurations under comparison, and no further distance-correlation computation
+  was performed. The reason it is not proposed as a threshold statistic is recorded in
+  SELECTION_COMPARISON.md section 9 and rests on the seed-sensitivity measurement below.
+
+  160 variables measured at three subsample seeds: median spread 0.0105, 90th percentile 0.0209, max 0.0337, against threshold steps of 0.015.
+
+
+g02b complete

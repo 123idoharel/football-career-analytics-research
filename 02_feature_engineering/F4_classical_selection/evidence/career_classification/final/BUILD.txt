@@ -1,0 +1,59 @@
+========================================================================================================
+FREEZE -- applying the approved selection to all 16 datasets
+========================================================================================================
+
+   thresholds   eta^2 >= 0.0085   |rho| >= 0.085   max|Cliff d| >= 0.12495   pass 2 of 3
+   categorical  pool at 10 distinct players -> omega^2 >= 0.010 -> one-hot, no reference level
+   redundancy   |r| >= 0.90, floor 100 rows / 50 players, five-step rule on common rows
+
+   clsA_GK_single          135 rows ( 110 dev)   36 cand ->  25 relevant ->  22 var /  22 col
+   clsA_DEF_single         795 rows ( 653 dev)   95 cand ->  35 relevant ->  30 var /  30 col
+   clsA_MID_single         681 rows ( 553 dev)   95 cand ->  44 relevant ->  38 var /  38 col
+   clsA_FWD_single         490 rows ( 398 dev)   95 cand ->  73 relevant ->  62 var /  67 col
+   clsB_GK_single          255 rows ( 211 dev)   36 cand ->  30 relevant ->  27 var /  27 col
+   clsB_DEF_single        1431 rows (1154 dev)   95 cand ->  50 relevant ->  44 var /  44 col
+   clsB_MID_single        1156 rows ( 938 dev)   95 cand ->  58 relevant ->  48 var /  48 col
+   clsB_FWD_single         912 rows ( 733 dev)   95 cand ->  70 relevant ->  59 var /  63 col
+   clsA_GK_multi           405 rows ( 330 dev)   68 cand ->  39 relevant ->  36 var /  36 col
+   clsA_DEF_multi         2417 rows (1981 dev)  151 cand ->  61 relevant ->  55 var /  55 col
+   clsA_MID_multi         1977 rows (1604 dev)  153 cand ->  82 relevant ->  70 var /  70 col
+   clsA_FWD_multi         1504 rows (1227 dev)  153 cand ->  86 relevant ->  73 var /  82 col
+   clsB_GK_multi           395 rows ( 319 dev)   68 cand ->  43 relevant ->  38 var /  38 col
+   clsB_DEF_multi         2293 rows (1880 dev)  151 cand ->  65 relevant ->  58 var /  58 col
+   clsB_MID_multi         1826 rows (1480 dev)  153 cand ->  82 relevant ->  67 var /  82 col
+   clsB_FWD_multi         1444 rows (1172 dev)  153 cand ->  82 relevant ->  69 var /  78 col
+
+   dataset                      cand  relevant   removed VARIABLES   COLUMNS indicators
+   --------------------------------------------------------------------------------------
+   clsA_GK_single                 36        25         3        22        22         0
+   clsA_DEF_single                95        35         5        30        30         0
+   clsA_MID_single                95        44         6        38        38         0
+   clsA_FWD_single                95        73        12        62        67         7
+   clsB_GK_single                 36        30         3        27        27         0
+   clsB_DEF_single                95        50         6        44        44         0
+   clsB_MID_single                95        58        10        48        48         0
+   clsB_FWD_single                95        70        11        59        63         5
+   clsA_GK_multi                  68        39         3        36        36         0
+   clsA_DEF_multi                151        61         6        55        55         0
+   clsA_MID_multi                153        82        12        70        70         0
+   clsA_FWD_multi                153        86        14        73        82        11
+   clsB_GK_multi                  68        43         6        38        38         1
+   clsB_DEF_multi                151        65         7        58        58         0
+   clsB_MID_multi                153        82        15        67        82        16
+   clsB_FWD_multi                153        82        14        69        78        11
+   --------------------------------------------------------------------------------------
+   TOTAL                        1692       925       133       796       838        51
+
+   candidate variables   1692 offered -> 925 relevant -> 129 removed -> 796 FINAL (47.0%)
+   feature columns       971 relevant -> 133 removed -> 838 FINAL (787 numeric + 51 indicators)
+   parked at the validity gate   12
+   dataset column range          22 to 82
+
+   written:
+      data/      16 parquet datasets, all rows and all splits preserved
+      reg/       16 registries
+      inputs/    16 input lists
+      decide/    relevance.csv (1692 rows), redundancy.csv (133), categorical.csv (28),
+                 parked.csv (12), dims.csv (16), spec.json
+      ev/        60 evidence files copied from the investigation
+      METHODOLOGY.md  byte-identical copy of ../PROPOSAL.md

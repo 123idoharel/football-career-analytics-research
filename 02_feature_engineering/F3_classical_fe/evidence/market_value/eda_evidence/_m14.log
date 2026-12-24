@@ -1,0 +1,131 @@
+
+========================================================================================================
+   1  APPLICABILITY
+========================================================================================================
+id                                        name          family  needs_ref    GK   DEF   MID   FWD
+R1               total ball progression per 90     progression      False False  True  True  True
+R2                  carry share of progression     progression      False False  True  True  True
+R3                  successful dribbles per 90     progression      False False  True  True  True
+R4                   accelerations per dribble     progression      False False  True  True  True
+R5                progressive accuracy premium     progression      False False  True  True  True
+R6              accurate through passes per 90     progression      False False  True  True  True
+N1           accurate passes to the box per 90        creation      False False  True  True  True
+N2                accurate smart passes per 90        creation      False False  True  True  True
+N3                     accurate crosses per 90        creation      False False  True  True  True
+N4                    assists over expectation        creation      False False  True  True  True
+S1                      shots on target per 90       finishing      False False  True  True  True
+S2                     expected goals per shot       finishing      False False  True  True  True
+S3      non-penalty finishing over expectation       finishing      False False  True  True  True
+S4                involvement over expectation       finishing      False False  True  True  True
+U1                     aerial duels won per 90           duels      False  True  True  True  True
+U2                  offensive duels won per 90           duels      False False  True  True  True
+U3                  defensive duels won per 90           duels      False False  True  True  True
+U4                 defensive share of contests           duels      False False  True  True  True
+U5          aerial success above height cohort           duels       True  True  True  True  True
+V1                    forward share of passing passing profile      False  True  True  True  True
+V2                       long share of passing passing profile      False False  True  True  True
+V3                final-third share of passing passing profile      False False  True  True  True
+V4                    forward accuracy premium passing profile      False False  True  True  True
+V5                       long accuracy premium passing profile      False False  True  True  True
+V6              passes given per pass received passing profile      False False  True  True  True
+W1        possession-adjusted defensive volume       defending      False False  True  True  True
+W2                    fouls per defensive duel       defending      False False  True  True  True
+W3                              cards per foul       defending      False False  True  True False
+G1              goals prevented per shot faced     goalkeeping      False  True False False False
+G2                save rate above shot quality     goalkeeping      False  True False False False
+G3       long share of goalkeeper distribution     goalkeeping      False  True False False False
+G4            goalkeeper long accuracy premium     goalkeeping      False  True False False False
+X1           progressive runs above age cohort  cross-category       True False  True  True  True
+X2         smart passes above valuation cohort  cross-category       True False  True  True  True
+X3 progressive accuracy above valuation cohort  cross-category       True False  True  True  True
+X4         progressive passes above age cohort  cross-category       True False  True  True  True
+
+  36 candidates, 102 candidate x position pairs applicable
+
+========================================================================================================
+   2  MEASUREMENT
+========================================================================================================
+  GK   done
+  DEF  done
+  MID  done
+  FWD  done
+
+========================================================================================================
+   3  THE DUPLICATE SCREEN OVER THE WHOLE VOCABULARY
+========================================================================================================
+
+  Each candidate against the single most similar APPROVED INPUT of its cell -- not merely its own
+  components.  A candidate that reorders almost no pairs against some approved input is that
+  input, whatever its components are.
+
+pos id                  nearest_input  rho_nearest  discordant_vs_nearest  is_own_component     n
+FWD X4      Progressive passes per 90       0.9979                 0.0169              True 12132
+ GK U5            Aerial duels won, %       0.9501                 0.0221              True  3582
+ GK G1         Prevented goals per 90       0.9914                 0.0383              True  3992
+ GK G2         Prevented goals per 90       0.9912                 0.0389             False  3992
+DEF N3  Deep completed crosses per 90       0.9786                 0.0484             False 14518
+DEF X4      Progressive passes per 90       0.9830                 0.0550              True 16315
+MID X1        Progressive runs per 90       0.9668                 0.0727              True 13655
+ GK U1            Aerial duels per 90       0.9568                 0.0736              True  3887
+MID N3  Deep completed crosses per 90       0.9543                 0.0740             False 13488
+FWD X3 Accurate progressive passes, %       0.9649                 0.0764              True 12229
+DEF R3                Dribbles per 90       0.9658                 0.0774              True 16066
+DEF R2        Progressive runs per 90       0.9636                 0.0778              True 16417
+FWD N3  Deep completed crosses per 90       0.9538                 0.0788             False 12132
+MID W1             PAdj Interceptions       0.9570                 0.0848              True 13815
+MID R3                Dribbles per 90       0.9586                 0.0857              True 13787
+DEF U2         Offensive duels per 90       0.9592                 0.0870              True 16397
+DEF W1             PAdj Interceptions       0.9532                 0.0878              True 16420
+FWD W1             PAdj Interceptions       0.9476                 0.0917              True 12249
+
+  5 of 102 candidate-cells reorder under 5% of pairs against an approved input:
+      FWD  X4   ~ Progressive passes per 90                rho +0.9979  reorders 0.0169
+      GK   U5   ~ Aerial duels won, %                      rho +0.9501  reorders 0.0221
+      GK   G1   ~ Prevented goals per 90                   rho +0.9914  reorders 0.0383
+      GK   G2   ~ Prevented goals per 90                   rho +0.9912  reorders 0.0389
+      DEF  N3   ~ Deep completed crosses per 90            rho +0.9786  reorders 0.0484
+
+========================================================================================================
+   4  GAIN, AND WHAT SURVIVES AGE AND PRICE
+========================================================================================================
+  306 scored cells: 39 intervals above zero, 111 below, 156 straddling
+
+id          family  cells  scored  above  below    gain  absrho  partial   disc    cov  min_disc_vs_vocab
+R3     progression      9       9      1      0  0.0020  0.0679   0.0805 0.0853 0.9986             0.0774
+U2           duels      9       9      2      0  0.0019  0.0705   0.0796 0.1038 0.9996             0.0870
+X1  cross-category      9       9      0      9 -0.2672  0.0591   0.0793 0.4486 0.9934             0.0727
+G1     goalkeeping      3       3      0      0 -0.0018  0.0389   0.0736 0.5089 0.9997             0.0383
+G2     goalkeeping      3       3      0      0 -0.0070  0.0390   0.0736 0.4991 0.9997             0.0389
+R1     progression      9       9      0      9 -0.1235  0.0158   0.0729 0.3924 0.9997             0.0981
+N1        creation      9       9      0      1 -0.0023  0.0141   0.0588 0.1426 0.9971             0.1106
+N2        creation      9       9      5      0  0.0144  0.0949   0.0569 0.1402 0.9425             0.1314
+S1       finishing      9       9      0      8 -0.0231  0.0125   0.0536 0.2261 0.9928             0.1721
+X4  cross-category      9       9      0      9 -0.3098  0.0257   0.0535 0.4493 0.9934             0.0169
+X3  cross-category      9       9      0      9 -0.1674  0.0187   0.0492 0.4801 0.9996             0.0764
+U5           duels     12      12      0      4 -0.0256  0.0156   0.0489 0.4794 0.9246             0.0221
+R2     progression      9       9      2      2 -0.0072  0.1416   0.0465 0.1196 0.9996             0.0778
+U4           duels      9       9      0      8 -0.0530  0.0361   0.0460 0.5446 0.9997             0.1761
+W1       defending      9       9      0      9 -0.0346  0.0338   0.0457 0.3010 1.0000             0.0848
+U1           duels     12      12      0      4 -0.0066  0.0147   0.0434 0.1363 0.9992             0.0736
+X2  cross-category      9       9      0      9 -0.1699  0.0305   0.0399 0.4911 0.9997             0.1096
+R6     progression      9       9      0      2 -0.0056  0.0173   0.0397 0.2096 0.9564             0.1652
+U3           duels      9       9      2      0  0.0021  0.0704   0.0325 0.1304 0.9996             0.1089
+V4 passing profile      9       9      6      0  0.0367  0.0767   0.0320 0.2937 0.9996             0.2236
+R5     progression      9       9      2      0  0.0052  0.0798   0.0312 0.2306 0.9996             0.1759
+S2       finishing      9       9      2      3 -0.0053  0.0237   0.0288 0.4221 0.9928             0.2034
+N3        creation      9       9      0      3 -0.0034  0.0162   0.0226 0.3391 0.9780             0.0484
+R4     progression      9       9      0      9 -0.0424  0.0330   0.0220 0.2720 0.9986             0.2077
+V2 passing profile      9       9      6      0  0.0130  0.0737   0.0211 0.3715 0.9997             0.1223
+V5 passing profile      9       9      2      0  0.0072  0.0297   0.0200 0.2781 0.9985             0.1143
+V3 passing profile      9       9      6      0  0.0296  0.0784   0.0187 0.4094 0.9997             0.1756
+S4       finishing      9       9      0      0 -0.0078  0.0341   0.0168 0.3046 0.9997             0.1793
+V6 passing profile      9       9      0      4 -0.0196  0.0170   0.0164 0.5972 0.9997             0.6570
+W2       defending      9       9      0      2 -0.0005  0.0557   0.0139 0.5594 0.9996             0.2028
+V1 passing profile     12      12      3      1  0.0131  0.0709   0.0132 0.4922 0.9998             0.2223
+W3       defending      6       6      0      0 -0.0023  0.0314   0.0127 0.1934 0.9987             0.1870
+S3       finishing      9       9      0      0 -0.0044  0.0210   0.0124 0.2775 0.9997             0.1187
+G3     goalkeeping      3       3      0      2 -0.0678  0.0523   0.0105 0.5963 1.0000             0.7753
+G4     goalkeeping      3       3      0      0  0.0162  0.0584   0.0069 0.2647 1.0000             0.2541
+N4        creation      9       9      0      4 -0.0173  0.0132   0.0064 0.1762 0.9997             0.1234
+
+m14 complete

@@ -1,0 +1,124 @@
+
+========================================================================================================
+H09 -- VALIDITY AUDIT OF EVERY CONSTRUCTION (reviewer item 5)
+========================================================================================================
+
+========================================================================================================
+9.1 UNITS
+========================================================================================================
+   candidates audited          : 83
+   dimensionally sound         : 83
+   DIMENSIONALLY UNSOUND       : 0
+
+   CARDINALITY ASSUMPTIONS DECLARED (not defects -- choices the reviewer should see): 5
+     X: age x club_tier                           ordinal factor: club_tier
+     X: age x league_tier                         ordinal factor: tier
+     X: club_tier x leading metric                ordinal factor: club_tier
+     X: club_tier x market value                  ordinal factor: club_tier
+     X: club_tier x minutes                       ordinal factor: club_tier
+
+   `tier` takes only 2 values here (1, 2), so `age x tier` is exactly a per-tier rescaling of
+   age and carries NO spacing assumption. `club_tier` takes 4, so `age x club_tier` does.
+   An alternative with no such assumption -- one term per club-tier level -- is noted in the
+   inventory as an option, not substituted unilaterally.
+
+========================================================================================================
+9.2 OVERLAP -- CAN A SUM COUNT THE SAME EVENT TWICE?
+========================================================================================================
+   Each sum is tested against the parent total that contains its summands. If the sum EXCEEDS
+   that parent by more than the reporting precision, the summands overlap and the sum
+   double-counts.
+
+   WHAT THIS TEST CAN AND CANNOT SHOW. It can DEMONSTRATE overlap -- a sum larger than the
+   whole it is drawn from proves double counting. It CANNOT prove disjointness: three
+   overlapping subtypes can still sum to less than their parent. "Contained" below therefore
+   means "no double count is demonstrable here", not "proven disjoint". Where the source
+   definitions are known to overlap, that is stated separately and carried as a limitation.
+
+   The per-90 metrics are reported to two decimals, so an excess of 0.01 is one unit in the
+   last reported place -- a rounding artefact, not an event counted twice. TOL = 0.011.
+
+   sum                            pos      rows    exceeds   max excess   verdict
+--------------------------------------------------------------------------------------------------------
+   A: incisive passes             DEF       653          0      -18.720   contained
+   A: incisive passes             MID       553          0      -12.100   contained
+   A: incisive passes             FWD       398          0       -8.560   contained
+   A: flank crosses               DEF       653          0        0.010   contained (93 rounding)
+   A: flank crosses               MID       553          0        0.010   contained (124 rounding)
+   A: flank crosses               FWD       398          0        0.010   contained (100 rounding)
+   A: progressive actions         DEF       653          -            -   disjoint by definition
+   A: progressive actions         MID       553          -            -   disjoint by definition
+   A: progressive actions         FWD       398          -            -   disjoint by definition
+   A: goal involvement            DEF       653          -            -   disjoint by definition
+   A: goal involvement            MID       553          -            -   disjoint by definition
+   A: goal involvement            FWD       398          -            -   disjoint by definition
+   A: expected involvement        DEF       653          -            -   disjoint by definition
+   A: expected involvement        MID       553          -            -   disjoint by definition
+   A: expected involvement        FWD       398          -            -   disjoint by definition
+   A: defensive interventions     DEF       653          0       -1.120   contained
+   A: defensive interventions     MID       553          0       -1.350   contained
+
+   NO SUM EXCEEDS ITS PARENT TOTAL in any position beyond the reporting precision, so no
+   double count is demonstrated anywhere in the aggregate family.
+
+   KNOWN DEFINITIONAL OVERLAP, declared because the containment test cannot detect it:
+   `A: incisive passes` = Key + Smart + Through passes. In the source vocabulary a KEY pass is
+   defined by its OUTCOME (it leads to a shot) while SMART and THROUGH are defined by the
+   DELIVERY. A through ball that creates a shot therefore satisfies two of the three criteria
+   and is counted twice. The sum stays in the pool, re-described: it is an INTENSITY
+   AGGREGATE that weights a pass by how many incisive criteria it meets, NOT a count of
+   distinct passes. A reviewer approving it is approving that weighting. The same caution
+   does not apply to `goal involvement`, `expected involvement`, `progressive actions` or
+   `defensive interventions`, whose summands are disjoint event types by definition.
+
+========================================================================================================
+9.3 PERCENTAGE DENOMINATORS
+========================================================================================================
+   For each `volume x percentage` product the implied successful count is reconstructed as
+   volume x percent / 100. If the percentage is denominated on the paired volume, that count
+   can never exceed the volume. A violation would prove the pairing is wrong.
+
+   volume x percentage cells checked : 110
+   cells where the implied count exceeds the volume : 0
+   cells where a percentage falls outside [0, 100]  : 0
+   -> EVERY PERCENTAGE IS PAIRED WITH THE VOLUME IT IS DENOMINATED ON. No reconstructed
+      success count exceeds its volume anywhere in the pool.
+
+   WHAT A FIRST PASS OF THIS AUDIT WRONGLY FLAGGED, recorded so it is not re-discovered:
+   a naive [0, 100] range test reported 19 cells as corrupt. Every one traced to a player who
+   is 100% accurate: the metric store is float32, in which exactly 100 round-trips to
+   100.00000763. The tolerance above is set to 1e-3, two orders of magnitude above float32
+   representation error and far below any real violation. THERE IS NO DATA DEFECT HERE.
+
+   A SEPARATE FINDING, not a defect: `Penalties taken x Penalty conversion, % / 100` would
+   reconstruct PENALTY GOALS, which is already recoverable as `Goals per 90 - Non-penalty
+   goals per 90`. That product is therefore NOT in the pool, and the reason is arithmetic
+   recoverability from approved inputs, not a weak association.
+
+========================================================================================================
+9.4 GENUINE ZERO AGAINST UNDEFINED
+========================================================================================================
+   For every ratio: how many rows are undefined because the denominator is a genuine
+   professional zero (he attempted none), and how many because an input is missing. The two
+   are different facts and the later imputation decision needs them apart.
+
+   ratio cells audited : 246
+   cells with ANY zero denominator : 50
+
+   The ten ratios most affected by a genuine professional zero:
+   candidate                                pos     zero den      missing   coverage
+   E: injury concentration                  DEF          606            0     0.4749
+   E: mean injury length                    DEF          606            0     0.4749
+   E: injury concentration                  MID          510            0     0.4563
+   E: mean injury length                    MID          510            0     0.4563
+   E: injury concentration                  FWD          391            0     0.4666
+   E: mean injury length                    FWD          391            0     0.4666
+   E: mean injury length                    DEF          350            0     0.4640
+   E: injury concentration                  DEF          350            0     0.4640
+   E: injury concentration                  MID          310            0     0.4394
+   E: mean injury length                    MID          310            0     0.4394
+
+   RULE APPLIED THROUGHOUT THE POOL: a zero denominator yields UNDEFINED, never 0. A player
+   who took no penalties has no penalty conversion rate; recording him as 0%% would assert he
+   missed them. The undefined rows are a coverage limitation stated against each candidate,
+   and the imputation decision belongs to a later stage.

@@ -1,0 +1,158 @@
+
+========================================================================================================
+   1  EVERY PROFESSIONAL METRIC IS IN EXACTLY ONE FAMILY
+========================================================================================================
+  families: 7   metrics mapped: 81   duplicated: none   unmapped: none
+
+========================================================================================================
+   2  MARGINAL AND PARTIAL ASSOCIATION, EVERY METRIC x POSITION x HORIZON
+========================================================================================================
+
+  partial_age_value   = Spearman with the target after removing age AND log(current valuation),
+                        both in rank space.  This is the quantity that says whether a metric
+                        carries information the market has not already priced.
+  shrink              = |partial| / |marginal|.  Near 1: the association is its own.  Near 0: it
+                        was age or price all along.
+
+  693 metric x position x horizon cells measured
+
+  BY FAMILY, at +1y -- median |marginal| against median |partial on age and value|:
+              marg                        part                     
+pos            DEF    FWD     GK    MID    DEF    FWD     GK    MID
+family                                                             
+creation    0.0134 0.0212    NaN 0.0107 0.0101 0.0444    NaN 0.0322
+defending   0.0330 0.0415 0.0705 0.0254 0.0221 0.0192 0.0235 0.0239
+duels       0.0103 0.0470 0.0137 0.0084 0.0400 0.0573 0.0200 0.0456
+finishing   0.0068 0.0339    NaN 0.0082 0.0399 0.0260    NaN 0.0387
+goalkeeping    NaN    NaN 0.0235    NaN    NaN    NaN 0.0446    NaN
+passing     0.0464 0.0206 0.0361 0.0261 0.0571 0.0359 0.0469 0.0527
+progression 0.0378 0.0281    NaN 0.0457 0.0159 0.0390    NaN 0.0490
+
+  shrink (|partial| / |marginal|), median by family:
+pos           DEF   FWD    GK   MID
+family                             
+creation    1.111 1.832   NaN 2.358
+defending   0.938 0.597 0.333 0.759
+duels       3.666 1.089 1.404 5.445
+finishing   4.022 0.749   NaN 3.514
+goalkeeping   NaN   NaN 1.349   NaN
+passing     1.201 2.306 0.601 1.738
+progression 0.553 1.367   NaN 1.036
+
+========================================================================================================
+   3  WHAT SURVIVES AGE AND PRICE
+========================================================================================================
+
+  GK -- null |rho| p95 = 0.0367 ; 11 of 21 metrics clear it on the PARTIAL association
+      Save rate, %                             goalkeeping   marg +0.0396  partial +0.0799  shrink 2.02  cov 1.000
+      Passes per 90                            passing       marg +0.1045  partial +0.0726  shrink 0.69  cov 1.000
+      Prevented goals per 90                   goalkeeping   marg +0.0497  partial +0.0716  shrink 1.44  cov 1.000
+      Forward passes per 90                    passing       marg +0.0448  partial +0.0701  shrink 1.56  cov 1.000
+      Long passes per 90                       passing       marg +0.0472  partial +0.0626  shrink 1.33  cov 1.000
+      Average long pass length, m              passing       marg -0.0241  partial +0.0522  shrink 2.16  cov 1.000
+      Exits per 90                             goalkeeping   marg +0.0391  partial +0.0491  shrink 1.26  cov 1.000
+      Vertical passes per 90                   passing       marg +0.1205  partial +0.0477  shrink 0.40  cov 1.000
+      Conceded goals per 90                    goalkeeping   marg -0.0092  partial -0.0470  shrink 5.10  cov 1.000
+      Short / medium passes per 90             passing       marg +0.0950  partial +0.0461  shrink 0.48  cov 1.000
+      clean_sheet_rate                         goalkeeping   marg +0.0105  partial +0.0421  shrink 4.03  cov 1.000
+
+  DEF -- null |rho| p95 = 0.0163 ; 46 of 71 metrics clear it on the PARTIAL association
+      Short / medium passes per 90             passing       marg +0.0853  partial +0.0926  shrink 1.09  cov 1.000
+      Vertical passes per 90                   passing       marg +0.0666  partial +0.0889  shrink 1.34  cov 1.000
+      Passes per 90                            passing       marg +0.0687  partial +0.0849  shrink 1.24  cov 1.000
+      Duels won, %                             duels         marg +0.0230  partial +0.0843  shrink 3.67  cov 1.000
+      Defensive duels won, %                   defending     marg +0.0439  partial +0.0774  shrink 1.76  cov 1.000
+      Accurate passes, %                       passing       marg +0.0422  partial +0.0772  shrink 1.83  cov 1.000
+      Accurate short / medium passes, %        passing       marg +0.0240  partial +0.0737  shrink 3.07  cov 1.000
+      Aerial duels won, %                      duels         marg +0.0061  partial +0.0735  shrink 12.11  cov 1.000
+      Received passes per 90                   passing       marg +0.0679  partial +0.0690  shrink 1.02  cov 1.000
+      xG per 90                                finishing     marg +0.0338  partial +0.0669  shrink 1.98  cov 1.000
+      Accurate forward passes, %               passing       marg -0.0016  partial +0.0656  shrink 40.57  cov 1.000
+      Touches in box per 90                    finishing     marg +0.0537  partial +0.0653  shrink 1.22  cov 1.000
+      Shots per 90                             finishing     marg +0.0361  partial +0.0649  shrink 1.80  cov 1.000
+      Accurate vertical passes, %              passing       marg +0.0434  partial +0.0637  shrink 1.47  cov 1.000
+
+  MID -- null |rho| p95 = 0.0172 ; 58 of 71 metrics clear it on the PARTIAL association
+      Progressive runs per 90                  progression   marg +0.1322  partial +0.0852  shrink 0.64  cov 0.999
+      Short / medium passes per 90             passing       marg +0.0210  partial +0.0837  shrink 3.98  cov 0.999
+      Passes per 90                            passing       marg +0.0052  partial +0.0814  shrink 15.62  cov 0.999
+      Received passes per 90                   passing       marg +0.0099  partial +0.0753  shrink 7.60  cov 0.999
+      Vertical passes per 90                   passing       marg +0.0094  partial +0.0737  shrink 7.87  cov 0.999
+      Back passes per 90                       passing       marg +0.0424  partial +0.0675  shrink 1.59  cov 0.999
+      Deep completions per 90                  progression   marg +0.0223  partial +0.0663  shrink 2.98  cov 0.999
+      Accurate progressive passes, %           progression   marg -0.0520  partial +0.0606  shrink 1.16  cov 0.999
+      Duels won, %                             duels         marg +0.0304  partial +0.0601  shrink 1.98  cov 0.999
+      Accelerations per 90                     progression   marg +0.0585  partial +0.0600  shrink 1.02  cov 0.999
+      Accurate passes, %                       passing       marg +0.0311  partial +0.0587  shrink 1.89  cov 0.999
+      Successful attacking actions per 90      finishing     marg +0.0070  partial +0.0578  shrink 8.24  cov 0.999
+      Duels per 90                             duels         marg +0.0459  partial +0.0577  shrink 1.26  cov 0.999
+      Shots per 90                             finishing     marg +0.0246  partial +0.0576  shrink 2.34  cov 0.999
+
+  FWD -- null |rho| p95 = 0.0184 ; 55 of 68 metrics clear it on the PARTIAL association
+      Successful attacking actions per 90      finishing     marg +0.0742  partial +0.1064  shrink 1.43  cov 1.000
+      Shots per 90                             finishing     marg +0.0329  partial +0.0995  shrink 3.02  cov 1.000
+      Touches in box per 90                    finishing     marg +0.0637  partial +0.0973  shrink 1.53  cov 1.000
+      Dribbles per 90                          progression   marg +0.1013  partial +0.0921  shrink 0.91  cov 1.000
+      Progressive runs per 90                  progression   marg +0.1412  partial +0.0897  shrink 0.64  cov 1.000
+      Deep completions per 90                  progression   marg +0.0427  partial +0.0883  shrink 2.07  cov 1.000
+      Offensive duels per 90                   duels         marg +0.0796  partial +0.0866  shrink 1.09  cov 1.000
+      Accelerations per 90                     progression   marg +0.0946  partial +0.0729  shrink 0.77  cov 1.000
+      Key passes per 90                        creation      marg +0.0350  partial +0.0705  shrink 2.01  cov 1.000
+      Shot assists per 90                      creation      marg +0.0164  partial +0.0661  shrink 4.02  cov 1.000
+      Duels won, %                             duels         marg +0.0620  partial +0.0656  shrink 1.06  cov 1.000
+      xA per 90                                creation      marg +0.0222  partial +0.0655  shrink 2.95  cov 1.000
+      Passes to penalty area per 90            creation      marg +0.0354  partial +0.0643  shrink 1.82  cov 1.000
+      Vertical passes per 90                   passing       marg +0.0245  partial +0.0638  shrink 2.60  cov 1.000
+
+========================================================================================================
+   4  DIRECTION STABILITY AND HORIZON BEHAVIOUR OF THE SURVIVORS
+========================================================================================================
+  among the 134 cells with |partial| > 0.03 at +1y, 134 keep the same sign at all three
+  horizons (1.000), and 84 of those grow in magnitude by +3y (0.627).
+
+========================================================================================================
+   5  DO PER-STRATUM MEDIANS OF PERFORMANCE VARY ENOUGH TO RESIDUALISE?
+========================================================================================================
+
+  A6 failed in the first round because the median valuation per age barely moves, so subtracting
+  it returned the valuation.  Before proposing any within-stratum residual of a PERFORMANCE
+  metric, the same question is asked of it: how much of the metric's spread does the stratum
+  median actually account for?  Reported as the ratio of the between-stratum spread of the median
+  to the overall spread.  A ratio near zero means a residual would be the metric again.
+
+                   25%   50%   75%   max
+stratum      pos                        
+age          DEF 0.086 0.134 0.204 0.352
+             FWD 0.092 0.114 0.184 0.357
+             GK  0.092 0.158 0.198 0.317
+             MID 0.083 0.134 0.196 0.487
+value decile DEF 0.045 0.081 0.129 0.310
+             FWD 0.051 0.110 0.170 0.292
+             GK  0.058 0.087 0.129 0.239
+             MID 0.061 0.120 0.193 0.356
+
+  the metrics whose AGE median moves most (a residual would be meaningful):
+      MID  Progressive passes per 90                  ratio 0.487 over 18 age groups
+      MID  Passes to final third per 90               ratio 0.429 over 18 age groups
+      MID  Average long pass length, m                ratio 0.417 over 18 age groups
+      MID  Long passes per 90                         ratio 0.417 over 18 age groups
+      MID  Forward passes per 90                      ratio 0.401 over 18 age groups
+      MID  Average pass length, m                     ratio 0.364 over 18 age groups
+      MID  Smart passes per 90                        ratio 0.361 over 18 age groups
+      FWD  Defensive duels per 90                     ratio 0.357 over 18 age groups
+      DEF  Average pass length, m                     ratio 0.352 over 19 age groups
+      DEF  Progressive runs per 90                    ratio 0.350 over 19 age groups
+
+  the metrics whose VALUE-DECILE median moves most:
+      MID  Smart passes per 90                        ratio 0.356
+      MID  Accurate progressive passes, %             ratio 0.316
+      DEF  Accurate progressive passes, %             ratio 0.310
+      MID  Second assists per 90                      ratio 0.301
+      FWD  Smart passes per 90                        ratio 0.292
+      DEF  Accurate forward passes, %                 ratio 0.291
+      MID  Assists per 90                             ratio 0.286
+      DEF  Smart passes per 90                        ratio 0.281
+      FWD  Goals per 90                               ratio 0.279
+      FWD  Assists per 90                             ratio 0.277
+
+m12 complete

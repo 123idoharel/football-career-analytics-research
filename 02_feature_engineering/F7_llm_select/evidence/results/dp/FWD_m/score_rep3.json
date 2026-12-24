@@ -1,0 +1,608 @@
+{
+ "unit": "destination_performance/FWD/multi",
+ "method": "score",
+ "repetition": 3,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 148,
+ "n_scored": 148,
+ "errors": [],
+ "scores": {
+  "height": {
+   "score": 0.15,
+   "reasoning": "Height is a static physical attribute that carries little information about a forward's attacking output per 90 (xG, dribbling, progressive runs). It may weakly relate to aerial duels and offensive duel win rate, and to box touches, but its predictive value across the full set of metrics is limited and largely captured by prior performance anyway."
+  },
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A forward's dominant foot has little plausible causal link to per-90 output like xG, dribbles, or aerial-independent duel success; it might marginally shape shot locations or cutting-inside tendencies, but the effect is weak and inconsistent across the metric set. It carries minimal predictive value for the destination-spell outcomes."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.12,
+   "reasoning": "Back-pass completion reflects a forward's technical comfort and possession style under pressure, but it is a weak proxy for the attacking outputs (xG, goals, shots, box touches, dribbles, duels) that define the target set. It carries little direct signal about finishing, creativity or ball-carrying for forwards, and is more a generic passing-security measure that may correlate weakly with progressive play."
+  },
+  "club_tier_d": {
+   "score": 0.72,
+   "reasoning": "Destination club strength is a genuinely informative, known-at-move signal for forward output: stronger clubs typically offer more chances, better service and higher xG/xA environments. However, the tier window is centred on the predicted season, so it partly leaks outcome-period information retrospectively, which makes it a somewhat contaminated but still valuable predictor for the whole metric set."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Accelerations with the ball in the season before the move reflect a forward's explosive ball-carrying and progression ability, which plausibly carries over to dribbling, progressive runs, and offensive duels after the transfer. It is a skill-based, role-stable trait that is less contaminated by team context than output metrics, but it says little directly about finishing (xG, goals) or chance creation (xA, key passes), so its usefulness is moderate across the full set."
+  },
+  "tier_d": {
+   "score": 0.72,
+   "reasoning": "Destination league tier is known at the move and captures the step-up or step-down in competition level, which strongly affects expected output such as xG, shots, and duel success across the whole metric set. It is a coarse proxy that ignores player quality and team context, so its usefulness is substantial but not dominant."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.14,
+   "reasoning": "Left-flank crossing accuracy from the prior season is a narrow crossing-quality skill that is only loosely tied to the forward outcomes listed (xG, goals, shots, box touches, dribbles, duels). It has weak relevance to finishing and most attacking output, and it is a single-flank measure with likely small sample noise, so its predictive value across the full metric set is limited."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.55,
+   "reasoning": "Transfermarkt market value is a widely used proxy for overall player quality and reputation, and it correlates with the level of output a forward produces across xG, shots, and dribbling volume. It is known before the move and captures information beyond recent on-pitch stats, but it is a noisy, partly subjective and somewhat indirect signal of per-90 output, and it says little about the destination context or finishing efficiency."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.22,
+   "reasoning": "Long-pass completion reflects passing range and technique, which is mostly a midfielder/defender trait; for forwards it has weak direct links to xG, goals, shots, box touches, or dribbling, and only a loose association with key passes or xA. Its usefulness across the full outcome set is limited, though it may proxy general technical quality and a player's role in the previous season."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing accuracy from the prior season is a narrow crossing-skill measure for forwards. It has little bearing on finishing (xG, goals, shots), and only weakly relates to the other outputs such as key passes or xA, since it reflects a specific wing delivery skill rather than overall attacking output. Its usefulness across the full metric set is limited, though it may loosely proxy for wide attacking involvement."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.45,
+   "reasoning": "Final-third pass completion in the season before the move reflects a forward's technical security and link-up quality, which plausibly carries over to his next club and relates to key passes, xA and touches in the box. It says less directly about finishing (xG, goals) or duels, so its usefulness is moderate across the full metric set, though it is a sensible progression signal for a forward."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Forward-pass completion in the prior season reflects a forward's technical security and playing style, which carries some signal for progressive runs, key passes and xA, and is a reasonable proxy for the player's general quality and role. However, it is a passing-accuracy measure rather than a direct measure of the attacking outputs (goals, xG, shots, box touches, dribbles), and pass completion is heavily confounded by team system and position, so its predictive value across the full metric set is moderate rather than strong."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.22,
+   "reasoning": "Cross accuracy is a crossing-skill measure for wingers and wide forwards, with limited relevance to finishing, shot volume, or central box involvement. It may weakly relate to key passes and xA, and possibly to offensive duel success for wide players, but it is largely irrelevant to most of the ten outcome metrics for forwards, and the prior-season measure is only a moderate proxy for future output."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Pass completion percentage in the season before the move is a general indicator of technical quality and possession involvement, which may carry some signal about a forward's link-up play and retention, but it is only loosely connected to the finishing, shooting, dribbling and duel metrics that dominate the outcome set. For forwards, pass accuracy is a weak proxy for the outcome metrics, so its usefulness across the whole set is modest."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Progressive-pass completion in the season before the move reflects a forward's passing security and ball-progression quality, which is a modest signal of general technical reliability that may carry over into the new club. It has only indirect links to the outcome metrics (xG, goals, shots, box touches, dribbles, duels), so its usefulness across the full set is limited, though it may help somewhat with xA and key passes and with retention-type measures."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.3,
+   "reasoning": "Pass completion into the penalty area is a passing-quality skill mostly relevant to creators and midfielders; for forwards it is a weak, indirect signal of link-up and chance-creation quality, and it only loosely relates to the forward outcomes (xG, goals, shots, box touches, dribbles, duels). It may carry some information on xA and key passes, and its measurement in the prior season gives it a plausible persistence, but it is a narrow, noisy proxy for forward output."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.22,
+   "reasoning": "Short and medium pass completion in the season before the move reflects a forward's technical security and ability to retain possession, which is only loosely connected to finishing and attacking output. For forwards it is a weak predictor of xG, goals, and shots, and only modestly informative for touches in box, key passes, dribbles, and duel success, so its value across the full metric set is limited."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.3,
+   "reasoning": "Vertical pass completion in the season before the move reflects a forward's passing accuracy and style, which carries some signal about creativity (key passes, xA) and how they link play, but it is a secondary indicator for forwards whose outputs are mostly shot, box-touch and duel driven. Its relevance to finishing, dribbling and duel win rate is weak, so across the full metric set it is moderately useful at best."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.22,
+   "reasoning": "Accurate through passes % in the prior season is a passing-execution rate that reflects a forward's combination play and creative range, but it is a noisy, low-volume metric for forwards and is only loosely tied to the outcomes listed (finishing, dribbling, duels, box touches). It has some plausible signal for xA and key passes, but limited relevance across the full output set, and its usefulness depends heavily on sample size."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "Smart pass completion rate in the season before the move reflects a forward's technical passing quality and tendency to play combinative, incisive passes, which plausibly carries over to destination-club xA, key passes and touches in the box. It is a skill-based, fairly stable trait, though it is a passing rather than finishing or duelling measure, so its reach across the goal and duel metrics is limited."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.3,
+   "reasoning": "Aerial duel success in the prior season reflects a forward's physical/heading profile, which carries over to a new club and modestly relates to offensive duel win rate and touches in box, but it says little about shooting, xG, dribbling, or creative output. Its usefulness across the full outcome set is therefore limited to a narrow subset of metrics."
+  },
+  "Assists per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Assists per 90 in the prior season is a noisy but meaningful indicator of a forward's creative involvement and overall attacking level, so it carries signal for predicting destination-club xA, key passes and goal-related output. It is weaker than direct measures like xG or xA_s1 for the outcomes, since assists are heavily influenced by team-mates' finishing, but it still relates to the broader attacking profile across the metric set."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.2,
+   "reasoning": "Average long pass length in the season before the move reflects a forward's passing style and range rather than finishing or attacking output directly; for forwards it carries little signal about xG, shots, dribbles or duels, and only weakly relates to creative metrics like xA or key passes. It is a plausible but weak proxy for playing style, and a crude one, so its usefulness across the full outcome set is low."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Aerial duel volume in the season before the move signals a target-man or hold-up style, which carries some information about the player's role and about touches in the box and offensive duel involvement. However, it is only loosely connected to most of the outcome metrics (xG, goals, xA, dribbles, progressive runs), and aerial volume is partly confounded by team tactics that will change at the new club."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.22,
+   "reasoning": "Average pass length in the season before the move reflects a forward's playing style and distribution range, which carries some signal about role and how a player links play, but it is a weak proxy for the output metrics (xG, shots, touches in box, dribbles, duels). It is only loosely connected to the forward's own attacking output after the transfer and would be a minor predictor compared with direct attacking history."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Back passes per 90 mainly reflect a player's build-up and possession style, which is weakly related to forwards' finishing, chance creation and dribbling outputs in a new club. It carries little direct signal for the attacking metrics listed (xG, goals, shots, box touches, xA, dribbles, duels), so its usefulness across the full set is low, though it may loosely proxy for deep, link-up play tendencies."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Crosses per 90 in the prior season reflects a forward's wide role and service-oriented style, which carries some information about likely touches in the box, xA and key passes after a move. However, it is a narrow crossing-volume measure that says little about finishing, dribbling or duel success, and crossing volume is heavily shaped by the previous club's system, so it will not transfer cleanly. Its usefulness across the full metric set is moderate to low."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing volume in the prior season is a narrow, role-specific measure: it indicates a winger's style but says little about the central output metrics (xG, shots, touches in box, duels) that dominate the set, and it is only weakly tied to the forward's own finishing or dribbling. Its usefulness is limited to a subset of the outcomes, mainly xA and key passes, and even there it overlaps with the broader crossing and creativity signals likely present elsewhere."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Left-flank crossing volume from the prior season is a narrow, role-specific signal for wingers; it says little about a forward's finishing, shot volume, or duel success across the full outcome set, and is largely redundant with overall style indicators. It may weakly proxy for wide attacking role and creation, which helps xA and key passes slightly, but the left-only restriction adds noise compared with total crossing or wide-play measures."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Deep completed crosses per 90 in the prior season reflects a forward's crossing involvement in the final third, which is a weak proxy for the set of outcomes (xG, goals, shots, box touches, dribbles, duels). It carries some signal for xA and key passes and a bit of style/role information, but it is narrow, relates mostly to wide or crossing-based players, and is largely redundant with other attacking-involvement and xA-type features, so its value across the whole metric set is modest."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Deep completions per 90 in the season before the move captures a forward's recent involvement in attacking build-up near goal, which is a reasonable proxy for chance-creation and touch-in-box tendencies that carry over to a new club. It is less directly tied to the player's own finishing, dribbling and duel metrics, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Crosses into the six-yard box reflect a crossing-based, wide-delivery style rather than a forward's core output; it is a narrow play-style signal that is only weakly tied to the listed outcomes (xG, goals, shots, box touches). It may loosely relate to aerial or box-presence profiles and touches in box, but it is largely redundant with other prior-season attacking and box metrics and carries little direct predictive power for the full outcome set."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.22,
+   "reasoning": "Defensive duel success is a measure of defensive work rather than attacking output, so it has weak direct links to the forward-focused outcomes like xG, goals, and touches in box. However, it may loosely reflect work rate and physical intensity, which can carry some signal for offensive duels won and progressive runs, giving it modest but limited usefulness across the full set."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Defensive duels per 90 in the prior season reflects a forward's pressing workload and defensive involvement, which correlates with playing time, team style and general physical activity, but it has only a weak link to the attacking outputs being predicted (xG, goals, shots, key passes, dribbles). It may carry some signal for offensive duels and progressive runs, since a high-work, active forward tends to contest more duels overall, but it is a marginal proxy for the target set as a whole."
+  },
+  "Duels won, %_s1": {
+   "score": 0.6,
+   "reasoning": "Overall duel success in the season before the move is a stable player trait closely tied to the outcome metric 'Offensive duels won, %' and correlated with offensive duel volume and progressive runs, so it carries persistent signal about the player's physical and ball-retention style into the new club. It is less directly informative for goals, xG and xA, which depend more on chance quality and team context, so its usefulness is moderate-to-high rather than maximal."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.8,
+   "reasoning": "The prior-season dribbles per 90 is a strong style-and-role indicator for forwards and is highly correlated with the destination outcomes for progressive runs, dribbles, offensive duels and duel success. It is a direct lagged version of the same metric, so persistence should be substantial across the outcome set, though it says less about finishing or chance creation metrics like xG and xA."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Fouls suffered per 90 in the prior season is a proxy for a forward's willingness to carry the ball into contact and be involved in dribbling and duels, which plausibly relates to dribbles, progressive runs and offensive duels. It is only a weak indirect signal for finishing and creation metrics such as xG and xA, so its usefulness across the full set is moderate."
+  },
+  "Duels per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Duels per 90 in the season before the move reflects a forward's involvement in physical contests and pressing volume, a style marker that persists across clubs and is closely tied to offensive duels per 90 and offensive duels won %. It is a same-season measure of role and activity, so it should carry meaningful predictive signal for the destination-spell duel metrics and some signal for progressive runs and dribbles, though it says little about finishing or chance creation."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Fouls committed per 90 mainly reflects defensive work rate and tackling involvement, which for forwards has little direct link to attacking outputs like xG, shots, touches in box, or dribbles. It may weakly proxy for a player's pressing intensity or overall workload and could slightly relate to offensive duel involvement, but it is largely unrelated to the attacking outcome set as a whole."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Forward passes per 90 in the prior season captures a forward's involvement in build-up and style of play, which carries over to a new club and plausibly relates to key passes, xA, touches in box and dribbling volume. It is a moderately informative, somewhat generic volume measure for forwards, less direct than shot or box-touch metrics, and its relationship to offensive duel win rate is weak."
+  },
+  "Goals per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Goals per 90 in the prior season is a strong predictor of the same metric after the move (goals, xG, shots, touches in box are all persistent finishing traits), and it correlates with xG and shot volume, though goals are noisy and less stable than underlying chance quality. Its usefulness for the creation and dribbling/duel metrics is weaker, so it is valuable but not universal across the set."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.55,
+   "reasoning": "Goal conversion in the season before the move is a noisy but meaningful signal of finishing quality for forwards, and it plausibly carries information about goals per 90, xG-relative finishing and shot efficiency in the destination spell. However, it is a ratio of small counts, so it is volatile, and it says little directly about the non-finishing outcomes such as dribbles, duels, xA or progressive runs, which limits its usefulness across the whole metric set."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.82,
+   "reasoning": "The feature is the player's own offensive duel success rate in the prior season, and the target set includes offensive duels won %, so it is a direct, same-metric lagged predictor with strong persistence in player skill. It also relates to dribbling and progressive runs, giving it broad relevance across the outcome set, though it says nothing about the new club's context and is less informative for goal-based metrics."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Head goals per 90 in the prior season captures a player's aerial finishing threat, which is somewhat informative for xG and goals per 90 in the new club, but it is a narrow, noisy count with low volume for most forwards and says little about dribbling, progression, passing or duel win rates. Its usefulness across the full outcome set is therefore modest."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Long passes per 90 in the prior season reflect a forward's passing style and role (direct play, switching), which is a weak signal for the forward-specific outputs here like xG, goals, shots and box touches. It may carry some information about how involved a player is in build-up and about xA or key passes, but it is largely a style descriptor rather than a strong predictor of finishing or dribbling output, and it is a volume-based feature that overlaps with other passing measures."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Prior-season non-penalty goal rate is a strong indicator of a forward's finishing ability and shot quality, and it correlates closely with the destination-spell goals, xG, shots and touches in box per 90 outcomes. It is somewhat less informative for progression, dribbling and duel metrics, and it is partly noisy in a single season, but as a recent, role-appropriate baseline for a forward it is highly relevant across the set."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Key passes per 90 in the season before the move is a direct measure of a forward's creative output and is a strong predictor of future key passes and xA, and it likely carries some signal for touches, shots and dribbling style as well. It is a same-metric lagged value, so it should persist well across the destination spell, though it says little about finishing (goals, xG conversion) or duel success on its own."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.72,
+   "reasoning": "The prior-season offensive duels per 90 is a direct measure of the same metric family as one of the targets, so it is a strong persistence predictor of offensive duel volume after the move, and it also reflects a forward's involvement and style, which carries over to dribbles, progressive runs and touches. Its usefulness for the goal- and xG-type targets is weaker, but across the full set of ten outcomes it is a fairly informative baseline."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.18,
+   "reasoning": "Interceptions adjusted for opponent possession measure defensive activity, which is weakly related to a forward's offensive outputs (xG, goals, xA, dribbles, duels). For a forward-only model predicting attacking per-90 metrics, the prior-season defensive profile offers limited signal, though it may partly capture work rate and pressing involvement that carries into offensive duels won."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.08,
+   "reasoning": "Sliding tackles are a defensive action that a forward rarely performs, so the feature mostly reflects defensive work rather than attacking output. Its possession-adjusted form adds little attacking signal, so it has weak predictive value for xG, shots, dribbles, or duel success across the forward outcome set."
+  },
+  "Passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "For forwards, passes per 90 in the prior season reflects general involvement in possession and playing style, which can hint at how a player will be used and how often they get on the ball, a plausible signal for touches in box, progressive runs and key passes. However, forwards' pass volume is a weak and noisy proxy for their attacking output compared with direct shot, box-position or dribbling metrics, so its predictive value across the full outcome set is modest."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.38,
+   "reasoning": "Passes into the penalty area per 90 is a chance-creation volume measure, but it reflects the player's creative role in the prior club's system and is mostly relevant to attacking midfielders or wingers rather than forwards. For forwards it is a weak proxy for their own output (xG, shots, touches in box, dribbles), though it may carry some signal about involvement in the final third and xA/key passes. Moderately useful across the outcome set, with the most value for the assist-type metrics."
+  },
+  "Penalties taken_s1": {
+   "score": 0.3,
+   "reasoning": "Penalties taken in the pre-move season is a role indicator: forwards who take penalties are usually the designated set-piece taker for their club, which correlates with higher xG and goals per 90 in the next spell, since penalty duties are often retained after a move. It carries little signal for the creative, dribbling, and duel metrics, so its usefulness across the full outcome set is modest."
+  },
+  "Penalty conversion, %_s1": {
+   "score": 0.18,
+   "reasoning": "Penalty conversion in the prior season reflects only a small number of penalty attempts, making it noisy, and it is largely determined by whether a forward is designated a penalty taker rather than by general finishing or creative output. It carries weak signal for xG, dribbling, progressive runs, or duel success across the full metric set, though it may loosely correlate with finishing quality and goal output."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For forwards, passes into the final third in the prior season reflect involvement in build-up and progression style, which is a plausible signal of how active a player will be in attacking zones and creating chances after moving. It is less directly tied to the forward's own shooting, box touches and goal output than shot or touch metrics, so its usefulness across the full outcome set is moderate rather than high, and it partially overlaps with key passes and xA behaviour."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Progressive passes per 90 in the prior season measures a forward's ball-progression and link-play tendencies, which carry over reasonably to creating chances (xA, key passes, progressive runs) and to general involvement. It is a player-style indicator rather than a direct output measure, so its predictive power for finishing metrics like xG or goals is weaker, but it is a sensible, stable carry-over signal for the overall set."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.78,
+   "reasoning": "The candidate is the same metric as one of the outcomes, measured in the season before the move rather than the destination spell. Players' prior progressive-run rate is a strong persistence signal for the same metric and correlates with dribbling, offensive duels and touches in box, so it should carry substantial predictive information across the outcome set, though it is not a direct measure of goal output."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Received long passes per 90 in the prior season captures a forward's role as a target man and hold-up player, which shapes shot volume, touches in the box and aerial/duel involvement. Its link to the outcomes is indirect, though: it describes the player's style rather than their output, and it may carry less signal for finishing efficiency or dribbling than direct attacking metrics from the same season would."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.5,
+   "reasoning": "Received passes per 90 in the prior season reflects how involved a forward was in build-up and how much his team-mates targeted him, which relates to touches in box, key passes, dribbles and progressive runs after a move. However, it is a volume measure that is partly a function of team style and role, so it carries only moderate predictive signal for the full set of finishing and duel outcomes, and it is largely redundant with other touch-based features."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Shot assists per 90 in the season before the move is a direct measure of a forward's chance-creation output and his prior creative involvement, which should carry over to the destination spell's xA, key passes and shot-related outputs. It is less directly tied to the player's own finishing, dribbling and duel metrics, but it is still a strong recent-form proxy for overall attacking productivity."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Second assists per 90 in the season before the move captures a player's involvement in the pre-assist pass, which is a chance-creation signal related to key passes and xA. However it is a noisy, low-count metric that is largely redundant with assists and key passes already in the set, and it says little about shooting, dribbling, or duel outcomes, so its usefulness across the full outcome set is modest."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Short/medium pass volume in the season before the move indicates a player's involvement in build-up play and general team-functioning style, which carries some signal about likely link-up involvement, key passes and touches for a forward. However, for forwards it is a weak proxy for the finishing, box-presence, dribbling and duel metrics that dominate the outcome set, and it is partly a function of the previous team's system rather than the player's own transferable output."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.45,
+   "reasoning": "Shots on target percentage in the pre-move season captures finishing quality, which should carry over to destination goals and xG-related outcomes, though it is a noisy, small-sample rate that says little about creation, dribbling or duels. Its usefulness is therefore moderate and concentrated on the finishing-related metrics rather than the full outcome set."
+  },
+  "Shots per 90_s1": {
+   "score": 0.8,
+   "reasoning": "Shots per 90 in the season before the move is a strong persistence indicator of a forward's role and volume, and it directly relates to the destination outcomes for shots, xG, goals and touches in box. It is less informative for xA, dribbling and duel metrics, so its usefulness across the full outcome set is high but not maximal."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Smart passes per 90 in the season before the move captures a forward's creative penetrative passing and playing style, which is a persistent trait that should carry over to xA, key passes, and touches in the box after the transfer. It is less directly tied to finishing metrics like xG and goals, so its usefulness is strong but not universal across the outcome set."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Successful attacking actions per 90 in the season before the move is a broad composite of the player's attacking involvement, closely aligned with the outcome metrics (shots, touches in box, dribbles, progressive runs, duels). As a recent-season measure of current attacking output, it should carry strong predictive signal for destination-spell output, though it is a composite that partly overlaps with the outcomes themselves and does not separate finishing from creation."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.6,
+   "reasoning": "Dribble success rate in the season before the move is a persistent skill indicator for forwards and is closely tied to the destination dribbles per 90 and offensive duel win rate, and it carries some signal for progressive runs and touches in box. It is a single-season measure with noise from small take-on volumes, and it says little about finishing (xG, goals), so its usefulness is moderate rather than high across the full metric set."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.5,
+   "reasoning": "Vertical passes per 90 in the season before the move reflects a forward's directness and involvement in progressive attacking play, which relates to key passes, xA, touches in box and progressive runs. It is a recent, same-role behavioural signal for forwards, though it captures passing style more than finishing or duel outcomes, so its usefulness across the full metric set is moderate."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Third assists are a rare, noisy chance-creation event (the pass two steps before a shot, often not recorded consistently), so per-90 values are unstable and sparse for most forwards. They carry some signal about a player's involvement in build-up play and creative style, which relates to xA, key passes and progressive runs, but they overlap heavily with the more reliable xA and key pass metrics already available and are weaker for predicting finishing or duel success."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.82,
+   "reasoning": "Touches in the box in the season before the move is a strong persistent indicator of a forward's role and penetration, and it is closely tied to future shots, xG, and goals, which are most of the outcome set. Its own-season value is a direct lagged measure of the same outcome metric (touches in box per 90), so it should carry substantial predictive signal across the set, though it says little about dribbling, duels, or passing-based metrics."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Through passes per 90 in the pre-move season is a player-level style signal for creative forwards who play between or beyond lines, so it carries some information about xA, key passes and touches in box in the next spell. It is a narrow, somewhat noisy measure that mostly reflects a team's and role's tactical context and is rarer for forwards than general creation metrics, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "xA per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Prior-season xA per 90 is a strong indicator of a forward's chance-creation level and is likely to persist after a transfer, so it should predict destination xA, key passes, and to a lesser extent goals and shots. It is less informative for purely finishing or duel metrics, and it is one of several same-type own-output measures, but as a persistence predictor across the whole metric set it is clearly valuable."
+  },
+  "xG per 90_s1": {
+   "score": 0.85,
+   "reasoning": "The player's prior-season xG per 90 is the most direct baseline for the same metric in the destination spell, and it is strongly correlated with xG, goals, and shot volume going forward. It also carries information on touches in box and offensive output across the set, though it says little about dribbling or duel success, so its usefulness is high but not universal."
+  },
+  "age_s1": {
+   "score": 0.6,
+   "reasoning": "Age in the season before the move is a meaningful predictor of forward performance after a transfer: younger forwards may improve and retain output, while older ones tend to decline in pressing, duels, and end-product rates. It is not a direct measure of output, so its effect is moderate and works mostly through trajectory and physical attributes, but it applies across the whole metric set."
+  },
+  "minutes_s1": {
+   "score": 0.6,
+   "reasoning": "Minutes played in the season before the move indicate how much of a regular starter the forward was, which affects the reliability of per-90 rates and signals sustained first-team usage. It does not directly measure output, but it helps gauge sample size and role stability, so it is moderately useful across the whole metric set."
+  },
+  "matches_s1": {
+   "score": 0.45,
+   "reasoning": "League appearances in the season before the move indicate playing time and fitness/regular selection, which bears on how much a forward will get on the ball and shoot in the new spell. It does not directly measure output rate per 90, so its value is moderate: it helps with sample reliability and role stability but says little about per-90 quality on its own."
+  },
+  "tier_s1": {
+   "score": 0.6,
+   "reasoning": "League tier of the player's previous season is a strong proxy for competitive level, which affects how many chances, duels and shots a forward gets and how they fare against opponents; it is informative about the baseline level of output that may carry over after a move. However, it only reflects the origin league, not the destination, so its predictive power for post-move output is moderate rather than dominant."
+  },
+  "club_tier_s1": {
+   "score": 0.6,
+   "reasoning": "The player's strength-tier of origin club in the season before the move is a coarse proxy for the level of football and quality of teammates and service a forward has been exposed to, which carries over to output in the destination spell. It is measured before the move and is strongly tied to baseline productivity metrics like xG, shots and touches in box, though it is coarse (four tiers) and says nothing about the destination club itself or the player's individual ability."
+  },
+  "mv_season_start_eur_s1": {
+   "score": 0.72,
+   "reasoning": "Transfermarkt market value at the start of the season is a strong proxy for player quality, reputation and league level, which correlate with output per 90 across xG, shots, dribbles and duels. It is measured before the move, so it is available at prediction time, though it captures only the pre-move spell and is noisy relative to actual on-pitch output, and it partly reflects the player's old club context rather than the new one."
+  },
+  "inj_days_out_s1": {
+   "score": 0.25,
+   "reasoning": "Days out injured in the pre-move season is a signal of fitness and availability, which affects how many minutes a player gets and thus per-90 rates are only partly affected since per-90 normalises for minutes. It may modestly predict reduced sample reliability or lingering physical decline, but it carries little direct information about the on-pitch output rates themselves, so its usefulness across the full metric set is limited."
+  },
+  "inj_count_s1": {
+   "score": 0.35,
+   "reasoning": "Injury frequency in the season before the move signals fitness risk and reduced minutes, which plausibly lowers availability and volume-based output such as shots, touches and duels in the new spell. However, it is a crude count that does not capture severity or days lost, and its link to per-90 rates and efficiency metrics like conversion or duel win percentage is weak, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "inj_max_days_s1": {
+   "score": 0.3,
+   "reasoning": "The longest injury spell in the prior season is a proxy for availability and physical robustness, which affects how many minutes a forward gets and therefore volume metrics like shots, touches in box and duels. It carries little direct information about per-90 quality, so its usefulness across the full metric set is moderate-to-low, and it is noisy as a predictor of the destination-club output."
+  },
+  "pos_primary_s1": {
+   "score": 0.22,
+   "reasoning": "The population is restricted to forwards, so the primary position is nearly constant and carries little variance to explain differences in output. Within forwards, sub-roles (centre-forward versus winger) could matter for shots, touches in box and dribbles, but a coarse position label from the prior season adds limited information beyond the per-90 history already available."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.15,
+   "reasoning": "Cumulative count of prior club moves is a career-mobility indicator that carries little direct information about a forward's on-pitch output rates; any signal it has would be weak and mostly proxy for age or career stage, which is better captured by other features. It is unlikely to meaningfully drive xG, shots, dribbles or duel metrics across the set."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.15,
+   "reasoning": "The count of prior paid transfers measures a player's transfer history and market value churn, which is only weakly related to on-pitch output per 90 for forwards. It may proxy for career mobility or fringe status, but it says little about finishing, chance creation, or dribbling quality, and it is not a direct measure of recent form. Its usefulness is therefore low, though not zero since it may loosely reflect career stage or level."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.35,
+   "reasoning": "The highest prior transfer fee is a proxy for the player's market valuation and reputation, which correlates with quality and role at the time, but it reflects past pricing rather than current on-pitch output, and it is largely confounded with age and prior club level. Fees are also a noisy signal of actual per-90 production across shooting, creation and dribbling metrics, so it offers modest but real predictive value."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.12,
+   "reasoning": "The feature is the date of the player's highest prior transfer fee, which mainly encodes when a past big move happened rather than how the player plays. It carries little direct information about per-90 attacking output, though it weakly proxies career stage or how long ago a valuation peak occurred. Its usefulness across the outcome set is low."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.12,
+   "reasoning": "The date of the player's most recent paid transfer before the cutoff is a administrative/contractual timestamp with little direct bearing on on-pitch output per 90. At most it weakly proxies how recently a player moved (possibly signalling settled status or a recent move that disrupted form), but this is tenuous and largely redundant with other transfer-history features."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.35,
+   "reasoning": "The fee paid for the player's most recent transfer before the move is a proxy for market valuation and club-level status, which correlates with playing level and role, so it carries some signal about expected output. However, it reflects price rather than on-pitch output, is a noisy and often stale signal (the last paid fee may be years old and could be for a different level of player), and it does not directly capture the player's per-90 productivity across xG, dribbling, or duels. It is a moderate, indirect predictor across the metric set."
+  },
+  "xg90_mean_obs": {
+   "score": 0.82,
+   "reasoning": "A multi-season mean of xG per 90 is a strong, low-noise summary of a forward's established chance-quality level, which should carry over to the destination spell for xG, shots, touches in box and goals. It is less directly informative for dribbling, progressive runs and duel win rates, and it is a single-metric proxy for a set of outcomes, but it still captures a core persistent trait of forwards and is available at the moment of the move."
+  },
+  "goal_conversion_mean_obs": {
+   "score": 0.55,
+   "reasoning": "Goal conversion averaged over prior seasons is a reasonably stable measure of a forward's finishing quality, which should carry information about future goals per 90, xG overperformance, and shot quality outcomes. It is less informative for creative metrics (xA, key passes), dribbling and duel metrics, and it is partly redundant with the goals and shots history features a model would also have, so its value across the full metric set is moderate rather than high."
+  },
+  "shots_on_target_pct_mean_obs": {
+   "score": 0.45,
+   "reasoning": "Shots on target percentage averaged over the career is a reasonable proxy for finishing quality and shot selection that tends to persist across clubs, so it informs xG/goals conversion and shot-related metrics. It says little about creation (xA, key passes), dribbling, duels, or touches in box, and it is a noisy average over 2-5 seasons with a mean that may mask role changes, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "shot_quality_career_ratio": {
+   "score": 0.55,
+   "reasoning": "The feature measures average xG per shot, a stable shot-selection trait of a forward that persists across clubs, so it should inform predictions of xG per 90, shots per 90, and goals per 90 after a move. It captures shot quality independently of finishing, which helps somewhat with shooting outcomes but says little about dribbling, progression, aerial or offensive duel metrics, so its usefulness across the full outcome set is moderate."
+  },
+  "goal_conversion_consistency_obs": {
+   "score": 0.22,
+   "reasoning": "The feature is the across-season standard deviation of goal conversion, a measure of finishing volatility rather than level. Predicting destination-spell output across xG, shots, dribbles, duels and so on, its usefulness is limited: volatility of conversion says little about volume or creation metrics, and it only weakly signals regression in goals relative to xG. It may carry some information about finishing reliability but is mostly peripheral to the full metric set, and it is undefined for players with fewer than two seasons."
+  },
+  "division_move_direction": {
+   "score": 0.72,
+   "reasoning": "Moving up or down a division is a major, known driver of how output changes after a transfer, so a signed level-change feature should help the model adjust historical per-90 rates across most of the listed metrics. It is one input among several, though, and its value depends on the model also having prior performance and context features."
+  },
+  "aerial_wins_per_90_recent": {
+   "score": 0.35,
+   "reasoning": "Aerial duel wins reflect a physical target-striker profile, which is relevant to offensive duels and touches in box, but it is a narrow measure that says little about xG, xA, dribbling, or progressive runs. It is also a pre-move season value only, so it captures the player's style rather than the new-club context, and it is a product of two correlated inputs that adds limited information beyond aerial volume and success alone."
+  },
+  "finishing_overperformance_mean": {
+   "score": 0.35,
+   "reasoning": "The feature captures a striker's career-long finishing overperformance (goals minus xG), which is a plausible persistent skill signal and partly informative for goals and xG-related outcomes after the move. However, it is a difference of per-90 rates with noisy small-sample variance, it says little about the non-finishing metrics (dribbles, progressive runs, duels, xA, key passes), and finishing over/under-performance is known to regress toward zero, so its predictive value for future output is modest."
+  },
+  "injury_days_per_1000_minutes": {
+   "score": 0.35,
+   "reasoning": "Injury burden per 1000 minutes captures fragility and recent availability, which plausibly affects whether a forward sustains output, but it is a rate over history that may be only weakly tied to per-90 productivity once minutes are controlled. Its signal for attacking metrics like xG, dribbles and duel win rate is likely modest and noisy, with small denominators for players with few minutes inflating values."
+  },
+  "xa_per_key_pass_recent": {
+   "score": 0.5,
+   "reasoning": "The feature is a ratio of two prior-season metrics that are themselves outcome-related (xA and key passes per 90), so it captures creative chance quality per key pass, a stable player trait that likely carries over to a new club. It is useful for the xA, key pass, and possibly shot-quality metrics, but offers little signal for dribbling, duels, or touches in box, and is partly redundant with the component features it is built from."
+  },
+  "tier_adjusted_creation_output": {
+   "score": 0.6,
+   "reasoning": "Prior-season xG and xA are strong persistence predictors for the creation and shooting outcomes (xG, goals, shots, xA, key passes, box touches). The tier scaling adds some environment-adjustment signal, but the stated direction is inconsistent with the formula (a weaker destination lowers the ratio, not raises it), and the feature says nothing about dribbling, progression, or duel metrics."
+  },
+  "position_by_destination_tier": {
+   "score": 0.62,
+   "reasoning": "Role (centre-forward vs winger) strongly shapes the per-90 profile (xG, touches in box, dribbles, crosses-related xA), and league tier affects output levels and duel success, so the role-by-level interaction is relevant across the whole metric set. However, it is a concatenated categorical key with many sparse combinations among forwards, and the same information is partly available from the separate position and tier columns, so the incremental gain is moderate rather than large."
+  },
+  "tier_adjusted_box_presence": {
+   "score": 0.6,
+   "reasoning": "Prior-season box touches per 90 is a sensible baseline for future box presence, and the league-tier scaling captures the intuition that a move to a weaker league may inflate output while a move to a stronger one deflates it. However, the multiplicative tier ratio is a crude adjustment: it scales all outcomes (including duel win percentage, which is not a volume metric) by the same factor and ignores player quality, role change, and team style, so its usefulness across the full metric set is moderate."
+  },
+  "dribble_success_trend_slope": {
+   "score": 0.4,
+   "reasoning": "The slope of dribble success over career captures trajectory in one-on-one effectiveness, which is relevant to dribbles per 90 and offensive duel win rate after the move. However, it is a trend over only 2-5 seasons, is noisy, and says little about goals, xG, or chance creation, and a player's dribble success is only partly predictive of performance at a new club. It is a moderately useful, narrow signal for the joint task."
+  },
+  "penalty_goals_per_90_recent": {
+   "score": 0.15,
+   "reasoning": "Penalty goals per 90 captures only a narrow slice of scoring, and penalty duties are a club-assigned role that may or may not transfer; it says little about xA, dribbling, duels, touches in box beyond goals, or duel win rate across the full outcome set. It is a weak, mostly goals-specific signal, and its value is further limited because it is a difference of two rates that is noisy at low volumes."
+  },
+  "box_arrival_mean": {
+   "score": 0.8,
+   "reasoning": "Averaged touches in the box per 90 over the player's prior seasons is a stable, role-defining measure of box presence that should carry strong signal for the destination-spell xG, goals, shots and box touches, and also partially for dribbling and duel metrics through role persistence. It is a historical average rather than a single-season snapshot, which improves reliability, though it says little about creative passing (xA, key passes) or duel win rate."
+  },
+  "defensive_duel_wins_per_90_recent": {
+   "score": 0.3,
+   "reasoning": "Defensive duel wins per 90 in the prior season captures out-of-possession work, which is a plausible persistent trait for forwards, but it is only weakly related to the attacking outputs listed (xG, goals, xA, touches in box, dribbles, offensive duels). Offensive duel won % and progressive runs may correlate loosely through work rate, so the feature has modest but limited value across the full target set, and it is a single-season measure with some noise."
+  },
+  "regular_starter_season_share": {
+   "score": 0.45,
+   "reasoning": "Workload consistency across the career window is a plausible proxy for a forward's sustained output and fitness, which carries over to the new club and supports per-90 rates, though it says little about the quality or style of output that drives xG, dribbling or duel metrics. Its signal is coarse (a binary-threshold share over 2-5 seasons) and mostly overlaps with recent minutes features, so it is useful but not central."
+  },
+  "xG_per90_trend_slope": {
+   "score": 0.5,
+   "reasoning": "The slope of xG per 90 across prior seasons captures chance-quality trajectory, which plausibly signals improving or declining attacking output and is relevant to xG, shots, and touches in box. However, it is a derived trend from 2-5 noisy seasons, the slope with only 2 points is unstable, and it says little about dribbling, duels, or passing metrics, so its usefulness across the full outcome set is moderate."
+  },
+  "xA_per90_career_mean": {
+   "score": 0.62,
+   "reasoning": "Career-mean xA per 90 captures a forward's stable creative quality, which is a strong predictor of future xA and key passes and plausibly carries over to goals and shot quality after a move. It is a smoothed, multi-season summary, so it is less noisy than single-season values, though it says little about finishing (xG/goals) or dribbling and duel metrics, and it ignores the new club's context."
+  },
+  "successful_dribbles_per90_mean": {
+   "score": 0.72,
+   "reasoning": "The feature captures successful take-ons per 90 averaged over prior seasons, a strong persistence signal for dribbling and progressive-run outcomes and a reasonable proxy for offensive duel activity. It is a historical per-player average rather than a move-specific feature, so it is well suited to predicting destination-spell output, though it says little about xG, goals, or xA directly."
+  },
+  "duel_success_instability": {
+   "score": 0.35,
+   "reasoning": "Season-to-season volatility of duel success captures consistency of physical output and role stability, which plausibly relates to how a forward's offensive duel metrics will hold up after a move. However, it is a second-order dispersion measure computed from only 2-5 noisy seasons, and it says little directly about the level of xG, goals, or creative output that dominate the target set. Its usefulness is moderate and narrow, mostly for the duel-related outcomes."
+  },
+  "head_goal_share_career": {
+   "score": 0.4,
+   "reasoning": "Head goal share captures a stable, role-dependent finishing profile (target forwards versus poachers or dribblers), which plausibly signals how a forward's output will shift with the new club's crossing and aerial supply. However, it is a narrow scoring-type proxy: it says little about dribbling, progressive runs, xA, or offensive duel win rate, and it is computed from goals, so it is noisy for low-scoring players where the ratio is unstable."
+  },
+  "completed_crosses_per90_mean": {
+   "score": 0.45,
+   "reasoning": "Completed crosses per 90 captures a forward's reliance on wide service, which plausibly relates to how their output (xG, touches in box, headers) may shift with the new team's delivery. However, it is a crude proxy: it ignores whether the new club crosses at all, and it says little about dribbling, progressive running, or duel metrics, which are central to the outcome set. Averaging over history adds some stability but limited specificity."
+  },
+  "shots_on_target_per90_mean": {
+   "score": 0.72,
+   "reasoning": "Shots on target per 90 averaged over prior seasons is a strong, stable proxy for a forward's finishing threat and closely tracks the outcome metrics xG, goals, and shots per 90 in the destination spell. It is less directly informative for the creative and dribbling/duel metrics (xA, key passes, dribbles, offensive duels), so its usefulness is concentrated on the scoring cluster rather than the full set."
+  },
+  "dribble_progression_share_mean": {
+   "score": 0.55,
+   "reasoning": "The feature captures a forward's style, namely how progressive their carrying is relative to dribble volume, which is a persistent role marker likely to carry over to a new club and relate to progressive runs, dribbles and offensive duels. It is partly redundant with the prior progressive runs and dribbles outcomes, and it does not directly indicate finishing, xG or xA, so its usefulness is moderate across the full outcome set."
+  },
+  "market_value_to_career_peak_fee_ratio": {
+   "score": 0.3,
+   "reasoning": "The ratio of current market value to historical peak fee captures how the market views a player's trajectory, which loosely relates to recent form and fading profile, but it is a valuation proxy rather than a direct measure of on-pitch output. Its link to per-90 attacking metrics like xG, dribbles or duel win rate is indirect and noisy, and it is null for players with no recorded fee, reducing coverage."
+  },
+  "dribble_success_recent_vs_history": {
+   "score": 0.42,
+   "reasoning": "The feature captures recent change in dribble success relative to the player's own history, which is a form-trend signal available before the move and plausibly relevant to dribbling and offensive duel metrics. However, it is a noisy difference of percentages, only one of ten outcome metrics relates directly to dribble success, and it says little about goals, xG, or chance creation, so its usefulness across the full metric set is moderate."
+  },
+  "xg_per_box_touch_mean": {
+   "score": 0.72,
+   "reasoning": "The feature is a historical ratio of xG to box touches averaged over prior seasons, capturing box-arrival quality. Since the outcome set includes xG per 90, touches in box per 90, and shots, this historical quality measure is likely a strong predictor of future xG and box-based outputs, though it adds little for dribbling, progressive runs, and duel metrics, and it is a derived ratio of features that may be partly redundant with the individual means."
+  },
+  "box_arrival_to_shot_ratio_recent_mean": {
+   "score": 0.42,
+   "reasoning": "The feature is a ratio of box touches to shots averaged over the pre-move career, capturing a player's finishing-role tendency. It is a sensible proxy for shot selection and box involvement, which relate to xG, shots and touches in box, but it is a historical summary that ignores the destination role the description itself flags, and it does little for dribbling, progressive runs, duels or creation metrics. Its ratio form also adds noise compared with the underlying means."
+  },
+  "dribble_success_volatility": {
+   "score": 0.22,
+   "reasoning": "Season-to-season variability in dribble success is a plausible proxy for consistency, but it is a second-order signal: it describes stability rather than the level of output, and it is only defined for players with at least two seasons of history, which limits coverage. It may weakly relate to dribble and offensive duel metrics, but says little about xG, shots, or box touches, so its usefulness across the full outcome set is modest."
+  },
+  "offensive_duel_wins_volume_weighted": {
+   "score": 0.6,
+   "reasoning": "The feature is a volume-weighted historical average of offensive duel win rate, which is a strong pre-move proxy for a forward's 1v1 ability and directly related to the outcome metric 'Offensive duels won, %' and correlated with dribbles and progressive runs. However, it summarises only one of ten outcomes and is a historical rate that may regress at a new club, so its usefulness across the full multi-metric set is good but not dominant."
+  },
+  "completed_progressive_passes_per90_mean": {
+   "score": 0.6,
+   "reasoning": "Completed progressive passes per 90 averaged over the career captures a forward's ball-progression ability and accuracy, which relates to progressive runs, key passes and xA for the destination spell. It is a player-skill proxy rather than a direct outcome measure, though it is less directly tied to goals, xG, or duel win rates, so its usefulness across the full metric set is moderate-to-good."
+  },
+  "progressive_runs_trend_slope": {
+   "score": 0.45,
+   "reasoning": "The slope of progressive runs per 90 over the prior seasons captures the player's recent trajectory in ball-carrying, which is a plausible signal of continued progressive running and dribbling output after the move, and it directly relates to the progressive runs and dribble outcomes. However, it covers only one metric's history, is noisy with only 2-5 seasons, and says little about finishing (xG, goals), shot volume, or aerial/duel success, so its usefulness across the whole outcome set is moderate."
+  },
+  "finisher_creator_balance_s1": {
+   "score": 0.6,
+   "reasoning": "The feature captures the forward's role identity (finisher versus creator) from the most recent season, which is a strong predictor of how output metrics like xG, shots, touches in box, xA and key passes will be distributed after a move. Because it is a ratio of two s1 per-90 inputs, it largely re-encodes information already in the outcome-relevant baseline, so its incremental value is moderate rather than maximal, and it says little about dribbling or duel win rates."
+  },
+  "tier_adjusted_xg_s1": {
+   "score": 0.5,
+   "reasoning": "Prior-season xG per 90 is a strong predictor of future chance creation and goal output, so the feature carries real signal across most of the metrics. However, the tier ratio is crude, and as written it moves in the opposite direction to its own description (a higher tier_d lowers the value), which may mislead the model. It is also largely redundant with the raw xG per 90_s1 input."
+  },
+  "recent_minutes_share_vs_history": {
+   "score": 0.45,
+   "reasoning": "Recent minutes trend captures whether a forward was gaining or losing a role before the move, which plausibly signals form, fitness, and manager trust that carry into the new club and shape per-90 output and involvement. It is a relative measure, so it is somewhat noisy and only indirectly tied to per-90 efficiency metrics like xG conversion or duel win rate, which depend more on player quality and style. Still, it is a reasonable, partially informative signal across the set."
+  },
+  "xg_trajectory_recent_vs_history": {
+   "score": 0.6,
+   "reasoning": "The feature captures recent xG per 90 relative to the player's own earlier baseline, a form-and-trend signal that is likely informative about near-term shot-quality output across the outcome set. It is limited because it only covers xG (not assists, dribbling, or duel metrics), and it ignores context such as the move itself, but regression-to-mean and trajectory effects on shot quality are still meaningful for predicting the destination spell."
+  },
+  "goals_per_box_touch_s1": {
+   "score": 0.4,
+   "reasoning": "The feature is a prior-season finishing-efficiency ratio (goals per box touch), which captures a forward's conversion skill and is a plausible persistence signal for goals and shots-related outcomes after a move. However, it is a derived ratio from two noisy per-90 numbers, is largely redundant with the s1 goals and touches features themselves, and says little about the non-finishing metrics (dribbles, duels, progressive runs, xA), so its usefulness across the full outcome set is moderate."
+  },
+  "non_penalty_goal_scoring_cv": {
+   "score": 0.4,
+   "reasoning": "Measures the volatility of a forward's historical non-penalty scoring across seasons, which is a sensible proxy for how stable his output profile is and thus how predictable his next-club output is across the goal-related metrics. However, it is a single-dimension summary that covers only goals, is null for players with fewer than two seasons, and the CV is distorted when means are small, so its usefulness for the broader set (dribbles, duels, touches) is limited."
+  },
+  "club_standing_change_at_move": {
+   "score": 0.6,
+   "reasoning": "Moving to a stronger club versus a weaker one plausibly changes a forward's role, chance volume, and opposition quality, which affects xG, shots, touches in box, and duel metrics. It captures only the direction and size of the step rather than the player's absolute level, so it is useful but not decisive across the full metric set."
+  },
+  "offensive_duel_win_volume_mean": {
+   "score": 0.6,
+   "reasoning": "The feature averages historical offensive duels won per 90 (volume times win rate) across prior seasons, which is a sensible persistence signal for the target set since offensive duels per 90 and duel win % are themselves outcome metrics, so past values of these should carry information about the destination-spell values. It is less directly tied to finishing, xG, or creation metrics, so its usefulness across the full multi-metric set is moderate rather than high."
+  },
+  "progressive_runs_recent_vs_history": {
+   "score": 0.45,
+   "reasoning": "The feature captures the player's recent change in progressive running relative to their own history, which is a plausible signal of role shifts that carry into the new club and affect several outcome metrics such as progressive runs, dribbles and offensive duels. However, it is a derivative of the same outcome metric measured pre-move, so its predictive power for the destination spell is moderate and partly redundant with the level of the underlying progressive run rate, and it covers only one of the ten outcomes directly."
+  },
+  "completed_box_passes_per90_mean": {
+   "score": 0.55,
+   "reasoning": "Completed box passes per 90 measures a forward's supply of successful deliveries into the penalty area, which relates to chance creation (xA, key passes, touches in box) and is a reasonable historical proxy for creative involvement that should carry over after a transfer. It is less directly tied to finishing (xG, goals) or duel/dribbling outputs, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "minutes_per_appearance_s1": {
+   "score": 0.55,
+   "reasoning": "Minutes per appearance in the season before the move captures whether a forward was a regular starter or an impact substitute, a role signal that plausibly predicts per-90 output rates and involvement in the new spell, since usage tends to persist across clubs. It is less informative for efficiency metrics like shot conversion or duel win percentage, and per-90 stats already partly normalise for playing time, so its value is moderate rather than high."
+  },
+  "xa_trajectory_recent_vs_history": {
+   "score": 0.55,
+   "reasoning": "The feature captures whether a forward's xA per 90 in the last pre-move season is above or below their own historical average, which signals recent form and trajectory in chance creation. Since the outcome set includes xA, key passes and touches in box, recent-vs-history creative form is a reasonable predictor of destination-spell output, though it only covers the creative side and is noisy from small samples, and it overlaps with the level of xA already captured by the base xA feature."
+  },
+  "shots_peak_decline_obs": {
+   "score": 0.45,
+   "reasoning": "The feature measures how far the most recent season's shot volume has fallen below the player's historical peak, a signal of declining role or aging that plausibly carries over to shots, xG, and touches in box after the move. Its usefulness is limited because it only captures shot volume, not the other metrics like dribbles, duel win rate, or assists, and it is partly redundant with the most recent shots per 90 value."
+  },
+  "goals_per_90_volatility_obs": {
+   "score": 0.45,
+   "reasoning": "Season-to-season volatility of goals per 90 captures how consistent a forward's scoring has been, which is informative for how much to trust the recent season when predicting post-transfer output across all the listed metrics. However, it is a single-metric summary of one dimension (goals) and says little about non-scoring outputs like dribbles, duels, or xA, so its usefulness across the full set is moderate rather than high."
+  },
+  "log_value_per_output_s1": {
+   "score": 0.55,
+   "reasoning": "The feature mixes pre-move market value with the player's prior-season xG+xA, so it encodes how much the market already prices in past output; this is a useful signal of expected regression or mean reversion for future output, but it is a ratio built from one season and partly depends on the same xG/xA that is a lagged version of the targets. It is informative across the set mainly for attacking volume metrics, less so for duel win percentage, and it is null for many rows with zero xG+xA."
+  },
+  "minutes_per_match_trend_obs": {
+   "score": 0.6,
+   "reasoning": "Minutes per match trend captures whether a forward is becoming a regular starter versus a substitute, which plausibly signals the role and volume of involvement at the new club, and thus per-90 touches, shots and duels. It is a usage-based signal rather than a direct quality measure, so it is useful but partial across the broad outcome set, and it is noisy with only two to five seasons of data."
+  },
+  "dribble_success_weighted_obs": {
+   "score": 0.6,
+   "reasoning": "The feature summarises a forward's historical 1v1 dribbling success, weighted by volume, which is a sensible predictor of future dribble rate, dribble success, progressive runs and offensive duel win rate after a move. However, it only captures one facet of attacking output; it says nothing about finishing, chance creation via xA or key passes, or box presence, so its usefulness across the full metric set is moderate rather than high. Its heavy overlap with the dribbles-per-90 history means it adds some redundancy with other historical features."
+  },
+  "offensive_duel_win_trend_obs": {
+   "score": 0.42,
+   "reasoning": "The feature captures the trajectory of offensive duel win rate across prior seasons, which is directly tied to one of the target metrics and plausibly informs dribbling and progressive runs too. However, it is a noisy slope over at most five seasons with only two-slot minimum, and it does little for xG, goals, shots, and box touches, which depend more on positional role and chance creation than duel trend. Its value is moderate and narrower than a level-based summary feature would be."
+  },
+  "box_touch_trend_obs": {
+   "score": 0.55,
+   "reasoning": "The feature captures the trend in touches in the box per 90 across prior seasons, a direct measure of a forward's positional role that plausibly relates to several outcomes (xG, goals, shots, touches in box, xA through role). It is a history-based trend that is available at transfer time, but it is a single-metric trend with noisy estimation over 2-5 seasons and does not capture levels, duels or dribbling, so its usefulness across the full outcome set is moderate."
+  },
+  "goals_minus_xg_per90_recent_obs": {
+   "score": 0.3,
+   "reasoning": "The finishing residual (goals minus xG) in the prior season is a noisy, mean-reverting signal; it is informative about future goal output relative to xG, but it is one lagged season of a single-season residual and says little about the other metrics like touches in box, dribbles, progressive runs, or duel win rate. Its usefulness is therefore moderate and narrow, mostly for the goals-related outcomes."
+  },
+  "minutes_trend_slope": {
+   "score": 0.3,
+   "reasoning": "Minutes trajectory signals role security and availability, which can loosely relate to a forward's involvement and confidence. However, the outcomes are per-90 rates that mostly reflect underlying quality and style, and a slope fitted over only 2 to 5 noisy seasons adds limited independent information beyond simpler workload or role summaries."
+  },
+  "progressive_passes_peak_minus_recent_obs": {
+   "score": 0.3,
+   "reasoning": "The feature captures a fading progressive-passing role relative to the player's own peak, which is a form-trajectory signal; however, progressive passing is a midfield/defensive-distribution trait, only loosely tied to forward outputs like xG, goals, box touches, and duel win rates. It may weakly signal declining overall involvement or role change, but its link to the forward-specific outcome set is indirect and it is null for players with fewer than two seasons."
+  },
+  "tier_adjusted_goal_output_s1": {
+   "score": 0.62,
+   "reasoning": "Latest non-penalty scoring rate is a strong predictor of the goal-related outcomes (xG, goals, shots, touches in box), and scaling by league tier ratio plausibly adjusts for the step up or down in competition. However, it captures only goal output, saying little about the assist, dribbling, progressive running, or duel metrics, and the crude tier-ratio multiplier is an approximation that may not map linearly onto performance."
+  },
+  "offensive_duel_share_of_duels_s1": {
+   "score": 0.6,
+   "reasoning": "The share of duels that are offensive captures role (ball-carrying dribbler versus aerial target or presser), which should carry information about the forward's likely output profile across xG, dribbles, progressive runs and offensive duel win rate after a move. It is a pre-move, s1-only measure, so it is available at prediction time, but it is a ratio that mostly reflects existing role rather than overall quality, and it overlaps with the outcome metrics themselves (offensive duels per 90 is one target), so its incremental value is moderate."
+  },
+  "aerial_duels_won_per90_mean_obs": {
+   "score": 0.4,
+   "reasoning": "Aerial duel volume and success describe a forward's physical, target-man style, which carries over to the destination club's offensive duel metrics and somewhat to touches in box. However, it captures only aerial play, not ground-based offensive duels, dribbling, finishing or chance creation, so its predictive reach across the full outcome set is limited. The feature is a sensible style descriptor rather than a strong general predictor."
+  }
+ },
+ "elapsed_s": 27.47,
+ "workers": 8,
+ "sec_per_call_wall": 0.186,
+ "written_at": "2026-12-24T00:02:09"
+}

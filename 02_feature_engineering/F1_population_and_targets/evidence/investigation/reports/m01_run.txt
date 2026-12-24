@@ -1,0 +1,301 @@
+=== 1. the final destination-performance population ===
+  observations                                                             92,902  
+  distinct players                                                         47,375  
+  observations with a source tier                                          92,902  
+  observations with a destination tier                                     92,902  
+  observations with BOTH tiers                                             92,902  
+
+=== 2. the source-tier x destination-tier matrix, tiers 1-8 ===
+destination_tier     1     2     3     4     5      6      7     8
+source_tier                                                       
+1                 2627   669   482   634   159    124     45    30
+2                  628  3013   503   778  1051    769    162    19
+3                  395   496  3584   639   429    987    774   146
+4                  531   789   772  7290  1130   2216   1282   254
+5                   82   822   351   938  6738    984   1218   204
+6                  106   516   781  1729   927  14245   1501   967
+7                   45   130   563  1006   998   1263  11120  1927
+8                   29    22   119   159   166    794   1281  7764
+
+  as a percentage of the 92,902 observations carrying both tiers:
+destination_tier     1     2     3     4     5      6      7     8
+source_tier                                                       
+1                 2.83  0.72  0.52  0.68  0.17   0.13   0.05  0.03
+2                 0.68  3.24  0.54  0.84  1.13   0.83   0.17  0.02
+3                 0.43  0.53  3.86  0.69  0.46   1.06   0.83  0.16
+4                 0.57  0.85  0.83  7.85  1.22   2.39   1.38  0.27
+5                 0.09  0.88  0.38  1.01  7.25   1.06   1.31  0.22
+6                 0.11  0.56  0.84  1.86  1.00  15.33   1.62  1.04
+7                 0.05  0.14  0.61  1.08  1.07   1.36  11.97  2.07
+8                 0.03  0.02  0.13  0.17  0.18   0.85   1.38  8.36
+
+  unique players per cell:
+td     1     2     3     4     5     6     7     8
+ts                                                
+1   1772   624   466   606   156   122    45    27
+2    598  2156   491   753   980   730   162    19
+3    382   482  2449   624   418   933   749   145
+4    520   760   746  5041  1092  2056  1195   248
+5     82   792   349   909  4701   948  1159   200
+6    105   497   757  1661   901  8915  1436   940
+7     45   130   551   980   980  1232  7653  1835
+8     28    22   119   158   161   780  1251  5458
+
+=== 3. upward, downward and same-tier transfers ===
+  upward     observations                                                  16,438  17.69% | 14,082 players
+  same_tier  observations                                                  56,381  60.69% | 35,543 players
+  downward   observations                                                  20,083  21.62% | 16,544 players
+  observations without a tier on one or both sides                              0  excluded from the direction tables, retained in the population
+
+=== 4. the distribution by magnitude of the tier difference ===
+                                      observations  players  share_pct
+tier_difference  (negative = upward)                                  
+-7                                              29       28       0.03
+-6                                              67       67       0.07
+-5                                             355      354       0.38
+-4                                            1320     1280       1.42
+-3                                            3306     3185       3.56
+-2                                            5056     4774       5.44
+-1                                            6305     5849       6.79
+ 0                                           56381    35543      60.69
+ 1                                            7353     6672       7.91
+ 2                                            6090     5618       6.56
+ 3                                            4158     3876       4.48
+ 4                                            1956     1875       2.11
+ 5                                             432      429       0.47
+ 6                                              64       64       0.07
+ 7                                              30       27       0.03
+
+=== 5. direction by position and by history setting ===
+
+  by pos:
+direction  upward  same_tier  downward  total  upward_pct  same_tier_pct  downward_pct
+pos                                                                                   
+DEF          6025      21312      7274  34611        17.4           61.6          21.0
+FWD          4562      15148      5759  25469        17.9           59.5          22.6
+GK           1078       3490      1212   5780        18.7           60.4          21.0
+MID          4773      16431      5838  27042        17.7           60.8          21.6
+
+  by setting:
+direction  upward  same_tier  downward  total  upward_pct  same_tier_pct  downward_pct
+setting                                                                               
+multi       12768      43393     16650  72811        17.5           59.6          22.9
+single       3670      12988      3433  20091        18.3           64.6          17.1
+
+  position x setting x direction, observations:
+                 obs                      plyr                 
+direction   downward same_tier upward downward same_tier upward
+pos setting                                                    
+DEF multi       6089     16541   4707     5172     11235   4169
+    single      1185      4771   1318     1182      4759   1312
+FWD multi       4683     11600   3515     4035      8097   3131
+    single      1076      3548   1047     1075      3539   1047
+GK  multi        981      2576    807      848      1842    727
+    single       231       914    271      231       912    271
+MID multi       4897     12676   3739     4263      9076   3381
+    single       941      3755   1034      940      3749   1032
+
+=== 6. same-tier transfers: the same league, or a different league at the same tier ===
+  same-tier observations                                                   56,381  
+    within the SAME league                                                 49,907  88.52% of same-tier | 32,455 players
+    between DIFFERENT leagues at the same tier                              6,474  11.48% of same-tier | 5,345 players
+
+  the same-tier split by tier:
+    observations  same_league  different_league  same_league_pct
+ts                                                              
+1           2627         1645               982             62.6
+2           3013         2429               584             80.6
+3           3584         3055               529             85.2
+4           7290         6231              1059             85.5
+5           6738         5711              1027             84.8
+6          14245        13511               734             94.8
+7          11120        10088              1032             90.7
+8           7764         7237               527             93.2
+
+  and across the whole population, not only same-tier moves:
+  observations inside one league                                           49,907  53.72%
+  observations between two different leagues                               42,995  46.28%
+
+=== 7. representation across leagues, countries and seasons ===
+  leagues.csv rows                                                            131  country column: country
+  distinct SOURCE competitions represented                                    131  
+  distinct DESTINATION competitions represented                               131  
+  distinct source countries                                                    79  
+  distinct destination countries                                               79  
+  observations whose country could not be mapped                                0  
+
+  destination competitions - 131 distinct, top 10:
+      Serie C                                     4,585   4.94%
+      Segunda RFEF                                2,153   2.32%
+      Serie B                                     1,611   1.73%
+      League Two                                  1,598   1.72%
+      League One                                  1,565   1.68%
+      La Liga 2                                   1,494   1.61%
+      Primera RFEF                                1,491   1.60%
+      Championship                                1,381   1.49%
+      Brazil Serie B                              1,380   1.49%
+      Argentina Primera Nacional                  1,356   1.46%
+      share held by the top 1     4.94%
+      share held by the top 3     8.99%
+      share held by the top 5    12.39%
+      share held by the top 10   20.04%
+      share held by the top 20   32.47%
+      Herfindahl index 0.0113  (1/131 = perfectly even would be 0.0076)
+
+  source competitions - 131 distinct, top 10:
+      Serie C                                     4,382   4.72%
+      Segunda RFEF                                2,004   2.16%
+      Serie B                                     1,848   1.99%
+      League One                                  1,751   1.88%
+      La Liga 2                                   1,666   1.79%
+      Primera RFEF                                1,593   1.71%
+      League Two                                  1,575   1.70%
+      Argentina LPF                               1,454   1.57%
+      Brazil Serie B                              1,439   1.55%
+      Argentina Primera Nacional                  1,420   1.53%
+      share held by the top 1     4.72%
+      share held by the top 3     8.86%
+      share held by the top 5    12.54%
+      share held by the top 10   20.59%
+      share held by the top 20   33.23%
+      Herfindahl index 0.0114  (1/131 = perfectly even would be 0.0076)
+
+  destination countries - 79 distinct, top 10:
+      Italy                                       7,299   7.86%
+      England                                     6,592   7.10%
+      Spain                                       6,079   6.54%
+      Brazil                                      3,074   3.31%
+      Argentina                                   2,587   2.78%
+      France                                      2,555   2.75%
+      Türkiye                                     2,476   2.67%
+      Poland                                      2,465   2.65%
+      Portugal                                    2,332   2.51%
+      USA                                         2,305   2.48%
+      share held by the top 1     7.86%
+      share held by the top 3    21.50%
+      share held by the top 5    27.59%
+      share held by the top 10   40.65%
+      share held by the top 20   60.16%
+      Herfindahl index 0.0281  (1/79 = perfectly even would be 0.0127)
+
+  by destination season:
+          observations  players  share_pct
+season_d                                  
+2015               252      250       0.27
+2016              5777     5707       6.22
+2017              7378     7295       7.94
+2018              8112     8023       8.73
+2019              8111     8043       8.73
+2020              8221     8150       8.85
+2021              9539     9464      10.27
+2022             11283    11132      12.15
+2023             11582    11453      12.47
+2024             11188    11057      12.04
+2025             11459    11344      12.33
+
+  direction by destination season:
+direction  upward  same_tier  downward  upward_pct
+season_d                                          
+2015          122         53        77        48.4
+2016          985       3389      1403        17.1
+2017         1268       4466      1644        17.2
+2018         1404       4989      1719        17.3
+2019         1411       5025      1675        17.4
+2020         1495       5087      1639        18.2
+2021         1564       5819      2156        16.4
+2022         1956       6954      2373        17.3
+2023         2027       7057      2498        17.5
+2024         2052       6708      2428        18.3
+2025         2154       6834      2471        18.8
+
+=== 8. transfer evidence by category ===
+ctx_transfer_evidence  verified  corroborated  inferred  total  verified_pct  corroborated_pct  inferred_pct
+direction                                                                                                   
+downward                   5866         10184      4033  20083          29.2              50.7          20.1
+same_tier                 15288         27396     13697  56381          27.1              48.6          24.3
+upward                     4682          8723      3033  16438          28.5              53.1          18.5
+
+  evidence by magnitude of the tier difference:
+ctx_transfer_evidence  verified  corroborated  inferred  total  verified_pct
+diff                                                                        
+-7                           13            11         5     29          44.8
+-6                           18            35        14     67          26.9
+-5                          122           191        42    355          34.4
+-4                          292           759       269   1320          22.1
+-3                          982          1765       559   3306          29.7
+-2                         1462          2659       935   5056          28.9
+-1                         1793          3303      1209   6305          28.4
+ 0                        15288         27396     13697  56381          27.1
+ 1                         2059          3820      1474   7353          28.0
+ 2                         1820          3011      1259   6090          29.9
+ 3                         1335          2058       765   4158          32.1
+ 4                          496          1043       417   1956          25.4
+ 5                          131           209        92    432          30.3
+ 6                           16            26        22     64          25.0
+ 7                            9            17         4     30          30.0
+
+  evidence for same-league against cross-league moves:
+ctx_transfer_evidence  corroborated  inferred  verified
+same_league_move                                       
+False                         22294      8282     12419
+True                          24009     12481     13417
+
+  evidence for within-season against cross-season moves:
+ctx_transfer_evidence  corroborated  inferred  verified
+ctx_within_season                                      
+False                         44972     20763     24607
+True                           1331         0      1229
+
+=== 9. which competitive transitions are poorly represented ===
+  tier-pair cells in the 8x8 grid                                              64  
+    cells that are EMPTY                                                        0  
+    cells with fewer than 30 observations                                       3  
+    cells with fewer than 100 observations                                      7  
+    cells with at least 500 observations                                       41  
+    cells with at least 1,000 observations                                     19  
+
+  every non-empty cell holding fewer than 100 observations:
+ ts  td  observations  players direction  magnitude
+  2   8            19       19  downward          6
+  8   2            22       22    upward         -6
+  8   1            29       28    upward         -7
+  1   8            30       27  downward          7
+  7   1            45       45    upward         -6
+  1   7            45       45  downward          6
+  5   1            82       82    upward         -4
+
+  the same question inside each position x setting cell - the smallest unit a model would see:
+direction    downward  same_tier  upward
+pos setting                             
+DEF multi      6089.0    16541.0  4707.0
+    single     1185.0     4771.0  1318.0
+FWD multi      4683.0    11600.0  3515.0
+    single     1076.0     3548.0  1047.0
+GK  multi       981.0     2576.0   807.0
+    single      231.0      914.0   271.0
+MID multi      4897.0    12676.0  3739.0
+    single      941.0     3755.0  1034.0
+  position x setting x direction cells below 500 observations                   2  out of 24
+    below 100 observations                                                      0  
+
+=== 10. is there enough to learn a performance change ACROSS environments? ===
+  observations that change tier at all                                     36,521  39.31% of the population carrying both tiers
+    of those, with verified or corroborated evidence                       29,455  
+  players observed moving in BOTH directions at some point                 15,488  
+  players with more than one observation                                   24,960  
+    their observations                                                     70,487  
+
+  observations per player:
+1     22415
+2     12852
+3      6821
+4      3180
+5      1350
+6       522
+7       177
+8        46
+9        10
+10        1
+11        1
+
+wrote m01_checks.csv and the supporting tables

@@ -1,0 +1,121 @@
+
+========================================================================================================
+   m01  --  THE MARKET-VALUE OBJECTIVE
+========================================================================================================
+
+1  THE EIGHT CELLS
+--------------------------------------------------------------------------------------------------------
+setting pos  rows_total  rows_development  rows_test  players_total  players_development  candidate_inputs  metrics  schema_columns
+ single  GK        4978              3993        985           4978                 3993                33       21             106
+ single DEF       20546             16420       4126          20546                16420                84       71             206
+ single MID       17239             13815       3424          17239                13815                84       71             206
+ single FWD       15294             12249       3045          15294                12249                81       68             200
+  multi  GK       15432             12264       3168           4638                 3708               187      185             394
+  multi DEF       76634             61241      15393          23029                18390               442      440             894
+  multi MID       61194             49067      12127          21530                17218               442      440             894
+  multi FWD       50426             40442       9984          18394                14758               427      425             864
+
+  totals: 261743 rows, 209491 development, 52252 test
+  single-season only: 58057 rows, 46477 development, 58057 players
+
+2  THE SPLIT -- player-grouped, verified disjoint
+--------------------------------------------------------------------------------------------------------
+  GK   development  3993 players · test   985 players · overlap 0 · test share 0.1979
+  DEF  development 16420 players · test  4126 players · overlap 0 · test share 0.2008
+  MID  development 13815 players · test  3424 players · overlap 0 · test share 0.1986
+  FWD  development 12249 players · test  3045 players · overlap 0 · test share 0.1991
+
+3  THE TARGET DEFINITION, RE-DERIVED
+--------------------------------------------------------------------------------------------------------
+  y_H = log(MV at anchor season + H) - log(MV at anchor season).
+  The baseline is the ANCHOR season-end valuation, which is also the candidate input
+  `mv_season_end_eur`.  Both identities are checked below on development rows.
+
+  GK   mv_season_end_eur == mv_anchor_eur on 1.000000 of rows
+  DEF  mv_season_end_eur == mv_anchor_eur on 1.000000 of rows
+  MID  mv_season_end_eur == mv_anchor_eur on 1.000000 of rows
+  FWD  mv_season_end_eur == mv_anchor_eur on 1.000000 of rows
+
+  y_H reproduced from the absolute valuations, maximum absolute error:
+    +1y 1.88e-06  +2y 1.72e-06  +3y 1.69e-06
+
+4  COVERAGE BY HORIZON -- the population shrinks with the horizon
+--------------------------------------------------------------------------------------------------------
+setting pos  development_rows  n_t1  share_t1  players_t1  n_t2  share_t2  players_t2  n_t3  share_t3  players_t3  n_all_three  n_none
+ single  GK              3993  3311    0.8292        3311  2761    0.6915        2761  2343    0.5868        2343         1582       0
+ single DEF             16420 14460    0.8806       14460 12013    0.7316       12013 10211    0.6219       10211         8017       0
+ single MID             13815 12258    0.8873       12258 10165    0.7358       10165  8700    0.6298        8700         6883       0
+ single FWD             12249 10689    0.8726       10689  9067    0.7402        9067  7675    0.6266        7675         6003       0
+  multi  GK             12264 11084    0.9038        3507  8611    0.7021        2980  6606    0.5386        2491         5217       0
+  multi DEF             61241 57351    0.9365       17680 44593    0.7282       14890 33818    0.5522       12343        29173       0
+  multi MID             49067 46083    0.9392       16501 36072    0.7352       13756 27682    0.5642       11402        24107       0
+  multi FWD             40442 37955    0.9385       14107 29806    0.7370       11825 22904    0.5663        9863        19952       0
+
+  Nesting: is a later horizon always a subset of an earlier one?
+    GK   t2 without t1  520 · t3 without t2  454 · t3 without t1  469
+    DEF  t2 without t1 1488 · t3 without t2 1278 · t3 without t1 1388
+    MID  t2 without t1 1173 · t3 without t2 1072 · t3 without t1 1129
+    FWD  t2 without t1 1164 · t3 without t2  925 · t3 without t1 1143
+
+5  THE POPULATION
+--------------------------------------------------------------------------------------------------------
+pos   seasons  n_seasons  rows_per_season_min  rows_per_season_max  obs_per_player  age_p01  age_median  age_p99  tier_1_share  n_tiers
+ GK 2015-2024         10                  238                  872             1.0     18.0        24.0     37.0        0.0301        8
+DEF 2015-2024         10                 1022                 4027             1.0     17.0        22.0     34.0        0.0422        8
+MID 2015-2024         10                  830                 3647             1.0     17.0        22.0     34.0        0.0415        8
+FWD 2015-2024         10                  854                 2743             1.0     17.0        22.0     34.0        0.0364        8
+
+  Anchor-season distribution of the single-season development rows (all positions):
+    2015   11289  ############################################################
+    2016    5173  ###########################
+    2017    4028  #####################
+    2018    3257  #################
+    2019    2944  ###############
+    2020    3681  ###################
+    2021    5089  ###########################
+    2022    4130  #####################
+    2023    3567  ##################
+    2024    3319  #################
+
+6  THE CANDIDATE RAW INFORMATION, BY CATEGORY
+--------------------------------------------------------------------------------------------------------
+pos  total  professional  economic  exposure  context  age  physical  injury  role
+ GK     33            21         2         2        2    1         2       3     0
+DEF     84            71         2         2        2    1         2       3     1
+MID     84            71         2         2        2    1         2       3     1
+FWD     81            68         2         2        2    1         2       3     1
+
+  The twelve non-metric inputs are identical across positions except `pos_primary`,
+  which is a candidate input on outfield positions and supporting information on GK.
+
+7  WHAT IS PROHIBITED, AND IS IT REACHABLE?
+--------------------------------------------------------------------------------------------------------
+  GK   prohibited 6   birth_country, mv_t1_eur, mv_t2_eur, mv_t3_eur, player_name, weight
+       reachable from predictive_inputs: none
+  DEF  prohibited 6   birth_country, mv_t1_eur, mv_t2_eur, mv_t3_eur, player_name, weight
+       reachable from predictive_inputs: none
+  MID  prohibited 6   birth_country, mv_t1_eur, mv_t2_eur, mv_t3_eur, player_name, weight
+       reachable from predictive_inputs: none
+  FWD  prohibited 6   birth_country, mv_t1_eur, mv_t2_eur, mv_t3_eur, player_name, weight
+       reachable from predictive_inputs: none
+
+8  COMPLETENESS OF THE TWO ECONOMIC INPUTS
+--------------------------------------------------------------------------------------------------------
+pos               field  coverage  zero_or_negative  median_eur    p99_eur
+ GK mv_season_start_eur    0.7548                 0    100000.0  6000000.0
+ GK   mv_season_end_eur    1.0000                 0    200000.0  6040000.0
+DEF mv_season_start_eur    0.6786                 0    150000.0  7000000.0
+DEF   mv_season_end_eur    1.0000                 0    200000.0  8500000.0
+MID mv_season_start_eur    0.6906                 0    175000.0 10600000.0
+MID   mv_season_end_eur    1.0000                 0    250000.0 14000000.0
+FWD mv_season_start_eur    0.6821                 0    150000.0 10000000.0
+FWD   mv_season_end_eur    1.0000                 0    250000.0 12000000.0
+
+  GK   season-start value sourced: valuation_table 0.754 · None 0.245 · player_season_panel 0.001
+  DEF  season-start value sourced: valuation_table 0.678 · None 0.321 · player_season_panel 0.001
+  MID  season-start value sourced: valuation_table 0.690 · None 0.309 · player_season_panel 0.001
+  FWD  season-start value sourced: valuation_table 0.680 · None 0.318 · player_season_panel 0.003
+
+========================================================================================================
+   m01 complete
+========================================================================================================

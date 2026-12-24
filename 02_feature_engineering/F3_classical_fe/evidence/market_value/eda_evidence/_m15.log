@@ -1,0 +1,58 @@
+
+========================================================================================================
+   1  NEAREST APPROVED INPUT OVER THE WHOLE CELL VOCABULARY
+========================================================================================================
+
+  For each candidate x position, the approved input with the largest |Spearman| against the
+  candidate, and the EXACT share of player pairs the two order differently.  A candidate that
+  reorders almost nothing against an approved input is that input.  Categorical inputs are out of
+  scope for an ordering comparison and are excluded.
+
+  GK   done
+  DEF  done
+  MID  done
+  FWD  done
+
+  91 candidate-cells screened; 41 of them are proposals.
+
+  every cell reordering under 5%% of pairs against an approved input:
+    GK   A1   PROPOSED ~ mv_season_end_eur                      rho +1.0000  reorders 0.0000  own component
+    GK   D9            ~ Shots against per 90                   rho +1.0000  reorders 0.0000  own component
+    DEF  A1   PROPOSED ~ mv_season_end_eur                      rho +1.0000  reorders 0.0000  own component
+    FWD  A1   PROPOSED ~ mv_season_end_eur                      rho +1.0000  reorders 0.0000  own component
+    GK   D8            ~ Prevented goals per 90                 rho +1.0000  reorders 0.0000  own component
+    MID  A1   PROPOSED ~ mv_season_end_eur                      rho +1.0000  reorders 0.0000  own component
+    GK   D10  PROPOSED ~ Prevented goals per 90                 rho +0.9997  reorders 0.0043  ** NOT A COMPONENT **
+    FWD  A7            ~ age                                    rho +0.9808  reorders 0.0057  own component
+    DEF  A7            ~ age                                    rho +0.9808  reorders 0.0080  own component
+    MID  A7            ~ age                                    rho +0.9757  reorders 0.0099  own component
+    GK   A7            ~ age                                    rho +0.9665  reorders 0.0261  own component
+    DEF  A6            ~ mv_season_end_eur                      rho +0.9827  reorders 0.0263  own component
+    FWD  A6            ~ mv_season_end_eur                      rho +0.9822  reorders 0.0298  own component
+    GK   C2   PROPOSED ~ mv_season_end_eur                      rho +0.9805  reorders 0.0312  own component
+    DEF  C2   PROPOSED ~ mv_season_end_eur                      rho +0.9813  reorders 0.0321  own component
+    MID  A6            ~ mv_season_end_eur                      rho +0.9777  reorders 0.0393  own component
+    FWD  C2   PROPOSED ~ mv_season_end_eur                      rho +0.9757  reorders 0.0398  own component
+    MID  D6            ~ Short / medium passes per 90           rho +0.9881  reorders 0.0461  ** NOT A COMPONENT **
+    MID  C2   PROPOSED ~ mv_season_end_eur                      rho +0.9728  reorders 0.0474  own component
+    GK   B4            ~ inj_max_days                           rho +0.9734  reorders 0.0495  ** NOT A COMPONENT **
+
+  of those, 1 are PROPOSED candidates duplicating an input they did NOT declare:
+    GK   D10  ~ Prevented goals per 90  (rho +0.9997, reorders 0.0043)
+
+  the closest approved input for each PROPOSED candidate, worst cell:
+ id pos             nearest_input  rho_nearest  discordant  declared_component
+ A1  GK         mv_season_end_eur       1.0000      0.0000                True
+D10  GK    Prevented goals per 90       0.9997      0.0043               False
+ C2  GK         mv_season_end_eur       0.9805      0.0312                True
+ C1  GK                 club_tier       0.8069      0.0739                True
+ D2 DEF            Assists per 90       0.7154      0.0761                True
+ E4  GK                       age       0.9094      0.0992                True
+ D3 DEF        Goal conversion, %       0.6278      0.1237               False
+ D5 FWD Progressive passes per 90       0.8646      0.1602                True
+ D7 DEF              Duels per 90       0.8600      0.1628                True
+ A5 FWD         mv_season_end_eur       0.6975      0.2051                True
+ B1 FWD                   minutes       0.7448      0.2221                True
+ A2  GK       mv_season_start_eur      -0.4718      0.5896                True
+
+m15 complete

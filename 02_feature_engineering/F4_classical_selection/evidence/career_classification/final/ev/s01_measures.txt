@@ -1,0 +1,195 @@
+==================================================================================================
+s01 -- target-association measures, development data only
+==================================================================================================
+
+1664 numeric candidate features scored across 16 datasets; 225 categorical indicator columns.
+
+1. THE PRELIMINARY STUDY THRESHOLD F > 0.4
+
+   Under the null hypothesis of no association, F follows an F(k-1, n-k) distribution. For
+   three classes that is F(2, n-3), whose median is close to 0.7, so a cut-off at 0.4 sits
+   BELOW the centre of the null distribution.
+
+   n          P(F > 0.4)    F at p=0.05  eta2 at F=0.4
+   ----------------------------------------------------
+   110             0.671          3.081        0.00742
+   211             0.671          3.039        0.00383
+   400             0.671          3.018        0.00201
+   1000            0.670          3.005        0.00080
+   1981            0.670          3.000        0.00040
+
+   Roughly two thirds of pure noise passes at every population size, which is what the
+   preliminary study itself recorded. Measured on the real candidate pool:
+
+   single  F > 0.4 retains  89.6% of candidates   (p_F < 0.05 retains  53.8%)
+   multi   F > 0.4 retains  88.8% of candidates   (p_F < 0.05 retains  60.5%)
+
+   -> the threshold is not a filter. It is recommended for replacement in s02.
+
+2. DO THE THREE MEASURES CONTRIBUTE INDEPENDENTLY?
+
+   If two measures rank features almost identically, only one of them is doing work, and the
+   brief is explicit that every adopted statistic must have a real role.
+
+   pair (Spearman of the rankings)           rho
+   ----------------------------------------------
+   eta-squared  vs  |Spearman|             0.912
+   eta-squared  vs  |Cliff R->S|           0.878
+   |Spearman|   vs  |Cliff R->S|           0.822
+   |Cliff R->E| vs  |Cliff R->S|           0.695
+   |Cliff E->S| vs  |Cliff R->S|           0.726
+
+   eta-squared and |Spearman| are near-equivalent for a three-level ordinal target, as the
+   algebra predicts. Cliff's delta on the extreme contrast is what separates them, because it
+   is the only one of the three that can disagree about WHERE in the ordinal scale a feature
+   discriminates.
+
+3. REPEATED OBSERVATIONS OF THE SAME PLAYER
+
+   In the multi-season setting one player contributes one row per history depth, so the rows
+   are not independent and every p-value computed from the naive n is anticonservative.
+
+   dataset                   rows  players  rows/plr
+   --------------------------------------------------
+   clsA_GK_single             110      110      1.00
+   clsA_DEF_single            653      653      1.00
+   clsA_MID_single            553      553      1.00
+   clsA_FWD_single            398      398      1.00
+   clsB_GK_single             211      211      1.00
+   clsB_DEF_single           1154     1154      1.00
+   clsB_MID_single            938      938      1.00
+   clsB_FWD_single            733      733      1.00
+   clsA_GK_multi              330      110      3.00
+   clsA_DEF_multi            1981      685      2.89
+   clsA_MID_multi            1604      608      2.64
+   clsA_FWD_multi            1227      470      2.61
+   clsB_GK_multi              319      160      1.99
+   clsB_DEF_multi            1880      906      2.08
+   clsB_MID_multi            1480      750      1.97
+   clsB_FWD_multi            1172      607      1.93
+
+   The inflation factor reaches 3.00. A p-value computed as if there were 330 independent
+   goalkeeper-seasons when there are 110 goalkeepers overstates the evidence by roughly the
+   square root of that factor in standard-error terms.
+
+   This is the central reason the recommended rule is built on EFFECT SIZES rather than
+   p-values: eta-squared, Spearman rho and Cliff's delta are all estimates of population
+   quantities and do not inflate with n. Only their p-values and intervals do.
+
+4. SMALL GOALKEEPER POPULATIONS AND THE RARE SUPERSTAR CLASS
+
+   dataset                   Reg    Eli    Sup   min(E,S) median CI width
+   ----------------------------------------------------------------------
+   clsA_GK_single             75     28      7          7        0.950
+   clsA_DEF_single           533     99     21         21        0.537
+   clsA_MID_single           435     94     24         24        0.523
+   clsA_FWD_single           291     92     15         15        0.582
+   clsB_GK_single            117     80     14         14        0.632
+   clsB_DEF_single           910    213     31         31        0.420
+   clsB_MID_single           712    202     24         24        0.474
+   clsB_FWD_single           533    166     34         34        0.402
+   clsA_GK_multi             225     84     21         21        0.501
+   clsA_DEF_multi           1640    282     59         59        0.310
+   clsA_MID_multi           1260    278     66         66        0.307
+   clsA_FWD_multi            877    295     55         55        0.309
+   clsB_GK_multi             157    133     29         29        0.433
+   clsB_DEF_multi           1416    384     80         80        0.264
+   clsB_MID_multi           1047    360     73         73        0.281
+   clsB_FWD_multi            733    369     70         70        0.275
+
+   The Elite->Superstar contrast is the weak point: its bootstrap interval is roughly twice as
+   wide as the Regular->Superstar interval in the goalkeeper cells, because it compares the two
+   smallest classes to each other.
+
+   single  median Cliff CI width -- R->E 0.229   E->S 0.498   R->S 0.453
+   multi   median Cliff CI width -- R->E 0.139   E->S 0.293   R->S 0.266
+
+5. GENUINE MISSINGNESS
+
+   Coverage distribution across all candidate features:
+      features with coverage below   100% :  270 of 1664
+      features with coverage below    99% :  200 of 1664
+      features with coverage below    95% :   99 of 1664
+      features with coverage below    90% :   35 of 1664
+      features with coverage below    75% :   18 of 1664
+   200 feature-cells sit below 99% coverage; the lowest is 0.261 (Penalty conversion, %).
+
+   Each measure is computed on that feature's own complete cases, so two features compared in
+   the redundancy stage can rest on different row sets. The pairwise Pearson correlation in
+   stage C must therefore be computed on the INTERSECTION of the two, and the number of rows
+   behind each comparison recorded -- s02 checks how often that intersection is thin.
+
+   Association strength by coverage band (median |rho|):
+      coverage [0.000, 0.800):   19 cells, median |rho| 0.032
+      coverage [0.800, 0.950):   80 cells, median |rho| 0.163
+      coverage [0.950, 0.999):  169 cells, median |rho| 0.086
+      coverage [0.999, 1.010): 1396 cells, median |rho| 0.086
+
+6. CATEGORICAL REPRESENTATION
+
+   Group-level association (Cramer's V on the raw variable against the target):
+   dataset                variable      levels       V         p min expected
+   ----------------------------------------------------------------------------
+   clsA_DEF_multi         foot               3   0.030    0.4689          0.2
+   clsA_DEF_multi         pos_primary       21   0.140    0.0003          0.0
+   clsA_FWD_multi         foot               3   0.147    0.0000          0.4
+   clsA_FWD_multi         pos_primary       18   0.149    0.0133          0.0
+   clsA_GK_multi          foot               2   0.095    0.2276          3.2
+   clsA_MID_multi         foot               3   0.081    0.0003          0.3
+   clsA_MID_multi         pos_primary       26   0.140    0.1080          0.0
+   clsB_DEF_multi         foot               3   0.024    0.6903          0.2
+   clsB_DEF_multi         pos_primary       23   0.122    0.0999          0.0
+   clsB_FWD_multi         foot               3   0.121    0.0000          0.5
+   clsB_FWD_multi         pos_primary       17   0.143    0.0356          0.1
+   clsB_GK_multi          foot               2   0.194    0.0025          4.0
+   clsB_MID_multi         foot               3   0.057    0.0499          0.3
+   clsB_MID_multi         pos_primary       24   0.148    0.0326          0.0
+   clsA_DEF_single        foot               3   0.027    0.9216          0.1
+   clsA_DEF_single        pos_primary       11   0.148    0.0926          0.0
+   clsA_FWD_single        foot               3   0.137    0.0047          0.2
+   clsA_FWD_single        pos_primary        5   0.139    0.0526          0.8
+   clsA_GK_single         foot               2   0.095    0.6106          1.1
+   clsA_MID_single        foot               3   0.098    0.0301          0.1
+   clsA_MID_single        pos_primary       10   0.112    0.7406          1.6
+   clsB_DEF_single        foot               3   0.017    0.9568          0.1
+   clsB_DEF_single        pos_primary       11   0.099    0.2981          0.1
+   clsB_FWD_single        foot               3   0.064    0.2057          0.5
+   clsB_FWD_single        pos_primary        5   0.158    0.0000          1.7
+   clsB_GK_single         foot               2   0.102    0.3363          1.9
+   clsB_MID_single        foot               3   0.054    0.2467          0.2
+   clsB_MID_single        pos_primary       10   0.121    0.0672          1.6
+
+   Indicator-level behaviour -- how many one-hot columns each variable produces, how rare the
+   rarest level is, and whether any single indicator carries the association:
+   dataset                variable       levels     min prev    max |rho|    min |rho|
+   ----------------------------------------------------------------------------------
+   clsA_DEF_multi         foot                3       0.0035        0.027        0.014
+   clsA_DEF_multi         pos_primary        21       0.0005        0.080        0.001
+   clsA_FWD_multi         foot                3       0.0081        0.170        0.017
+   clsA_FWD_multi         pos_primary        18       0.0008        0.110        0.004
+   clsA_GK_multi          foot                2       0.1545        0.045        0.045
+   clsA_MID_multi         foot                3       0.0044        0.066        0.019
+   clsA_MID_multi         pos_primary        26       0.0006        0.064        0.003
+   clsB_DEF_multi         foot                3       0.0027        0.029        0.014
+   clsB_DEF_multi         pos_primary        23       0.0005        0.068        0.003
+   clsB_FWD_multi         foot                3       0.0068        0.085        0.020
+   clsB_FWD_multi         pos_primary        17       0.0009        0.085        0.000
+   clsB_GK_multi          foot                2       0.1379        0.188        0.188
+   clsB_MID_multi         foot                3       0.0047        0.068        0.003
+   clsB_MID_multi         pos_primary        24       0.0007        0.059        0.002
+   clsA_DEF_single        foot                3       0.0031        0.026        0.004
+   clsA_DEF_single        pos_primary        11       0.0015        0.095        0.002
+   clsA_FWD_single        foot                3       0.0101        0.151        0.009
+   clsA_FWD_single        pos_primary         5       0.0553        0.135        0.014
+   clsA_GK_single         foot                2       0.1545        0.045        0.045
+   clsA_MID_single        foot                3       0.0036        0.054        0.023
+   clsA_MID_single        pos_primary        10       0.0687        0.060        0.002
+   clsB_DEF_single        foot                3       0.0017        0.022        0.008
+   clsB_DEF_single        pos_primary        11       0.0043        0.045        0.002
+   clsB_FWD_single        foot                3       0.0136        0.074        0.022
+   clsB_FWD_single        pos_primary         5       0.0491        0.121        0.010
+   clsB_GK_single         foot                2       0.1327        0.092        0.092
+   clsB_MID_single        foot                3       0.0064        0.055        0.016
+   clsB_MID_single        pos_primary        10       0.0661        0.068        0.002
+
+   written: s01_measures.csv, s01_categorical_group.csv, s01_categorical_indicators.csv

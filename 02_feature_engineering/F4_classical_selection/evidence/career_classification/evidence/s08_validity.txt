@@ -1,0 +1,185 @@
+====================================================================================================
+s08 -- statistical validity and redundancy decisions
+====================================================================================================
+
+1. CLIFF SUPPORT MUST COUNT DISTINCT PLAYERS, NOT ROWS
+
+   dataset                Superstar rows/players     Elite rows/players  contrasts
+   --------------------------------------------------------------------------------
+   clsA_GK_single                   7 / 7                 28 / 28              Ynn
+   clsA_DEF_single                 21 / 21                99 / 99              YYY
+   clsA_MID_single                 24 / 24                94 / 94              YYY
+   clsA_FWD_single                 15 / 15                92 / 92              YYY
+   clsB_GK_single                  14 / 14                80 / 80              YYY
+   clsB_DEF_single                 31 / 31               213 / 213             YYY
+   clsB_MID_single                 24 / 24               202 / 202             YYY
+   clsB_FWD_single                 34 / 34               166 / 166             YYY
+   clsA_GK_multi                   21 / 7                 84 / 28              Ynn
+   clsA_DEF_multi                  59 / 20               282 / 98              YYY
+   clsA_MID_multi                  66 / 25               278 / 112             YYY
+   clsA_FWD_multi                  55 / 20               295 / 114             YYY
+   clsB_GK_multi                   29 / 14               133 / 69              YYY
+   clsB_DEF_multi                  80 / 37               384 / 209             YYY
+   clsB_MID_multi                  73 / 38               360 / 197             YYY
+   clsB_FWD_multi                  70 / 33               369 / 194             YYY
+
+   Contrast order is Regular->Elite, Elite->Superstar, Regular->Superstar.
+
+   Switching the support rule from rows to distinct players changes exactly one dataset: clsA_GK_multi.
+   There the Superstar class is 21 rows but only 7 players -- one goalkeeper contributing
+   three history-depth rows is one goalkeeper, not three. Both Superstar contrasts are
+   therefore unscoreable in that cell, and features in it must earn selection on the
+   Regular->Elite contrast together with the ANOVA and Spearman criteria.
+
+2. THE RESTRICTED BLOCK PERMUTATION PRESERVES WHAT IT MUST
+
+   Checked on every dataset, over 20 permutations each.
+
+   dataset                  players  multi-class  multiset kept  within-plr kept
+   ------------------------------------------------------------------------------
+   clsA_GK_single               110            0            yes              yes
+   clsA_DEF_single              653            0            yes              yes
+   clsA_MID_single              553            0            yes              yes
+   clsA_FWD_single              398            0            yes              yes
+   clsB_GK_single               211            0            yes              yes
+   clsB_DEF_single             1154            0            yes              yes
+   clsB_MID_single              938            0            yes              yes
+   clsB_FWD_single              733            0            yes              yes
+   clsA_GK_multi                110            0            yes              yes
+   clsA_DEF_multi               685            0            yes              yes
+   clsA_MID_multi               608            0            yes              yes
+   clsA_FWD_multi               470            0            yes              yes
+   clsB_GK_multi                160           24            yes              yes
+   clsB_DEF_multi               906           98            yes              yes
+   clsB_MID_multi               750           66            yes              yes
+   clsB_FWD_multi               607           58            yes              yes
+
+   "multiset kept" = the permuted labels have the identical class counts. "within-plr kept" =
+   the multiset of per-player label PATTERNS is identical, so a player who held two different
+   classes across his depth rows is replaced by a player who also held two.
+
+   This is what the earlier null got wrong. It collapsed each player to his first row's class
+   and broadcast that back, which in classification_A is harmless -- no player there holds
+   more than one class -- but in classification_B MULTI destroys the real structure of 24 to
+   98 players per dataset AND changes the permuted class distribution. All 16/16 checks pass now.
+
+3. EFFECT SIZES DO NOT BY THEMSELVES REMOVE WITHIN-PLAYER DEPENDENCE
+
+   The previous proposal said the effect-size rule "neutralises the clustering problem in the
+   decision itself". That claim was wrong and is withdrawn. An effect size estimates a
+   population quantity without inflating its POINT value with n, but its SAMPLING VARIABILITY
+   still shrinks with the amount of independent information, not with the row count. A
+   threshold applied to a noisier estimate is crossed by chance more often.
+
+   Demonstrated directly. Two nulls on identical data and identical statistics:
+      restricted -- each player's label block permuted among equal-sized players (clustering
+                    preserved, the correct null);
+      naive      -- labels permuted row by row (clustering destroyed).
+   If effect sizes were immune to the dependence the two would agree.
+
+   dataset                  restricted %        naive %    inflation
+   ------------------------------------------------------------------
+   clsA_GK_single                  33.5%          36.4%        0.92x
+   clsA_DEF_single                  4.7%           4.4%        1.07x
+   clsA_MID_single                  6.9%           5.3%        1.29x
+   clsA_FWD_single                 15.1%          11.8%        1.29x
+   clsB_GK_single                  32.1%          29.9%        1.07x
+   clsB_DEF_single                  0.2%           0.5%        0.39x
+   clsB_MID_single                  0.8%           0.7%        1.13x
+   clsB_FWD_single                  3.0%           2.4%        1.22x
+   clsA_GK_multi                   16.4%           8.8%        1.86x
+   clsA_DEF_multi                   0.5%           0.0%       37.00x
+   clsA_MID_multi                   1.9%           0.1%       35.00x
+   clsA_FWD_multi                   3.4%           0.3%       13.53x
+   clsB_GK_multi                   30.1%          15.0%        2.00x
+   clsB_DEF_multi                   0.9%           0.0%           --
+   clsB_MID_multi                   3.0%           0.1%       37.33x
+   clsB_FWD_multi                   5.1%           0.3%       20.00x
+
+   single-season (1 row per player): restricted 12.0% vs naive 11.4%
+   multi-season  (2.39 rows/player): restricted 7.6% vs naive 3.1%
+
+   In the single-season datasets the two nulls agree, as they must -- there is one row per
+   player, so the permutations are the same thing. In the multi-season datasets they diverge,
+   and that divergence IS the within-player dependence that the effect sizes do not remove.
+   The honest statement is therefore: effect sizes keep the POINT estimates comparable across
+   datasets of different size, and the restricted permutation null is what accounts for the
+   dependence. Neither does the other's job.
+
+4. IS THE PEARSON INTERSECTION FLOOR RIGHT FOR THE GOALKEEPER CELLS?
+
+   dataset                     rows    players  min pair rows min pair players      blocked
+   --------------------------------------------------------------------------------------
+   clsA_GK_single               110        110            102              102            0
+   clsA_DEF_single              653        653            267              267            0
+   clsA_MID_single              553        553            437              437            0
+   clsA_FWD_single              398        398            102              102            0
+   clsB_GK_single               211        211            192              192            0
+   clsB_DEF_single             1154       1154            472              472            0
+   clsB_MID_single              938        938            736              736            0
+   clsB_FWD_single              733        733            173              173            0
+   clsA_GK_multi                330        110            223               84            0
+   clsA_DEF_multi              1981        685            891              445            0
+   clsA_MID_multi              1604        608           1096              490            0
+   clsA_FWD_multi              1227        470            399              245            0
+   clsB_GK_multi                319        160            206              101            0
+   clsB_DEF_multi              1880        906            827              498            0
+   clsB_MID_multi              1480        750            965              520            0
+   clsB_FWD_multi              1172        607            367              251            0
+
+   The 100-row / 50-player floor is a real constraint only where a low-coverage feature meets
+   another: 0 of all candidate pairs are blocked across the sixteen datasets.
+   The smallest cell, clsA_GK_single, has 110 players in total, so a 50-player floor permits
+   a comparison resting on 45%% of its population -- deliberately permissive, because blocking
+   a pair does not drop a feature, it KEEPS BOTH. The floor can only make the selection
+   larger, never smaller, so a permissive setting is the conservative choice here.
+
+5. FAIRNESS WHEN TWO CORRELATED FEATURES HAVE DIFFERENT COMPLETE-CASE POPULATIONS
+
+   Yes -- their association strengths must be compared on their COMMON valid observations.
+   An eta^2 computed on 100%% of the rows and one computed on 85%% of them are estimates for
+   different populations, and preferring the larger would sometimes be preferring the easier
+   population rather than the better feature.
+
+   Measured over the 122 redundancy decisions the proposal makes:
+
+   decision resolved by                            count
+   --------------------------------------------------------
+   lower eta2 on common rows                          60
+   lower eta2, immaterial margin                      46
+   fewer criteria on common rows                       6
+   lower coverage                                      6
+   lexicographic                                       4
+
+   6 of 122 decisions turned on the number of criteria the two features passed ON THE COMMON
+   ROWS rather than on eta^2, and 6 turned on coverage. Only 4 fell through to the
+   alphabet, and those are exact statistical ties between 90%-correlated columns, where any
+   choice is equivalent by construction.
+
+   The step that resolves the largest share -- eta^2 on the common rows, 60 materially and 46
+   within an immaterial margin -- is reported in two parts deliberately. Below a margin of
+   0.005, half the relevance threshold, a difference in eta^2 cannot change a relevance verdict
+   either, so it is used there only as a deterministic ORDERING DEVICE and is not presented as
+   evidence that one feature is better. Before this was separated out, 46 decisions fell to
+   the alphabet; making the ordering explicit removed that arbitrariness without claiming any
+   significance for the margin.
+
+6. WHEN CORRELATED FEATURES PASSED DIFFERENT COMBINATIONS OF THE THREE CRITERIA
+
+   This is the case where comparing on eta^2 alone would be unfair: a feature that passed VIA
+   the eta^2 criterion would win against one that passed via Spearman and Cliff, by
+   construction rather than on merit. The rule therefore asks first how many criteria each
+   feature passes on the common rows, and only then looks at eta^2.
+
+   dropped                            kept                                 r  crit-  crit+
+   ----------------------------------------------------------------------------------------
+   Passes per 90                      Short / medium passes per 90     0.988      2      3
+   Dribbles per 90                    Offensive duels per 90           0.952      2      3
+   Passes to final third per 90       Forward passes per 90            0.933      2      3
+   Interceptions per 90               Successful defensive actions p   0.903      2      3
+   Deep completed crosses per 90      Crosses per 90                   0.924      2      3
+   BA_key_passes_vs_mean_prior        BA_key_passes_slope              0.911      2      3
+
+   6 of 122 decisions. The ordering matters in those 6 cases and is harmless in the rest, so
+   it is adopted: criteria count first, then eta^2 on common rows, then coverage, then eta^2
+   as an ordering device, then the alphabet.

@@ -1,0 +1,98 @@
+
+========================================================================================================
+H10 -- ASSOCIATIONS RE-MEASURED ON EQUIVALENT VALID-ROW POPULATIONS
+========================================================================================================
+
+========================================================================================================
+10.1 HOW MUCH DID THE ROW POPULATION MATTER?
+========================================================================================================
+   candidate-cells re-measured : 544
+
+   WHERE THE MISMATCH ACTUALLY WAS. A candidate is undefined only where one of its own
+   components is undefined or a denominator is zero, so the candidate's rows are always a
+   SUBSET of its components'. The first pass compared the candidate's delta on that subset
+   against each component's delta on the component's OWN FULL row set. The comparison was
+   therefore like-for-like exactly when the candidate is defined everywhere:
+     cells with full coverage -- comparison was already valid : 390
+     cells with a genuine population mismatch                 : 154
+     of those, mismatch on more than a quarter of rows        : 16
+
+   common-row share                  cells median |d|    mean gain   mean shift
+--------------------------------------------------------------------------------------------------------
+   full (= 1.000)                      390      0.197      -0.1310      -0.0000
+   0.95 - 1.000                         66      0.168      -0.0886      -0.0036
+   0.75 - 0.95                          72      0.512      -0.1976      -0.0014
+   below 0.75                           16      0.161      -0.0491       0.0038
+
+   The shift is the common-row gain minus the first pass's gain. It is largest exactly where
+   the common-row share is smallest, which is the defect behaving as predicted.
+
+   The twelve cells the correction moved most:
+   candidate                                pos   ver   old gain  new gain     shift   common
+   E: injury concentration                  GK    A      -0.0177   -0.3879   -0.3703    0.427
+   E: mean injury length                    GK    A       0.2298   -0.0776   -0.3074    0.427
+   E: injury concentration                  FWD   B      -0.1404    0.1421    0.2825    0.467
+   E: injury concentration                  FWD   A      -0.1394    0.0977    0.2371    0.480
+   E: mean injury length                    FWD   A      -0.2752   -0.1044    0.1708    0.480
+   E: mean injury length                    FWD   B      -0.2726   -0.1060    0.1666    0.467
+   E: injury concentration                  GK    B      -0.2063   -0.3493   -0.1430    0.370
+   E: injury concentration                  MID   A       0.0281   -0.0824   -0.1106    0.439
+   R: finishing ratio                       MID   B      -0.2249   -0.3344   -0.1096    0.985
+   R: assist over-delivery                  DEF   A       0.0637   -0.0374   -0.1011    0.807
+   E: injury concentration                  MID   B       0.0596    0.1374    0.0778    0.456
+   E: mean injury length                    MID   B      -0.0993   -0.0238    0.0754    0.456
+
+========================================================================================================
+10.2 THE AUTHORITATIVE ASSOCIATION COMPARISON
+========================================================================================================
+   Every delta below is computed on the intersection of the candidate's valid rows and its
+   components'. The interval is a paired bootstrap of the GAIN itself over those rows.
+
+   candidate                                  cells  |d|cand  |d|best     gain [95% CI of gain]  pos
+--------------------------------------------------------------------------------------------------------
+   S: offensive duels share of duels              6    0.275    0.182   0.0934 [-0.169, 0.179]    3
+   X: age x league_tier                           8    0.515    0.427   0.0880 [-0.116, 0.207]    3
+   X: age x club_tier                             8    0.591    0.544   0.0471 [-0.134, 0.106]    3
+   A: expected involvement                        6    0.407    0.366   0.0410 [-0.104, 0.132]    2
+   V: offensive duels won per 90                  6    0.182    0.158   0.0239 [-0.165, 0.062]    3
+   M: value per year of age                       8    0.775    0.752   0.0226 [-0.095, 0.044]    3
+   A: goal involvement                            6    0.352    0.342   0.0098 [-0.121, 0.108]    2
+   V: shots on target per 90                      6    0.402    0.394   0.0085 [-0.152, 0.083]    1
+   A: progressive actions                         6    0.258    0.256   0.0021 [-0.176, 0.073]    2
+   T: log mv_start_eur                            8    0.543    0.543   0.0000 [ 0.000, 0.000]    0
+   T: log mv_end_eur                              8    0.752    0.752   0.0000 [ 0.000, 0.000]    0
+   V: successful dribbles per 90                  6    0.169    0.169  -0.0002 [-0.216, 0.055]    2
+   V: accurate through passes per 90              6    0.347    0.347  -0.0005 [-0.137, 0.091]    1
+   A: incisive passes                             6    0.390    0.393  -0.0028 [-0.097, 0.037]    1
+   V: accurate crosses per 90                     6    0.072    0.081  -0.0092 [-0.184, 0.053]    1
+   S: aerial duels share of duels                 6    0.163    0.175  -0.0118 [-0.248, 0.071]    1
+   V: accurate vertical passes per 90             8    0.358    0.371  -0.0128 [-0.138, 0.015]    1
+   V: accurate back passes per 90                 6    0.336    0.357  -0.0205 [-0.196, 0.022]    1
+   S: shots blocked share of defensive action     4    0.157    0.178  -0.0214 [-0.166, 0.074]    1
+   V: accurate passes to box per 90               6    0.296    0.318  -0.0219 [-0.166, 0.075]    2
+   V: accurate smart passes per 90                6    0.379    0.403  -0.0239 [-0.105, 0.043]    1
+   X: age x market value                          8    0.723    0.752  -0.0295 [-0.160, 0.000]    0
+   E: mean injury length                          8    0.216    0.249  -0.0323 [-0.332, 0.152]    1
+   E: minutes per match                           8    0.242    0.277  -0.0350 [-0.276, 0.199]    1
+
+   122 of 544 candidate-cells show a POSITIVE common-row gain; in 5 the interval excludes zero.
+   143 cells show an interval entirely BELOW zero -- the construction is measurably less
+   associated than an ingredient there, which is recorded against it and is NOT a removal.
+
+   by position:
+     GK      21 of   56 cells positive ·   1 with an interval above zero
+     DEF     33 of  166 cells positive ·   2 with an interval above zero
+     MID     37 of  166 cells positive ·   0 with an interval above zero
+     FWD     31 of  156 cells positive ·   2 with an interval above zero
+
+   by family:
+     family   cells  mean gain     positive   CI above 0
+     S          126    -0.1692           22            0
+     V          110    -0.0462           35            0
+     R           88    -0.2340            7            0
+     D           18    -0.2112            2            0
+     A           34    -0.0170           18            2
+     E           32    -0.0528            9            0
+     M           32    -0.3876            7            1
+     T           16     0.0000            0            0
+     X           88    -0.0738           22            2

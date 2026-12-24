@@ -1,0 +1,88 @@
+====================================================================================================
+s09 -- established alternatives, and whether any of them changes a decision
+====================================================================================================
+
+1604 feature-cells scored with all four statistics.
+
+1. KRUSKAL-WALLIS EPSILON-SQUARED AS A SUBSTITUTE FOR THE ANOVA F-TEST
+
+   The concern is real: the ANOVA F-test assumes approximately normal, equal-variance groups,
+   and football per-90 metrics are skewed with unequal spread between classes. epsilon-squared
+   from Kruskal-Wallis is the rank-based analogue of eta^2 and assumes neither.
+
+   agreement                               value
+   ----------------------------------------------
+   Spearman of eta^2 and epsilon^2 ranks      0.932
+   Pearson of the two statistics           0.948
+   same ANOVA-criterion verdict            91.9%
+   cells where they disagree                 130
+
+   Carried through the 2-of-3 rule, substituting epsilon^2 for eta^2 would change the
+   selection of 60 of 1604 feature-cells (3.74%): 3 gained, 57 lost.
+
+   The cells it would change:
+   feature                            dataset                 eta2      eps2
+   Exits per 90                       clsA_GK_single        0.0121    0.0021
+   Vertical passes per 90             clsA_GK_single        0.0301    0.0051
+   Progressive passes per 90          clsA_DEF_single       0.0150    0.0069
+   F009                               clsA_DEF_single       0.0111    0.0068
+   Passes per 90                      clsA_MID_single       0.0231    0.0061
+   Shot assists per 90                clsA_MID_single       0.0107    0.0064
+   Vertical passes per 90             clsA_MID_single       0.0208    0.0053
+   Head goals per 90                  clsA_FWD_single       0.0180    0.0099
+   PAdj Interceptions                 clsA_FWD_single       0.0160    0.0091
+   height                             clsB_GK_single        0.0175    0.0054
+
+   VERDICT: the two agree on 91.9% of criterion verdicts and the substitution moves 3.74% of
+   final selections. The distributional concern is therefore genuine but immaterial AT THIS
+   THRESHOLD, because the F-test is used only as a coarse pass/fail effect-size gate and never
+   to compute a p-value or a confidence statement. The ANOVA form is retained for three
+   reasons: it is what the reviewer specified, it is what the preliminary study used -- so the
+   comparison across feature-engineering approaches stays like-for-like -- and eta^2 is the
+   statistic Cohen's 0.01 benchmark is actually stated for.
+
+   This is recorded as a LIMITATION rather than hidden: a reader may reasonably prefer
+   epsilon^2, and the measured consequence of that preference is 3.74% of selections.
+
+2. MUTUAL INFORMATION AS A SUBSTITUTE FOR THE WHOLE RELEVANCE SCREEN
+
+   mutual information vs                      Spearman
+   ----------------------------------------------------
+   eta^2                                         0.758
+   |Spearman rho|                                0.708
+   max |Cliff delta|                             0.644
+
+   Mutual information ranks features almost identically to eta^2, which is unsurprising: both
+   are omnibus dependence measures and neither uses the target's order. It is NOT adopted,
+   for reasons that are decisive rather than stylistic:
+
+   (a) It has no established threshold. Cohen gives benchmarks for eta^2 and r, Romano for
+       Cliff's delta; mutual information in nats has none, so a cut-off would have to be
+       invented on this data -- precisely what the brief asks us to avoid.
+   (b) It is estimator-dependent. The value changes with the binning or neighbour count, so
+       the threshold and the estimator would have to be justified together.
+   (c) It is biased upward in small samples, which is worst exactly where this study is
+       weakest -- the goalkeeper cells.
+   (d) It duplicates a role already filled. It would add no decision the ANOVA criterion does
+       not already make, at a rank correlation of 0.758.
+
+3. APPROACHES CONSIDERED AND EXCLUDED ON DESIGN GROUNDS
+
+   mRMR, forward/backward selection, ReliefF, Boruta and any embedded or wrapper selector are
+   excluded by the research design rather than by measurement:
+
+   - mRMR and stepwise selection require a target feature count or a stopping budget. The
+     brief forbids a fixed number, percentage or quota, and the dimensions must emerge from
+     the criteria.
+   - ReliefF, Boruta and embedded selectors (L1, tree importances, permutation importance) all
+     require fitting a model, which is out of scope at this stage and would also make the
+     selection specific to one estimator -- the opposite of what a comparison across
+     feature-engineering approaches needs.
+   - chi-square screening requires discretising continuous features, introducing a binning
+     choice with no principled default.
+
+   The adopted design -- a univariate filter, relevance then redundancy, on fixed published
+   effect-size benchmarks -- is the only family that is estimator-agnostic, needs no budget,
+   fits inside cross-validation cheaply enough to be refitted on every fold, and can be
+   applied identically to the classical and advanced feature sets so the two can be compared
+   fairly. That last property is the decisive one for this research design.

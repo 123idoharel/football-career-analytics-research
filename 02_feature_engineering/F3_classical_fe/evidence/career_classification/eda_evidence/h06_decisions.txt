@@ -1,0 +1,598 @@
+
+========================================================================================================
+H06 -- THE PART III DECISION TABLE
+========================================================================================================
+   90 decisions. Tier counts: A 5 · B 26 · C 10 · D 40 · R 9
+
+   by information category:
+     conditional / cross-category          11 decisions  (A2 B3 D6)
+     economic                               4 decisions  (A1 C3)
+     economic representation                2 decisions  (D2)
+     exposure and availability              2 decisions  (B1 D1)
+     performance aggregate                  6 decisions  (B4 D2)
+     performance composition               21 decisions  (A1 B6 C3 D11)
+     performance intensity                 15 decisions  (B1 C3 D11)
+     performance over expectation           3 decisions  (D3)
+     performance volume x efficiency       17 decisions  (A1 B11 C1 D4)
+     redundancy (raw inputs)                9 decisions  (R9)
+
+========================================================================================================
+TIER A -- REPLICATED CONSTRUCTION GAIN  (5)
+========================================================================================================
+   F01  M: value per year of age
+        definition   mv_end_eur / age
+        category     economic
+        motivated by valuation reached relative to career stage
+        evidence     mean |delta| R|S 0.775 against best ingredient 0.753 (gain 0.0222);
+                     |delta| E|S 0.382; novelty 0.006; coverage 0.9428
+                     established on 19 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 4 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in 3 of the 4 positions (DEF, GK, MID)
+
+   F02  S: offensive duels share of duels
+        definition   Offensive duels per 90 / Duels per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.275 against best ingredient 0.182 (gain 0.0934);
+                     |delta| E|S 0.110; novelty 0.124; coverage 1.0000
+                     established on 6 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in 3 of the 4 positions (DEF, FWD, MID)
+
+   F03  V: offensive duels won per 90
+        definition   Offensive duels per 90 x Offensive duels won, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.182 against best ingredient 0.158 (gain 0.0239);
+                     |delta| E|S 0.073; novelty 0.069; coverage 1.0000
+                     established on 3 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in 3 of the 4 positions (DEF, FWD, MID)
+
+   F04  X: age x league_tier
+        definition   age x tier
+        category     conditional / cross-category
+        motivated by the same mechanism on the other context field; tier is binary here so the term is coarse
+        evidence     mean |delta| R|S 0.515 against best ingredient 0.427 (gain 0.0880);
+                     |delta| E|S 0.150; novelty 0.155; coverage 1.0000
+                     established on 13 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in 3 of the 4 positions (DEF, GK, MID)
+
+   F05  X: age x club_tier
+        definition   age x club_tier
+        category     conditional / cross-category
+        motivated by Part II 5.3: club strength separates outcomes 6.79x at age >= 26 against 1.98x at age <= 21
+        evidence     mean |delta| R|S 0.591 against best ingredient 0.544 (gain 0.0471);
+                     |delta| E|S 0.319; novelty 0.055; coverage 1.0000
+                     established on 18 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 3 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in 3 of the 4 positions (DEF, GK, MID)
+
+
+========================================================================================================
+TIER B -- POSITION-SPECIFIC CONSTRUCTION GAIN  (26)
+========================================================================================================
+   F06  A: expected involvement
+        definition   xG per 90 + xA per 90
+        category     performance aggregate
+        motivated by chance-level contribution to goals
+        evidence     mean |delta| R|S 0.407 against best ingredient 0.366 (gain 0.0410);
+                     |delta| E|S 0.264; novelty 0.163; coverage 1.0000
+                     established on 8 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 2 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD, MID only; established on 8 of the 18 contrast-cells assessed
+
+   F07  A: goal involvement
+        definition   Goals per 90 + Assists per 90
+        category     performance aggregate
+        motivated by direct contribution to goals
+        evidence     mean |delta| R|S 0.352 against best ingredient 0.342 (gain 0.0098);
+                     |delta| E|S 0.242; novelty 0.173; coverage 1.0000
+                     established on 7 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 2 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF, FWD only; established on 7 of the 18 contrast-cells assessed
+
+   F08  A: progressive actions
+        definition   Progressive passes per 90 + Progressive runs per 90
+        category     performance aggregate
+        motivated by all ball progression, passed or carried
+        evidence     mean |delta| R|S 0.258 against best ingredient 0.256 (gain 0.0021);
+                     |delta| E|S 0.126; novelty 0.063; coverage 1.0000
+                     established on 5 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF, FWD only; established on 5 of the 18 contrast-cells assessed
+
+   F09  A: incisive passes
+        definition   Key passes per 90 + Smart passes per 90 + Through passes per 90
+        category     performance aggregate
+        motivated by passes that break a line or create a chance
+        evidence     mean |delta| R|S 0.390 against best ingredient 0.393 (gain -0.0028);
+                     |delta| E|S 0.237; novelty 0.075; coverage 1.0000
+                     established on 6 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 6 of the 18 contrast-cells assessed
+
+   F10  E: minutes per match
+        definition   minutes / matches
+        category     exposure and availability
+        motivated by starter or substitute -- a different fact from total workload
+        evidence     mean |delta| R|S 0.242 against best ingredient 0.277 (gain -0.0350);
+                     |delta| E|S 0.154; novelty 0.380; coverage 1.0000
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD only; established on 2 of the 24 contrast-cells assessed
+
+   F11  R: drawn-foul rate
+        definition   Fouls suffered per 90 / Dribbles per 90
+        category     performance intensity
+        motivated by is he fouled when carrying
+        evidence     mean |delta| R|S 0.124 against best ingredient 0.188 (gain -0.0638);
+                     |delta| E|S 0.070; novelty 0.261; coverage 0.9972
+                     established on 1 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD only; established on 1 of the 18 contrast-cells assessed
+
+   F12  S: aerial duels share of duels
+        definition   Aerial duels per 90 / Duels per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.163 against best ingredient 0.175 (gain -0.0118);
+                     |delta| E|S 0.090; novelty 0.081; coverage 1.0000
+                     established on 4 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in MID only; established on 4 of the 18 contrast-cells assessed
+
+   F13  S: shots blocked share of defensive actions
+        definition   Shots blocked per 90 / Successful defensive actions per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.157 against best ingredient 0.178 (gain -0.0214);
+                     |delta| E|S 0.075; novelty 0.046; coverage 1.0000
+                     established on 1 of the 12 contrast-cells assessed (4 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in MID only; established on 1 of the 12 contrast-cells assessed
+
+   F14  S: defensive duels share of duels
+        definition   Defensive duels per 90 / Duels per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.223 against best ingredient 0.263 (gain -0.0404);
+                     |delta| E|S 0.170; novelty 0.293; coverage 1.0000
+                     established on 3 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 3 of the 18 contrast-cells assessed
+
+   F15  S: forward passes share of passes
+        definition   Forward passes per 90 / Passes per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.270 against best ingredient 0.350 (gain -0.0797);
+                     |delta| E|S 0.177; novelty 0.477; coverage 1.0000
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 2 of the 24 contrast-cells assessed
+
+   F16  S: long passes share of passes
+        definition   Long passes per 90 / Passes per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.294 against best ingredient 0.415 (gain -0.1215);
+                     |delta| E|S 0.157; novelty 0.191; coverage 1.0000
+                     established on 6 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 6 of the 24 contrast-cells assessed
+
+   F17  S: vertical passes share of passes
+        definition   Vertical passes per 90 / Passes per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.224 against best ingredient 0.384 (gain -0.1604);
+                     |delta| E|S 0.137; novelty 0.239; coverage 1.0000
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 2 of the 24 contrast-cells assessed
+
+   F18  V: shots on target per 90
+        definition   Shots per 90 x Shots on target, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.402 against best ingredient 0.389 (gain 0.0133);
+                     |delta| E|S 0.291; novelty 0.185; coverage 0.9887
+                     established on 7 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 2 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 7 of the 18 contrast-cells assessed
+
+   F19  V: successful dribbles per 90
+        definition   Dribbles per 90 x Successful dribbles, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.169 against best ingredient 0.169 (gain -0.0002);
+                     |delta| E|S 0.068; novelty 0.030; coverage 0.9972
+                     established on 3 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD, MID only; established on 3 of the 18 contrast-cells assessed
+
+   F20  V: accurate through passes per 90
+        definition   Through passes per 90 x Accurate through passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.347 against best ingredient 0.351 (gain -0.0037);
+                     |delta| E|S 0.211; novelty 0.192; coverage 0.9806
+                     established on 7 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 7 of the 18 contrast-cells assessed
+
+   F21  V: accurate smart passes per 90
+        definition   Smart passes per 90 x Accurate smart passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.379 against best ingredient 0.388 (gain -0.0090);
+                     |delta| E|S 0.251; novelty 0.090; coverage 0.9763
+                     established on 6 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 6 of the 18 contrast-cells assessed
+
+   F22  V: accurate crosses per 90
+        definition   Crosses per 90 x Accurate crosses, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.072 against best ingredient 0.083 (gain -0.0108);
+                     |delta| E|S 0.066; novelty 0.085; coverage 0.9645
+                     established on 1 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD only; established on 1 of the 18 contrast-cells assessed
+
+   F23  V: accurate vertical passes per 90
+        definition   Vertical passes per 90 x Accurate vertical passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.358 against best ingredient 0.371 (gain -0.0128);
+                     |delta| E|S 0.180; novelty 0.014; coverage 1.0000
+                     established on 10 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD only; established on 10 of the 24 contrast-cells assessed
+
+   F24  V: accurate back passes per 90
+        definition   Back passes per 90 x Accurate back passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.336 against best ingredient 0.357 (gain -0.0205);
+                     |delta| E|S 0.211; novelty 0.007; coverage 1.0000
+                     established on 5 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD only; established on 5 of the 18 contrast-cells assessed
+
+   F25  V: accurate passes to box per 90
+        definition   Passes to penalty area per 90 x Accurate passes to penalty area, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.296 against best ingredient 0.318 (gain -0.0219);
+                     |delta| E|S 0.175; novelty 0.067; coverage 0.9982
+                     established on 6 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in FWD, MID only; established on 6 of the 18 contrast-cells assessed
+
+   F26  V: aerial duels won per 90
+        definition   Aerial duels per 90 x Aerial duels won, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.191 against best ingredient 0.241 (gain -0.0498);
+                     |delta| E|S 0.135; novelty 0.071; coverage 0.9977
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in MID only; established on 2 of the 24 contrast-cells assessed
+
+   F27  V: accurate passes per 90
+        definition   Passes per 90 x Accurate passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.346 against best ingredient 0.410 (gain -0.0639);
+                     |delta| E|S 0.179; novelty 0.021; coverage 1.0000
+                     established on 10 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF, FWD only; established on 10 of the 24 contrast-cells assessed
+
+   F28  V: accurate progressive passes per 90
+        definition   Progressive passes per 90 x Accurate progressive passes, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.289 against best ingredient 0.432 (gain -0.1435);
+                     |delta| E|S 0.150; novelty 0.027; coverage 1.0000
+                     established on 5 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in DEF only; established on 5 of the 18 contrast-cells assessed
+
+   F29  X: age x leading metric
+        definition   age x <leading metric>  [TEMPLATE -- the second factor is the cell's own leading metric: VA/GK Long passes per 90; VA/DEF Accurate short / medium passes, %; VA/MID Back passes per 90; VA/FWD Shots per 90; VB/GK Aerial duels per 90; VB/DEF Passes per 90; VB/MID Back passes per 90; VB/FWD Touches in box per 90]
+        category     conditional / cross-category
+        motivated by Part II 6.2: age is the block that contributes most when read against the rest
+        evidence     mean |delta| R|S 0.513 against best ingredient 0.586 (gain -0.0725);
+                     |delta| E|S 0.431; novelty 0.074; coverage 1.0000
+                     established on 12 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 4 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 12 of the 24 contrast-cells assessed
+
+   F30  X: club_tier x minutes
+        definition   club_tier x minutes
+        category     conditional / cross-category
+        motivated by minutes at a strong club are harder to win than minutes at a weak one
+        evidence     mean |delta| R|S 0.353 against best ingredient 0.516 (gain -0.1631);
+                     |delta| E|S 0.272; novelty 0.232; coverage 1.0000
+                     established on 8 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 2 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 8 of the 24 contrast-cells assessed
+
+   F31  X: club_tier x leading metric
+        definition   club_tier x <leading metric>  [TEMPLATE -- the second factor is the cell's own leading metric: VA/GK Long passes per 90; VA/DEF Accurate short / medium passes, %; VA/MID Back passes per 90; VA/FWD Shots per 90; VB/GK Aerial duels per 90; VB/DEF Passes per 90; VB/MID Back passes per 90; VB/FWD Touches in box per 90]
+        category     conditional / cross-category
+        motivated by h04.1: club tier is the conditioner with the largest well-populated spread
+        evidence     mean |delta| R|S 0.359 against best ingredient 0.581 (gain -0.2219);
+                     |delta| E|S 0.204; novelty 0.232; coverage 1.0000
+                     established on 7 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- beats its best ingredient on average in GK only; established on 7 of the 24 contrast-cells assessed
+
+
+========================================================================================================
+TIER C -- CONSTRUCTED ON NOVELTY, NOT ON EFFECT SIZE  (10)
+========================================================================================================
+   F32  M: market-value change
+        definition   mv_end_eur - mv_start_eur
+        category     economic
+        motivated by absolute revaluation in euros
+        evidence     mean |delta| R|S 0.460 against best ingredient 0.752 (gain -0.2922);
+                     |delta| E|S 0.226; novelty 0.460; coverage 0.8744
+                     established on 14 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.460 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 14 of the 24 contrast-cells assessed
+
+   F33  M: market-value ratio
+        definition   mv_end_eur / mv_start_eur
+        category     economic
+        motivated by the same revaluation on a multiplicative scale
+        evidence     mean |delta| R|S 0.111 against best ingredient 0.752 (gain -0.6413);
+                     |delta| E|S 0.129; novelty 0.459; coverage 0.8744
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.459 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 2 of the 24 contrast-cells assessed
+
+   F34  M: market-value growth (log)
+        definition   log(mv_end_eur) - log(mv_start_eur)
+        category     economic
+        motivated by Part II 5.1 within-season revaluation, scale-free without a population reference
+        evidence     mean |delta| R|S 0.110 against best ingredient 0.752 (gain -0.6423);
+                     |delta| E|S 0.131; novelty 0.458; coverage 0.8744
+                     established on 2 of the 24 contrast-cells assessed (8 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.458 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 2 of the 24 contrast-cells assessed
+
+   F35  R: final-third penetration
+        definition   Deep completions per 90 / Passes to final third per 90
+        category     performance intensity
+        motivated by how much final-third play actually reaches a dangerous area
+        evidence     mean |delta| R|S 0.239 against best ingredient 0.426 (gain -0.1875);
+                     |delta| E|S 0.167; novelty 0.240; coverage 1.0000
+                     established on 3 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.240 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 3 of the 18 contrast-cells assessed
+
+   F36  R: box threat density
+        definition   xG per 90 / Touches in box per 90
+        category     performance intensity
+        motivated by danger per box touch
+        evidence     mean |delta| R|S 0.155 against best ingredient 0.378 (gain -0.2227);
+                     |delta| E|S 0.118; novelty 0.417; coverage 0.9955
+                     established on 1 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.417 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 1 of the 18 contrast-cells assessed
+
+   F37  R: chance quality
+        definition   xG per 90 / Shots per 90
+        category     performance intensity
+        motivated by how good is the average chance he takes
+        evidence     mean |delta| R|S 0.161 against best ingredient 0.393 (gain -0.2320);
+                     |delta| E|S 0.146; novelty 0.272; coverage 0.9887
+                     established on 2 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.272 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 2 of the 18 contrast-cells assessed
+
+   F38  S: dribbles share of attacking actions
+        definition   Dribbles per 90 / Successful attacking actions per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.219 against best ingredient 0.307 (gain -0.0881);
+                     |delta| E|S 0.225; novelty 0.476; coverage 0.9997
+                     established on 2 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 1 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.476 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 2 of the 18 contrast-cells assessed
+
+   F39  S: progressive passes share of passes
+        definition   Progressive passes per 90 / Passes per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.165 against best ingredient 0.393 (gain -0.2273);
+                     |delta| E|S 0.094; novelty 0.354; coverage 1.0000
+                     established on 2 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.354 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 2 of the 18 contrast-cells assessed
+
+   F40  S: passes to final third share of passes
+        definition   Passes to final third per 90 / Passes per 90
+        category     performance composition
+        motivated by h02.5 subtype-parent |rho| strips the role/volume component out
+        evidence     mean |delta| R|S 0.111 against best ingredient 0.393 (gain -0.2814);
+                     |delta| E|S 0.028; novelty 0.241; coverage 1.0000
+                     established on 1 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.241 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 1 of the 18 contrast-cells assessed
+
+   F41  V: duels won per 90
+        definition   Duels per 90 x Duels won, % / 100
+        category     performance volume x efficiency
+        motivated by h02.3 volume and efficiency are not aligned, so neither alone describes the player
+        evidence     mean |delta| R|S 0.115 against best ingredient 0.196 (gain -0.0816);
+                     |delta| E|S 0.099; novelty 0.179; coverage 1.0000
+                     established on 1 of the 18 contrast-cells assessed (6 cells x 3
+                     contrasts), 0 of those on Elite|Superstar
+        decision     CONSTRUCT -- novelty 0.179 -- weakly correlated with its own ingredients, so a different quantity, not a weaker one; established on 1 of the 18 contrast-cells assessed
+
+
+========================================================================================================
+TIER D -- IN THE POOL, ASSOCIATION RECORDED, NOTHING DECIDED  (40)
+========================================================================================================
+   These are definable, professionally meaningful quantities whose association with the
+   outcome is weak or whose statistic cannot assess them. Under the brief they are RETAINED:
+   a construction stage does not delete a meaningful quantity for a small effect size, and the
+   selection stage has the instruments to judge them that this stage does not.
+
+   id     candidate                                  category                        mn|dRS|     gain  novelty
+--------------------------------------------------------------------------------------------------------
+   F42    A: flank crosses                           performance aggregate             0.053  -0.0825    0.301
+   F43    A: defensive interventions                 performance aggregate             0.108  -0.0962    0.040
+   F44    D: assists over expected                   performance over expectation      0.068  -0.1736    0.362
+   F45    D: goals over expected                     performance over expectation      0.160  -0.1991    0.386
+   F46    D: non-penalty goals over expected         performance over expectation      0.103  -0.2607    0.431
+   F47    E: injuries per match                      exposure and availability         0.216  -0.0782    0.021
+   F48    R: foul rate per contest                   performance intensity             0.222  -0.0358    0.148
+   F49    R: card severity                           performance intensity             0.133  -0.0916    0.221
+   F50    R: chance quality created                  performance intensity             0.086  -0.1717    0.585
+   F51    R: assist over-delivery                    performance intensity             0.067  -0.1751    0.220
+   F52    R: creative conversion                     performance intensity             0.088  -0.2117    0.237
+   F53    R: finishing ratio                         performance intensity             0.147  -0.2119    0.253
+   F54    R: passing danger                          performance intensity             0.142  -0.2829    0.108
+   F55    R: box decisiveness                        performance intensity             0.094  -0.3192    0.451
+   F56    R: carry propensity                        performance intensity             0.091  -0.3671    0.130
+   F57    R: burst propensity                        performance intensity             0.046  -0.4128    0.086
+   F58    R: receiving location                      performance intensity             0.118  -0.4350    0.139
+   F59    S: sliding tackles share of defensive acti performance composition           0.105  -0.0555    0.053
+   F60    S: interceptions share of defensive action performance composition           0.063  -0.0568    0.445
+   F61    S: progressive runs share of attacking act performance composition           0.146  -0.1749    0.361
+   F62    S: smart passes share of passes            performance composition           0.295  -0.1927    0.083
+   F63    S: through passes share of passes          performance composition           0.233  -0.2131    0.108
+   F64    S: passes to penalty area share of passes  performance composition           0.125  -0.2730    0.140
+   F65    S: key passes share of passes              performance composition           0.142  -0.2829    0.108
+   F66    S: shots share of attacking actions        performance composition           0.113  -0.3114    0.398
+   F67    S: crosses share of passes                 performance composition           0.077  -0.3156    0.065
+   F68    S: touches in box share of attacking actio performance composition           0.094  -0.3167    0.293
+   F69    S: back passes share of passes             performance composition           0.092  -0.3473    0.444
+   F70    T: log mv_end_eur                          economic representation           0.752   0.0000    0.000
+   F71    T: log mv_start_eur                        economic representation           0.543   0.0000    0.000
+   F72    V: accurate passes to final third per 90   performance volume x efficienc    0.274  -0.0865    0.054
+   F73    V: defensive duels won per 90              performance volume x efficienc    0.222  -0.0921    0.066
+   F74    V: accurate long passes per 90             performance volume x efficienc    0.241  -0.0956    0.056
+   F75    V: accurate forward passes per 90          performance volume x efficienc    0.243  -0.0978    0.036
+   F76    X: age x market value                      conditional / cross-category      0.723  -0.0299    0.007
+   F77    X: height x aerial duels won               conditional / cross-category      0.090  -0.0470    0.014
+   F78    X: club_tier x market value                conditional / cross-category      0.684  -0.0681    0.078
+   F79    X: age x minutes                           conditional / cross-category      0.264  -0.1034    0.032
+   F80    X: minutes x market value                  conditional / cross-category      0.633  -0.1196    0.074
+   F81    X: minutes x leading metric                conditional / cross-category      0.459  -0.1217    0.150
+
+========================================================================================================
+TIER R -- REDUNDANCY AMONG RAW INPUTS, NO CONSTRUCTION PROPOSED  (9)
+========================================================================================================
+   These are not features to build. They are pairs of APPROVED RAW INPUTS that record one
+   quantity twice, found in h02.1. They are reported because an engineered feature built on
+   either member of such a pair inherits the duplication, and because dropping one member is a
+   representation decision the selection stage should take knowingly.
+
+   F82    R: drop Offensive duels per 90 where Dribbles per 90 is present
+          h02.1 Spearman 0.9701 in DEF -- the pair is one quantity recorded twice
+   F83    R: drop Non-penalty goals per 90 where Goals per 90 is present
+          h02.1 Spearman 0.9782 in DEF -- the pair is one quantity recorded twice
+   F84    R: drop Sliding tackles per 90 where PAdj Sliding tackles is present
+          h02.1 Spearman 0.9838 in DEF -- the pair is one quantity recorded twice
+   F85    R: drop Short / medium passes per 90 where Passes per 90 is present
+          h02.1 Spearman 0.9756 in DEF -- the pair is one quantity recorded twice
+   F86    R: drop Non-penalty goals per 90 where Goals per 90 is present
+          h02.1 Spearman 0.9708 in MID -- the pair is one quantity recorded twice
+   F87    R: drop Sliding tackles per 90 where PAdj Sliding tackles is present
+          h02.1 Spearman 0.9887 in MID -- the pair is one quantity recorded twice
+   F88    R: drop Short / medium passes per 90 where Passes per 90 is present
+          h02.1 Spearman 0.9830 in MID -- the pair is one quantity recorded twice
+   F89    R: drop Non-penalty goals per 90 where Goals per 90 is present
+          h02.1 Spearman 0.9751 in FWD -- the pair is one quantity recorded twice
+   F90    R: drop Short / medium passes per 90 where Passes per 90 is present
+          h02.1 Spearman 0.9755 in FWD -- the pair is one quantity recorded twice
+
+========================================================================================================
+THE SAME DECISIONS ORGANISED BY POSITION
+========================================================================================================
+   A construction decision is position-specific wherever the gain is. This table says, for each
+   position, which candidates beat their own ingredients THERE.
+
+   GK -- 21 candidate-cells beat their best ingredient (of 52 assessed):
+     X: age x league_tier                           gain   0.2259   novelty  0.139   est.
+     S: forward passes share of passes              gain   0.2082   novelty  0.592   
+     S: long passes share of passes                 gain   0.1441   novelty  0.324   est.
+     X: club_tier x leading metric                  gain   0.1105   novelty  0.174   est.
+     X: age x club_tier                             gain   0.1105   novelty  0.059   est.
+     S: vertical passes share of passes             gain   0.0914   novelty  0.149   
+     X: club_tier x minutes                         gain   0.0838   novelty  0.227   est.
+     X: age x leading metric                        gain   0.0648   novelty  0.057   
+     M: value per year of age                       gain   0.0422   novelty  0.007   est.
+     X: club_tier x market value                    gain   0.0325   novelty  0.074   est.
+     E: minutes per match                           gain   0.0220   novelty  0.711   
+     V: accurate long passes per 90                 gain   0.0076   novelty  0.024   
+
+   DEF -- 35 candidate-cells beat their best ingredient (of 162 assessed):
+     V: accurate through passes per 90              gain   0.1491   novelty  0.223   est.
+     X: age x league_tier                           gain   0.1175   novelty  0.149   est.
+     V: shots on target per 90                      gain   0.0720   novelty  0.270   
+     X: age x club_tier                             gain   0.0714   novelty  0.056   est.
+     R: box threat density                          gain   0.0707   novelty  0.301   
+     R: assist over-delivery                        gain   0.0637   novelty  0.175   
+     R: chance quality created                      gain   0.0540   novelty  0.668   
+     S: offensive duels share of duels              gain   0.0404   novelty  0.027   
+     M: value per year of age                       gain   0.0404   novelty  0.006   est.
+     E: minutes per match                           gain   0.0399   novelty  0.377   
+     A: progressive actions                         gain   0.0358   novelty  0.064   est.
+     V: accurate smart passes per 90                gain   0.0332   novelty  0.105   est.
+
+   MID -- 35 candidate-cells beat their best ingredient (of 162 assessed):
+     X: age x league_tier                           gain   0.1729   novelty  0.157   est.
+     S: aerial duels share of duels                 gain   0.1453   novelty  0.095   est.
+     X: age x club_tier                             gain   0.0969   novelty  0.043   est.
+     S: forward passes share of passes              gain   0.0837   novelty  0.380   
+     A: progressive actions                         gain   0.0654   novelty  0.079   est.
+     V: offensive duels won per 90                  gain   0.0589   novelty  0.049   est.
+     S: offensive duels share of duels              gain   0.0574   novelty  0.065   est.
+     D: non-penalty goals over expected             gain   0.0547   novelty  0.462   
+     S: sliding tackles share of defensive actions  gain   0.0513   novelty  0.073   
+     S: shots blocked share of defensive actions    gain   0.0462   novelty  0.063   est.
+     M: value per year of age                       gain   0.0455   novelty  0.005   est.
+     V: successful dribbles per 90                  gain   0.0441   novelty  0.031   est.
+
+   FWD -- 29 candidate-cells beat their best ingredient (of 152 assessed):
+     S: offensive duels share of duels              gain   0.2309   novelty  0.274   est.
+     A: expected involvement                        gain   0.1226   novelty  0.120   est.
+     R: drawn-foul rate                             gain   0.1166   novelty  0.340   
+     A: goal involvement                            gain   0.0837   novelty  0.126   est.
+     E: minutes per match                           gain   0.0655   novelty  0.157   est.
+     V: accurate passes to box per 90               gain   0.0515   novelty  0.080   est.
+     V: successful dribbles per 90                  gain   0.0396   novelty  0.034   est.
+     A: progressive actions                         gain   0.0371   novelty  0.052   est.
+     V: offensive duels won per 90                  gain   0.0234   novelty  0.122   est.
+     V: accurate vertical passes per 90             gain   0.0216   novelty  0.026   est.
+     V: accurate crosses per 90                     gain   0.0198   novelty  0.103   
+     V: accurate passes per 90                      gain   0.0186   novelty  0.018   est.
+
+
+========================================================================================================
+WHAT IS NOT PROPOSED, AND WHY
+========================================================================================================
+   1. Anything needing a population reference -- percentiles, z-scores, cohort means, an
+      average of standardised metrics. Out of scope by the approved RAW methodology.
+   2. Anything needing career history -- prior seasons, trajectories, cumulative totals.
+      Out of scope for single-season classification.
+   3. Binned, thresholded or top-band indicators. Part II measured these: quartile indicators
+      predict WORSE in 58 of 64 leading metric-cells. This is a measured negative result about
+      functional form, not a judgement about any individual feature.
+   4. Cluster or player-type memberships. Part II: silhouette 0.195-0.281, a continuum, and 0
+      of 24 distinctiveness contrasts established. There are no types to encode.
+   5. A general bend-aware family. h01.2 shows that once the bin-count bias is removed, only
+      22 of 462 metric-cells retain non-monotone structure above 0.02, concentrated in
+      forwards. Bend-aware candidates are not proposed wholesale.
+   6. `prevented goals` as a GK construction. It is ALREADY a raw input (rho 0.9995 with
+      xG against minus conceded). Part II D18 is withdrawn.

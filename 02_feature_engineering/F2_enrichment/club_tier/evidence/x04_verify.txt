@@ -1,0 +1,68 @@
+
+========================================================================================================
+X04 -- LAG-JOIN CORRECTION AND HEADLINE VERIFICATION
+========================================================================================================
+
+========================================================================================================
+4.1 DOES THE (club, season) LAG JOIN INFLATE ROWS?
+========================================================================================================
+   rows in the working frame                        : 21,711
+   distinct (comp, season, club)                    : 21,711
+   distinct (club, season)                          : 21,491
+   club-seasons appearing in TWO competitions       : 220
+
+   rows after the (club, season) lag join           : 22,078  <- INFLATED by 367
+
+   The inflation is real, so 3.9's ABSOLUTE levels are not comparable to 3.1's. The
+   comparison is redone below on the (comp, season, club) key. Note that a lagged value must
+   still follow the CLUB across a competition change, so the correct construction lags on the
+   club and then de-duplicates to one prior value per club-season before joining.
+
+========================================================================================================
+4.2 ONE, TWO OR THREE PRIOR SEASONS -- corrected comparison
+========================================================================================================
+   Each candidate is the mean squad value over the stated number of prior seasons, ranked
+   within competition-season, cut at the 15/25/30/30 boundaries, and scored on: coverage, its
+   out-of-sample agreement with season-S outcomes, and year-to-year tier stability.
+
+   candidate                        coverage    vs ATTACK      vs GD    unchanged
+--------------------------------------------------------------------------------------------------------
+   one prior season                   0.7820       0.4366     0.4655       0.4802
+   mean of two prior seasons          0.8067       0.4335     0.4588       0.5854
+   mean of three prior seasons        0.8148       0.4299     0.4505       0.6242
+
+   Reading: moving from one prior season to two changes out-of-sample agreement by -0.0067
+   (attack -0.0031), raises coverage by +0.0247 and raises stability by +0.1051.
+   A third season adds +0.0081 coverage and +0.0388 stability but -0.0082 on GD agreement.
+
+========================================================================================================
+4.3 RE-ASSERTING THE PROPOSAL'S HEADLINE NUMBERS
+========================================================================================================
+   Every number the proposal quotes is recomputed here from the evidence files. A drift in
+   any of them fails this script.
+
+   [PASS] defensive gate: competition-seasons                            got 1,287        expected 1,287
+   [PASS] defensive gate: pass gate A                                    got 0.8632       expected 0.8632
+   [PASS] defensive gate: pass gate B                                    got 0.9674       expected 0.9674
+   [PASS] defensive gate: pass both                                      got 0.8632       expected 0.8632
+   [PASS] coverage: prior squad value                                    got 0.7820       expected 0.7820
+   [PASS] coverage: prior goals scored                                   got 0.8058       expected 0.8058
+   [PASS] coverage: prior goal difference                                got 0.6959       expected 0.6959
+   [PASS] validation: value vs attack                                    got 0.4366       expected 0.4366
+   [PASS] validation: value vs GD                                        got 0.4656       expected 0.4656
+   [PASS] validation: attack signal vs attack                            got 0.3640       expected 0.3640
+   [PASS] validation: prior league tier vs attack                        got 0.1673       expected 0.1673
+   [PASS] validation: value+pedigree composite vs GD                     got 0.4300       expected 0.4300
+   [INFO] the averaged value+pedigree composite is WORSE than value alone on GD by 0.0356
+   [PASS] agreement: value vs attack                                     got 0.2691       expected 0.2690
+   [PASS] agreement: value vs pedigree                                   got 0.5701       expected 0.5700
+   [PASS] agreement: attack vs GD                                        got 0.7387       expected 0.7390
+   [PASS] discrimination: tier 1 GD per match                            got 0.5518       expected 0.5520
+   [PASS] discrimination: tier 4 GD per match                            got -0.3197      expected -0.3200
+   [PASS] discrimination: GD per match is monotone across the four tiers monotone decreasing
+   [PASS] design: hierarchical coverage                                  got 0.8058       expected 0.8058
+   [PASS] design: hierarchical vs GD                                     got 0.4620       expected 0.4620
+
+========================================================================================================
+X04 PASSED -- all 20 headline assertions reproduce.
+========================================================================================================

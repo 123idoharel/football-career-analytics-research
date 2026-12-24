@@ -1,0 +1,224 @@
+
+========================================================================================================
+   1  THE CANDIDATE MEASURES, COMPARED ON THE APPROVED POOL
+========================================================================================================
+
+  Five measures, every approved numeric candidate input, four positions, three horizons.
+
+    |Spearman rho|   monotone rank association -- the classification framework's ordinal criterion,
+                     and the only one of the five with a published benchmark on its own scale
+    |Pearson r|      linear association on the raw values
+    |partial rho|    Spearman after rank-residualising BOTH the feature and the target on age and
+                     log current valuation -- the control this objective's structure demands
+    dCor            distance correlation: zero if and only if independent, so it sees relationships
+                     the two correlations cannot
+    |Kendall tau-b|  the pair-concordance coefficient, carried because the duplication screen uses
+                     its exact form and a reader will ask whether it should also screen relevance
+
+  GK   32 inputs
+  DEF  82 inputs
+  MID  82 inputs
+  FWD  79 inputs
+
+  825 cells (position x input x horizon)
+
+  rank agreement between the measures, over all cells:
+                         abs_rho   abs_pearson   abs_partial          dcor     abs_tau_b
+    abs_rho               1.0000        0.8848        0.0345        0.7336        0.9987
+    abs_pearson           0.8848        1.0000        0.1438        0.7246        0.8770
+    abs_partial           0.0345        0.1438        1.0000        0.0506        0.0227
+    dcor                  0.7336        0.7246        0.0506        1.0000        0.7302
+    abs_tau_b             0.9987        0.8770        0.0227        0.7302        1.0000
+
+  The decisive question is not whether two measures RANK alike but whether they would
+  SELECT alike.  Each measure is given the threshold that reproduces the Spearman pass rate at
+  |rho| >= 0.085 (the classification's adopted value), so the comparison is rate-matched and the
+  disagreement that remains is real disagreement and not a difference of scale.
+
+  Spearman at 0.085 passes 111 of 825 cells (0.1345).  Rate-matched thresholds:
+    abs_rho        threshold 0.0849   moves     0 of   825 decisions (0.0000)
+    abs_pearson    threshold 0.0768   moves    46 of   825 decisions (0.0558)
+    abs_partial    threshold 0.0723   moves   172 of   825 decisions (0.2085)
+    dcor           threshold 0.0952   moves    42 of   825 decisions (0.0509)
+    abs_tau_b      threshold 0.0620   moves    10 of   825 decisions (0.0121)
+
+  what the partial measure selects that Spearman does not -- by input category and family:
+    86 cells.  by category:
+      professional                 81
+      context                       5
+    the 12 largest:
+      DEF  h2 tier                                         marginal 0.0709 -> partial 0.1318
+      FWD  h3 Shots per 90                                 marginal 0.0303 -> partial 0.1296
+      FWD  h3 Successful attacking actions per 90          marginal 0.0763 -> partial 0.1250
+      FWD  h2 Successful attacking actions per 90          marginal 0.0737 -> partial 0.1164
+      FWD  h2 Shots per 90                                 marginal 0.0232 -> partial 0.1122
+      GK   h3 Forward passes per 90                        marginal 0.0555 -> partial 0.1080
+      FWD  h1 Successful attacking actions per 90          marginal 0.0742 -> partial 0.1064
+      DEF  h3 Defensive duels won, %                       marginal 0.0409 -> partial 0.1025
+      FWD  h2 tier                                         marginal 0.0668 -> partial 0.1016
+      GK   h3 Average long pass length, m                  marginal 0.0135 -> partial 0.0995
+      FWD  h1 Shots per 90                                 marginal 0.0329 -> partial 0.0995
+      DEF  h2 Short / medium passes per 90                 marginal 0.0824 -> partial 0.0994
+
+========================================================================================================
+   2  WHAT THE TARGET DOES TO PEARSON
+========================================================================================================
+
+  The target carries a point mass of 20-28% at exactly zero and heavy tails in both directions.
+  A threshold is only usable if the statistic it is applied to is stable: if trimming one percent
+  of each tail moves the value materially, the number being compared to the threshold is being set
+  by a handful of rows.
+
+pos   n  median_abs_rho  median_abs_pearson  rho_larger_share  median_pearson_shift  p95_pearson_shift  max_pearson_shift  median_target_tie_mass
+ GK  96          0.0387              0.0353            0.6354                0.0029             0.0201             0.0448                  0.0380
+DEF 246          0.0263              0.0276            0.5488                0.0019             0.0055             0.0465                  0.0266
+MID 246          0.0257              0.0257            0.4878                0.0014             0.0078             0.0373                  0.0238
+FWD 237          0.0288              0.0246            0.6582                0.0015             0.0050             0.0496                  0.0228
+
+  a 1% trim of each tail moves |Pearson| by more than 0.02 in 18 of 825 cells (0.0218),
+  and by more than 0.05 in 0 (0.0000).  The same trim cannot move a rank statistic by more
+  than the ranks it moves, which is 2%% of them.
+
+  the ten cells where the trim moves |Pearson| most:
+    FWD  h3 mv_season_start_eur                      |r| 0.0663 -> 0.1159   (|rho| 0.2138)
+    DEF  h2 mv_season_start_eur                      |r| 0.0853 -> 0.1318   (|rho| 0.2455)
+    GK   h2 mv_season_start_eur                      |r| 0.0650 -> 0.1098   (|rho| 0.2189)
+    GK   h3 mv_season_start_eur                      |r| 0.0803 -> 0.1243   (|rho| 0.2132)
+    FWD  h2 mv_season_start_eur                      |r| 0.0415 -> 0.0839   (|rho| 0.1946)
+    DEF  h3 mv_season_start_eur                      |r| 0.1098 -> 0.1491   (|rho| 0.2768)
+    MID  h2 mv_season_start_eur                      |r| 0.0779 -> 0.1152   (|rho| 0.2588)
+    GK   h3 mv_season_end_eur                        |r| 0.0596 -> 0.0959   (|rho| 0.2318)
+    GK   h1 mv_season_start_eur                      |r| 0.0656 -> 0.1008   (|rho| 0.1288)
+    DEF  h1 mv_season_start_eur                      |r| 0.0680 -> 0.1023   (|rho| 0.1869)
+
+========================================================================================================
+   3  COMBINING EVIDENCE ACROSS THE THREE HORIZONS
+========================================================================================================
+
+  The final feature vector is shared across +1y, +2y and +3y, so one verdict per feature must come
+  out of three measurements.  Four combination rules are available and they are not equivalent:
+  ANY (pass at some horizon), MAJORITY (pass at two), ALL (pass at three), and PRIMARY (decide at
+  +1y, which carries the most rows).  Measured here: how much the horizons agree to begin with,
+  and what each rule costs under the permutation null.
+
+pos  h1  h2  n_inputs  rank_agreement  both_pass  only_h1  only_h2
+ GK   1   2        32          0.7386          8        0        2
+ GK   1   3        32          0.6818          8        0        3
+ GK   2   3        32          0.7885         10        0        1
+DEF   1   2        82          0.8745          7        1        3
+DEF   1   3        82          0.7983          7        1        3
+DEF   2   3        82          0.9241          9        1        1
+MID   1   2        82          0.7640          5        0        3
+MID   1   3        82          0.7378          5        0        7
+MID   2   3        82          0.9564          8        0        4
+FWD   1   2        79          0.8370          6        0        4
+FWD   1   3        79          0.7562          6        0        7
+FWD   2   3        79          0.9030          9        1        4
+
+  retention under each combination rule, |rho| >= 0.085:
+pos  n_inputs  ANY  MAJORITY  ALL  PRIMARY
+ GK        32   11        10    8        8
+DEF        82   12         9    7        8
+MID        82   12         8    5        5
+FWD        79   14         9    6        6
+
+========================================================================================================
+   4  TARGET AVAILABILITY AND THE MOVING FLOOR
+========================================================================================================
+
+  Rows carrying a target fall with the horizon, so a fixed threshold is a DIFFERENT stringency at
+  +3y than at +1y.  The permutation p95 is the level a genuinely uninformative feature reaches by
+  chance, and it is the quantity a threshold should be compared with.
+
+pos  horizon  n_target_rows  draws  rho_p95  pearson_p95  partial_p95  rho_p99  sqrt_n_scaled
+ GK        1           3311    441   0.0330       0.0331       0.0325   0.0446         0.0341
+ GK        2           2761    441   0.0360       0.0342       0.0351   0.0414         0.0373
+ GK        3           2343    441   0.0397       0.0383       0.0385   0.0513         0.0405
+DEF        1          14460    432   0.0173       0.0177       0.0174   0.0228         0.0163
+DEF        2          12013    432   0.0181       0.0184       0.0178   0.0251         0.0179
+DEF        3          10211    432   0.0199       0.0201       0.0194   0.0242         0.0194
+MID        1          12258    432   0.0177       0.0176       0.0181   0.0253         0.0177
+MID        2          10165    432   0.0182       0.0172       0.0181   0.0234         0.0194
+MID        3           8700    432   0.0226       0.0230       0.0224   0.0309         0.0210
+FWD        1          10689    432   0.0192       0.0190       0.0191   0.0267         0.0190
+FWD        2           9067    432   0.0201       0.0214       0.0199   0.0262         0.0206
+FWD        3           7675    432   0.0226       0.0233       0.0222   0.0297         0.0224
+
+  ratio of the measured p95 to 1.96/sqrt(n-3), the large-sample normal approximation:
+    median 1.0047, range 0.9371 to 1.0735 over the 12 cells
+
+  a FIXED |rho| = 0.085 expressed as a multiple of each cell's own floor:
+    GK   h1  n   3311  floor 0.0330  0.085 is 2.58x the floor
+    GK   h2  n   2761  floor 0.0360  0.085 is 2.36x the floor
+    GK   h3  n   2343  floor 0.0397  0.085 is 2.14x the floor
+    DEF  h1  n  14460  floor 0.0173  0.085 is 4.90x the floor
+    DEF  h2  n  12013  floor 0.0181  0.085 is 4.70x the floor
+    DEF  h3  n  10211  floor 0.0199  0.085 is 4.27x the floor
+    MID  h1  n  12258  floor 0.0177  0.085 is 4.79x the floor
+    MID  h2  n  10165  floor 0.0182  0.085 is 4.67x the floor
+    MID  h3  n   8700  floor 0.0226  0.085 is 3.77x the floor
+    FWD  h1  n  10689  floor 0.0192  0.085 is 4.42x the floor
+    FWD  h2  n   9067  floor 0.0201  0.085 is 4.22x the floor
+    FWD  h3  n   7675  floor 0.0226  0.085 is 3.77x the floor
+
+========================================================================================================
+   5  PERMUTATION STRUCTURE: SINGLE-SEASON AGAINST MULTI-SEASON
+========================================================================================================
+
+  In the single-season setting rows equal distinct players exactly, so a plain row permutation is
+  the correct null and the restricted one would be identical.  The multi-season setting repeats
+  players.  Only the row structure and the target are read here; no historical feature is built and
+  the single-season representation is untouched.
+
+pos  single_rows  multi_rows  multi_players  rows_per_player  max_rows_per_player  share_players_repeated
+ GK         3993       12264           3708           3.3074                    9                  0.7468
+DEF        16420       61241          18390           3.3301                    9                  0.7212
+MID        13815       49067          17218           2.8498                    9                  0.6444
+FWD        12249       40442          14758           2.7403                    9                  0.6375
+
+  naive row permutation against the restricted player-block permutation, multi-season:
+pos  features  draws  naive_p95  block_p95  ratio
+ GK        12    396     0.0178     0.0575 3.2332
+DEF        12    396     0.0081     0.0645 7.9595
+MID        12    396     0.0093     0.0771 8.2608
+FWD        12    396     0.0099     0.0729 7.3647
+
+========================================================================================================
+   6  REDUNDANCY: WHICH CORRELATION REMOVES A NEAR-DUPLICATE
+========================================================================================================
+
+  The classification framework prunes at |Pearson r| >= 0.90.  With heavy-tailed professional
+  metrics a Pearson correlation can be carried by a few extreme rows, and a monotone but non-linear
+  duplicate can sit below 0.90 on Pearson while being the same ordering.  Both are measured.
+
+pos  n_inputs  pairs_pearson_ge_090  pairs_spearman_ge_090  caught_by_both  pearson_only  spearman_only
+ GK        32                     3                      5               3             0              2
+DEF        82                    13                     16              12             1              4
+MID        82                    15                     15              13             2              2
+FWD        79                     6                      8               6             0              2
+
+========================================================================================================
+   7  THRESHOLD SENSITIVITY ON THIS DATA
+========================================================================================================
+
+  For each candidate threshold: how many cells are retained, what the permutation null retains at
+  the same threshold, and the ratio.  The ratio is the quantity the classification framework used
+  to choose its operating point, and it is reported here on the same definition so the two rounds
+  of the study are comparable.
+
+ threshold  retained_share  retained_cells  null_pass_rate          ratio
+    0.0200          0.6218             513          0.1005         6.1855
+    0.0300          0.4873             402          0.0294        16.5936
+    0.0400          0.4048             334          0.0066        61.2131
+    0.0500          0.3006             248          0.0023       129.8618
+    0.0600          0.2448             202          0.0003       740.4218
+    0.0700          0.1952             161          0.0000 195151515.1515
+    0.0850          0.1345             111          0.0000 134545454.5455
+    0.1000          0.1042              86          0.0000 104242424.2424
+    0.1200          0.0788              65          0.0000  78787878.7879
+    0.1500          0.0497              41          0.0000  49696969.6970
+    0.2000          0.0315              26          0.0000  31515151.5152
+
+  best observed-to-null ratio at |rho| = 0.070 (195151515.15x)
+
+m21 complete

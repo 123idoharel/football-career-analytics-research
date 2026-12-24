@@ -1,0 +1,176 @@
+
+========================================================================================================
+H01 -- DISTRIBUTIONS, NON-LINEARITY AND WHAT THEY MOTIVATE
+========================================================================================================
+   Development rows only. Association and shape evidence; no selection statistic appears here.
+
+========================================================================================================
+1.1 THE SHAPE OF THE RAW METRICS
+========================================================================================================
+   pos    metrics  median skew     skew > 2  zero share>.2  zero share>.5     median cov
+--------------------------------------------------------------------------------------------------------
+   GK          21         0.34            1              1              1         1.0000
+   DEF         71         1.02            9             13              4         1.0000
+   MID         71         0.94            5              8              1         1.0000
+   FWD         68         1.01            6              5              3         1.0000
+
+   The ten most skewed metric-cells (these are what motivate a transformation):
+   pos   metric                                          skew      zero   coverage    kurtosis
+   GK    Back passes received as GK per 90               4.00     0.900     1.0000        17.2
+   MID   Head goals per 90                               3.17     0.797     1.0000        11.0
+   FWD   Through passes per 90                           3.11     0.015     1.0000        18.4
+   MID   Through passes per 90                           3.02     0.011     1.0000        22.4
+   MID   Crosses from left flank per 90                  2.81     0.080     1.0000        10.4
+   DEF   Head goals per 90                               2.78     0.757     1.0000         9.5
+   MID   Crosses from right flank per 90                 2.76     0.043     1.0000        10.4
+   DEF   Goal conversion, %                              2.63     0.489     0.9709        11.7
+   FWD   Penalties taken                                 2.57     0.724     1.0000         6.8
+   FWD   Third assists per 90                            2.54     0.573     1.0000         9.9
+
+========================================================================================================
+1.2 IS THE RELATIONSHIP TO THE CLASS LADDER MONOTONE?
+========================================================================================================
+   eta2      share of class variance explained by DECILE of the metric -- assumes nothing about
+             the shape of the relationship
+   null      what eta2 reaches ON NOISE ALONE at this n and bin count: (k-1)/(n-1)
+   eps2      the bias-corrected version, (eta2 - null) / (1 - null) -- the only one interpreted
+   rho_ord^2 the share a monotone rank relationship would explain
+   gap       eps2 - rho_ord^2: structure a rank statistic cannot see, after the bias is removed
+
+   THE BIAS IS NOT A TECHNICALITY HERE. An uncorrected scan puts goalkeepers at the top of the
+   non-linearity ranking with gaps of 0.06-0.16. The goalkeeper null is 0.0826 -- almost exactly
+   those values. Uncorrected, this section would have proposed bend-aware goalkeeper features
+   built entirely on noise.
+
+   version          pos    metrics     null median eta2 median eps2  gap > 0.01  gap > 0.02
+--------------------------------------------------------------------------------------------------------
+   VA               GK          21   0.0826      0.0901      0.0082           5           5
+   VA               DEF         71   0.0138      0.0153      0.0030           9           0
+   VA               MID         71   0.0163      0.0212      0.0060           7           1
+   VA               FWD         68   0.0227      0.0368      0.0143          17           7
+   VB               GK          21   0.0429      0.0644      0.0225           5           2
+   VB               DEF         71   0.0078      0.0149      0.0096          13           1
+   VB               MID         71   0.0096      0.0210      0.0115          10           1
+   VB               FWD         68   0.0123      0.0225      0.0114          11           5
+
+   The twenty largest non-linearity gaps -- each is a metric whose relationship to career class
+   BENDS, and therefore a motivated case for a non-monotone representation:
+   version          pos   metric                                 eta2     null     eps2   rho_ord      gap
+   VA               GK    Accurate long passes, %              0.1629   0.0826   0.0875    0.0091   0.0875
+   VA               FWD   Penalty conversion, %                0.1111   0.0367   0.0772   -0.0114   0.0771
+   VA               GK    Short / medium passes per 90         0.1674   0.0826   0.0925    0.1753   0.0618
+   VB               FWD   Penalty conversion, %                0.0732   0.0158   0.0583   -0.0320   0.0573
+   VB               GK    Accurate vertical passes, %          0.0898   0.0429   0.0490    0.0156   0.0488
+   VA               GK    Accurate vertical passes, %          0.1219   0.0826   0.0429   -0.0111   0.0428
+   VA               FWD   Shots per 90                         0.0981   0.0227   0.0772    0.1952   0.0391
+   VA               FWD   Deep completions per 90              0.1247   0.0227   0.1044    0.2567   0.0385
+   VB               FWD   Touches in box per 90                0.1049   0.0123   0.0937    0.2377   0.0372
+   VA               FWD   Touches in box per 90                0.0847   0.0227   0.0635    0.1661   0.0359
+   VB               FWD   Penalties taken                      0.0682   0.0027   0.0656    0.1736   0.0355
+   VB               GK    xG against per 90                    0.0874   0.0429   0.0466   -0.1316   0.0293
+   VA               FWD   Second assists per 90                0.1028   0.0151   0.0890    0.2509   0.0261
+   VA               FWD   xG per 90                            0.0689   0.0227   0.0473    0.1480   0.0254
+   VA               FWD   Smart passes per 90                  0.0815   0.0227   0.0602    0.1882   0.0248
+   VB               MID   Shot assists per 90                  0.0540   0.0096   0.0448    0.1495   0.0224
+   VA               MID   Accurate short / medium passes, %    0.0404   0.0163   0.0245    0.0577   0.0212
+   VB               DEF   Accurate back passes, %              0.0358   0.0078   0.0282    0.0841   0.0211
+   VA               GK    Prevented goals per 90               0.1065   0.0826   0.0261    0.0715   0.0210
+   VA               GK    Accurate passes, %                   0.1492   0.0826   0.0727    0.2280   0.0207
+
+========================================================================================================
+1.3 WHAT SHAPE IS THE BEND? -- DECILE PROFILES OF THE LEADING NON-LINEAR METRICS
+========================================================================================================
+   Superstar rate by decile of the metric. A rise-then-fall is an OPTIMUM; a flat-then-jump is
+   a threshold; a fall-then-rise is a U. Each shape motivates a different construction.
+
+   VA/GK   Accurate long passes, %               0.18 0.00 0.09 0.09 0.00 0.00 0.00 0.27 0.00 0.00
+        -> interior optimum at decile 8
+   VA/FWD  Penalty conversion, %                 0.00 0.31 0.08 0.25 0.05
+        -> falling
+   VA/GK   Short / medium passes per 90          0.00 0.00 0.00 0.09 0.18 0.00 0.09 0.00 0.09 0.18
+        -> interior optimum at decile 5
+   VB/FWD  Penalty conversion, %                 0.08 0.31 0.09 0.07
+        -> falling
+   VB/GK   Accurate vertical passes, %           0.00 0.10 0.05 0.05 0.10 0.24 0.05 0.00 0.10 0.00
+        -> interior optimum at decile 6
+   VA/GK   Accurate vertical passes, %           0.00 0.18 0.00 0.18 0.00 0.09 0.09 0.09 0.00 0.00
+        -> falling
+   VA/FWD  Shots per 90                          0.00 0.00 0.00 0.00 0.00 0.02 0.00 0.07 0.07 0.20
+        -> rising
+   VA/FWD  Deep completions per 90               0.00 0.00 0.00 0.00 0.00 0.05 0.05 0.07 0.02 0.18
+        -> rising
+   VB/FWD  Touches in box per 90                 0.00 0.00 0.00 0.01 0.03 0.03 0.01 0.03 0.11 0.25
+        -> rising
+   VA/FWD  Touches in box per 90                 0.00 0.03 0.00 0.00 0.00 0.02 0.00 0.03 0.10 0.20
+        -> rising
+
+========================================================================================================
+1.4 DOES A LOG TRANSFORM MAKE A VARIABLE MORE LINEARLY READABLE?
+========================================================================================================
+   |Pearson r| with the ordinal class, raw against log1p. A RANK statistic cannot answer this --
+   it is invariant to every monotone transform -- so the evidence has to be a linear one.
+   Positive log_gain = the transform makes the association more linear.
+
+   metric-cells assessed: 460   log helps: 201 (0.437)   median gain -0.0011
+
+   By skewness band -- the transform should pay where the variable is actually skewed:
+   skew band                   cells      log helps    median gain
+--------------------------------------------------------------------------------------------------------
+   near-symmetric < 0.5          156         0.417        -0.0014
+   0.5 - 1.0                     100         0.390        -0.0038
+   1.0 - 2.0                     160         0.450        -0.0014
+   2.0 - 4.0                      44         0.568         0.0003
+
+   The economic block, which is the most skewed information in the data:
+   version          pos   field                 skew      |r| raw      |r| log       gain
+   VA               DEF   mv_start_eur          3.11       0.2095       0.1722    -0.0372
+   VA               DEF   mv_end_eur            2.34       0.3560       0.3365    -0.0195
+   VB               DEF   mv_start_eur          3.54       0.4096       0.3280    -0.0816
+   VB               DEF   mv_end_eur            2.98       0.5437       0.4909    -0.0527
+
+   pooled over all 16 field-cells: median skew 3.42, |r| raw 0.4376 -> |r| log 0.3810, gain -0.0570
+   log improves linear readability in 1 of 16 field-cells.
+
+========================================================================================================
+1.5 WHAT ALREADY EXISTS AS A RAW INPUT -- SO WE DO NOT PROPOSE IT AGAIN
+========================================================================================================
+   Before constructing anything, check whether the vocabulary already contains it.
+
+   GK "Prevented goals per 90" IS a raw input, and equals xG against - conceded:
+     rank correlation with (xG against - conceded) = 0.9995 over 110 rows; max |difference| = 0.0090
+     -> the Part II proposal D18 (prevented goals) is WITHDRAWN as redundant. It is not a
+        feature to construct; it is already there, and the two components are also already there.
+
+   GK already supplies as RAW: Prevented goals per 90, Save rate, %, clean_sheet_rate
+   DEF already supplies as RAW: Successful defensive actions per 90, Successful attacking actions per 90, PAdj Interceptions, PAdj Sliding tackles, Goal conversion, %
+
+   NOTE ON "PAdj" FIELDS. PAdj Interceptions and PAdj Sliding tackles are possession-adjusted
+   by the provider. They are supplied as raw inputs and are used as such; this investigation
+   constructs no further possession adjustment of its own.
+
+========================================================================================================
+WHAT H01 ESTABLISHES, AND WHAT IT MOTIVATES
+========================================================================================================
+   EVERY COUNT BELOW NAMES ITS DENOMINATOR. The distributional facts are version-invariant --
+   Version A is a subset of Version B and the metric values are the same numbers -- so items 1
+   and 2 are counted once, over Version A's 231 metric-cells. Items 3 and 4 are about the
+   RELATIONSHIP to the class label, which does differ between versions, so they are counted
+   over all 462 metric-cells of both versions.
+
+   1. The vocabulary is strongly right-skewed: median skew 0.92, and 21 of 231 Version A
+      metric-cells exceed skew 2. -> MOTIVATES the transformation family (T) of the pool.
+   2. Zero-inflation affects 27 of 231 Version A metric-cells above a 0.20 zero share and 9
+      above 0.50. -> CONSTRAINS which transforms and which ratios are definable.
+   3. NON-MONOTONE STRUCTURE MOSTLY DISAPPEARS UNDER THE BIAS CORRECTION. Uncorrected, 125 of
+      462 metric-cells looked non-monotone by more than 0.02; corrected, 22 do -- and they are
+      concentrated in forwards (FWD 12, GK 7, MID 2, DEF 1), while the goalkeeper cells that led the uncorrected
+      ranking were measuring their own bin count.
+      -> DOES NOT MOTIVATE a general bend-aware family. Candidates of that kind are proposed
+         only where the corrected gap survives AND a football reason exists.
+   4. LOG DOES NOT HELP THE ECONOMIC BLOCK -- it helps in only 1 of 16 market-value field-cells
+      (median |r| 0.4376 raw against 0.3810 logged). The class signal in market value lives in the
+      EXTREME UPPER TAIL -- which is exactly what a log compresses. Against expectation, and
+      against the Part II suggestion D9, the raw euro scale is the more linearly readable one.
+      -> The transformation family is restricted to the 25 metric-cells with skew > 2 where
+         log1p measurably helps, and is NOT applied to market value.
+   5. Prevented goals already exists as a raw GK input; Part II D18 is withdrawn.

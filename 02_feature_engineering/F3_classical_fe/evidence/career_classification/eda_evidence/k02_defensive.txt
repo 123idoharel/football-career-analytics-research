@@ -1,0 +1,189 @@
+
+========================================================================================================
+k02 -- F052 DEFENSIVE INTERVENTIONS: the six questions
+========================================================================================================
+
+1-2. THE AGGREGATE AND ITS PARTS, BY POSITION AND VERSION
+     F052 = Interceptions + Sliding tackles + Shots blocked, all per 90.
+     Every figure on a row uses the same players (all three parts finite).
+
+   ver  pos  quantity                       rho_y       p     d(R-E)   d(E-S)   d(R-S)
+   ----------------------------------------------------------------------------------------------
+   A    DEF  F052 (aggregate)              -0.067   0.087     -0.077   -0.094   -0.188
+   A    DEF  Interceptions per 90          -0.030   0.443     -0.020   -0.112   -0.142
+   A    DEF  Sliding tackles per 90        -0.101   0.010     -0.131   -0.118   -0.226
+   A    DEF  Shots blocked per 90          -0.051   0.192     -0.080    0.044   -0.065
+   ----------------------------------------------------------------------------------------------
+   A    MID  F052 (aggregate)              -0.109   0.011     -0.160    0.027   -0.136
+   A    MID  Interceptions per 90          -0.091   0.033     -0.135    0.010   -0.110
+   A    MID  Sliding tackles per 90        -0.086   0.044     -0.136    0.067   -0.078
+   A    MID  Shots blocked per 90          -0.140   0.001     -0.176   -0.086   -0.263
+   ----------------------------------------------------------------------------------------------
+   B    DEF  F052 (aggregate)              -0.038   0.197     -0.045   -0.047   -0.101
+   B    DEF  Interceptions per 90          -0.030   0.308     -0.035   -0.040   -0.085
+   B    DEF  Sliding tackles per 90        -0.014   0.631     -0.015   -0.027   -0.046
+   B    DEF  Shots blocked per 90          -0.017   0.555     -0.018   -0.040   -0.062
+   ----------------------------------------------------------------------------------------------
+   B    MID  F052 (aggregate)              -0.066   0.042     -0.103    0.078   -0.007
+   B    MID  Interceptions per 90          -0.057   0.083     -0.081    0.008   -0.049
+   B    MID  Sliding tackles per 90        -0.029   0.380     -0.065    0.182    0.126
+   B    MID  Shots blocked per 90          -0.114   0.000     -0.140   -0.078   -0.242
+   ----------------------------------------------------------------------------------------------
+
+3. HOW THE THREE PARTS RELATE TO EACH OTHER
+   If they were near-substitutes the sum would add nothing. If they are weakly related, the
+   sum is a genuinely different quantity from any one of them.
+
+   A / DEF:
+      rho(Interceptions           , Sliding tackles         ) =   0.218   n=653
+      rho(Interceptions           , Shots blocked           ) =   0.499   n=653
+      rho(Sliding tackles         , Shots blocked           ) =   0.045   n=653
+   A / MID:
+      rho(Interceptions           , Sliding tackles         ) =   0.380   n=553
+      rho(Interceptions           , Shots blocked           ) =   0.638   n=553
+      rho(Sliding tackles         , Shots blocked           ) =   0.247   n=553
+   B / DEF:
+      rho(Interceptions           , Sliding tackles         ) =   0.239   n=1154
+      rho(Interceptions           , Shots blocked           ) =   0.497   n=1154
+      rho(Sliding tackles         , Shots blocked           ) =   0.088   n=1154
+   B / MID:
+      rho(Interceptions           , Sliding tackles         ) =   0.398   n=938
+      rho(Interceptions           , Shots blocked           ) =   0.626   n=938
+      rho(Sliding tackles         , Shots blocked           ) =   0.270   n=938
+
+4. WHAT EXPLAINS THE NEGATIVE ASSOCIATION -- four hypotheses, each PREDICTED THEN TESTED
+   The prediction is fixed before the measurement. A hypothesis that fails is reported failed.
+
+   --- A / DEF  (n=653)
+      H1 opportunity  predicted: interventions FALL as club strength rises, i.e.
+                      rho(F052, club_tier) > 0 because tier 1 is the strongest club.
+                      measured rho = 0.096 (p 0.014)  -> SUPPORTED
+                      mean F052 by club tier: t1=6.23(n99)  t2=6.58(n182)  t3=6.87(n192)  t4=6.81(n180)
+      H2 role         predicted: interventions are a STOPPER trait, so negatively
+                      related to passing volume and accuracy.
+                      rho(F052, Passes/90) = -0.080 ; rho(F052, Accurate passes %) = 0.061
+                      -> SUPPORTED
+      H3 competitive  predicted: a stronger league yields fewer loose balls, so
+                      rho(F052, tier) > 0 (tier 1 = strongest).
+                      measured rho = 0.001 (p 0.987)   mean by tier: t1=6.66(n412)  t2=6.70(n241)
+                      -> NOT supported
+      H4 exposure     predicted: the sign weakens inside narrow minutes bands.
+                      overall rho(F052, class) = -0.067
+                      minutes tercile 1: rho =  -0.119 (p 0.079, n=218)
+                      minutes tercile 2: rho =  -0.030 (p 0.663, n=217)
+                      minutes tercile 3: rho =  -0.051 (p 0.452, n=218)
+                      -> NOT supported
+
+   --- A / MID  (n=553)
+      H1 opportunity  predicted: interventions FALL as club strength rises, i.e.
+                      rho(F052, club_tier) > 0 because tier 1 is the strongest club.
+                      measured rho = 0.101 (p 0.018)  -> SUPPORTED
+                      mean F052 by club tier: t1=4.72(n105)  t2=4.47(n173)  t3=4.90(n152)  t4=5.12(n123)
+      H2 role         predicted: interventions are a STOPPER trait, so negatively
+                      related to passing volume and accuracy.
+                      rho(F052, Passes/90) = 0.336 ; rho(F052, Accurate passes %) = 0.291
+                      -> NOT supported
+      H3 competitive  predicted: a stronger league yields fewer loose balls, so
+                      rho(F052, tier) > 0 (tier 1 = strongest).
+                      measured rho = -0.041 (p 0.338)   mean by tier: t1=4.84(n342)  t2=4.68(n211)
+                      -> NOT supported
+      H4 exposure     predicted: the sign weakens inside narrow minutes bands.
+                      overall rho(F052, class) = -0.109
+                      minutes tercile 1: rho =  -0.163 (p 0.027, n=184)
+                      minutes tercile 2: rho =  -0.111 (p 0.132, n=185)
+                      minutes tercile 3: rho =  -0.045 (p 0.540, n=184)
+                      -> NOT supported
+
+   --- B / DEF  (n=1154)
+      H1 opportunity  predicted: interventions FALL as club strength rises, i.e.
+                      rho(F052, club_tier) > 0 because tier 1 is the strongest club.
+                      measured rho = 0.129 (p 0.000)  -> SUPPORTED
+                      mean F052 by club tier: t1=5.95(n147)  t2=6.34(n309)  t3=6.64(n333)  t4=6.67(n365)
+      H2 role         predicted: interventions are a STOPPER trait, so negatively
+                      related to passing volume and accuracy.
+                      rho(F052, Passes/90) = -0.068 ; rho(F052, Accurate passes %) = 0.070
+                      -> SUPPORTED
+      H3 competitive  predicted: a stronger league yields fewer loose balls, so
+                      rho(F052, tier) > 0 (tier 1 = strongest).
+                      measured rho = 0.023 (p 0.437)   mean by tier: t1=6.44(n689)  t2=6.54(n465)
+                      -> NOT supported
+      H4 exposure     predicted: the sign weakens inside narrow minutes bands.
+                      overall rho(F052, class) = -0.038
+                      minutes tercile 1: rho =  -0.010 (p 0.838, n=384)
+                      minutes tercile 2: rho =  -0.084 (p 0.100, n=386)
+                      minutes tercile 3: rho =  -0.043 (p 0.398, n=384)
+                      -> NOT supported
+
+   --- B / MID  (n=938)
+      H1 opportunity  predicted: interventions FALL as club strength rises, i.e.
+                      rho(F052, club_tier) > 0 because tier 1 is the strongest club.
+                      measured rho = 0.126 (p 0.000)  -> SUPPORTED
+                      mean F052 by club tier: t1=4.60(n128)  t2=4.33(n285)  t3=4.73(n259)  t4=5.05(n266)
+      H2 role         predicted: interventions are a STOPPER trait, so negatively
+                      related to passing volume and accuracy.
+                      rho(F052, Passes/90) = 0.352 ; rho(F052, Accurate passes %) = 0.245
+                      -> NOT supported
+      H3 competitive  predicted: a stronger league yields fewer loose balls, so
+                      rho(F052, tier) > 0 (tier 1 = strongest).
+                      measured rho = -0.074 (p 0.024)   mean by tier: t1=4.80(n547)  t2=4.52(n391)
+                      -> NOT supported
+      H4 exposure     predicted: the sign weakens inside narrow minutes bands.
+                      overall rho(F052, class) = -0.066
+                      minutes tercile 1: rho =  -0.061 (p 0.280, n=313)
+                      minutes tercile 2: rho =  -0.058 (p 0.310, n=312)
+                      minutes tercile 3: rho =  -0.098 (p 0.085, n=313)
+                      -> NOT supported
+
+
+4b. THE CONSEQUENCE OF H1, WHICH IS WHAT ACTUALLY DECIDES THE FEATURE
+    H1 held in all four cells: better clubs record FEWER interventions. If the negative
+    class association is largely that opportunity effect, then holding club strength fixed
+    should weaken or remove it. club_tier is itself an approved input, so a model carrying
+    both can perform exactly this adjustment -- which is the mechanism by which a quantity
+    with a weak marginal association can still contribute.
+
+    PREDICTED BEFORE MEASURING: rho(F052, class) is less negative within club tiers than
+    pooled across them.
+
+    A / DEF   pooled rho = -0.067 (p 0.087)
+        within club tier 1: rho =  -0.080 (p 0.433, n=99)
+        within club tier 2: rho =  -0.002 (p 0.983, n=182)
+        within club tier 3: rho =  -0.043 (p 0.554, n=192)
+        within club tier 4: rho =  -0.073 (p 0.331, n=180)
+        mean within-tier rho = -0.049 vs pooled -0.067  -> WEAKENED
+
+    A / MID   pooled rho = -0.109 (p 0.011)
+        within club tier 1: rho =  -0.016 (p 0.872, n=105)
+        within club tier 2: rho =  -0.098 (p 0.198, n=173)
+        within club tier 3: rho =  -0.182 (p 0.024, n=152)
+        within club tier 4: rho =  -0.091 (p 0.315, n=123)
+        mean within-tier rho = -0.097 vs pooled -0.109  -> WEAKENED
+
+    B / DEF   pooled rho = -0.038 (p 0.197)
+        within club tier 1: rho =   0.054 (p 0.516, n=147)
+        within club tier 2: rho =   0.049 (p 0.389, n=309)
+        within club tier 3: rho =  -0.049 (p 0.375, n=333)
+        within club tier 4: rho =  -0.034 (p 0.515, n=365)
+        mean within-tier rho = 0.005 vs pooled -0.038  -> WEAKENED
+
+    B / MID   pooled rho = -0.066 (p 0.042)
+        within club tier 1: rho =   0.023 (p 0.795, n=128)
+        within club tier 2: rho =  -0.034 (p 0.571, n=285)
+        within club tier 3: rho =  -0.081 (p 0.193, n=259)
+        within club tier 4: rho =  -0.035 (p 0.565, n=266)
+        mean within-tier rho = -0.032 vs pooled -0.066  -> WEAKENED
+
+
+5. WHY IT HELPED ALONGSIDE THE BROADER DEFENSIVE BLOCK
+   The earlier diagnostic (recorded, not repeated -- the brief forbids further model runs)
+   put F052 ahead of every other candidate when added to all ten defensive metrics at once,
+   at +0.0221 out-of-fold AUC. That is not in tension with a weak MARGINAL association:
+   the two statistics answer different questions. The marginal rank correlation asks whether
+   the aggregate ORDERS players by class on its own. The block test asks whether it carries
+   something the ten parts do not carry between them. A quantity can fail the first and pass
+   the second when its own parts are individually role-dependent in OPPOSITE directions, so
+   that each one separately is a poor class signal and only the total is comparable across
+   roles. Section 3 above is where that claim is testable: if the three parts were strongly
+   positively related, this explanation would be unavailable.
+
+written: k02_f052_by_position.csv, k02_f052_part_pairs.csv, k02_f052_hypotheses.csv

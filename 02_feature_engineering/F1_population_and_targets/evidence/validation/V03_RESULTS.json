@@ -1,0 +1,254 @@
+[
+ {
+  "id": "S1",
+  "check": "every spell in the metric layer names an approved competition",
+  "status": "PASS",
+  "detail": "131 competitions"
+ },
+ {
+  "id": "S2",
+  "check": "every spell carries an approved tier",
+  "status": "PASS",
+  "detail": "629,633 spells"
+ },
+ {
+  "id": "S3",
+  "check": "every export file behind the metric layer is an approved competition",
+  "status": "PASS",
+  "detail": "1,290 files, 0 unapproved"
+ },
+ {
+  "id": "S4",
+  "check": "the 900-minute destination condition was evaluated on approved minutes",
+  "status": "PASS",
+  "detail": "minimum approved destination minutes 900"
+ },
+ {
+  "id": "S5",
+  "check": "admitted observations whose consolidated minutes exceed their approved minutes",
+  "status": "INFO",
+  "detail": "97 observations - the difference is football outside the scope, excluded from every metric"
+ },
+ {
+  "id": "S6",
+  "check": "every ctx_dst_competition names an approved competition",
+  "status": "PASS",
+  "detail": "92,902 rows checked"
+ },
+ {
+  "id": "S7",
+  "check": "every ctx_src_competition names an approved competition",
+  "status": "PASS",
+  "detail": "92,902 rows checked"
+ },
+ {
+  "id": "T1",
+  "check": "no same-season-label pair runs backwards in evidenced time",
+  "status": "PASS",
+  "detail": "5,548 pairs share a season label; the sort places each spell at its evidenced time within the period"
+ },
+ {
+  "id": "T1a",
+  "check": "no admitted pair has the destination season label below the source label",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "T1b",
+  "check": "no admitted pair has its destination season ENDING before the source season STARTS",
+  "status": "PASS",
+  "detail": "the destination period always reaches past the opening of the source period"
+ },
+ {
+  "id": "T1c",
+  "check": "admitted pairs whose two season windows overlap in real time",
+  "status": "INFO",
+  "detail": "55 open earlier at the destination and 2,617 close no later - expected where the two leagues use different calendars, which D2 retains rather than excludes"
+ },
+ {
+  "id": "T2",
+  "check": "no admitted pair shares one identical season window with a positive season gap",
+  "status": "PASS",
+  "detail": "0"
+ },
+ {
+  "id": "T3",
+  "check": "every within-season admitted arrival carries a dated arrival",
+  "status": "PASS",
+  "detail": "2,563 within-season observations"
+ },
+ {
+  "id": "T4",
+  "check": "no within-season admitted arrival was sequenced by the minutes fallback",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "T5",
+  "check": "every admitted pair has a transfer cutoff date",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "T6",
+  "check": "the cutoff never precedes the source season opening",
+  "status": "PASS",
+  "detail": "0"
+ },
+ {
+  "id": "T7",
+  "check": "cross-calendar transfers are retained rather than excluded",
+  "status": "INFO",
+  "detail": "7,067 admitted (7.6%)"
+ },
+ {
+  "id": "T8",
+  "check": "the adopted ordering rule beats the previous one on independent ground truth",
+  "status": "PASS",
+  "detail": "order-time 96.04% against dated-first 43.69% on 7,949 periods"
+ },
+ {
+  "id": "T9",
+  "check": "the adopted ordering rule is at least 90% accurate",
+  "status": "PASS",
+  "detail": "96.04%"
+ },
+ {
+  "id": "U1",
+  "check": "only approved pre-cutoff football contributes to source-season eligibility",
+  "status": "PASS",
+  "detail": "minimum pre-cutoff approved minutes 450"
+ },
+ {
+  "id": "U2",
+  "check": "pre-cutoff exposure never exceeds the approved minutes of the source season",
+  "status": "PASS",
+  "detail": "92,925 observations compared"
+ },
+ {
+  "id": "U3",
+  "check": "no exposure counts minutes the player logged at the destination club",
+  "status": "PASS",
+  "detail": "92,925 observations; exposure is bounded by the source season less the destination club"
+ },
+ {
+  "id": "U4",
+  "check": "no independent source-club minutes threshold was introduced",
+  "status": "PASS",
+  "detail": "7,891 admitted observations draw their pre-cutoff exposure from more than one club, which a source-club threshold would have excluded"
+ },
+ {
+  "id": "U5",
+  "check": "within-season observations that draw exposure from more than one pre-cutoff club",
+  "status": "INFO",
+  "detail": "65"
+ },
+ {
+  "id": "U6",
+  "check": "the 450-minute threshold is identical for cross-season and within-season arrivals",
+  "status": "PASS",
+  "detail": "one condition, src_exposure_pre_cutoff >= 450, applied to both"
+ },
+ {
+  "id": "U7",
+  "check": "different competition calendars remain permissible",
+  "status": "PASS",
+  "detail": "7,067 cross-calendar observations admitted"
+ },
+ {
+  "id": "P1",
+  "check": "no destination-side column is in the predictive allow-list",
+  "status": "PASS",
+  "detail": "[]"
+ },
+ {
+  "id": "P2",
+  "check": "no outcome column is in the predictive allow-list",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "P3",
+  "check": "no valuation that can post-date the transfer is in the allow-list",
+  "status": "PASS",
+  "detail": "the source season-end valuation is excluded"
+ },
+ {
+  "id": "P4",
+  "check": "dst_minutes and dst_matches are eligibility information, not objectives",
+  "status": "PASS",
+  "detail": "['population_eligibility']"
+ },
+ {
+  "id": "P5",
+  "check": "the destination environment is classified as known context, not raw input",
+  "status": "PASS",
+  "detail": "['known_destination_context']"
+ },
+ {
+  "id": "P6",
+  "check": "every admitted positional group was resolved from pre-transfer information",
+  "status": "PASS",
+  "detail": "{'source_season_resolved': 90362, 'pre_cutoff_spells': 2563}"
+ },
+ {
+  "id": "P7",
+  "check": "no within-season group was taken from a consolidated source season",
+  "status": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "P8",
+  "check": "no pre-transfer valuation is dated after its transfer",
+  "status": "PASS",
+  "detail": "86,380 valuations, minimum lag 0 days"
+ },
+ {
+  "id": "P9",
+  "check": "missing economic information is preserved rather than substituted",
+  "status": "INFO",
+  "detail": "6,545 observations carry no pre-transfer valuation"
+ },
+ {
+  "id": "P10",
+  "check": "no positional group is carried from a LATER season",
+  "status": "PASS",
+  "detail": "132 carried groups, all from an earlier season"
+ },
+ {
+  "id": "P11a",
+  "check": "no internal movement between two NAMED sides of one club survives (U6)",
+  "status": "PASS",
+  "detail": "26 such arrivals would otherwise have been admitted; 0 survive"
+ },
+ {
+  "id": "P11b",
+  "check": "no contradicted or unsupported reconstruction survives (U7)",
+  "status": "PASS",
+  "detail": "24 would otherwise have been admitted; 0 survive. Of 1,604 fallback-dependent admitted arrivals: {'C_direction_certain_endpoint_inferred': 1563, 'A_pair_on_record': 25, 'B_corroborated_by_continuity': 16}"
+ },
+ {
+  "id": "P11",
+  "check": "no internal first-team / reserve-team movement survives in the datasets",
+  "status": "PASS",
+  "detail": "1,117 excluded"
+ },
+ {
+  "id": "Y1",
+  "check": "stored destination targets reproduce the approved-scope aggregation",
+  "status": "PASS",
+  "detail": "10,800 of 10,800 target values rebuilt from the spell layer; 0 mismatches"
+ },
+ {
+  "id": "Y2",
+  "check": "dst_minutes equals the destination SPELL, not the destination player-season",
+  "status": "PASS",
+  "detail": "0 discrepancies over two datasets"
+ },
+ {
+  "id": "Y3",
+  "check": "every admitted observation carries at least one measurable target (U9)",
+  "status": "PASS",
+  "detail": "0 rows with none - U9 excludes them in s10, because an observation with no measurable value for any approved target of its position cannot serve the prediction objective"
+ }
+]

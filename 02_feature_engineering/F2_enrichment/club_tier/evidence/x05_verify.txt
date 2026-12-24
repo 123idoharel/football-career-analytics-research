@@ -1,0 +1,86 @@
+========================================================================================================
+X05 -- VERIFYING THE PROPOSAL'S DATASET-DERIVED CLAIMS
+========================================================================================================
+
+-- Section 2.1: the universe ------------------------------------------------------------
+   [PASS] club-season-competition cells                              got 21,711       expected 21,711
+   [PASS] club-seasons                                               got 21,491       expected 21,491
+   [PASS] distinct clubs                                             got 3,529        expected 3,529
+   [PASS] distinct competitions                                      got 131          expected 131
+   [PASS] club-seasons spanning two competitions                     got 220          expected 220
+
+-- Section 4.3 / 4.5: the own-season reference and multi-club seasons --------------------
+   [PASS] own-season signal coverage                                 got 0.9648       expected 0.9648
+   [PASS] combined availability (prior OR own-season)                got 0.9834       expected 0.9834
+   [PASS] player-seasons                                             got 839,785      expected 839,785
+   [PASS] player-seasons with >1 club                                got 0.0815       expected 0.0815
+   [PASS] player-seasons with >=3 clubs                              got 0.0033       expected 0.0033
+   [PASS] median minutes share at the most-played club               got 0.7902       expected 0.7902
+   [PASS] share of cases with >=60% at one club                      got 0.8166       expected 0.8166
+
+-- Section 4.3: the transfer_cutoff / season_start_d identity ----------------------------
+   [PASS] destination observations (all positions)                   got 20,091       expected 20,091
+   [PASS] transfer_cutoff == season_start_d                          got 0.9558       expected 0.9558
+
+-- Section 3.5: promoted and relegated clubs --------------------------------------------
+   [PASS] promoted club-seasons                                      got 1,047        expected 1,047
+   [PASS] relegated club-seasons                                     got 1,191        expected 1,191
+   [PASS] new to the universe                                        got 4,217        expected 4,217
+   [PASS] promoted: mean prior value rank                            got 0.1636       expected 0.1636
+   [PASS] relegated: mean prior value rank                           got 0.8745       expected 0.8745
+   [PASS] promoted: median attack rank in S                          got 0.3636       expected 0.3636
+   [PASS] promoted: share in the bottom third                        got 0.4804       expected 0.4804
+   [PASS] promoted: share in the TOP third                           got 0.1882       expected 0.1882
+
+-- Section 3.8 / 4.4: tier stability, shares and league sizes ----------------------------
+   [PASS] RULE V realised share, tier 1                              got 0.1202       expected 0.1200
+   [PASS] RULE V realised share, tier 2                              got 0.2549       expected 0.2550
+   [PASS] RULE V realised share, tier 3                              got 0.2971       expected 0.2970
+   [PASS] RULE V realised share, tier 4                              got 0.3278       expected 0.3280
+   [PASS] RULE Q realised share, tier 1                              got 0.2283       expected 0.2280
+   [PASS] RULE Q realised share, tier 2                              got 0.2599       expected 0.2600
+   [PASS] RULE Q realised share, tier 3                              got 0.2392       expected 0.2390
+   [PASS] RULE Q realised share, tier 4                              got 0.2726       expected 0.2730
+   [PASS] tier unchanged year-on-year                                got 0.4726       expected 0.4726
+   [PASS] tier within one year-on-year                               got 0.8478       expected 0.8478
+   [PASS] competition-seasons                                        got 1,287        expected 1,287
+   [PASS] median clubs per competition-season                        got 16.0000      expected 16.0000
+   [PASS] max clubs in a competition-season                          got 92           expected 92
+   [PASS] share with <12 clubs                                       got 0.1616       expected 0.1616
+   [PASS] share with >=30 clubs                                      got 0.0373       expected 0.0373
+
+-- Section 3.1: squad coverage and the defensive gate by tier ----------------------------
+   [PASS] squad coverage median                                      got 1.0925       expected 1.0925
+   [PASS] squad coverage share >= 0.80                               got 0.9845       expected 0.9845
+   [PASS] defensive gate: valid competition-seasons                  got 1,111        expected 1,111
+
+-- Section 6: realised coverage per objective --------------------------------------------
+
+   Coverage BY SOURCE -- a tier resting on the weak fallback is reported separately, since
+   goals scored validates at 0.364 against the 0.437 of market value:
+      club_tier_season   value 0.9648 | attack fallback 0.0352 | none 0.0000
+      club_tier_prior    value 0.7820 | attack fallback 0.0238 | none 0.1942
+
+   club_tier_season available on 1.0000 of cells; club_tier_prior on 0.8058
+   [PASS] coverage: classification_A                                 got 1.0000       expected 1.0000
+          of which from market value: 0.9971
+   [PASS] coverage: classification_B                                 got 0.9845       expected 0.9845
+          of which from market value: 0.9835
+   [PASS] coverage: market_value                                     got 1.0000       expected 1.0000
+          of which from market value: 0.9872
+   [PASS] coverage: destination/GK source                            got 1.0000       expected 1.0000
+   [PASS] coverage: destination/GK destination                       got 0.8340       expected 0.8340
+   [PASS] coverage: destination/GK BOTH                              got 0.8340       expected 0.8340
+   [PASS] coverage: destination/DEF source                           got 1.0000       expected 1.0000
+   [PASS] coverage: destination/DEF destination                      got 0.8246       expected 0.8246
+   [PASS] coverage: destination/DEF BOTH                             got 0.8246       expected 0.8246
+   [PASS] coverage: destination/MID source                           got 1.0000       expected 1.0000
+   [PASS] coverage: destination/MID destination                      got 0.8347       expected 0.8347
+   [PASS] coverage: destination/MID BOTH                             got 0.8347       expected 0.8347
+   [PASS] coverage: destination/FWD source                           got 1.0000       expected 1.0000
+   [PASS] coverage: destination/FWD destination                      got 0.8265       expected 0.8265
+   [PASS] coverage: destination/FWD BOTH                             got 0.8265       expected 0.8265
+
+========================================================================================================
+X05 PASSED -- all 55 proposal assertions reproduce.
+========================================================================================================

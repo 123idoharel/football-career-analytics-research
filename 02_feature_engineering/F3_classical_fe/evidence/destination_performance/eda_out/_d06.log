@@ -1,0 +1,91 @@
+d06 -- cross-metric substitution and position-specific constructions
+========================================================================================================
+
+1. FWD -- EXPECTED VERSUS REALISED OUTPUT
+
+   Compared on COMMON rows, so the ranking is not a coverage artefact.
+
+   destination `Goals per 90`
+                      predictor     rho    n
+               source xG per 90  0.4490 4405
+            source Goals per 90  0.3446 4405
+            source Shots per 90  0.3372 4405
+source Non-penalty goals per 90  0.3145 4405
+      source Goal conversion, %  0.2125 4405
+   overperformance (Goals - xG) -0.0054 4405
+
+   destination `xG per 90`
+                      predictor     rho    n
+               source xG per 90  0.5640 4402
+            source Goals per 90  0.4167 4402
+            source Shots per 90  0.4037 4402
+source Non-penalty goals per 90  0.3872 4402
+      source Goal conversion, %  0.2650 4402
+   overperformance (Goals - xG) -0.0293 4402
+
+   PERSISTENCE of each quantity across the transfer:
+      Goals per 90              0.3418
+      xG per 90                 0.5624
+      overperformance Goals-xG  0.0326   on 4442 rows
+
+   Finishing overperformance barely persists, while the expected-output metric persists
+   far better than the realised one. The professional reading is standard: conversion
+   variance does not travel with the player, chance creation does.
+
+2. GK -- TEAM OUTCOME VERSUS KEEPER SKILL
+
+   destination `Conceded goals per 90`
+                    predictor     rho    n
+        destination club tier  0.3983 1140
+ source Conceded goals per 90  0.1445 1140
+     source xG against per 90  0.1207 1140
+  source Shots against per 90  0.1073 1140
+          source Save rate, % -0.1022 1140
+source Prevented goals per 90 -0.0828 1140
+      source clean_sheet_rate -0.0715 1140
+
+   destination `Shots against per 90`
+                    predictor     rho    n
+        destination club tier  0.4034 1140
+  source Shots against per 90  0.1325 1140
+     source xG against per 90  0.1269 1140
+ source Conceded goals per 90  0.1265 1140
+      source clean_sheet_rate -0.0902 1140
+          source Save rate, % -0.0534 1140
+source Prevented goals per 90 -0.0472 1140
+
+   normalised shot-stopping  = Prevented goals per 90 / xG against per 90
+      against destination Conceded goals per 90:  rho -0.0690  (coverage 0.9957)
+      partial, controlling source Conceded goals per 90:  0.0064
+      partial, controlling destination club tier:         -0.0222
+
+3. OUTFIELD -- WORKLOAD COMPOSITES
+
+   B1  total duel volume        Defensive + Offensive + Aerial duels per 90   (all outfield)
+   B2  defensive action volume  Interceptions + Sliding tackles + Shots blocked per 90
+                                                                             (DEF and MID only
+                                -- the three components are not in the approved FWD set)
+   B3  possession involvement   Received passes + Passes per 90               (all outfield)
+   Each measured against every target of the position, plain and partial on the
+   same-named source metric.
+
+   median |partial rho| over each position's targets
+pos                           DEF    MID    FWD
+predictor                                      
+B1 total duel volume       0.0823 0.0983 0.0604
+B2 defensive action volume 0.1149 0.1587    NaN
+B3 possession involvement  0.0333 0.0920 0.2321
+
+   the eight strongest:
+pos                 target                  predictor     rho  partial_rho
+MID           Duels won, % B2 defensive action volume  0.5349       0.2821
+MID      Key passes per 90 B2 defensive action volume -0.4224      -0.2736
+FWD              xA per 90  B3 possession involvement  0.3833       0.2695
+FWD  Touches in box per 90  B3 possession involvement -0.3530      -0.2551
+FWD Offensive duels won, %  B3 possession involvement  0.4498       0.2551
+FWD              xG per 90  B3 possession involvement -0.4010      -0.2533
+FWD      Key passes per 90  B3 possession involvement  0.3168       0.2409
+DEF    Aerial duels won, % B2 defensive action volume  0.3547       0.2289
+
+========================================================================================================
+d06 complete.

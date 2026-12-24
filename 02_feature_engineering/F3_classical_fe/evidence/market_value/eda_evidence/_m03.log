@@ -1,0 +1,227 @@
+
+========================================================================================================
+   m03  --  THE RAW INFORMATION
+========================================================================================================
+
+1  COVERAGE AND SHAPE OF EVERY CANDIDATE INPUT
+--------------------------------------------------------------------------------------------------------
+  282 input-cells described (94 distinct columns across the four positions).
+
+  Coverage summary by category (single-season development rows):
+              count     min  median     max
+category                                   
+age               4  0.9987  0.9989  0.9992
+context           8  0.9975  0.9992  1.0000
+economic          8  0.6786  0.8774  1.0000
+exposure          8  1.0000  1.0000  1.0000
+injury           12  1.0000  1.0000  1.0000
+physical          8  0.8800  0.9140  0.9214
+professional    231  0.1830  0.9994  1.0000
+role              3  1.0000  1.0000  1.0000
+
+  Every input below complete coverage, by position:
+    GK   5 of 33 inputs incomplete
+        mv_season_start_eur                              0.7548   (economic)
+        foot                                             0.9133   (physical)
+        height                                           0.9214   (physical)
+        Aerial duels won, %                              0.9735   (professional)
+        club_tier                                        0.9977   (context)
+    DEF  15 of 84 inputs incomplete
+        Accurate crosses from left flank, %              0.6132   (professional)
+        Accurate crosses from right flank, %             0.6584   (professional)
+        mv_season_start_eur                              0.6786   (economic)
+        Accurate smart passes, %                         0.7962   (professional)
+        height                                           0.8800   (physical)
+        Accurate crosses, %                              0.8842   (professional)
+        foot                                             0.9147   (physical)
+        Goal conversion, %                               0.9482   (professional)
+        Shots on target, %                               0.9482   (professional)
+        Accurate through passes, %                       0.9496   (professional)
+        Successful dribbles, %                           0.9784   (professional)
+        Accurate passes to penalty area, %               0.9883   (professional)
+        club_tier                                        0.9984   (context)
+        Offensive duels won, %                           0.9986   (professional)
+        ... 1 more, all professional metrics
+    MID  17 of 84 inputs incomplete
+        mv_season_start_eur                              0.6906   (economic)
+        Accurate crosses from left flank, %              0.8720   (professional)
+        height                                           0.8879   (physical)
+        foot                                             0.9208   (physical)
+        Accurate crosses from right flank, %             0.9298   (professional)
+        Accurate smart passes, %                         0.9437   (professional)
+        Accurate through passes, %                       0.9758   (professional)
+        Accurate crosses, %                              0.9763   (professional)
+        Goal conversion, %                               0.9914   (professional)
+        Shots on target, %                               0.9914   (professional)
+        Accurate passes to penalty area, %               0.9966   (professional)
+        club_tier                                        0.9975   (context)
+        Accurate long passes, %                          0.9978   (professional)
+        Average long pass length, m                      0.9978   (professional)
+        ... 3 more, all professional metrics
+    FWD  18 of 81 inputs incomplete
+        Penalty conversion, %                            0.1830   (professional)
+        mv_season_start_eur                              0.6821   (economic)
+        height                                           0.8888   (physical)
+        foot                                             0.9151   (physical)
+        Accurate crosses from left flank, %              0.9261   (professional)
+        Accurate smart passes, %                         0.9277   (professional)
+        Accurate through passes, %                       0.9337   (professional)
+        Accurate crosses from right flank, %             0.9544   (professional)
+        Accurate long passes, %                          0.9859   (professional)
+        Average long pass length, m                      0.9859   (professional)
+        Accurate crosses, %                              0.9904   (professional)
+        Accurate passes to penalty area, %               0.9967   (professional)
+        club_tier                                        0.9978   (context)
+        Goal conversion, %                               0.9979   (professional)
+        ... 4 more, all professional metrics
+
+2  THE ECONOMIC INPUTS ARE NOT EQUALLY AVAILABLE
+--------------------------------------------------------------------------------------------------------
+  This is the most consequential coverage fact in the objective. The season-END value is
+  complete; the season-START value is not. Any construction that uses both is defined only
+  on the intersection.
+
+pos  horizon  rows_with_target  end_only   both  lost_to_start
+ GK        1              3311    0.8292 0.6366            769
+ GK        2              2761    0.6915 0.5339            629
+ GK        3              2343    0.5868 0.4500            546
+DEF        1             14460    0.8806 0.6080           4477
+DEF        2             12013    0.7316 0.5125           3597
+DEF        3             10211    0.6219 0.4347           3073
+MID        1             12258    0.8873 0.6238           3640
+MID        2             10165    0.7358 0.5238           2929
+MID        3              8700    0.6298 0.4493           2493
+FWD        1             10689    0.8726 0.6058           3268
+FWD        2              9067    0.7402 0.5230           2661
+FWD        3              7675    0.6266 0.4409           2274
+
+  Is the missing season-start value missing at random? Compared on what IS observed:
+    GK   log MV_end  observed-start 12.431  missing-start 11.890  | age 24.7 vs 24.2  | mean y_1 +0.1062 vs +0.2001
+    DEF  log MV_end  observed-start 12.575  missing-start 12.118  | age 23.7 vs 22.4  | mean y_1 +0.1199 vs +0.2816
+    MID  log MV_end  observed-start 12.806  missing-start 12.256  | age 23.3 vs 22.2  | mean y_1 +0.1142 vs +0.2768
+    FWD  log MV_end  observed-start 12.712  missing-start 12.251  | age 23.2 vs 22.3  | mean y_1 +0.0982 vs +0.2408
+
+3  ZERO-INFLATION AMONG THE PROFESSIONAL METRICS
+--------------------------------------------------------------------------------------------------------
+  A metric that is zero for most of the population carries information in its indicator,
+  not in its magnitude. Counted here so that no ratio is later built on such a denominator.
+
+    GK   metrics with >25% zeros: 1 of 21
+        Back passes received as GK per 90                    0.920 zeros
+        clean_sheet_rate                                     0.089 zeros
+        Aerial duels per 90                                  0.026 zeros
+        Aerial duels won, %                                  0.006 zeros
+        Prevented goals per 90                               0.003 zeros
+        Conceded goals per 90                                0.001 zeros
+    DEF  metrics with >25% zeros: 12 of 71
+        Head goals per 90                                    0.831 zeros
+        Third assists per 90                                 0.754 zeros
+        Second assists per 90                                0.714 zeros
+        Assists per 90                                       0.627 zeros
+        Non-penalty goals per 90                             0.616 zeros
+        Goal conversion, %                                   0.590 zeros
+    MID  metrics with >25% zeros: 8 of 71
+        Head goals per 90                                    0.854 zeros
+        Third assists per 90                                 0.669 zeros
+        Second assists per 90                                0.550 zeros
+        Assists per 90                                       0.425 zeros
+        Non-penalty goals per 90                             0.379 zeros
+        Goal conversion, %                                   0.362 zeros
+    FWD  metrics with >25% zeros: 5 of 68
+        Penalties taken                                      0.817 zeros
+        Third assists per 90                                 0.730 zeros
+        Head goals per 90                                    0.660 zeros
+        Second assists per 90                                0.576 zeros
+        Assists per 90                                       0.346 zeros
+        Crosses to goalie box per 90                         0.220 zeros
+
+4  SKEW AND LOG READABILITY
+--------------------------------------------------------------------------------------------------------
+  Inputs whose absolute skew falls by more than 0.1 on a log1p scale: 179 of 275 numeric
+  Reported as a readability property of the data. NO transform is applied anywhere in this
+  EDA, and a transform of a raw input is not a feature proposal.
+
+  The most skewed inputs:
+    FWD  mv_season_start_eur                            skew    20.09  -> log1p   0.68
+    FWD  mv_season_end_eur                              skew    17.26  -> log1p   0.91
+    GK   mv_season_start_eur                            skew    13.69  -> log1p   0.83
+    GK   mv_season_end_eur                              skew    13.25  -> log1p   0.82
+    MID  Head goals per 90                              skew    12.85  -> log1p   6.09
+    MID  mv_season_end_eur                              skew    12.76  -> log1p   0.88
+    DEF  mv_season_start_eur                            skew    11.22  -> log1p   0.64
+    GK   Back passes received as GK per 90              skew    11.21  -> log1p   8.67
+    MID  mv_season_start_eur                            skew    10.72  -> log1p   0.66
+    DEF  mv_season_end_eur                              skew    10.64  -> log1p   0.84
+    MID  Third assists per 90                           skew     6.10  -> log1p   3.18
+    GK   inj_max_days                                   skew     5.57  -> log1p   2.56
+
+5  THE CATEGORICAL INPUTS
+--------------------------------------------------------------------------------------------------------
+  GK   foot         [candidate] coverage 0.9133 · 4 levels
+        right 3111 · left 446 · unknown 60 · both 30
+  GK   pos_primary  [supporting] coverage 1.0000 · 1 levels
+        GK 3993
+  DEF  foot         [candidate] coverage 0.9147 · 4 levels
+        right 9587 · left 4816 · unknown 435 · both 182
+  DEF  pos_primary  [candidate] coverage 1.0000 · 11 levels
+        LB 3799 · RB 3663 · RCB 3070 · LCB 2986 · RCB3 756 · LCB3 589 · LWB 461 · RWB 420
+  MID  foot         [candidate] coverage 0.9208 · 4 levels
+        right 9726 · left 2412 · unknown 326 · both 257
+  MID  pos_primary  [candidate] coverage 1.0000 · 10 levels
+        AMF 2163 · RCMF 2074 · LCMF 1883 · DMF 1354 · RAMF 1340 · LAMF 1332 · RDMF 1016 · LDMF 917
+  FWD  foot         [candidate] coverage 0.9151 · 4 levels
+        right 8423 · left 2180 · unknown 332 · both 274
+  FWD  pos_primary  [candidate] coverage 1.0000 · 5 levels
+        CF 6993 · RW 2264 · LW 2226 · LWF 410 · RWF 356
+
+6  EXPOSURE AND CONTEXT
+--------------------------------------------------------------------------------------------------------
+pos       column  coverage  median        p05         p95  zero_share  n_levels
+ GK      minutes    1.0000  1602.0 492.600006 3427.399902      0.0000      2194
+ GK      matches    1.0000    17.0   5.000000   36.000000      0.0000        46
+ GK         tier    1.0000     6.0   2.000000    8.000000      0.0000         8
+ GK    club_tier    0.9977     3.0   1.000000    4.000000      0.0000         4
+ GK          age    0.9992    24.0  19.000000   33.000000      0.0000        28
+ GK    inj_count    1.0000     0.0   0.000000    1.000000      0.8690         6
+ GK inj_days_out    1.0000     0.0   0.000000   47.000000      0.8690       148
+ GK inj_max_days    1.0000     0.0   0.000000   40.000000      0.8690       141
+DEF      minutes    1.0000  1556.5 548.000000 3072.050049      0.0000      3097
+DEF      matches    1.0000    20.0   8.000000   34.000000      0.0000        49
+DEF         tier    1.0000     6.0   2.000000    8.000000      0.0000         8
+DEF    club_tier    0.9984     3.0   1.000000    4.000000      0.0000         4
+DEF          age    0.9987    22.0  19.000000   31.000000      0.0001        27
+DEF    inj_count    1.0000     0.0   0.000000    2.000000      0.8343        11
+DEF inj_days_out    1.0000     0.0   0.000000   65.000000      0.8343       242
+DEF inj_max_days    1.0000     0.0   0.000000   54.000000      0.8343       215
+MID      minutes    1.0000  1428.0 534.000000 2942.300049      0.0000      2880
+MID      matches    1.0000    23.0  10.000000   35.000000      0.0000        50
+MID         tier    1.0000     6.0   2.000000    8.000000      0.0000         8
+MID    club_tier    0.9975     3.0   1.000000    4.000000      0.0000         4
+MID          age    0.9988    22.0  18.000000   31.000000      0.0003        27
+MID    inj_count    1.0000     0.0   0.000000    2.000000      0.8363        12
+MID inj_days_out    1.0000     0.0   0.000000   58.000000      0.8363       223
+MID inj_max_days    1.0000     0.0   0.000000   48.000000      0.8363       208
+FWD      minutes    1.0000  1253.0 514.000000 2759.600098      0.0000      2680
+FWD      matches    1.0000    23.0  11.000000   36.000000      0.0000        54
+FWD         tier    1.0000     6.0   2.000000    8.000000      0.0000         8
+FWD    club_tier    0.9978     3.0   1.000000    4.000000      0.0000         4
+FWD          age    0.9990    22.0  18.000000   30.000000      0.0001        27
+FWD    inj_count    1.0000     0.0   0.000000    2.000000      0.8382         8
+FWD inj_days_out    1.0000     0.0   0.000000   61.000000      0.8382       208
+FWD inj_max_days    1.0000     0.0   0.000000   50.000000      0.8382       191
+
+  League tier distribution (share of development rows):
+    GK   t1 0.030 · t2 0.054 · t3 0.064 · t4 0.148 · t5 0.128 · t6 0.260 · t7 0.205 · t8 0.111
+    DEF  t1 0.042 · t2 0.059 · t3 0.074 · t4 0.146 · t5 0.141 · t6 0.256 · t7 0.187 · t8 0.096
+    MID  t1 0.042 · t2 0.068 · t3 0.080 · t4 0.156 · t5 0.150 · t6 0.237 · t7 0.189 · t8 0.078
+    FWD  t1 0.036 · t2 0.051 · t3 0.069 · t4 0.149 · t5 0.132 · t6 0.256 · t7 0.207 · t8 0.099
+
+  Club tier distribution:
+    GK   coverage 0.9977 · 1:0.110 · 2:0.233 · 3:0.300 · 4:0.357
+    DEF  coverage 0.9984 · 1:0.113 · 2:0.236 · 3:0.308 · 4:0.343
+    MID  coverage 0.9975 · 1:0.117 · 2:0.241 · 3:0.310 · 4:0.332
+    FWD  coverage 0.9978 · 1:0.107 · 2:0.232 · 3:0.299 · 4:0.362
+
+========================================================================================================
+   m03 complete
+========================================================================================================

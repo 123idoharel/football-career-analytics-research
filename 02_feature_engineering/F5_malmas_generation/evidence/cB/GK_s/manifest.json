@@ -1,0 +1,272 @@
+{
+  "cell": "classification_B/GK/single",
+  "tag": "prd",
+  "status": "complete",
+  "failure": null,
+  "generated": "2026-12-22T03:47:02",
+  "wall_clock_s": 288.0,
+  "shared_layer": {
+    "path": "C:\\Users\\idoha\\OneDrive\\שולחן העבודה\\עבודות סמסטר ד'\\סדנת הכנה לפרוייקט\\Full Project\\Final Data\\research\\academic_research\\full_research\\feature_engineering\\stage_01_data_construction\\enriched",
+    "dataset_sha256_prefix": "002cf4ef9d86",
+    "rows": 255,
+    "development_rows": 211,
+    "predictive_inputs": 33,
+    "targets": [
+      "final_class"
+    ]
+  },
+  "configuration": {
+    "evaluation_baseline": "Configuration B",
+    "baseline_columns": 71,
+    "depth": null,
+    "n_rounds": 3,
+    "agents": [
+      "unaryfeature",
+      "crosscompositional",
+      "aggregationconstruct",
+      "temporalfeature",
+      "localtransform",
+      "localpattern"
+    ],
+    "n_splits": 5,
+    "min_effective": 2,
+    "long_memory_feature_num": 4,
+    "evaluation_population": 211,
+    "sampled": false
+  },
+  "llm": {
+    "model_configured": "claude-haiku-5-5",
+    "models_served": [
+      "claude-haiku-5-5"
+    ],
+    "effort": "low",
+    "max_tokens": 24000,
+    "effective_request": {
+      "model": "claude-haiku-5-5",
+      "max_tokens": 24000,
+      "effort": "low",
+      "temperature_sent": false,
+      "send_temperature": false,
+      "streaming": true
+    },
+    "temperature_sent": false,
+    "key_fingerprint": "9efc6c27",
+    "budget": {
+      "calls": 56,
+      "input_tokens": 306177,
+      "output_tokens": 110356,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "spend_usd": 0.085796,
+      "max_calls": 120,
+      "max_spend_usd": 0.4
+    }
+  },
+  "candidates": {
+    "generated": 126,
+    "accepted_gain_positive": 51,
+    "reads_retrospective_input": 37,
+    "retrospective_share": 0.2937
+  },
+  "population": {
+    "candidates_executed": 20,
+    "population_dependent": 16,
+    "share": 0.8,
+    "primitives_replayed": {
+      "groupby.rank:pct=True,method=average": 6,
+      "groupby.transform:mean": 7,
+      "groupby.transform:std": 3,
+      "groupby.transform:median": 44,
+      "groupby.transform:<lambda>": 3
+    },
+    "primitives_uncovered": {},
+    "refits_performed": 510,
+    "covered_set": [
+      "count",
+      "max",
+      "mean",
+      "median",
+      "min",
+      "std",
+      "sum",
+      "var",
+      "rank(pct=True)"
+    ],
+    "note": "A population-dependent candidate is refitted on each fold TRAINING set and applied to all rows, so the rows a fold scores never contribute to the statistic used to score them. Single-row candidates take the unchanged upstream path. Model fits are unchanged in number."
+  },
+  "startup_assertions": {
+    "checks": [
+      {
+        "check": "upstream_digests",
+        "ok": true,
+        "detail": "21 files verified"
+      },
+      {
+        "check": "upstream_out_of_tree",
+        "ok": true,
+        "detail": "C:\\Users\\idoha\\malmas_upstream"
+      },
+      {
+        "check": "run_directory_empty",
+        "ok": true,
+        "detail": "recorded before the run directory was created"
+      },
+      {
+        "check": "prompt_directory_is_ours",
+        "ok": true,
+        "detail": "C:\\Users\\idoha\\OneDrive\\שולחן העבודה\\עבודות סמסטר ד'\\סדנת הכנה לפרוייקט\\Full Project\\Final Data\\research\\academic_research\\full_research\\feature_engineering\\stage_03_advanced\\runs\\prd\\cB_GK_s\\prompt_files"
+      },
+      {
+        "check": "inputs_present_in_dataset",
+        "ok": true,
+        "detail": "33 inputs"
+      },
+      {
+        "check": "inputs_equal_specification",
+        "ok": true,
+        "detail": "taken from INPUT_SPECIFICATION, never from df.columns"
+      },
+      {
+        "check": "no_prohibited_column_is_an_input",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "every_input_is_readable",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "dataset_digest_matches_inventory",
+        "ok": true,
+        "detail": "002cf4ef9d86 vs 002cf4ef9d86"
+      },
+      {
+        "check": "no_global_anthropic_key_set",
+        "ok": true,
+        "detail": "the adapter never sets or reads the global name"
+      },
+      {
+        "check": "upstream_relative_paths_within_max_path",
+        "ok": true,
+        "detail": "longest upstream write is 254 characters (MAX_PATH 260); shorten the run tag if this fails"
+      },
+      {
+        "check": "eight_bindings_resolve_to_our_objects",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "effective_request_bound",
+        "ok": true,
+        "detail": "model=claude-haiku-5-5 effort=low max_tokens=24000 streaming=True temperature_in_kwargs=False"
+      },
+      {
+        "check": "effective_estimator_instantiated",
+        "ok": true,
+        "detail": "XGBClassifier n_estimators=200 learning_rate=0.02"
+      },
+      {
+        "check": "folds_are_player_grouped",
+        "ok": true,
+        "detail": "211 players across 5 folds; 0 appear in more than one"
+      },
+      {
+        "check": "per_field_mandate_removed_from_every_agent",
+        "ok": true,
+        "detail": "edited ['aggregationconstruct.txt', 'crosscompositional.txt', 'localpattern.txt', 'localtransform.txt', 'temporalfeature.txt', 'unaryfeature.txt']; the 3 carrying a mandate are ['localpattern.txt', 'localtransform.txt', 'unaryfeature.txt']"
+      },
+      {
+        "check": "schema_payload_compacted",
+        "ok": true,
+        "detail": "the enriched dictionary is serialised smaller than before compaction (measured with upstream own indent=2)"
+      },
+      {
+        "check": "every staged agent prompt carries the candidate budget",
+        "ok": true,
+        "detail": "all six staged prompts contain '## FEATURE BUDGET AND PRIORITISATION'"
+      },
+      {
+        "check": "candidate_budget_is_ten_per_agent_round",
+        "ok": true,
+        "detail": "10 per agent per round, applied BEFORE evaluation; the overflow is recorded, never dropped silently"
+      },
+      {
+        "check": "all_six_agents_are_active",
+        "ok": true,
+        "detail": "unaryfeature, crosscompositional, aggregationconstruct, temporalfeature, localtransform, localpattern"
+      },
+      {
+        "check": "prioritisation_instruction_on_every_agent_prompt",
+        "ok": true,
+        "detail": "budget cap 10 intended for 6 of 6"
+      },
+      {
+        "check": "effective_configuration_is_approved",
+        "ok": true,
+        "detail": "all approved parameters verified against the bound request, a real estimator instance and the staged prompts"
+      }
+    ],
+    "n_checks": 22,
+    "n_failed": 0,
+    "effective": {
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "max_tokens": 24000,
+      "streaming": true,
+      "send_temperature": false,
+      "n_splits": 5,
+      "fit_workers": 5,
+      "fit_n_jobs": 2,
+      "xgb_n_estimators": 200,
+      "per_field_mandate_removed": true,
+      "compacted_schema": true,
+      "gain_rule": "gain > 0",
+      "n_rounds": 3,
+      "max_candidates_per_agent_round": 10,
+      "evaluation_sample_rows": 10000,
+      "agents": 6,
+      "prioritisation_instruction": true
+    },
+    "approved_mismatches": []
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "anthropic": "2.23.0"
+  },
+  "upstream": {
+    "root": "C:\\Users\\idoha\\malmas_upstream",
+    "commit": "241c40578e659a3cc9100ec733e750db45dfc2ed",
+    "modified": false,
+    "entry_point": "memory_aware_pipeline_async"
+  },
+  "feature_matrix": {
+    "file": "accepted_features_development.parquet",
+    "rows": 211,
+    "feature_columns": 49,
+    "join_keys": [
+      "pid",
+      "depth"
+    ],
+    "identity_columns": [
+      "pid",
+      "depth"
+    ],
+    "group_column": "pid",
+    "note": "identity_columns are NOT features: exclude them before feature selection. join_keys is the subset that is unique per row; group_column is the column the player-grouped folds use."
+  },
+  "checkpoint": {
+    "verified": true,
+    "problems": [],
+    "rounds_checkpointed": [
+      0,
+      1,
+      2
+    ]
+  }
+}

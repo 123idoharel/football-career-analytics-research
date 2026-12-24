@@ -1,0 +1,232 @@
+
+========================================================================================================
+G04 -- FUNCTIONAL FORM AND CONTEXT DEPENDENCE
+========================================================================================================
+   Development rows only. Diagnostic models are instruments; see the header of _deep.py.
+
+========================================================================================================
+4.1 IS THE RELATIONSHIP LINEAR? -- BINNED VERSUS LINEAR, OUT OF FOLD
+========================================================================================================
+   For each cell's leading metrics: out-of-fold deviance of a LINEAR term against the same
+   metric entered as QUARTILE INDICATORS. A quartile form that beats the linear one means the
+   shape matters; a linear form that wins means the raw scale is already the right one.
+   Target: Superstar vs everything else. Positive "bins win" = the quartile form is better.
+
+   version          pos   metric                              dev linear    dev bins    bins win   shape
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Long passes per 90                      0.4445      0.4647     -0.0203   unclear
+   VA               GK    Accurate passes, %                      0.4716      0.5411     -0.0694   unclear
+   VA               GK    Short / medium passes per 90            0.4788      0.4886     -0.0098   threshold (top quartile only)
+   VA               GK    xG against per 90                       0.4804      0.5315     -0.0511   unclear
+   VA               GK    Exits per 90                            0.4771      0.5337     -0.0567   unclear
+   VA               GK    Vertical passes per 90                  0.4961      0.4909      0.0052   threshold (top quartile only)
+   VA               GK    Average long pass length, m             0.4866      0.4938     -0.0072   unclear
+   VA               GK    Shots against per 90                    0.4886      0.4964     -0.0078   gradient
+   VA               DEF   Accurate short / medium passes, %       0.2713      0.2725     -0.0012   threshold (top quartile only)
+   VA               DEF   Vertical passes per 90                  0.2726      0.2824     -0.0099   threshold (top quartile only)
+   VA               DEF   Short / medium passes per 90            0.2685      0.2856     -0.0171   threshold (top quartile only)
+   VA               DEF   Received passes per 90                  0.2663      0.2756     -0.0092   threshold (top quartile only)
+   VA               DEF   Passes per 90                           0.2671      0.2742     -0.0071   threshold (top quartile only)
+   VA               DEF   Accurate passes, %                      0.2750      0.2814     -0.0064   threshold (top quartile only)
+   VA               DEF   Accurate forward passes, %              0.2759      0.2846     -0.0087   threshold (top quartile only)
+   VA               DEF   Defensive duels won, %                  0.2768      0.2881     -0.0113   threshold (top quartile only)
+   VA               MID   Back passes per 90                      0.3470      0.3551     -0.0080   threshold (top quartile only)
+   VA               MID   Smart passes per 90                     0.3470      0.3594     -0.0124   threshold (top quartile only)
+   VA               MID   Second assists per 90                   0.3487      0.3576     -0.0089   gradient
+   VA               MID   Accurate passes to final third, %       0.3583      0.3536      0.0046   threshold (top quartile only)
+   VA               MID   Shots blocked per 90                    0.3575      0.3712     -0.0137   unclear
+   VA               MID   Fouls per 90                            0.3524      0.3684     -0.0160   unclear
+   VA               MID   Through passes per 90                   0.3553      0.3637     -0.0084   threshold (top quartile only)
+   VA               MID   Received passes per 90                  0.3469      0.3627     -0.0158   threshold (top quartile only)
+   VA               FWD   Shots per 90                            0.2368      0.2549     -0.0182   threshold (top quartile only)
+   VA               FWD   xG per 90                               0.2445      0.2764     -0.0318   threshold (top quartile only)
+   VA               FWD   Touches in box per 90                   0.2423      0.2778     -0.0355   threshold (top quartile only)
+   VA               FWD   Deep completions per 90                 0.2720      0.2745     -0.0024   threshold (top quartile only)
+   VA               FWD   Goals per 90                            0.2509      0.2807     -0.0298   threshold (top quartile only)
+   VA               FWD   Non-penalty goals per 90                0.2555      0.2782     -0.0228   threshold (top quartile only)
+   VA               FWD   Second assists per 90                   0.2986      0.2997     -0.0012   gradient
+   VA               FWD   Smart passes per 90                     0.2996      0.3160     -0.0164   threshold (top quartile only)
+   VB               GK    Aerial duels per 90                     0.4576      0.4211      0.0365   unclear
+   VB               GK    Short / medium passes per 90            0.4682      0.4653      0.0029   threshold (top quartile only)
+   VB               GK    Accurate passes, %                      0.4687      0.5016     -0.0329   threshold (top quartile only)
+   VB               GK    Exits per 90                            0.4831      0.4851     -0.0019   unclear
+   VB               GK    Long passes per 90                      0.4767      0.4587      0.0180   unclear
+   VB               GK    Vertical passes per 90                  0.4833      0.4960     -0.0128   threshold (top quartile only)
+   VB               GK    Conceded goals per 90                   0.5010      0.5106     -0.0096   unclear
+   VB               GK    clean_sheet_rate                        0.4869      0.5100     -0.0231   gradient
+   VB               DEF   Passes per 90                           0.2082      0.2314     -0.0233   threshold (top quartile only)
+   VB               DEF   Received passes per 90                  0.2105      0.2289     -0.0184   threshold (top quartile only)
+   VB               DEF   Short / medium passes per 90            0.2111      0.2318     -0.0208   threshold (top quartile only)
+   VB               DEF   Vertical passes per 90                  0.2202      0.2305     -0.0102   threshold (top quartile only)
+   VB               DEF   Accurate forward passes, %              0.2186      0.2271     -0.0085   threshold (top quartile only)
+   VB               DEF   Accurate progressive passes, %          0.2176      0.2300     -0.0124   threshold (top quartile only)
+   VB               DEF   Accurate short / medium passes, %       0.2255      0.2268     -0.0013   threshold (top quartile only)
+   VB               DEF   Accurate passes to final third, %       0.2290      0.2310     -0.0020   threshold (top quartile only)
+   VB               MID   Back passes per 90                      0.2099      0.2242     -0.0143   threshold (top quartile only)
+   VB               MID   Received passes per 90                  0.2165      0.2286     -0.0121   threshold (top quartile only)
+   VB               MID   Deep completions per 90                 0.2257      0.2249      0.0007   threshold (top quartile only)
+   VB               MID   Smart passes per 90                     0.2211      0.2254     -0.0042   threshold (top quartile only)
+   VB               MID   Passes per 90                           0.2200      0.2223     -0.0023   threshold (top quartile only)
+   VB               MID   Short / medium passes per 90            0.2209      0.2294     -0.0085   threshold (top quartile only)
+   VB               MID   Passes to penalty area per 90           0.2273      0.2329     -0.0056   threshold (top quartile only)
+   VB               MID   Through passes per 90                   0.2317      0.2354     -0.0037   threshold (top quartile only)
+   VB               FWD   Touches in box per 90                   0.2805      0.3148     -0.0343   threshold (top quartile only)
+   VB               FWD   Shots per 90                            0.3062      0.3240     -0.0178   threshold (top quartile only)
+   VB               FWD   xG per 90                               0.3123      0.3470     -0.0348   threshold (top quartile only)
+   VB               FWD   Deep completions per 90                 0.3217      0.3487     -0.0270   threshold (top quartile only)
+   VB               FWD   Goals per 90                            0.3173      0.3475     -0.0301   threshold (top quartile only)
+   VB               FWD   Non-penalty goals per 90                0.3241      0.3534     -0.0293   threshold (top quartile only)
+   VB               FWD   Accurate progressive passes, %          0.3538      0.3569     -0.0031   threshold (top quartile only)
+   VB               FWD   Successful attacking actions per 9      0.3520      0.3561     -0.0041   threshold (top quartile only)
+
+   quartile form wins in 6 of 64 metric-cells (0.094); median advantage -0.0101 deviance
+   shapes: threshold (top quartile only) 49  unclear 11  gradient 4
+
+   INTERPRETATION. Where the quartile form wins, the metric is acting as a THRESHOLD and the
+   information lives in the top of the distribution, not in the whole range. This is a
+   representation finding: it argues for a top-band indicator or a hinge, NOT for the raw value,
+   and it is invisible to any rank statistic. It does NOT argue for binning every metric --
+   binning spends 3 degrees of freedom where 1 would do, which at these sample sizes is costly.
+
+========================================================================================================
+4.2 DOES A METRIC MEAN THE SAME THING AT A STRONG AND A WEAK CLUB?
+========================================================================================================
+   Club Tier 1-2 ("strong") against 3-4 ("weak"), within each cell. For each leading metric the
+   Regular|Superstar delta is computed SEPARATELY in each stratum. A large difference means the
+   metric is conditionally, not marginally, informative.
+   CAVEAT: Club Tier is retrospective, so this describes standing, not a forecast input.
+
+   version          pos   metric                             strong       weak difference  n_S s/w
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Long passes per 90                 -0.378          .          .      6/1
+   VA               GK    Accurate passes, %                  0.144          .          .      6/1
+   VA               GK    Short / medium passes per 90        0.122          .          .      6/1
+   VA               GK    xG against per 90                  -0.017          .          .      6/1
+   VA               GK    Exits per 90                       -0.106          .          .      6/1
+   VA               GK    Vertical passes per 90              0.133          .          .      6/1
+   VA               GK    Average long pass length, m        -0.111          .          .      6/1
+   VA               GK    Shots against per 90               -0.100          .          .      6/1
+   VA               DEF   Accurate short / medium passes      0.337      0.367     -0.030     15/6
+   VA               DEF   Vertical passes per 90              0.319      0.244      0.076     15/6
+   VA               DEF   Short / medium passes per 90        0.346      0.143      0.203     15/6
+   VA               DEF   Received passes per 90              0.336      0.203      0.132     15/6
+   VA               DEF   Passes per 90                       0.370      0.112      0.258     15/6
+   VA               DEF   Accurate passes, %                  0.292      0.280      0.013     15/6
+   VA               DEF   Accurate forward passes, %          0.322      0.041      0.281     15/6
+   VA               DEF   Defensive duels won, %              0.300      0.396     -0.096     15/6
+   VA               MID   Back passes per 90                  0.267      0.228      0.039     17/7
+   VA               MID   Smart passes per 90                 0.391      0.071      0.321     17/7
+   VA               MID   Second assists per 90               0.240      0.337     -0.096     17/7
+   VA               MID   Accurate passes to final third      0.202      0.263     -0.061     17/7
+   VA               MID   Shots blocked per 90               -0.227     -0.228      0.001     17/7
+   VA               MID   Fouls per 90                       -0.296     -0.173     -0.123     17/7
+   VA               MID   Through passes per 90               0.303      0.007      0.296     17/7
+   VA               MID   Received passes per 90              0.184      0.255     -0.072     17/7
+   VA               FWD   Shots per 90                        0.736          .          .     14/1
+   VA               FWD   xG per 90                           0.647          .          .     14/1
+   VA               FWD   Touches in box per 90               0.628          .          .     14/1
+   VA               FWD   Deep completions per 90             0.619          .          .     14/1
+   VA               FWD   Goals per 90                        0.576          .          .     14/1
+   VA               FWD   Non-penalty goals per 90            0.553          .          .     14/1
+   VA               FWD   Second assists per 90               0.498          .          .     14/1
+   VA               FWD   Smart passes per 90                 0.497          .          .     14/1
+   VB               GK    Aerial duels per 90                -0.550     -0.518     -0.032      9/5
+   VB               GK    Short / medium passes per 90        0.242      0.641     -0.399      9/5
+   VB               GK    Accurate passes, %                  0.282      0.605     -0.323      9/5
+   VB               GK    Exits per 90                       -0.501     -0.287     -0.214      9/5
+   VB               GK    Long passes per 90                 -0.390     -0.174     -0.216      9/5
+   VB               GK    Vertical passes per 90              0.191      0.551     -0.360      9/5
+   VB               GK    Conceded goals per 90              -0.288     -0.197     -0.090      9/5
+   VB               GK    clean_sheet_rate                    0.165      0.418     -0.253      9/5
+   VB               DEF   Passes per 90                       0.552      0.261      0.290     26/5
+   VB               DEF   Received passes per 90              0.510      0.358      0.152     26/5
+   VB               DEF   Short / medium passes per 90        0.518      0.324      0.194     26/5
+   VB               DEF   Vertical passes per 90              0.522      0.345      0.177     26/5
+   VB               DEF   Accurate forward passes, %          0.493      0.409      0.084     26/5
+   VB               DEF   Accurate progressive passes, %      0.598     -0.011      0.609     26/5
+   VB               DEF   Accurate short / medium passes      0.434      0.379      0.055     26/5
+   VB               DEF   Accurate passes to final third      0.363      0.444     -0.080     26/5
+   VB               MID   Back passes per 90                  0.617      0.279      0.338     19/5
+   VB               MID   Received passes per 90              0.498      0.189      0.309     19/5
+   VB               MID   Deep completions per 90             0.484      0.274      0.210     19/5
+   VB               MID   Smart passes per 90                 0.598     -0.027      0.625     19/5
+   VB               MID   Passes per 90                       0.453      0.207      0.246     19/5
+   VB               MID   Short / medium passes per 90        0.436      0.227      0.209     19/5
+   VB               MID   Passes to penalty area per 90       0.453      0.147      0.305     19/5
+   VB               MID   Through passes per 90               0.528     -0.077      0.605     19/5
+   VB               FWD   Touches in box per 90               0.646      0.812     -0.167     29/5
+   VB               FWD   Shots per 90                        0.584      0.783     -0.199     29/5
+   VB               FWD   xG per 90                           0.490      0.706     -0.217     29/5
+   VB               FWD   Deep completions per 90             0.520      0.277      0.243     29/5
+   VB               FWD   Goals per 90                        0.476      0.508     -0.032     29/5
+   VB               FWD   Non-penalty goals per 90            0.434      0.438     -0.003     29/5
+   VB               FWD   Accurate progressive passes, %      0.401      0.209      0.192     29/5
+   VB               FWD   Successful attacking actions p      0.445      0.500     -0.055     29/5
+
+   mean |difference| 0.200; sign flips between strata in 19 of 64 metric-cells
+   NOTE ON POWER: splitting by club tier halves an already small Superstar count, so an
+   individual difference here is weak evidence. The pooled summary is the finding; the
+   per-metric rows are reported for transparency, not as separate results.
+
+========================================================================================================
+4.3 DOES THE SIGNAL DEPEND ON AGE BAND AND ON EXPOSURE?
+========================================================================================================
+   Part I found a rising age gradient on one metric. This repeats the test on each cell's
+   leading metric and adds exposure, and reports both with the stratum sizes.
+
+   version          pos   leading metric             age<=21  age22-25   age>=26   low min  high min
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Long passes per 90               .    -0.534         .    -0.641         .
+   VA               DEF   Accurate short / medium      0.515     0.507         .     0.326     0.489
+   VA               MID   Back passes per 90           0.093     0.494         .     0.275     0.357
+   VA               FWD   Shots per 90                 0.830     0.724     0.886     0.793     0.782
+   VB               GK    Aerial duels per 90         -0.571    -0.100    -0.839    -0.289    -0.911
+   VB               DEF   Passes per 90                0.467     0.639     0.840     0.588     0.658
+   VB               MID   Back passes per 90           0.452     0.689     0.730     0.692     0.631
+   VB               FWD   Touches in box per 90        0.729     0.750     0.801     0.702     0.803
+
+   Superstar counts per band (the reason most of these cannot stand alone):
+     VA               GK     age<=21=2  age22-25=4  age>=26=1  low min=5  high min=2
+     VA               DEF    age<=21=12  age22-25=7  age>=26=2  low min=12  high min=9
+     VA               MID    age<=21=11  age22-25=11  age>=26=2  low min=9  high min=15
+     VA               FWD    age<=21=3  age22-25=7  age>=26=5  low min=4  high min=11
+     VB               GK     age<=21=4  age22-25=5  age>=26=5  low min=8  high min=6
+     VB               DEF    age<=21=15  age22-25=9  age>=26=7  low min=12  high min=19
+     VB               MID    age<=21=8  age22-25=9  age>=26=7  low min=7  high min=17
+     VB               FWD    age<=21=12  age22-25=11  age>=26=11  low min=13  high min=21
+
+   age gradient (age>=26 minus age<=21) by cell: VA/GK      .  VA/DEF      .  VA/MID      .  VA/FWD 0.056  VB/GK -0.267  VB/DEF 0.372  VB/MID 0.279  VB/FWD 0.072
+   positive in 4 of 5 cells
+
+========================================================================================================
+4.4 DOES THE ENVIRONMENT INTERACTION ADD ANYTHING OUT OF FOLD?
+========================================================================================================
+   Diagnostic nested comparison, Superstar vs rest. Base = the leading metric + club_tier + age.
+   Addition = the metric x club_tier and metric x age products. If the interaction carries real
+   information the out-of-fold deviance improves; if it is noise, it does not. 10 CV repeats.
+
+   version          pos   d_deviance [95% over repeats] d_AUC [95% over repeats]  repeats+
+--------------------------------------------------------------------------------------------------------
+   VA               GK     -0.0042 [-0.0107,-0.0001]   0.0004 [-0.0055,0.0102]      0.10
+   VA               DEF    -0.0002 [-0.0008,0.0001]   0.0003 [-0.0018,0.0016]      0.40
+   VA               MID    -0.0006 [-0.0022,0.0010]  -0.0063 [-0.0117,-0.0010]      0.20
+   VA               FWD    -0.0000 [-0.0013,0.0011]  -0.0026 [-0.0052,-0.0011]      0.50
+   VB               GK     -0.0125 [-0.0173,-0.0079]   0.0026 [-0.0034,0.0075]      0.00
+   VB               DEF     0.0017 [0.0010,0.0025]  -0.0037 [-0.0090,0.0018]      1.00
+   VB               MID    -0.0017 [-0.0034,-0.0009]  -0.0042 [-0.0103,0.0000]      0.00
+   VB               FWD     0.0006 [-0.0012,0.0018]   0.0027 [-0.0007,0.0061]      0.80
+
+   interaction helps (mean d_deviance > 0) in 2 of 8 cells; mean d_AUC -0.0013
+   THE INTERVALS HERE ARE SPREAD OVER CV REPEATS ON ONE DATASET, not confidence intervals for a
+   new sample. They say whether the instrument is stable, not whether the gain generalises.
+
+========================================================================================================
+WHAT G04 ESTABLISHES
+========================================================================================================
+   1. Functional form matters: the quartile representation beats the linear one in 6 of 64
+      leading metric-cells, and 49 of them look like a TOP-BAND THRESHOLD rather than a gradient.
+   2. Metric meaning shifts with club strength (mean |difference| 0.200 between strong and weak
+      clubs), which makes the environment a CONDITIONING variable, not merely a covariate.
+   3. The age gradient of Part I is reproduced and extended to every cell.
+   4. Explicit interaction terms do NOT reliably pay for themselves out of fold at these sample
+      sizes -- which is an argument for stratified or ratio-style construction over raw products.

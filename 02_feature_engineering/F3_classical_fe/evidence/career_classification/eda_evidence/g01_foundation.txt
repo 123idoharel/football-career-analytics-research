@@ -1,0 +1,159 @@
+
+========================================================================================================
+G01 -- SAMPLE, POWER, VERSION INDEPENDENCE AND CLUB TIER
+========================================================================================================
+   Development observations only. The test split is never read.
+
+========================================================================================================
+1.1 THE THREE CLASS CONTRASTS, BY CELL
+========================================================================================================
+   Part I concentrated on Regular-vs-Superstar. The brief asks for all three. Elite-vs-Superstar
+   is the contrast a scout actually faces -- telling a very good player from a great one.
+
+   version          pos         n  Regular   Elite  Superstar   class shares
+--------------------------------------------------------------------------------------------------------
+   VA               GK        110       75      28          7   0.682 / 0.255 / 0.064
+   VA               DEF       653      533      99         21   0.816 / 0.152 / 0.032
+   VA               MID       553      435      94         24   0.787 / 0.170 / 0.043
+   VA               FWD       398      291      92         15   0.731 / 0.231 / 0.038
+   VB               GK        211      117      80         14   0.555 / 0.379 / 0.066
+   VB               DEF     1,154      910     213         31   0.789 / 0.185 / 0.027
+   VB               MID       938      712     202         24   0.759 / 0.215 / 0.026
+   VB               FWD       733      533     166         34   0.727 / 0.226 / 0.046
+
+========================================================================================================
+1.2 THE SMALLEST DETECTABLE EFFECT -- THE FLOOR UNDER EVERY LATER CLAIM
+========================================================================================================
+   Minimum |Cliff's delta| detectable at 80% power, two-sided, alpha = 0.05, for each contrast.
+   A delta below this value cannot be distinguished from zero IN THIS SAMPLE, however large it
+   looks. Read it as: "effects smaller than this are not findings".
+
+   version          pos   | Reg|Eli  (n, floor)    | Eli|Sup  (n, floor)    | Reg|Sup  (n, floor)   
+--------------------------------------------------------------------------------------------------------
+   VA               DEF   |   632   0.177          |   120   0.390          |   554   0.360         
+   VA               FWD   |   383   0.194          |   107   0.452          |   306   0.429         
+   VA               GK    |   103   0.360          |    35   0.693          |    82   0.643         
+   VA               MID   |   529   0.184          |   118   0.371          |   459   0.340         
+   VB               DEF   | 1,123   0.123          |   244   0.312          |   941   0.296         
+   VB               FWD   |   699   0.144          |   200   0.305          |   567   0.286         
+   VB               GK    |   197   0.235          |    94   0.471          |   131   0.459         
+   VB               MID   |   914   0.129          |   226   0.350          |   736   0.336         
+
+   READ THIS: the Elite|Superstar floor is 0.305-0.693 across cells, against 0.286-0.643 for
+   Regular|Superstar. The contrast the brief asks us to examine is also the weakest-powered one.
+   Everything reported on it in g03 is therefore interval-first, and single-cell results there
+   are treated as hypotheses, not findings.
+
+========================================================================================================
+1.3 HOW INDEPENDENT ARE VERSION A AND VERSION B?
+========================================================================================================
+   Part I: every Version A player appears in Version B. If a finding replicates across versions
+   on the SAME players, that is not independent replication -- it is the same evidence counted
+   twice under a different label rule. This quantifies the double-counting.
+
+   pos         n_A       n_B    shared    A in B label change   class moves on shared players
+--------------------------------------------------------------------------------------------------------
+   GK          110       211       110    1.0000       0.4091   Reg->Eli 37; Eli->Sup 6; Reg->Sup 1
+   DEF         653     1,154       653    1.0000       0.2205   Reg->Eli 98; Eli->Reg 21; Eli->Sup 13
+   MID         553       938       553    1.0000       0.2152   Reg->Eli 89; Eli->Reg 11; Sup->Eli 9
+   FWD         398       733       398    1.0000       0.2513   Reg->Eli 66; Eli->Reg 14; Eli->Sup 13
+
+   CONSEQUENCE, applied throughout this stage: agreement between A and B is reported as
+   CONSISTENCY UNDER A LABEL-RULE CHANGE, never as out-of-sample replication. The independent
+   axes of replication available here are POSITION (four disjoint player sets) and the
+   cross-validation repeats -- not version.
+
+========================================================================================================
+1.4 CLUB TIER INSIDE THESE EIGHT CELLS
+========================================================================================================
+   Club Tier is new in v3.1 of the shared layer. RETROSPECTIVE BY CONSTRUCTION: it is averaged
+   over a window centred on the observed season and including the subsequent season, so it
+   describes the club's standing rather than forecasting it. Every finding that rests on it
+   below carries that caveat.
+
+   version          pos    coverage  distinct   club_tier distribution 1 / 2 / 3 / 4
+--------------------------------------------------------------------------------------------------------
+   VA               GK       1.0000         4   18 (0.164) / 35 (0.318) / 33 (0.300) / 24 (0.218)
+   VA               DEF      1.0000         4   99 (0.152) / 182 (0.279) / 192 (0.294) / 180 (0.276)
+   VA               MID      1.0000         4   105 (0.190) / 173 (0.313) / 152 (0.275) / 123 (0.222)
+   VA               FWD      1.0000         4   69 (0.173) / 109 (0.274) / 93 (0.234) / 127 (0.319)
+   VB               GK       1.0000         4   30 (0.142) / 57 (0.270) / 60 (0.284) / 64 (0.303)
+   VB               DEF      1.0000         4   147 (0.127) / 309 (0.268) / 333 (0.289) / 365 (0.316)
+   VB               MID      1.0000         4   128 (0.136) / 285 (0.304) / 259 (0.276) / 266 (0.284)
+   VB               FWD      1.0000         4   101 (0.138) / 196 (0.267) / 190 (0.259) / 246 (0.336)
+
+   DOES CLUB TIER CARRY ANYTHING LEAGUE TIER DOES NOT?
+   Part I found League Tier is effectively BINARY in this objective (values 1-2 only). If the
+   two were redundant, Club Tier would add nothing; if League Tier is nearly constant, Club Tier
+   may be the only competitive-context variable with usable spread.
+
+   version          pos    tier vals    tier sd    rho(t,ct)        ct sd   interpretation
+--------------------------------------------------------------------------------------------------------
+   VA               GK           1,2     0.4746      -0.0756       1.0088   club_tier has the spread
+   VA               DEF          1,2     0.4829      -0.0378       1.0337   club_tier has the spread
+   VA               MID          1,2     0.4862       0.0090       1.0371   club_tier has the spread
+   VA               FWD          1,2     0.4839      -0.0192       1.0948   club_tier has the spread
+   VB               GK           1,2     0.4977       0.0290       1.0413   club_tier has the spread
+   VB               DEF          1,2     0.4907      -0.0410       1.0257   club_tier has the spread
+   VB               MID          1,2     0.4933      -0.0389       1.0239   club_tier has the spread
+   VB               FWD          1,2     0.4923      -0.0775       1.0548   club_tier has the spread
+
+   CLUB TIER AGAINST THE THREE CONTRASTS (bootstrap 95% interval, 2,000 resamples):
+   version          pos   contrast           delta [95% CI]   n_a/n_b   beats the power floor?
+--------------------------------------------------------------------------------------------------------
+   VA               GK    Reg|Eli        -0.204 [-0.439, 0.034]     28/75   no
+   VA               GK    Eli|Sup        -0.265 [-0.612, 0.097]      7/28   no
+   VA               GK    Reg|Sup        -0.493 [-0.743,-0.217]      7/75   no
+   VA               DEF   Reg|Eli        -0.241 [-0.361,-0.122]    99/533   YES
+   VA               DEF   Eli|Sup        -0.153 [-0.408, 0.121]     21/99   no
+   VA               DEF   Reg|Sup        -0.384 [-0.607,-0.152]    21/533   YES
+   VA               MID   Reg|Eli        -0.232 [-0.352,-0.113]    94/435   YES
+   VA               MID   Eli|Sup        -0.117 [-0.354, 0.116]     24/94   no
+   VA               MID   Reg|Sup        -0.335 [-0.540,-0.129]    24/435   no
+   VA               FWD   Reg|Eli        -0.196 [-0.324,-0.063]    92/291   YES
+   VA               FWD   Eli|Sup        -0.574 [-0.750,-0.378]     15/92   YES
+   VA               FWD   Reg|Sup        -0.740 [-0.863,-0.568]    15/291   YES
+   VB               GK    Reg|Eli        -0.226 [-0.381,-0.070]    80/117   no
+   VB               GK    Eli|Sup        -0.144 [-0.471, 0.217]     14/80   no
+   VB               GK    Reg|Sup        -0.333 [-0.625,-0.002]    14/117   no
+   VB               DEF   Reg|Eli        -0.302 [-0.383,-0.219]   213/910   YES
+   VB               DEF   Eli|Sup        -0.325 [-0.515,-0.124]    31/213   YES
+   VB               DEF   Reg|Sup        -0.575 [-0.736,-0.386]    31/910   YES
+   VB               MID   Reg|Eli        -0.403 [-0.481,-0.328]   202/712   YES
+   VB               MID   Eli|Sup        -0.300 [-0.536,-0.049]    24/202   no
+   VB               MID   Reg|Sup        -0.621 [-0.787,-0.446]    24/712   YES
+   VB               FWD   Reg|Eli        -0.175 [-0.273,-0.071]   166/533   YES
+   VB               FWD   Eli|Sup        -0.520 [-0.681,-0.336]    34/166   YES
+   VB               FWD   Reg|Sup        -0.648 [-0.791,-0.479]    34/533   YES
+
+   Club Tier is signed so that HIGHER tier = WEAKER club (1 = strongest). A NEGATIVE delta for
+   the stronger class therefore means better players sit at stronger clubs, which is the
+   expected direction and a sanity check on the resource rather than a discovery.
+   significant contrasts: 14 of 24
+
+========================================================================================================
+1.5 THE MULTIPLE-COMPARISON BUDGET, DECLARED BEFORE TESTING
+========================================================================================================
+   candidate metric-cells (metric x version x position) : 462
+   x 3 class contrasts                                  : 1,386
+
+   At alpha = 0.05 an unadjusted scan of 1,386 tests yields about 69 false positives by
+   construction. Benjamini-Hochberg FDR is therefore applied WITHIN each (version, position,
+   contrast) family in g03, and the report quotes q-values, not p-values.
+
+   Three further guards used throughout:
+     * every effect size carries a bootstrap interval; a point estimate alone is never quoted
+     * the power floor of 1.2 is applied before interpretation
+     * block-level conclusions are preferred to single-metric ones, because a block has fewer
+       ways to be lucky than 71 individual metrics
+
+========================================================================================================
+WHAT G01 ESTABLISHES
+========================================================================================================
+   1. The Elite|Superstar contrast is real but weakly powered; it is treated as hypothesis-
+      generating, and no single-cell result there is reported as a finding.
+   2. Version A and Version B share their players, so version agreement is consistency under a
+      label-rule change, NOT replication. Position is the replication axis.
+   3. Club Tier is near-complete in these cells and has materially more spread than League Tier,
+      which is binary here -- so it is the competitive-context variable worth investigating.
+   4. The testing budget is declared and FDR-controlled from the start.

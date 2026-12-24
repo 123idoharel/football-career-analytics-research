@@ -1,0 +1,222 @@
+
+========================================================================================================
+H03 -- THE CANDIDATE FEATURE POOL
+========================================================================================================
+   Development rows only. ASSOCIATION evidence only -- no selection statistic appears here.
+
+========================================================================================================
+3.1 BUILDING AND SCORING THE POOL
+========================================================================================================
+   candidate-cells built      : 456
+   distinct candidates        : 72
+   definable on >= 5% of rows: 456 (1.000)
+
+   family what it is                         candidates     cells  median cov
+--------------------------------------------------------------------------------------------------------
+   S      composition shares                        21       126      1.0000
+   V      successful volume                         17       110      1.0000
+   R      intensity ratios                          15        88      1.0000
+   D      observed minus expected                    3        18      1.0000
+   A      same-unit sums                             6        34      1.0000
+   E      exposure shape                             4        32      0.7399
+   M      economic shape                             4        32      0.8626
+   T      transformations                            2        16      0.9309
+
+========================================================================================================
+3.2 ASSOCIATION WITH THE TARGET, AND AGAINST THE CANDIDATE'S OWN COMPONENTS
+========================================================================================================
+   gain_dRS  |delta| of the candidate on Regular|Superstar MINUS the best |delta| among its own
+             components. Positive = the constructed quantity is more associated with the
+             outcome than any single ingredient it was built from.
+   novelty   1 - max |rho(candidate, its own components)|. HIGH means the derived quantity is
+             not a restatement of any ingredient: it expresses something they do not.
+
+   TWO CAVEATS ON gain_dRS, BOTH OF WHICH MATTER FOR READING THE TABLES BELOW.
+   (1) The baseline is a MAXIMUM over components, so it is biased upward -- the larger of two
+       noisy estimates exceeds either on average even when nothing differs. A mean-component
+       comparison is reported beside it.
+   (2) The statistic is fair only when the components are COMMENSURABLE. Where one component is
+       a dominant variable -- market value separates at |delta| 0.75 -- any derived quantity
+       will show a large negative gain, and that says nothing against it. Market-value growth
+       is not a worse version of market value; it is a different quantity. For such candidates
+       NOVELTY, not gain, is the construction-relevant statistic.
+
+   family what it is                 cells  med|dRS|      gain   vs mean    gain>0   novelty
+--------------------------------------------------------------------------------------------------------
+   S      composition shares           126     0.154   -0.1693   -0.0876     0.175     0.245
+   V      successful volume            110     0.250   -0.0451    0.0395     0.327     0.071
+   R      intensity ratios              88     0.109   -0.2312   -0.1606     0.102     0.252
+   D      observed minus expected       18     0.091   -0.2112   -0.1825     0.111     0.393
+   A      same-unit sums                34     0.206   -0.0170    0.0513     0.529     0.141
+   E      exposure shape                32     0.175   -0.0547   -0.0291     0.281     0.293
+   M      economic shape                32     0.274   -0.3884   -0.2487     0.219     0.346
+   T      transformations               16     0.678    0.0000    0.0000     0.000     0.000
+
+   pooled: 103 of 456 candidate-cells have a LARGER target association than their best
+   component (0.226); 81 are established on Regular|Superstar, 30 on Elite|Superstar.
+
+========================================================================================================
+3.3 THE CANDIDATES THAT BEAT THEIR OWN COMPONENTS MOST CLEARLY
+========================================================================================================
+   Averaged over the cells in which each is defined, with the number of positions in which the
+   gain is positive. Position is the replication axis (Part II 1.2).
+
+   candidate                                  cells  mn|dRS| bestcomp     gain  novelty  pos  est
+--------------------------------------------------------------------------------------------------------
+   S: offensive duels share of duels              6    0.275    0.182   0.0934    0.124    3    2
+   A: expected involvement                        6    0.407    0.366   0.0410    0.163    3    5
+   V: offensive duels won per 90                  6    0.182    0.158   0.0239    0.069    3    0
+   M: value per year of age                       8    0.775    0.753   0.0222    0.006    4   11
+   V: shots on target per 90                      6    0.402    0.389   0.0133    0.185    3    4
+   A: goal involvement                            6    0.352    0.342   0.0098    0.173    3    4
+   A: progressive actions                         6    0.258    0.256   0.0021    0.063    3    2
+   T: log mv_start_eur                            8    0.543    0.543   0.0000    0.000    0    8
+   T: log mv_end_eur                              8    0.752    0.752   0.0000    0.000    0   11
+   V: successful dribbles per 90                  6    0.169    0.169  -0.0002    0.030    2    0
+   A: incisive passes                             6    0.390    0.393  -0.0028    0.075    3    4
+   V: accurate through passes per 90              6    0.347    0.351  -0.0037    0.192    1    4
+   V: accurate smart passes per 90                6    0.379    0.388  -0.0090    0.090    2    4
+   V: accurate crosses per 90                     6    0.072    0.083  -0.0108    0.085    3    0
+   S: aerial duels share of duels                 6    0.163    0.175  -0.0118    0.081    1    1
+   V: accurate vertical passes per 90             8    0.358    0.371  -0.0128    0.014    1    5
+   V: accurate back passes per 90                 6    0.336    0.357  -0.0205    0.007    1    3
+   S: shots blocked share of defensive action     4    0.157    0.178  -0.0214    0.046    1    0
+   V: accurate passes to box per 90               6    0.296    0.318  -0.0219    0.067    2    3
+   E: minutes per match                           8    0.242    0.277  -0.0350    0.380    4    1
+   R: foul rate per contest                       6    0.222    0.257  -0.0358    0.148    2    0
+   E: mean injury length                          8    0.216    0.253  -0.0370    0.142    2    0
+   S: defensive duels share of duels              6    0.223    0.263  -0.0404    0.293    1    2
+   V: aerial duels won per 90                     8    0.191    0.241  -0.0498    0.071    1    2
+   S: sliding tackles share of defensive acti     4    0.105    0.160  -0.0555    0.053    1    0
+   S: interceptions share of defensive action     4    0.063    0.120  -0.0568    0.445    1    0
+   R: drawn-foul rate                             6    0.124    0.188  -0.0638    0.261    1    0
+   V: accurate passes per 90                      8    0.346    0.410  -0.0639    0.021    2    5
+
+   THE SAME POOL RANKED BY NOVELTY -- what a candidate expresses that its ingredients do not.
+   Several quantities with a large NEGATIVE gain sit at the top here, which is the point of
+   reporting both: they are not weaker versions of their components, they are different
+   quantities. Nothing is removed from the pool on either statistic.
+
+   candidate                                  cells  mn|dRS| bestcomp     gain  novelty  pos  est
+--------------------------------------------------------------------------------------------------------
+   E: injury concentration                        8    0.134    0.203  -0.0688    0.629    1    0
+   R: chance quality created                      6    0.086    0.257  -0.1717    0.585    1    0
+   S: forward passes share of passes              8    0.270    0.350  -0.0797    0.477    2    0
+   S: dribbles share of attacking actions         6    0.219    0.307  -0.0881    0.476    0    2
+   M: market-value change                         8    0.460    0.752  -0.2922    0.460    0    6
+   M: market-value ratio                          8    0.111    0.752  -0.6413    0.459    0    0
+   M: market-value growth (log)                   8    0.110    0.752  -0.6423    0.458    0    0
+   R: box decisiveness                            6    0.094    0.413  -0.3192    0.451    0    0
+   S: interceptions share of defensive action     4    0.063    0.120  -0.0568    0.445    1    0
+   S: back passes share of passes                 6    0.092    0.439  -0.3473    0.444    0    0
+   D: non-penalty goals over expected             6    0.103    0.363  -0.2607    0.431    1    0
+   R: box threat density                          6    0.155    0.378  -0.2227    0.417    2    0
+   S: shots share of attacking actions            6    0.113    0.425  -0.3114    0.398    0    0
+   D: goals over expected                         6    0.160    0.359  -0.1991    0.386    0    0
+   E: minutes per match                           8    0.242    0.277  -0.0350    0.380    4    1
+   D: assists over expected                       6    0.068    0.242  -0.1736    0.362    1    0
+   S: progressive runs share of attacking act     6    0.146    0.321  -0.1749    0.361    0    0
+   S: progressive passes share of passes          6    0.165    0.393  -0.2273    0.354    0    0
+
+   And the twelve with the weakest association comparison, reported so the pool is not quietly
+   curated -- each is RETAINED, with its novelty beside it:
+   S: key passes share of passes                  6    0.142    0.425  -0.2829    0.108    0    0
+   M: market-value change                         8    0.460    0.752  -0.2922    0.460    0    6
+   S: shots share of attacking actions            6    0.113    0.425  -0.3114    0.398    0    0
+   S: crosses share of passes                     6    0.077    0.393  -0.3156    0.065    0    0
+   S: touches in box share of attacking actio     6    0.094    0.410  -0.3167    0.293    0    0
+   R: box decisiveness                            6    0.094    0.413  -0.3192    0.451    0    0
+   S: back passes share of passes                 6    0.092    0.439  -0.3473    0.444    0    0
+   R: carry propensity                            6    0.091    0.458  -0.3671    0.130    0    0
+   R: burst propensity                            6    0.046    0.458  -0.4128    0.086    0    0
+   R: receiving location                          6    0.118    0.553  -0.4350    0.139    0    0
+   M: market-value ratio                          8    0.111    0.752  -0.6413    0.459    0    0
+   M: market-value growth (log)                   8    0.110    0.752  -0.6423    0.458    0    0
+
+========================================================================================================
+3.4 BY POSITION -- WHERE EACH FAMILY EARNS ITS CONSTRUCTION
+========================================================================================================
+   mean gain over the best component, Regular|Superstar.
+
+   family what it is                          GK         DEF         MID         FWD
+--------------------------------------------------------------------------------------------------------
+   A      same-unit sums                       .     -0.0126     -0.0429      0.0086
+   D      observed minus expected              .     -0.0487     -0.1394     -0.4454
+   E      exposure shape                 -0.0401     -0.0375     -0.0274     -0.1140
+   M      economic shape                 -0.3121     -0.3183     -0.4010     -0.5222
+   R      intensity ratios                     .     -0.1765     -0.1900     -0.3338
+   S      composition shares              0.1113     -0.2109     -0.1461     -0.1945
+   T      transformations                 0.0000      0.0000      0.0000      0.0000
+   V      successful volume              -0.0826     -0.0396     -0.0441     -0.0427
+
+========================================================================================================
+3.5 CANDIDATES THAT REACH THE ELITE|SUPERSTAR STEP
+========================================================================================================
+   Part II 3.2 found the raw vocabulary is mostly ELITE-STEP -- good at telling a professional
+   from a good one and blind to greatness. A constructed feature that separates Elite from
+   Superstar is therefore worth more than its effect size alone suggests.
+
+   30 candidate-cells are established on Elite|Superstar.
+   version          pos   candidate                                  delta           [95% CI]
+   VA               FWD   T: log mv_end_eur                          0.794 [ 0.602, 0.939]
+   VA               FWD   V: shots on target per 90                  0.791 [ 0.633, 0.920]
+   VA               FWD   M: value per year of age                   0.783 [ 0.578, 0.936]
+   VA               FWD   A: expected involvement                    0.725 [ 0.556, 0.867]
+   VA               FWD   T: log mv_start_eur                        0.717 [ 0.475, 0.906]
+   VB               FWD   T: log mv_end_eur                          0.597 [ 0.423, 0.753]
+   VB               FWD   A: expected involvement                    0.594 [ 0.421, 0.738]
+   VB               FWD   M: value per year of age                   0.586 [ 0.409, 0.749]
+   VB               MID   M: value per year of age                   0.564 [ 0.370, 0.742]
+   VB               FWD   V: shots on target per 90                  0.557 [ 0.369, 0.714]
+   VA               FWD   A: goal involvement                        0.556 [ 0.181, 0.844]
+   VB               MID   T: log mv_end_eur                          0.555 [ 0.347, 0.748]
+   VB               FWD   A: goal involvement                        0.532 [ 0.344, 0.700]
+   VB               FWD   T: log mv_start_eur                        0.532 [ 0.316, 0.721]
+   VA               FWD   V: defensive duels won per 90             -0.520 [-0.761,-0.238]
+   VB               GK    V: aerial duels won per 90                -0.520 [-0.839,-0.148]
+   VA               FWD   S: defensive duels share of duels         -0.487 [-0.738,-0.190]
+   VB               DEF   V: accurate progressive passes per 90      0.481 [ 0.282, 0.670]
+   VB               DEF   A: progressive actions                     0.474 [ 0.268, 0.675]
+   VA               FWD   S: dribbles share of attacking actions    -0.471 [-0.703,-0.199]
+   VB               DEF   V: accurate through passes per 90          0.459 [ 0.282, 0.635]
+   VB               MID   T: log mv_start_eur                        0.434 [ 0.187, 0.667]
+   VB               DEF   V: accurate passes per 90                  0.416 [ 0.224, 0.604]
+   VB               MID   V: accurate back passes per 90             0.396 [ 0.167, 0.619]
+   VB               DEF   V: accurate vertical passes per 90         0.382 [ 0.203, 0.573]
+
+========================================================================================================
+3.6 THE TRANSFORMATION FAMILY NEEDS A DIFFERENT STATISTIC
+========================================================================================================
+   A rank statistic is invariant to a monotone transform, so delta and rho are IDENTICAL for a
+   log and its raw field -- family T shows a gain of exactly zero by construction, and that is
+   not evidence against it. The relevant question is LINEAR readability.
+
+   version          pos   field                   |r| raw      |r| log       gain
+--------------------------------------------------------------------------------------------------------
+   VA               GK    mv_end_eur               0.3822       0.3717    -0.0105
+   VA               DEF   mv_end_eur               0.3560       0.3365    -0.0195
+   VA               MID   mv_end_eur               0.3543       0.3125    -0.0417
+   VA               FWD   mv_end_eur               0.5675       0.4601    -0.1074
+   VB               GK    mv_end_eur               0.5646       0.5929     0.0283
+   VB               DEF   mv_end_eur               0.5437       0.4909    -0.0527
+   VB               MID   mv_end_eur               0.5938       0.5077    -0.0861
+   VB               FWD   mv_end_eur               0.5867       0.5132    -0.0736
+
+   log improves linear readability in 1 of 16 field-cells; mean gain -0.0567.
+   -> Family T is retained in the pool as a REPRESENTATION option, carrying this evidence and
+      its own caveat: the market-value signal lives in the extreme upper tail, which a log
+      compresses. The decision is a representation choice for the modelling stage, not an
+      information claim.
+
+========================================================================================================
+WHAT H03 DELIVERS
+========================================================================================================
+   A pool of 72 distinct candidate features, 456 candidate-cells, every one carrying:
+     * an exact arithmetic definition on one player's own observed values
+     * the measured relationship in h01 or h02 that motivated it
+     * coverage, and association with all three class contrasts with bootstrap intervals
+     * the same association for each of its own components, and the difference
+   103 of 456 candidate-cells associate with the outcome MORE strongly than any single component
+   they are built from. No candidate has been removed for a weak association.
+
+written: h03_pool.txt

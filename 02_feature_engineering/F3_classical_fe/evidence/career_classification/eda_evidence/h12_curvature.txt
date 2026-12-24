@@ -1,0 +1,103 @@
+
+========================================================================================================
+H12 -- THE CURVATURE FAMILY (reviewer item 4)
+========================================================================================================
+   metric-cells retaining non-monotone structure after the bias correction : 22
+   distinct (position, metric) pairs among them                            : 17
+
+   pos   metric                                 ver         eta2      null      eps2
+--------------------------------------------------------------------------------------------------------
+   DEF   Accurate back passes, %                VB        0.0358    0.0078    0.0282
+   FWD   Deep completions per 90                VA        0.1247    0.0227    0.1044
+   FWD   Deep completions per 90                VB        0.1103    0.0123    0.0992
+   FWD   Penalties taken                        VB        0.0682    0.0027    0.0656
+   FWD   Penalty conversion, %                  VA        0.1111    0.0367    0.0772
+   FWD   Penalty conversion, %                  VB        0.0732    0.0158    0.0583
+   FWD   Second assists per 90                  VA        0.1028    0.0151    0.0890
+   FWD   Shots per 90                           VA        0.0981    0.0227    0.0772
+   FWD   Shots per 90                           VB        0.0679    0.0123    0.0563
+   FWD   Smart passes per 90                    VA        0.0815    0.0227    0.0602
+   FWD   Touches in box per 90                  VA        0.0847    0.0227    0.0635
+   FWD   Touches in box per 90                  VB        0.1049    0.0123    0.0937
+   FWD   xG per 90                              VA        0.0689    0.0227    0.0473
+   GK    Accurate long passes, %                VA        0.1629    0.0826    0.0875
+   GK    Accurate passes, %                     VA        0.1492    0.0826    0.0727
+   GK    Accurate vertical passes, %            VA        0.1219    0.0826    0.0429
+   GK    Accurate vertical passes, %            VB        0.0898    0.0429    0.0490
+   GK    Prevented goals per 90                 VA        0.1065    0.0826    0.0261
+   GK    Short / medium passes per 90           VA        0.1674    0.0826    0.0925
+   GK    xG against per 90                      VB        0.0874    0.0429    0.0466
+   MID   Accurate short / medium passes, %      VA        0.0404    0.0163    0.0245
+   MID   Shot assists per 90                    VB        0.0540    0.0096    0.0448
+
+========================================================================================================
+12.1 DOES A CURVATURE TERM IMPROVE LINEAR READABILITY?
+========================================================================================================
+   r_linear  |Pearson r| of the ordinal class on x alone
+   r_pair    multiple |R| of the ordinal class on {x, x^2} -- the form a linear model sees
+   pair_gain the difference. This is the only one of the three that answers the question,
+             because a model carrying x^2 carries x beside it.
+
+   null gain the SAME statistic with a RANDOM second column instead of x^2, mean of 200 draws.
+   excess    pair_gain minus that null. THIS is the number to read; pair_gain alone is
+             positive by construction and says nothing on its own.
+
+   pos   metric                         ver     r_lin   r_pair     gain     null  excess
+--------------------------------------------------------------------------------------------------------
+   FWD   Penalty conversion, %          B      0.0623   0.3521   0.2898   0.0234  0.2664  *
+   FWD   Penalty conversion, %          A      0.0353   0.2981   0.2628   0.0518  0.2110  *
+   FWD   Touches in box per 90          A      0.2601   0.3504   0.0903   0.0053  0.0850  *
+   GK    Prevented goals per 90         A      0.0808   0.1796   0.0988   0.0393  0.0595
+   MID   Accurate short / medium passes A      0.0490   0.1156   0.0666   0.0126  0.0540  *
+   GK    Accurate vertical passes, %    B      0.0821   0.1591   0.0769   0.0255  0.0515
+   FWD   xG per 90                      A      0.2452   0.2996   0.0543   0.0044  0.0500  *
+   GK    xG against per 90              B      0.1330   0.1956   0.0626   0.0159  0.0467  *
+   FWD   Touches in box per 90          B      0.3118   0.3573   0.0455   0.0019  0.0436  *
+   GK    Accurate vertical passes, %    A      0.0696   0.1401   0.0705   0.0480  0.0225
+   FWD   Shots per 90                   A      0.2800   0.3059   0.0259   0.0041  0.0217  *
+   FWD   Shots per 90                   B      0.2582   0.2783   0.0201   0.0025  0.0176  *
+   GK    Accurate passes, %             A      0.2016   0.2309   0.0294   0.0199  0.0095
+   GK    Accurate long passes, %        A      0.0405   0.0979   0.0574   0.0496  0.0078
+   FWD   Smart passes per 90            A      0.2659   0.2727   0.0068   0.0036  0.0031
+   FWD   Penalties taken                B      0.2677   0.2724   0.0047   0.0027  0.0020
+   FWD   Deep completions per 90        A      0.3474   0.3511   0.0037   0.0029  0.0008
+   MID   Shot assists per 90            B      0.1766   0.1806   0.0040   0.0033  0.0007
+   FWD   Deep completions per 90        B      0.3307   0.3308   0.0001   0.0018 -0.0017
+   FWD   Second assists per 90          A      0.2718   0.2737   0.0019   0.0041 -0.0022
+   DEF   Accurate back passes, %        B      0.0946   0.0966   0.0019   0.0044 -0.0025
+   GK    Short / medium passes per 90   A      0.1982   0.2098   0.0116   0.0198 -0.0082
+
+   * the gain exceeds the 95th percentile of what a random column buys in that cell
+
+   candidates built                      : 22
+   pair_gain > 0 (guaranteed, not a result): 22 of 22
+   EXCEEDING THE RANDOM-COLUMN NULL        : 18
+   exceeding its 95th percentile           : 9
+   median excess over null                 : 0.0197
+   median null gain (the price of any extra column): 0.0049
+   by position:
+     GK      7 candidates · median excess 0.0225 · 1 beat the null 95th pct
+     DEF     1 candidates · median excess -0.0025 · 0 beat the null 95th pct
+     MID     2 candidates · median excess 0.0274 · 1 beat the null 95th pct
+     FWD    12 candidates · median excess 0.0197 · 7 beat the null 95th pct
+
+========================================================================================================
+12.2 WHAT IS AND IS NOT BEING PROPOSED HERE
+========================================================================================================
+   PROPOSED -- family Q, 22 candidates, one per metric-cell that retained non-monotone
+   structure after the bias correction. Definition: the square of the raw metric, carried
+   ALONGSIDE the raw metric, never instead of it. It is a per-player transform of one of his
+   own values and needs no population reference of any kind.
+
+   NOT PROPOSED -- an INTERIOR-OPTIMUM or DISTANCE-FROM-PEAK representation, which is the
+   form that would capture a bend most directly. Writing |x - v| requires a constant v
+   estimated from the development distribution. That is a POPULATION-DERIVED CONSTANT, and
+   whether the approved RAW methodology admits one is a question for the reviewer, not a
+   call to take here. It is raised in the inventory as an open scope question. The evidence
+   that would justify it -- the 22 surviving cells above -- is on the table either way.
+
+   HONEST LIMITATION. Family Q shares family T's problem: on rank statistics it is
+   indistinguishable from the raw metric, so it cannot be compared to its component the way
+   the rest of the pool is. Its evidence is the eps2 column above plus the pair_gain column,
+   and both are weaker kinds of evidence than a Cliff's delta with a bootstrap interval.
+   The family is in the pool because the motivation is measured, not because it is proven.

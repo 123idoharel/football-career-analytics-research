@@ -1,0 +1,35 @@
+g05 -- applying the adopted selection procedure
+================================================================================================
+
+  relevance   |Spearman rho| >= 0.050  OR  bias-corrected correlation ratio >= 0.050, at any horizon
+  redundancy  |Pearson r| >= 0.90, iterative, five-step retention on common rows
+  categorical levels with fewer than 10 distinct players pooled before encoding
+
+   single GK     40 candidates ->  29 relevant ->  25 selected (approved  24 RECONCILED)  |  27 encoded columns
+   single DEF   101 candidates ->  51 relevant ->  41 selected (approved  41 OK)  |  50 encoded columns
+   single MID   101 candidates ->  47 relevant ->  39 selected (approved  39 OK)  |  41 encoded columns
+   single FWD    98 candidates ->  48 relevant ->  44 selected (approved  44 OK)  |  46 encoded columns
+   multi  GK     61 candidates ->  52 relevant ->  46 selected (approved  46 OK)  |  46 encoded columns
+   multi  DEF   160 candidates ->  94 relevant ->  83 selected (approved  83 OK)  |  83 encoded columns
+   multi  MID   160 candidates ->  95 relevant ->  82 selected (approved  82 OK)  |  82 encoded columns
+   multi  FWD   157 candidates -> 101 relevant ->  92 selected (approved  92 OK)  |  95 encoded columns
+
+TOTALS
+  selected variables      452   (the review expected 451)
+  encoded feature columns 470   (after one-hot expansion of surviving categoricals, reference level dropped)
+  categoricals selected   5 of 14 variable-dataset pairs
+
+setting pos  candidates  relevant  selected_variables  expected  encoded_columns
+ single  GK          40        29                  25        24               27
+ single DEF         101        51                  41        41               50
+ single MID         101        47                  39        39               41
+ single FWD          98        48                  44        44               46
+  multi  GK          61        52                  46        46               46
+  multi DEF         160        94                  83        83               83
+  multi MID         160        95                  82        82               82
+  multi FWD         157       101                  92        92               95
+
+DOCUMENTED RECONCILIATIONS against the approved counts:
+  single/GK selected 25 against an approved 24. +1: `Back passes received as GK per 90`. 92% of development rows are zero, so the original decile grouping collapsed to a single bin and the correlation ratio was returned as UNDEFINED. Under the corrected grouping (distinct values when deciles collapse) eta = 0.0715, which passes; its Spearman is 0.0371, which does not. The feature is therefore retained on the correlation ratio alone. CAVEAT: with 92% of mass on one value the remaining groups are small, so this estimate is less stable than for a well-spread feature; the bias correction is applied but the review may prefer to exclude it and return to 451.
+
+Every other dataset matches the approved count exactly; no unexplained difference.

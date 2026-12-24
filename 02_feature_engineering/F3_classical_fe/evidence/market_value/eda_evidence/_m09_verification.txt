@@ -1,0 +1,159 @@
+============================================================================================================
+   m09  --  VERIFICATION OF THE MARKET-VALUE SINGLE-SEASON EDA
+============================================================================================================
+
+1  THE OBJECTIVE
+------------------------------------------------------------------------------------------------------------
+  [ok  ] GK single: 4978 rows, 3993 development                                 4978 / 3993
+  [ok  ]    quoted                                                              
+  [ok  ] DEF single: 20546 rows, 16420 development                              20546 / 16420
+  [ok  ]    quoted                                                              
+  [ok  ] MID single: 17239 rows, 13815 development                              17239 / 13815
+  [ok  ]    quoted                                                              
+  [ok  ] FWD single: 15294 rows, 12249 development                              15294 / 12249
+  [ok  ]    quoted                                                              
+  [ok  ] 261,743 rows across the eight cells                                    261743
+  [ok  ] 209,491 development rows                                               209491
+  [ok  ]    both quoted                                                         
+  [ok  ] candidate inputs 33 / 84 / 84 / 81 (single)                            [33, 84, 84, 81]
+  [ok  ]    quoted                                                              
+  [ok  ] y_H reproduces from the absolute valuations below 2e-6                 1.88e-06
+  [ok  ]    quoted as 1.9e-6 at +1y                                             
+  [ok  ] +1y coverage in [0.82, 0.89]                                           0.8292 - 0.8873
+  [ok  ] +2y coverage in [0.69, 0.74]                                           0.6915 - 0.7402
+  [ok  ] +3y coverage in [0.58, 0.63]                                           0.5868 - 0.6298
+
+2  THE TARGET
+------------------------------------------------------------------------------------------------------------
+  [ok  ] +1y exactly zero, GK 0.281 and FWD 0.199                               0.2806 / 0.1994
+  [ok  ]    the 20-28% range is quoted                                          
+  [ok  ] +1y median is exactly zero in every position                           [0.0, 0.0, 0.0, 0.0]
+  [ok  ] sd ratio +3y / +1y is 1.59-1.68                                        1.585 - 1.671
+  [ok  ]    the ~1.6x growth is quoted                                          
+  [ok  ] rho(y1,y2) in [0.74, 0.78] and rho(y1,y3) in [0.63, 0.67]              0.742-0.774 / 0.632-0.662
+  [ok  ] mean reversion strengthens with the horizon                            +1y -0.119..-0.098  +3y -0.210..-0.192
+  [ok  ] DEF +1y mean by age band runs +0.449 (<=19) to -0.324 (32+)            0.4485 / -0.3239
+  [ok  ]    quoted                                                              
+  [ok  ] MID +1y mean moves from -0.009 (2015) to +0.314 (2024)                 -0.0087 -> 0.3140
+  [ok  ]    quoted                                                              
+  [ok  ] no-change median absolute percentage error at +1y is 28.6-33.3%        28.6 - 33.3
+
+3  THE RAW INFORMATION
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 282 input-cells described                                              282
+  [ok  ] 94 distinct columns                                                    94
+  [ok  ]    both quoted                                                         
+  [ok  ] mv_season_start_eur coverage 0.679-0.755                               0.6786 - 0.7548
+  [ok  ]    quoted                                                              
+  [ok  ] mv_season_end_eur is complete                                          
+  [ok  ] Penalty conversion on FWD is 0.183                                     0.1830
+
+4  LEVEL AGAINST CHANGE -- the headline
+------------------------------------------------------------------------------------------------------------
+  [ok  ] GK ratio of median |rho| level to target = 3.06                        3.06
+  [ok  ] DEF ratio of median |rho| level to target = 3.38                       3.38
+  [ok  ] MID ratio of median |rho| level to target = 6.02                       6.02
+  [ok  ] FWD ratio of median |rho| level to target = 4.50                       4.50
+  [ok  ]    the 3.1x to 6.0x span is quoted                                     
+  [ok  ] age is the only category where target association exceeds level association age target 0.235-0.287 vs level 0.105-0.149
+  [ok  ]    professional level > target in every position                       level 0.076-0.110 · target 0.018-0.027
+  [ok  ]    economic     level > target in every position                       level 0.875-0.886 · target 0.126-0.171
+  [ok  ]    context      level > target in every position                       level 0.426-0.480 · target 0.034-0.056
+  [ok  ]    exposure     level > target in every position                       level 0.289-0.394 · target 0.063-0.112
+  [ok  ]    injury       level > target in every position                       level 0.187-0.242 · target 0.033-0.061
+  [ok  ]    physical crosses in DEF, MID and FWD but not GK                     ['DEF', 'FWD', 'MID']
+  [ok  ]    and both of its medians stay at or below 0.05 in those three        DEF 0.045/0.048 · FWD 0.013/0.022 · MID 0.003/0.028
+  [ok  ]    the report states the qualification                                 
+  [ok  ] tier: rho with the level -0.658..-0.718, with the +1y change +0.043..+0.061 level -0.718..-0.658 target 0.043..0.061
+  [ok  ]    and it roughly doubles by +3y (DEF +0.045 -> +0.103, MID +0.061 -> +0.114) 
+  [ok  ] null |rho| p95 at +1y: GK 0.0367, DEF 0.0163                           0.0367 / 0.0163
+  [ok  ] inputs clearing the null p95 at +1y: GK 17, DEF 53, MID 48, FWD 57     {'DEF': 53, 'FWD': 57, 'GK': 17, 'MID': 48}
+  [ok  ] DEF +1y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] DEF +2y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] DEF +3y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] MID +1y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] MID +2y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] MID +3y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] FWD +1y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] FWD +2y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+  [ok  ] FWD +3y strongest professional metric is Progressive runs per 90       Progressive runs per 90
+
+5  STRUCTURE
+------------------------------------------------------------------------------------------------------------
+  [ok  ] no metric pair reaches |r| >= 0.99 in any position                     0
+  [ok  ] pairs at |r| >= 0.90: GK 1, DEF 11, MID 14, FWD 5                      [1, 11, 14, 5]
+  [ok  ]    quoted                                                              
+  [ok  ] PC1 eta2(sub-position): DEF 0.801, MID 0.702, FWD 0.447                0.801 / 0.702 / 0.447
+  [ok  ] 27-29 components needed for 90% of the variance on outfield, 11 on GK  {'GK': 11, 'DEF': 27, 'MID': 29, 'FWD': 29}
+  [ok  ] rho(tier, club_tier) within [-0.08, +0.04] in every position           GK -0.0190 · DEF +0.0319 · MID +0.0252 · FWD -0.0010
+  [ok  ] all non-economic inputs: rank R2 0.624-0.689 on the level, 0.089-0.118 on y_1 level 0.6240-0.6890 · y1 0.0887-0.1183
+  [ok  ] context alone: 0.475-0.565 on the level, 0.003-0.006 on y_1            level 0.4752-0.5651 · y1 0.0025-0.0064
+  [ok  ] age alone explains the change better than the level, in every position level 0.0110-0.0221 · y1 0.0552-0.0821
+
+6  SHAPE AND CONDITIONING
+------------------------------------------------------------------------------------------------------------
+  [ok  ] GK +1y age profile is monotone (rho <= -0.98)                          -0.990
+  [ok  ] DEF +1y age profile is monotone (rho <= -0.98)                         -0.985
+  [ok  ] MID +1y age profile is monotone (rho <= -0.98)                         -0.981
+  [ok  ] FWD +1y age profile is monotone (rho <= -0.98)                         -0.998
+  [ok  ] age curvature stays below 0.013 in every cell                          0.0126
+  [ok  ]    the "no bend worth a feature" conclusion is stated                  
+  [ok  ] median professional curvature at +1y is ~0.0002                        0.00020
+  [ok  ] 393 conditioning scans                                                 393
+  [ok  ]    quoted                                                              
+  [ok  ] conditioner age        sign flips 29 of 131                            29 of 131
+  [ok  ] conditioner tier       sign flips 22 of 131                            22 of 131
+  [ok  ] conditioner club_tier  sign flips 14 of 131                            14 of 131
+  [ok  ] claim 2 refuted: rho(minutes, y1) within age bands runs -0.093 to +0.041 -0.0926 to 0.0411
+  [ok  ]    the extreme cell is GK 25-27 on 608 rows, and outfield never exceeds 0.049 outfield max 0.0481
+  [ok  ] claim 4 confirmed: within-season momentum is positive in all 12 cells  0.084 - 0.211
+  [ok  ]    MID momentum +0.193 / +0.211 / +0.202 across the horizons           0.1925 / 0.2108 / 0.2024
+
+7  THE CONSTRUCTIONS
+------------------------------------------------------------------------------------------------------------
+  [ok  ] 27 candidates defined in _cand.py                                      27
+  [ok  ]    every candidate appears in the proposal                             
+  [ok  ] 273 scored cells: 36 above zero, 143 below, 94 straddling              273 cells: 36 / 143 / 94
+  [ok  ]    the distribution is quoted in the report                            
+  [ok  ] C2 and E4 are the only candidates above zero in every cell             C2, E4
+  [ok  ]    and both are recommended for inclusion                              C2: Include · E4: Include — reversing what was written here before the …
+  [ok  ] D5 at +1y: DEF +0.056, MID +0.044, FWD -0.017                          +0.0561 / +0.0436 / -0.0167
+  [ok  ]    D5 DEF and MID intervals clear zero, FWD does not                   DEF lo +0.0392 · FWD lo -0.0307
+  [ok  ] A1 reproduces its input exactly (gain 0, reorders 0)                   gain max 0.00e+00 · reorders 0.0000-0.0000
+  [ok  ] B3 reproduces its input exactly (gain 0, reorders 1)                   gain max 0.00e+00 · reorders 1.0000-1.0000
+  [ok  ] D8 reproduces its input exactly (gain 0, reorders 0)                   gain max 0.00e+00 · reorders 0.0000-0.0000
+  [ok  ] D9 reproduces its input exactly (gain 0, reorders 0)                   gain max 0.00e+00 · reorders 0.0000-0.0000
+  [ok  ]    A1 nonetheless scores novelty 0.36-0.46 against the raw euro field, and the report says why 
+  [ok  ] D6 correlates 0.966-0.984 with passing volume; accuracy cv is 0.068-0.089 0.966-0.984 · cv 0.068-0.089
+  [ok  ] D7 correlates only 0.793-0.860 with volume; its rate cv is 0.111-0.147 0.793-0.860 · cv 0.111-0.147
+  [ok  ] E4 is dominated by AGE (0.857-0.909), not the valuation (0.511-0.561)  age 0.857-0.909 vs value 0.511-0.561
+  [ok  ]    the cv caveat for E4 is disclosed in both documents                 
+  [ok  ] five candidates need a fitted reference table: A5 A6 A7 B2 C2          A5, A6, A7, B2, C2
+  [ok  ]    and the report says five, of which two are proposed                 
+  [ok  ] every candidate has a recommendation paragraph                         27 of 27
+  [ok  ]    the summary table has one row per candidate                         27 rows
+  [ok  ]    and every summary row agrees with its own recommendation paragraph  27 compared
+  [ok  ] 12 candidates proposed for inclusion                                   A1, A2, A5, B1, C1, C2, D2, D3, D5, D7, D10, E4
+  [ok  ]    and none of them is A6, A7, B2, B3, D1, D4, D6 or E3                
+  [ok  ] applicability matches each cell vocabulary for all 27 x 4 entries      
+
+8  SCOPE -- nothing fitted, nothing selected, no test row read
+------------------------------------------------------------------------------------------------------------
+  [ok  ] no estimator, splitter, imputer or scaler appears in any script        55 scripts scanned
+  [ok  ] the loader returns development rows only, in all eight cells           
+  [ok  ] only _mv.py and m01 read a parquet directly                            none
+
+9  DOCUMENT INTEGRITY
+------------------------------------------------------------------------------------------------------------
+  [ok  ] OBJECTIVE.md -- 1 relative links resolve                               all
+  [ok  ] WORKFLOW.md -- 6 relative links resolve                                all
+  [ok  ] README.md -- 16 relative links resolve                                 all
+  [ok  ] REPORT.md -- 14 relative links resolve                                 all
+  [ok  ] PROPOSAL_ROUND1.md -- 1 relative links resolve                         all
+  [ok  ] figures produced                                                       12
+  [ok  ] evidence files produced                                                137 csv
+  [ok  ] longest path below 260 characters                                      243: ...nal\scripts\__pycache__\f02_engineer.cpython-311.pyc
+
+============================================================================================================
+   125 checks, 125 passed, 0 FAILED
+============================================================================================================

@@ -1,0 +1,130 @@
+==================================================================================================
+s03 -- categorical representation for statistical selection
+==================================================================================================
+
+1. WHAT ONE-HOT ENCODING WOULD COST
+
+   dataset              variable      levels     width     min prev max pair |r|
+   ------------------------------------------------------------------------------
+   clsA_GK_single       foot               2         2      0.15455        1.000
+   clsA_DEF_single      foot               3         3      0.00306        0.993
+   clsA_DEF_single      pos_primary       11        11      0.00153        0.294
+   clsA_MID_single      foot               3         3      0.00362        0.989
+   clsA_MID_single      pos_primary       10        10      0.06872        0.171
+   clsA_FWD_single      foot               3         3      0.01005        0.973
+   clsA_FWD_single      pos_primary        5         5      0.05528        0.485
+   clsB_GK_single       foot               2         2      0.13270        1.000
+   clsB_DEF_single      foot               3         3      0.00173        0.996
+   clsB_DEF_single      pos_primary       11        11      0.00433        0.279
+   clsB_MID_single      foot               3         3      0.00640        0.980
+   clsB_MID_single      pos_primary       10        10      0.06610        0.170
+   clsB_FWD_single      foot               3         3      0.01364        0.961
+   clsB_FWD_single      pos_primary        5         5      0.04911        0.504
+   clsA_GK_multi        foot               2         2      0.15455        1.000
+   clsA_DEF_multi       foot               3         3      0.00353        0.992
+   clsA_DEF_multi       pos_primary       21        21      0.00050        0.255
+   clsA_MID_multi       foot               3         3      0.00436        0.986
+   clsA_MID_multi       pos_primary       26        26      0.00062        0.156
+   clsA_FWD_multi       foot               3         3      0.00815        0.978
+   clsA_FWD_multi       pos_primary       18        18      0.00081        0.407
+   clsB_GK_multi        foot               2         2      0.13793        1.000
+   clsB_DEF_multi       foot               3         3      0.00266        0.994
+   clsB_DEF_multi       pos_primary       23        23      0.00053        0.258
+   clsB_MID_multi       foot               3         3      0.00473        0.985
+   clsB_MID_multi       pos_primary       24        24      0.00068        0.158
+   clsB_FWD_multi       foot               3         3      0.00683        0.981
+   clsB_FWD_multi       pos_primary       17        17      0.00085        0.414
+
+   `foot` produces 2-3 indicators. Their pairwise correlation reaches 1.000, which is above
+   the 0.90 redundancy threshold, so the redundancy stage removes the dependent level BY
+   ITSELF -- no reference category has to be dropped by hand, and for a two-level variable
+   the correlation is exactly 1.000.
+
+   `pos_primary` produces 5-26 indicators, and that is the problem. Their pairwise
+   correlation never exceeds 0.504, so redundancy pruning removes NONE of them, while the
+   rarest level has prevalence 0.00050 -- a single row. Encoding it would widen a 153-column
+   candidate pool by up to 26 near-constant columns that the procedure cannot then prune.
+
+   s01 also measured that no single pos_primary indicator carries the association: the best
+   indicator reaches |rho| 0.11 while the variable as a GROUP reaches Cramer's V 0.15. The
+   information is in the variable, not in any one of its levels.
+
+2. THE GROUP-LEVEL CRITERION, ON THE SAME SCALE AS THE NUMERIC FEATURES
+
+   Spearman and Cliff's delta are undefined for an unordered variable -- there is no order
+   to correlate and no direction to dominate. Only the ANOVA criterion transfers, and it
+   transfers exactly: a one-way ANOVA of the ORDINAL TARGET across the levels of the
+   categorical yields eta-squared on the identical scale, so the same 0.01 threshold applies
+   with no new parameter. Levels below 10 observations are not given their own group.
+
+   dataset              variable      levels       used      eta2    verdict
+   --------------------------------------------------------------------------
+   clsA_GK_single       foot               2          2    0.0040       drop
+   clsA_DEF_single      foot               3          2    0.0001       drop
+   clsA_DEF_single      pos_primary       11          9    0.0192     SELECT
+   clsA_MID_single      foot               3          2    0.0008       drop
+   clsA_MID_single      pos_primary       10         10    0.0084       drop
+   clsA_FWD_single      foot               3          2    0.0212     SELECT
+   clsA_FWD_single      pos_primary        5          5    0.0240     SELECT
+   clsB_GK_single       foot               2          2    0.0069       drop
+   clsB_DEF_single      foot               3          2    0.0001       drop
+   clsB_DEF_single      pos_primary       11          9    0.0066       drop
+   clsB_MID_single      foot               3          2    0.0040       drop
+   clsB_MID_single      pos_primary       10         10    0.0149     SELECT
+   clsB_FWD_single      foot               3          3    0.0073       drop
+   clsB_FWD_single      pos_primary        5          5    0.0280     SELECT
+   clsA_GK_multi        foot               2          2    0.0040       drop
+   clsA_DEF_multi       foot               3          2    0.0001       drop
+   clsA_DEF_multi       pos_primary       21         10    0.0124     SELECT
+   clsA_MID_multi       foot               3          2    0.0056       drop
+   clsA_MID_multi       pos_primary       26         15    0.0148     SELECT
+   clsA_FWD_multi       foot               3          3    0.0312     SELECT
+   clsA_FWD_multi       pos_primary       18          8    0.0268     SELECT
+   clsB_GK_multi        foot               2          2    0.0314     SELECT
+   clsB_DEF_multi       foot               3          2    0.0002       drop
+   clsB_DEF_multi       pos_primary       23         10    0.0095       drop
+   clsB_MID_multi       foot               3          2    0.0057       drop
+   clsB_MID_multi       pos_primary       24         15    0.0221     SELECT
+   clsB_FWD_multi       foot               3          2    0.0103     SELECT
+   clsB_FWD_multi       pos_primary       17          9    0.0187     SELECT
+
+   The result is position-dependent and football-sensible:
+      foot, GK   eta2 0.0040 - 0.0314   -> 1 of 4 cells select
+      foot, DEF  eta2 0.0001 - 0.0002   -> 0 of 4 cells select
+      foot, MID  eta2 0.0008 - 0.0057   -> 0 of 4 cells select
+      foot, FWD  eta2 0.0073 - 0.0312   -> 3 of 4 cells select
+      A defender's preferred foot carries essentially no information about his career
+      ceiling (eta2 0.0001-0.0002, the smallest value measured anywhere in this study), while
+      for forwards and goalkeepers it does.
+
+      pos_primary selects in 9 of 12 cells (eta2 0.0066 - 0.0280).
+
+3. THE ORDINAL VARIABLES ARE NOT TOUCHED
+
+   tier, tier_best, club_tier keep their ordinal integer representation and are screened as
+   numeric features by the ordinary three-measure rule. They are not one-hot encoded, not
+   rescaled, and no equal-distance assumption is introduced by the screening -- Spearman and
+   Cliff's delta are both rank-based, and the ANOVA criterion is used only as a pass/fail
+   effect-size gate, never to interpret tier arithmetic.
+
+   s02 measured tier and tier_best at |r| 0.99+, so the redundancy stage retires one of them
+   in every dataset -- which of the two depends on the data, not on a hand-written
+   preference.
+
+4. RECOMMENDATION
+
+   (a) Encode both unordered variables as one-hot indicators, missing left missing, with NO
+       hand-dropped reference level -- the 0.90 redundancy stage removes dependent levels
+       where they are genuinely dependent and leaves them where they are not.
+   (b) Take the SELECTION DECISION AT THE VARIABLE LEVEL, on group eta-squared against the
+       same threshold as every numeric feature. A variable is selected or not as a whole.
+   (c) When a variable is selected, carry only indicators for levels with at least 10
+       observations and pool the remainder into one `__other__` indicator, so no column
+       rests on a single row. This is the only new parameter the categorical treatment adds.
+   (d) Screen the ordinal tier variables as numeric features, unchanged.
+
+   Rationale for (b): individual-indicator selection would keep whichever level happened to
+   separate best in development data and silently discard the rest of the variable, which is
+   both a representation decision made by noise and an unstable one in the goalkeeper cells.
+   Group-level selection is also what keeps the categorical treatment honest about the fact
+   that only one of the three measures is defined for it.

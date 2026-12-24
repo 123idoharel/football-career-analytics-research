@@ -1,0 +1,64 @@
+{
+ "unit": "destination_performance/DEF/multi",
+ "method": "score",
+ "repetition": 1,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 12,
+ "n_scored": 12,
+ "errors": [],
+ "scores": {
+  "height": {
+   "score": 0.45,
+   "reasoning": "Height is a stable physical attribute that plausibly relates to aerial duel volume and win rate for defenders, and taller centre-backs tend to win more aerial duels. It carries little information about passing accuracy, progressive passing, interceptions or sliding tackles, so its usefulness across the full outcome set is moderate and narrow."
+  },
+  "tier_d": {
+   "score": 0.55,
+   "reasoning": "The destination league tier is known at the move and captures the competitive intensity a defender faces, which plausibly affects defensive duel volume, aerial duel rates, tackling and pass completion. However, it says nothing about the player's own ability or role, so its predictive power across the full metric set is moderate rather than strong, and it is confounded with the player's quality and team context."
+  },
+  "Accurate back passes, %_s1": {
+   "score": 0.35,
+   "reasoning": "Back-pass completion in the prior season reflects a defender's comfort and press-resistance on the ball and general passing security, which carries some signal for pass accuracy and progressive passing in the new spell. However, it is a narrow passing-subset metric, only weakly related to defensive duels, aerial duels, interceptions and tackles, so its usefulness across the full outcome set is modest."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Accelerations with the ball reflect ball-carrying dynamism and progression tendency, which is a reasonable signal for progressive passes and forward passing volume in a defender's prior season. However, it has weak direct connection to the defensive outcomes (duels, aerials, interceptions, sliding tackles) and to pass accuracy, and it is a player-style proxy rather than a direct predictor of the defender's output. Its usefulness is moderate and narrow."
+  },
+  "mv_pre_transfer_eur": {
+   "score": 0.4,
+   "reasoning": "Market value before the move is a crude summary of perceived quality and reputation, which loosely correlates with a defender's technical level, pass accuracy and duel quality, so it carries some signal about the destination output. However it reflects reputation and hype more than the player's actual on-pitch volume or efficiency, and it does not directly measure any of the ten target metrics, so its usefulness across the full set is moderate at best."
+  },
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A defender's dominant foot has little plausible bearing on aerial duel success, defensive duel rates, interceptions, or sliding tackles, and only marginally might influence pass direction or accuracy through positional or playing-style tendencies. Its predictive value across this metric set is minimal, though not strictly zero given possible links to pass-type profiles."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.22,
+   "reasoning": "Left-flank crossing accuracy from the prior season is a narrow attribute of a defender's wide play; it says little about the central defensive metrics (duels, aerials, interceptions, sliding tackles) and only weakly about pass accuracy or progression. Some signal may exist for passing style in full-backs, but for defenders in general it is a niche, partly redundant proxy for overall passing quality, and the sample of left-flank crossing data is likely sparse for central defenders."
+  },
+  "club_tier_d": {
+   "score": 0.55,
+   "reasoning": "Destination club strength is a meaningful contextual predictor of a defender's output: stronger clubs tend to dominate possession, leading to more passes and accurate passing, while weaker clubs see more defensive duels and aerials. However, the tier window is centred on the destination season and so partly reflects the very season being predicted, creating leakage-like retrospective information, and it is a coarse 4-level proxy that says nothing about the player's own ability. Its usefulness is therefore moderate, with some concern about temporal contamination."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.22,
+   "reasoning": "Right-flank crossing accuracy is a narrow, role-specific skill mostly relevant to wide defenders; it says little about central duels, aerial win rate, interceptions, or tackling, and it only weakly signals general passing quality. Its pre-move season value carries some information about passing accuracy and style for full-backs, but across the full defender metric set its usefulness is limited."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.62,
+   "reasoning": "Forward-pass completion in the season before the move is a direct measure of the player's passing quality and style, and it is persistent across seasons, so it should carry real signal for predicting accurate passes, progressive passes and forward passes in the destination club. It says little about defensive duels, aerial duels or tackling, so its usefulness across the full metric set is moderate rather than high."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Long-pass completion in the season before the move reflects a defender's passing range and technical quality, which carries over reasonably well to accurate passing and progressive/forward passing in the new club. It is less directly tied to defensive duels, aerial duels, or tackles, so its usefulness across the full outcome set is moderate rather than high."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.3,
+   "reasoning": "Crossing accuracy for defenders reflects a style-of-play and technical trait that is only weakly related to the outcome metrics here (defensive duels, aerial duels, interceptions, tackles, pass accuracy). It may carry some signal about ball-playing full-backs and passing quality, which slightly relates to accurate passes and progressive passes, but for most of the target set its predictive value is limited, and it is measured in the prior season, so it provides a modest, indirect signal."
+  }
+ },
+ "elapsed_s": 13.76,
+ "workers": 8,
+ "sec_per_call_wall": 1.147,
+ "written_at": "2026-12-23T23:52:54"
+}

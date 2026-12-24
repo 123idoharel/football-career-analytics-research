@@ -1,0 +1,93 @@
+============================================================================================================
+s14 -- alternatives to the 2-of-3 decision rule
+============================================================================================================
+
+1. THE RULES COMPARED
+
+   rule                     relevant    redun    FINAL | null rel null all |  FDP rel  FDP all
+   --------------------------------------------------------------------------------------------
+   2-of-3 original               875      126      749 |     6.0%     5.4% |     6.5%     7.8%
+   2-of-3 relaxed 15%            971      133      838 |     9.1%     8.2% |     8.1%     9.8%
+   R1 or 3-of-3 relaxed          889      126      763 |     6.6%     5.9% |     7.0%     8.4%
+   Fisher + BH q=0.10            973      136      837 |     0.2%     0.2% |     0.2%     0.2%
+   1-of-3 original              1135      155      980 |    26.5%    23.3% |    19.1%    23.7%
+
+   "null rel" and "null all" are restricted player-block permutation pass rates at the relevance
+   stage and after the complete procedure. FDP is the estimated false-discovery proportion among
+   the features the rule actually selects, using pi0 = (1 - observed) / (1 - null).
+
+2. EXCESS OVER THE RULE`S OWN NULL  --  the honest comparison
+
+   A permissive rule selects more real features AND more noise. What matters is how much
+   signal it buys per unit of noise admitted.
+
+   rule                       observed       null      ratio       excess
+   ------------------------------------------------------------------------
+   2-of-3 original               49.6%       6.0%       8.24        43.6%
+   2-of-3 relaxed 15%            55.4%       9.1%       6.06        46.3%
+   R1 or 3-of-3 relaxed          50.5%       6.6%       7.60        43.8%
+   Fisher + BH q=0.10            55.6%       0.2%     279.88        55.4%
+   1-of-3 original               65.4%      26.5%       2.47        38.9%
+
+3. WHAT EACH RULE CHANGES RELATIVE TO THE APPROVED RULE
+
+   2-of-3 relaxed 15%       gained   89   lost    0   Jaccard 0.887
+   R1 or 3-of-3 relaxed     gained   14   lost    0   Jaccard 0.980
+   Fisher + BH q=0.10       gained  132   lost   44   Jaccard 0.788
+   1-of-3 original          gained  231   lost    0   Jaccard 0.751
+
+4. RETENTION BY BLOCK UNDER EACH RULE (final)
+
+   rule                               raw prof         engineered         econ devel         prof devel       other hist
+   --------------------------------------------------------------------------------------------------------------------
+   2-of-3 original                         416                112                 41                 21                4
+   2-of-3 relaxed 15%                      473                121                 43                 35                7
+   R1 or 3-of-3 relaxed                    422                114                 41                 25                5
+   Fisher + BH q=0.10                      447                112                 42                 64               18
+   1-of-3 original                         546                132                 45                 83                8
+
+5. THE CONSISTENCY ROUTE (R3) IN DETAIL
+
+   R3 admits 14 feature-cells that R1 rejects -- those passing all three criteria at the 15%
+   relaxation while passing fewer than two at the original thresholds.
+   Of those, 14 survive redundancy.
+
+   By block:
+      engineered current            2 admitted,    2 survive
+      other current context         1 admitted,    1 survive
+      other historical              1 admitted,    1 survive
+      professional development      4 admitted,    4 survive
+      raw professional              6 admitted,    6 survive
+
+   Most frequent:
+      Head goals per 90                    1 datasets
+      F027                                 1 datasets
+      matches                              1 datasets
+      Accurate passes to penalty area, %   1 datasets
+      F009                                 1 datasets
+      Accurate vertical passes, %          1 datasets
+      Second assists per 90                1 datasets
+      Fouls per 90                         1 datasets
+      BA_goals_slope                       1 datasets
+      Accurate back passes, %              1 datasets
+      BA_xg_vs_peak                        1 datasets
+      BA_box_touches_vs_mean_prior         1 datasets
+
+6. WHY R4 BEHAVES AS IT DOES
+
+   In principle the Fisher route is the rule that directly answers the brief`s concern: three
+   p-values of 0.06 combine to a significant statistic where no single criterion passes. On our
+   data it selects 837 features against 749 for the approved rule -- it is MORE conservative, not
+   less, and the reason is resolution, not stringency.
+
+   With 50 permutations the smallest attainable per-statistic p is 1/51 = 0.0196, so the Fisher
+   statistic is bounded above and heavily tied at the top: a genuinely strong feature and a
+   merely good one receive the same combined p. Benjamini-Hochberg then cannot separate them,
+   and the step-up threshold is reached early. Giving the rule the resolution it needs would
+   take on the order of 10,000 permutations per dataset, and the ranking it produces among
+   mid-strength features would still rest on very few draws.
+
+   This is a genuine finding rather than an implementation shortfall: a p-value-combining rule
+   requires a calibrated null of far finer resolution than an effect-size rule needs, because
+   the effect-size rule uses the permutation null only to CHECK a decision it makes from the
+   published benchmarks, whereas the Fisher rule uses the null to MAKE the decision.

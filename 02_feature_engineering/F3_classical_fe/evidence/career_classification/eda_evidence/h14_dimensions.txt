@@ -1,0 +1,96 @@
+
+========================================================================================================
+H14 -- CANDIDATE-VECTOR DIMENSIONS (reviewer item 7)
+========================================================================================================
+
+========================================================================================================
+14.1 THE CANDIDATE VECTOR, CELL BY CELL
+========================================================================================================
+   RAW NUMERIC   approved class-1 predictive inputs that are already numbers, carried
+                 unchanged. NONE is dropped: h08 found no exact arithmetic duplication.
+   RAW CATEGORICAL  `foot` and `pos_primary`, which are approved inputs but are not numbers
+                 and so require an encoding decision before they can enter any vector.
+   ENGINEERED    constructions from this pool that are DEFINABLE in that cell.
+
+   ver  pos     rows  metrics   non-met   RAW num    foot pos_pri    ENGIN.  TOTAL(a)  TOTAL(b)
+--------------------------------------------------------------------------------------------------------
+   VA   GK       110       21        11        32       1       0        33        66        66
+   VA   DEF      653       71        11        82       2      10        85       179       170
+   VA   MID      553       71        11        82       2       9        86       179       172
+   VA   FWD      398       68        11        79       2       4        87       172       169
+   VB   GK       211       21        11        32       1       0        30        63        63
+   VB   DEF     1154       71        11        82       2      10        86       180       171
+   VB   MID      938       71        11        82       2       9        86       179       172
+   VB   FWD      733       68        11        79       2       4        85       170       167
+
+   TOTAL(a) = with FULL pos_primary indicators (option C2)
+   TOTAL(b) = with the COARSENED positional encoding (option C2-alt)
+
+   READ THE RATIO OF WIDTH TO ROWS. Version A goalkeepers carry 66 candidate columns against
+   110 observations, of which 7 are Superstars. That ratio -- more candidate columns than
+   there are rows in some reckonings, and 9.4 columns per Superstar -- is the binding
+   constraint on this whole objective. It is also the reason the pool is a POOL: the
+   selection stage must reduce it sharply, and this stage's job is to hand it something
+   worth reducing rather than to pre-empt the reduction.
+
+   WHY THE ENGINEERED COUNT DIFFERS BETWEEN VERSIONS. The arithmetic and interaction
+   candidates are IDENTICAL in A and B -- they are properties of the position. The whole
+   difference is the CURVATURE family, whose membership is decided by which metric-cells
+   retained non-monotone structure after the bias correction, and that is measured against
+   the class label, which differs between versions. GK carries 5 curvature candidates in A
+   and 2 in B. A FEATURE WHOSE EXISTENCE DEPENDS ON THE LABELLING IS ON WEAKER GROUND THAN
+   ONE THAT DOES NOT, and the reviewer should weigh family Q accordingly. The alternative --
+   taking the union across versions -- is noted but not taken unilaterally.
+
+   Version A: total engineered constructions definable somewhere = 87; vector widths 66-179
+   Version B: total engineered constructions definable somewhere = 86; vector widths 63-180
+
+========================================================================================================
+14.2 DOES ANY DEFINITION DIFFER BETWEEN VERSION A AND VERSION B?
+========================================================================================================
+   approved input sets identical in all 4 positions : YES
+   candidate sets identical in all 4 positions      : YES
+
+   THE ONLY DEFINITIONS THAT DIFFER BETWEEN VERSIONS ARE THE THREE TEMPLATES, whose second
+   factor is "whichever metric leads this cell" and is therefore resolved from the data:
+     GK     A: age x Long passes per 90   |   B: age x Aerial duels per 90
+     GK     A: club_tier x Long passes per 90   |   B: club_tier x Aerial duels per 90
+     GK     A: minutes x Long passes per 90   |   B: minutes x Aerial duels per 90
+     DEF    A: age x Accurate short / medium passes, %   |   B: age x Passes per 90
+     DEF    A: club_tier x Accurate short / medium passes, %   |   B: club_tier x Passes per 90
+     DEF    A: minutes x Accurate short / medium passes, %   |   B: minutes x Passes per 90
+     FWD    A: age x Shots per 90   |   B: age x Touches in box per 90
+     FWD    A: club_tier x Shots per 90   |   B: club_tier x Touches in box per 90
+     FWD    A: minutes x Shots per 90   |   B: minutes x Touches in box per 90
+
+   THIS IS A REAL PROBLEM AND THE REVIEWER SHOULD SEE IT AS ONE. A feature whose
+   definition is chosen by looking at the outcome is not a fixed feature: it is a
+   selection step wearing a feature's clothes, and it leaks the development labels into
+   the definition. The three templates are therefore NOT proposed as features. They are
+   proposed as a FORM -- "age interacted with a professional metric" -- for which the
+   reviewer names the metric on football grounds, or which is dropped. Their measured
+   statistics are retained as evidence that the FORM is worth considering.
+
+   Everything else is identical by construction: the metric vocabulary, the approved inputs
+   and every arithmetic definition are properties of the POSITION, not of the version. The
+   versions differ only in which rows carry which label -- Version A is a subset of Version B
+   at 1.0000, and 21.5-40.9 per cent of shared players change class between them.
+
+========================================================================================================
+14.3 WHAT THE pos_primary CHOICE COSTS
+========================================================================================================
+   pos      levels   full (K-1)    coarsened   width (full) width (coarse)
+--------------------------------------------------------------------------------------------------------
+   GK            0            0            0             63             63
+   DEF          11           10            1            180            171
+   MID          10            9            2            179            172
+   FWD           5            4            1            170            167
+
+   The full encoding adds 23 columns across the four positions; the coarsened one adds 4.
+   This is not a free choice at these sample sizes, and h11.3 gives a second reason to prefer
+   the coarsened form: the only two established pos_primary levels are LW and LWF, adjacent
+   codings of the same football job pointing in opposite directions. A level-by-level
+   encoding hard-codes that recording boundary into every model that uses it.
+
+   RECOMMENDATION PUT TO THE REVIEWER, not taken here: C2-alt (coarsened). The reviewer may
+   prefer C2 (full) if the selection stage is expected to prune it, or neither.

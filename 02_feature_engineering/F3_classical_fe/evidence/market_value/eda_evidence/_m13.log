@@ -1,0 +1,237 @@
+
+========================================================================================================
+   1  THE DIRECTION OF THE PROGRESSIVE SHARE  (why D5 came out negative)
+========================================================================================================
+
+  D5 = `Progressive passes per 90` / `Passes per 90`.  Measured: rho = -0.125 (DEF), -0.102 (MID)
+  with the +1y target.  A share of a player's passing that goes forward is professionally a good
+  thing, so a negative sign needs an account before the family can be proposed again.
+
+  Hypothesis stated before measuring: the share is high for players who pass LITTLE and LONG --
+  centre-backs clearing, players in low-possession sides, players in weaker divisions.  It is
+  therefore a proxy for role and team style rather than for quality, and the negative sign is the
+  market pricing that role, not penalising progression.
+
+  Three predictions follow, each falsifiable here:
+    (a) the share correlates NEGATIVELY with passing volume and POSITIVELY with long-pass share;
+    (b) it correlates negatively with the current valuation and with competitive level;
+    (c) holding age and valuation fixed, the sign weakens or reverses -- because what is left is
+        progression at a given price, which should not be punished.
+
+pos     n  rho_target  partial_age_value  vs_passes  vs_long_share  vs_avg_pass_length  vs_value  vs_tier  vs_age  vs_minutes  vs_accurate_passes
+DEF 14458     -0.1248            -0.0649    -0.3312        +0.6368             +0.4144   -0.0139  -0.0290 +0.2466     +0.1288             -0.5545
+MID 12249     -0.1015            -0.0189    +0.1220        +0.6101             +0.5560   +0.0402  -0.0429 +0.2930     +0.2111             -0.2477
+FWD 10687     +0.0077            +0.0102    +0.4765        +0.6298             +0.5959   -0.0339  +0.0148 +0.0218     +0.0661             -0.2138
+
+  (tier is an ordinal where 1 is the STRONGEST division, so a positive rho against tier
+   means the share is higher in WEAKER divisions.)
+
+  the same association inside role and competitive-level strata:
+pos stratum     level    n     rho  median_share  median_passes
+DEF    role        LB 3357 -0.1350        0.2483        34.4700
+DEF    role        RB 3229 -0.1064        0.2432        33.6200
+DEF    role       RCB 2703 -0.1787        0.2223        36.4050
+DEF    role       LCB 2579 -0.1156        0.2208        37.5150
+DEF    role      RCB3  679 -0.0424        0.2203        37.0500
+DEF    tier tiers 1-2 1529 -0.1876        0.2296        36.4500
+DEF    tier tiers 3-4 3180 -0.1370        0.2373        34.9450
+DEF    tier tiers 5-8 9751 -0.1103        0.2313        34.7300
+MID    role       AMF 1901 -0.0469        0.1569        31.6250
+MID    role      RCMF 1823 -0.1083        0.1673        36.3000
+MID    role      LCMF 1667 -0.1291        0.1701        36.6200
+MID    role       DMF 1206 -0.1548        0.1787        41.2250
+MID    role      RAMF 1202 -0.0744        0.1629        25.4000
+MID    tier tiers 1-2 1398 -0.1614        0.1679        36.1501
+MID    tier tiers 3-4 2904 -0.1024        0.1711        35.4140
+MID    tier tiers 5-8 7956 -0.0890        0.1667        33.5500
+FWD    role        CF 6099  0.0060        0.1089        17.9000
+FWD    role        RW 1973 -0.0507        0.1681        25.0500
+FWD    role        LW 1920 -0.0675        0.1635        25.3134
+FWD    role       LWF  379 -0.0275        0.1499        25.6400
+FWD    role       RWF  318 -0.0669        0.1534        25.3461
+FWD    tier tiers 1-2  988 -0.0191        0.1260        22.0000
+FWD    tier tiers 3-4 2352  0.0124        0.1301        21.3500
+FWD    tier tiers 5-8 7349  0.0083        0.1318        20.6200
+
+========================================================================================================
+   2  CONDITIONAL ASSOCIATION -- WHO DOES A CHARACTERISTIC PAY OFF FOR?
+========================================================================================================
+
+  For every metric that clears the permutation floor on its PARTIAL association (m12), the
+  association with the +1y target is recomputed inside strata of age, current valuation, role and
+  competitive level.  Reported as the spread between the extreme strata, with the sign pattern.
+
+  669 scans (metric x conditioner x position)
+
+                  n  median_spread  flips
+conditioner pos                          
+age         DEF  46         0.0499     22
+            FWD  55         0.0582     25
+            GK   11         0.0799      5
+            MID  58         0.0588     33
+role        DEF  46         0.0774     29
+            FWD  55         0.0334     26
+            MID  58         0.0946     41
+tier        DEF  46         0.0415     18
+            FWD  55         0.0434     24
+            GK   11         0.0441      2
+            MID  58         0.0384     27
+valuation   DEF  46         0.0463     25
+            FWD  55         0.0591     21
+            GK   11         0.0694      2
+            MID  58         0.0373     16
+
+  the twelve widest conditional spreads, which are the candidates for an interaction:
+    MID  Successful defensive actions per 9 by role        RDMF -0.077 (n=892)  ->  LAMF +0.126 (n=1177)
+    GK   Short / medium passes per 90       by age         25-27 -0.067 (n=608)  ->  22-24 +0.115 (n=905)
+    GK   Passes per 90                      by age         25-27 -0.044 (n=608)  ->  22-24 +0.132 (n=905)
+    MID  Interceptions per 90               by role        RDMF -0.085 (n=892)  ->  LAMF +0.089 (n=1177)
+    MID  Accurate crosses from right flank, by role        RCMF3 -0.050 (n=820)  ->  RDMF +0.116 (n=892)
+    MID  PAdj Interceptions                 by role        RDMF -0.083 (n=892)  ->  AMF +0.080 (n=1901)
+    MID  Vertical passes per 90             by role        RAMF -0.062 (n=1202)  ->  DMF +0.093 (n=1206)
+    DEF  Accurate long passes, %            by role        RCB -0.068 (n=2703)  ->  RCB3 +0.079 (n=679)
+    MID  Back passes per 90                 by role        RAMF -0.034 (n=1202)  ->  LDMF +0.107 (n=798)
+    GK   Vertical passes per 90             by age         25-27 -0.038 (n=608)  ->  22-24 +0.103 (n=905)
+    GK   Forward passes per 90              by age         25-27 -0.042 (n=608)  ->  22-24 +0.099 (n=905)
+    MID  Offensive duels per 90             by role        RAMF +0.019 (n=1202)  ->  RDMF +0.150 (n=892)
+
+  A wide spread between two strata is cheap; a MONOTONE gradient through all of them is not.
+  Ordered conditioners with |trend| = 1 and a spread above the position noise floor:
+  all ordered scans        n= 510  monotone 139  expected by chance  85.0  ratio 1.64
+  spread > 2x noise floor  n= 367  monotone 108  expected by chance  55.1  ratio 1.96
+
+  by conditioner (observed vs chance), spread-filtered:
+      age        levels=[np.int64(4)] n=148  monotone  47  chance  12.3  ratio 3.81
+      tier       levels=[np.int64(3)] n= 98  monotone  41  chance  32.7  ratio 1.26
+      valuation  levels=[np.int64(4)] n=121  monotone  20  chance  10.1  ratio 1.98
+
+    MID  Smart passes per 90                  by age         +0.037 -> -0.088  (trend -1)
+    FWD  Duels per 90                         by tier        -0.061 -> +0.063  (trend +1)
+    MID  Back passes per 90                   by age         +0.086 -> -0.037  (trend -1)
+    MID  Successful attacking actions per 90  by age         +0.067 -> -0.055  (trend -1)
+    DEF  Accurate short / medium passes, %    by age         +0.100 -> -0.014  (trend -1)
+    FWD  Smart passes per 90                  by tier        -0.138 -> -0.026  (trend +1)
+    MID  Smart passes per 90                  by valuation   +0.011 -> -0.102  (trend -1)
+    DEF  Accurate forward passes, %           by age         +0.085 -> -0.025  (trend -1)
+    DEF  Accurate progressive passes, %       by valuation   -0.004 -> -0.111  (trend -1)
+    DEF  Progressive passes per 90            by tier        -0.115 -> -0.010  (trend +1)
+    MID  Dribbles per 90                      by age         +0.064 -> -0.040  (trend -1)
+    MID  Successful attacking actions per 90  by valuation   +0.089 -> -0.015  (trend -1)
+    GK   clean_sheet_rate                     by tier        +0.095 -> -0.006  (trend -1)
+    FWD  Goals per 90                         by tier        +0.051 -> -0.049  (trend -1)
+    DEF  Progressive runs per 90              by tier        +0.208 -> +0.109  (trend -1)
+    FWD  Goal conversion, %                   by tier        +0.022 -> -0.073  (trend -1)
+    FWD  Duels per 90                         by valuation   +0.093 -> -0.002  (trend -1)
+    DEF  Accelerations per 90                 by tier        +0.117 -> +0.023  (trend -1)
+    DEF  Accurate progressive passes, %       by tier        -0.137 -> -0.044  (trend +1)
+    FWD  Shots per 90                         by age         +0.095 -> +0.003  (trend -1)
+
+========================================================================================================
+   3  NON-LINEARITY
+========================================================================================================
+
+  Curvature in rank space: the extra share of variance a quadratic in rank(x) explains over a
+  linear one.  Computed against the target directly, for every metric clearing the partial floor.
+  Rank space makes the statistic invariant to monotone transforms, so it speaks to the SHAPE of
+  the relationship, not to the scale of the input.
+
+  median curvature by family (+1y):
+pos             DEF     FWD      GK     MID
+family                                     
+creation    0.00018 0.00028     NaN 0.00047
+defending   0.00027 0.00007     NaN 0.00084
+duels       0.00032 0.00011     NaN 0.00020
+finishing   0.00094 0.00027     NaN 0.00018
+goalkeeping     NaN     NaN 0.00264     NaN
+passing     0.00052 0.00007 0.00010 0.00029
+progression 0.00077 0.00031     NaN 0.00072
+
+  the ten largest, with the decile profile of the worst offender:
+    MID  Accurate through passes, %                   curvature 0.00449  rho +0.0075
+    GK   clean_sheet_rate                             curvature 0.00387  rho +0.0105
+    GK   Save rate, %                                 curvature 0.00351  rho +0.0396
+    GK   Prevented goals per 90                       curvature 0.00296  rho +0.0497
+    MID  Successful defensive actions per 90          curvature 0.00256  rho +0.0195
+    DEF  Goals per 90                                 curvature 0.00235  rho -0.0045
+    GK   Conceded goals per 90                        curvature 0.00218  rho -0.0092
+    DEF  Accurate passes to final third, %            curvature 0.00198  rho +0.0018
+    FWD  Accurate through passes, %                   curvature 0.00178  rho +0.0106
+    DEF  Non-penalty goals per 90                     curvature 0.00163  rho +0.0033
+
+    MID / Accurate through passes, % decile profile of the mean target:
+      +0.204  +0.130  +0.116  +0.116  +0.135  +0.122  +0.153  +0.205  +0.221
+
+========================================================================================================
+   4  WHICH RATES VARY ENOUGH TO WEIGHT A VOLUME BY
+========================================================================================================
+
+  An accuracy-weighted volume (volume x rate) is its volume under another name whenever the rate
+  barely varies.  D6 failed that way and D7 passed.  Every volume/rate pair in the vocabulary is
+  screened here BEFORE anything is proposed, by the coefficient of variation of each side.
+
+pos                        volume                               rate     n  cv_volume  cv_rate  cv_ratio  rho_product_volume  rho_product_rate  discordant_vs_volume
+DEF         Through passes per 90         Accurate through passes, % 15593     0.6602   0.8887    1.3462              0.6304            0.8016                0.2371
+DEF                  Shots per 90                 Shots on target, % 15569     0.7120   0.7900    1.1096              0.6751            0.7278                0.2282
+FWD         Through passes per 90         Accurate through passes, % 11437     0.7810   0.7759    0.9934              0.7271            0.6589                0.2098
+MID         Through passes per 90         Accurate through passes, % 13481     0.7194   0.6571    0.9135              0.7742            0.6295                0.1972
+MID                  Shots per 90                 Shots on target, % 13696     0.5771   0.5206    0.9021              0.8373            0.6802                0.1721
+FWD                  Shots per 90                 Shots on target, % 12223     0.3900   0.3411    0.8746              0.7946            0.6157                0.1963
+DEF                Crosses per 90                Accurate crosses, % 14518     0.8852   0.6647    0.7509              0.9319            0.3481                0.1066
+FWD                Crosses per 90                Accurate crosses, % 12132     0.7251   0.5359    0.7391              0.8714            0.5624                0.1516
+FWD           Smart passes per 90           Accurate smart passes, % 11364     0.8606   0.6313    0.7335              0.8437            0.5689                0.1579
+DEF           Smart passes per 90           Accurate smart passes, % 13074     0.9898   0.7126    0.7200              0.8449            0.6503                0.1428
+MID                Crosses per 90                Accurate crosses, % 13488     0.8649   0.5814    0.6723              0.8610            0.4468                0.1543
+FWD        Offensive duels per 90             Offensive duels won, % 12242     0.3216   0.2139    0.6651              0.8487            0.6003                0.1695
+FWD                  Duels per 90                       Duels won, % 12242     0.2244   0.1476    0.6579              0.7934            0.4334                0.2007
+MID           Aerial duels per 90                Aerial duels won, % 13795     0.5565   0.3607    0.6481              0.8693            0.7276                0.1542
+DEF Passes to penalty area per 90 Accurate passes to penalty area, % 16228     0.7372   0.4733    0.6420              0.9324            0.6243                0.1106
+MID           Smart passes per 90           Accurate smart passes, % 13037     0.8852   0.5577    0.6300              0.8935            0.5473                0.1314
+MID Passes to penalty area per 90 Accurate passes to penalty area, % 13768     0.5452   0.3138    0.5756              0.8984            0.5067                0.1354
+FWD Passes to penalty area per 90 Accurate passes to penalty area, % 12208     0.5645   0.3218    0.5702              0.8883            0.3796                0.1435
+MID                  Duels per 90                       Duels won, % 13805     0.2266   0.1266    0.5587              0.8279            0.2990                0.1819
+DEF           Aerial duels per 90                Aerial duels won, % 16414     0.4578   0.2362    0.5160              0.9372            0.7088                0.1067
+FWD           Aerial duels per 90                Aerial duels won, % 12238     0.6863   0.3504    0.5105              0.9205            0.6471                0.1201
+FWD            Long passes per 90            Accurate long passes, % 12076     0.7652   0.3895    0.5090              0.9080            0.3612                0.1272
+DEF                  Duels per 90                       Duels won, % 16417     0.2247   0.1117    0.4970              0.8600            0.1791                0.1628
+DEF            Long passes per 90            Accurate long passes, % 16417     0.3759   0.1821    0.4844              0.9159            0.4882                0.1239
+DEF     Progressive passes per 90     Accurate progressive passes, % 16417     0.2680   0.1230    0.4589              0.9431            0.6908                0.1011
+DEF  Passes to final third per 90  Accurate passes to final third, % 16417     0.3570   0.1631    0.4567              0.9141            0.4448                0.1253
+MID        Defensive duels per 90             Defensive duels won, % 13805     0.2825   0.1231    0.4359              0.9240            0.4467                0.1178
+FWD        Defensive duels per 90             Defensive duels won, % 12240     0.3750   0.1609    0.4291              0.9356            0.4690                0.1089
+DEF        Defensive duels per 90             Defensive duels won, % 16417     0.2621   0.1116    0.4259              0.9059            0.2138                0.1312
+DEF         Forward passes per 90         Accurate forward passes, % 16417     0.2625   0.1113    0.4238              0.9413            0.6476                0.1030
+MID            Long passes per 90            Accurate long passes, % 13785     0.5726   0.2354    0.4112              0.9461            0.4173                0.0993
+FWD               Dribbles per 90             Successful dribbles, % 12235     0.5300   0.2159    0.4073              0.9486            0.4460                0.0966
+FWD  Passes to final third per 90  Accurate passes to final third, % 12225     0.5777   0.2221    0.3844              0.9285            0.4199                0.1119
+ GK            Long passes per 90            Accurate long passes, %  3993     0.3322   0.1249    0.3759              0.9428            0.4344                0.1016
+MID        Offensive duels per 90             Offensive duels won, % 13804     0.5222   0.1956    0.3745              0.9385            0.1631                0.1064
+DEF               Dribbles per 90             Successful dribbles, % 16066     0.8853   0.3158    0.3567              0.9658            0.0712                0.0774
+DEF        Offensive duels per 90             Offensive duels won, % 16397     0.7149   0.2522    0.3528              0.9592            0.1686                0.0870
+DEF                 Passes per 90                 Accurate passes, % 16417     0.2539   0.0891    0.3509              0.9655            0.7358                0.0785
+MID               Dribbles per 90             Successful dribbles, % 13787     0.7064   0.2395    0.3391              0.9586            0.1501                0.0857
+FWD         Forward passes per 90         Accurate forward passes, % 12237     0.4776   0.1597    0.3343              0.9573            0.4779                0.0885
+MID     Progressive passes per 90     Accurate progressive passes, % 13805     0.4005   0.1298    0.3240              0.9658            0.6038                0.0774
+MID         Forward passes per 90         Accurate forward passes, % 13805     0.3764   0.1175    0.3121              0.9679            0.5566                0.0764
+MID  Passes to final third per 90  Accurate passes to final third, % 13802     0.4835   0.1508    0.3118              0.9654            0.4244                0.0788
+FWD     Progressive passes per 90     Accurate progressive passes, % 12229     0.5637   0.1747    0.3100              0.9679            0.4218                0.0753
+FWD        Vertical passes per 90        Accurate vertical passes, % 12240     0.4141   0.1256    0.3032              0.9592            0.4530                0.0856
+ GK           Aerial duels per 90                Aerial duels won, %  3887     0.5354   0.1572    0.2936              0.9568            0.0888                0.0736
+MID                 Passes per 90                 Accurate passes, % 13805     0.2926   0.0803    0.2743              0.9838            0.7570                0.0540
+MID        Vertical passes per 90        Accurate vertical passes, % 13804     0.4036   0.1106    0.2740              0.9868            0.8077                0.0469
+DEF        Vertical passes per 90        Accurate vertical passes, % 16417     0.4279   0.1154    0.2697              0.9781            0.7848                0.0598
+FWD                 Passes per 90                 Accurate passes, % 12242     0.3284   0.0845    0.2573              0.9726            0.4886                0.0706
+ GK                 Passes per 90                 Accurate passes, %  3993     0.2913   0.0696    0.2389              0.9743            0.4806                0.0674
+FWD  Short / medium passes per 90  Accurate short / medium passes, % 12242     0.3214   0.0736    0.2291              0.9814            0.6271                0.0574
+DEF  Short / medium passes per 90  Accurate short / medium passes, % 16417     0.3042   0.0619    0.2033              0.9887            0.7295                0.0445
+MID  Short / medium passes per 90  Accurate short / medium passes, % 13805     0.3114   0.0614    0.1971              0.9920            0.7642                0.0378
+FWD            Back passes per 90            Accurate back passes, % 12240     0.3418   0.0670    0.1960              0.9854            0.4487                0.0501
+MID            Back passes per 90            Accurate back passes, % 13804     0.3297   0.0525    0.1591              0.9899            0.3261                0.0412
+DEF            Back passes per 90            Accurate back passes, % 16406     0.5349   0.0655    0.1224              0.9943            0.1544                0.0304
+ GK        Vertical passes per 90        Accurate vertical passes, %  3992     0.5207   0.0398    0.0765              0.9981            0.2424                0.0175
+ GK  Short / medium passes per 90  Accurate short / medium passes, %  3992     0.4296   0.0241    0.0562              0.9987            0.2125                0.0141
+
+  a weighted volume is worth proposing only where the product is not the volume: the
+  measured threshold from the first round was a discordant share of about 0.08.
+  39 of 59 pairs clear it.
+
+m13 complete

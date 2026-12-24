@@ -1,0 +1,161 @@
+d01 -- destination performance: inputs, targets and transfer structure
+====================================================================================================
+
+One row is one observed club-to-club transfer. Prediction cutoff: transfer_cutoff.
+Development rows only; the test split is not read.
+
+1. CANDIDATE INPUTS (single-season)
+
+pos  candidates  professional  non_professional  targets  prohibited
+ GK          35            21                14        6          42
+DEF          86            71                15       10          42
+MID          86            71                15       10          42
+FWD          83            68                15       10          42
+
+The 15 non-professional inputs are identical across positions:
+   age, height, foot, minutes, matches, tier, club_tier, mv_season_start_eur, mv_pre_transfer_eur, inj_count, inj_days_out, inj_max_days, pos_primary, tier_d, club_tier_d
+
+   `tier_d` and `club_tier_d` are the KNOWN DESTINATION ENVIRONMENT -- the division and the
+   club are known the day the move happens, which is what separates them from the destination
+   outcome columns. They are candidate inputs as of specification v3.1.
+
+2. TARGETS AND THE SOURCE-METRIC PAIRING
+
+   EVERY target is the destination-season value of a metric that also exists, under exactly
+   the same name, as a source-side input. Asserted in `_dp.pairs`, not assumed.
+
+   GK -- 6 targets
+               target  y_cover  src_cover  src_median  y_median  rho_src_to_target    n
+Conceded goals per 90   1.0000     0.9957      1.2500    1.1600             0.1450 1145
+ Shots against per 90   1.0000     0.9957      4.2700    4.0200             0.1313 1145
+         Exits per 90   1.0000     0.9957      1.6900    1.6500             0.3487 1145
+   Accurate passes, %   1.0000     0.9957     81.3800   81.8000             0.3177 1145
+        Passes per 90   1.0000     0.9957     16.8700   16.9550             0.5200 1145
+Forward passes per 90   1.0000     0.9957     11.3200   11.1600             0.5731 1145
+
+   DEF -- 10 targets
+                   target  y_cover  src_cover  src_median  y_median  rho_src_to_target    n
+       Accurate passes, %   1.0000     0.9941     78.4600   78.9100             0.6294 5773
+Progressive passes per 90   1.0000     0.9941      8.1400    8.0000             0.4730 5773
+            Passes per 90   1.0000     0.9941     34.0900   34.2100             0.4527 5773
+    Forward passes per 90   1.0000     0.9941     14.9100   14.9200             0.4804 5773
+   Defensive duels per 90   1.0000     0.9941      7.0900    6.7400             0.5476 5773
+   Defensive duels won, %   1.0000     0.9940     64.0600   64.1400             0.3723 5772
+      Aerial duels per 90   1.0000     0.9941      3.8100    3.6000             0.7410 5773
+      Aerial duels won, %   0.9998     0.9924     54.2900   54.3500             0.4949 5762
+     Interceptions per 90   1.0000     0.9941      5.3800    5.0800             0.5244 5773
+   Sliding tackles per 90   1.0000     0.9941      0.4700    0.4200             0.6357 5773
+
+   MID -- 10 targets
+                   target  y_cover  src_cover  src_median  y_median  rho_src_to_target    n
+            Passes per 90   1.0000     0.9888     35.0100   34.9100             0.6683 4495
+       Accurate passes, %   1.0000     0.9888     79.8200   80.1100             0.6635 4495
+Progressive passes per 90   1.0000     0.9888      6.0400    6.0200             0.6754 4495
+        Key passes per 90   1.0000     0.9888      0.2300    0.2400             0.4440 4495
+      Smart passes per 90   1.0000     0.9888      0.7300    0.5400             0.7200 4495
+  Progressive runs per 90   1.0000     0.9888      0.8600    0.9100             0.6950 4495
+   Defensive duels per 90   1.0000     0.9888      7.1500    6.7000             0.6532 4495
+   Defensive duels won, %   1.0000     0.9888     57.1400   57.6100             0.2806 4495
+     Interceptions per 90   1.0000     0.9888      3.5800    3.5100             0.6969 4495
+             Duels won, %   1.0000     0.9888     47.1400   47.8350             0.5887 4495
+
+   FWD -- 10 targets
+                 target  y_cover  src_cover  src_median  y_median  rho_src_to_target    n
+              xG per 90   0.9993     0.9862      0.2400    0.2400             0.5624 4442
+           Goals per 90   1.0000     0.9898      0.2200    0.2300             0.3418 4461
+           Shots per 90   0.9993     0.9862      1.9100    1.9100             0.5059 4442
+  Touches in box per 90   0.9993     0.9862      2.7000    2.7600             0.5190 4442
+              xA per 90   0.9993     0.9862      0.0900    0.0900             0.3563 4442
+      Key passes per 90   0.9993     0.9862      0.3200    0.3300             0.2769 4442
+        Dribbles per 90   0.9993     0.9862      3.8500    3.5300             0.7827 4442
+Progressive runs per 90   0.9993     0.9862      1.0700    1.1100             0.7169 4442
+ Offensive duels per 90   0.9993     0.9862     11.0900   10.5800             0.7085 4442
+ Offensive duels won, %   0.9993     0.9862     35.4800   36.1400             0.5352 4442
+
+   The last column is the SAME-METRIC PERSISTENCE: Spearman between the source value of a
+   metric and its destination value. It is the dominant relationship in this objective and
+   the reference every proposed feature has to be judged against.
+
+   persistence across all 36 (position, target) pairs:  median 0.5298   min 0.1313   max 0.7827
+
+3. COVERAGE OF EVERY CANDIDATE INPUT
+
+   professional metrics, coverage distribution by position
+       min    25%    50%    75%    max
+pos                                   
+DEF 0.6084 0.9941 0.9941 0.9941 1.0000
+FWD 0.2325 0.9859 0.9862 0.9862 1.0000
+GK  0.9704 0.9957 0.9957 0.9957 1.0000
+MID 0.8553 0.9888 0.9888 0.9888 1.0000
+
+   non-professional inputs, coverage
+pos                     GK    DEF    MID    FWD
+column                                         
+age                 0.9983 0.9997 1.0000 0.9991
+club_tier           0.9870 0.9935 0.9866 0.9898
+club_tier_d         0.9957 0.9941 0.9947 0.9942
+foot                0.9087 0.9185 0.9243 0.9095
+height              0.9235 0.8900 0.8986 0.8951
+inj_count           1.0000 1.0000 1.0000 1.0000
+inj_days_out        1.0000 1.0000 1.0000 1.0000
+inj_max_days        1.0000 1.0000 1.0000 1.0000
+matches             1.0000 1.0000 1.0000 1.0000
+minutes             1.0000 1.0000 1.0000 1.0000
+mv_pre_transfer_eur 0.8643 0.8462 0.8583 0.8498
+mv_season_start_eur 0.6139 0.5753 0.5988 0.5729
+pos_primary            NaN 1.0000 1.0000 1.0000
+tier                1.0000 1.0000 1.0000 1.0000
+tier_d              1.0000 1.0000 1.0000 1.0000
+
+   NOTE  `height` and `foot` are read with 0 / empty treated as MISSING, which is what the
+   raw layer states they mean. The coverage above is therefore the honest figure, not the
+   non-null rate.
+
+   professional metrics below 0.50 coverage: 1 of 231 cells
+pos
+FWD    1
+   the ten thinnest:
+pos                column  coverage
+FWD Penalty conversion, %    0.2325
+
+4. THE TWO COMPETITIVE ENVIRONMENTS
+
+pos  rows  tier_s_median  tier_d_median  same_tier  moves_up  moves_down  rho_tier_s_d  club_tier_cover  club_tier_d_cover  rho_club_tier_s_d
+ GK  1150         6.0000         6.0000     0.6470    0.1861      0.1670        0.7070           0.9870             0.9957            -0.0202
+DEF  5807         6.0000         6.0000     0.6675    0.1760      0.1565        0.7443           0.9935             0.9941             0.0701
+MID  4546         6.0000         6.0000     0.6623    0.1758      0.1619        0.7537           0.9866             0.9947             0.0188
+FWD  4507         6.0000         6.0000     0.6390    0.1806      0.1804        0.7289           0.9898             0.9942             0.0280
+
+   League tier is 1-8 (1 strongest). `moves_up` is tier_d < tier_s.
+   Club tier is 1-4 within the competition-season (1 strongest).
+
+5. TRANSFER LINKAGE
+
+pos  rows  gap_median  start_gap_days_median  same_period  cross_calendar  is_return  same_club_family  internal_club_move  arrival_dated
+ GK  1150      1.0000               365.0000       0.0243          0.0461     0.0226            0.0000              0.0000         0.0496
+DEF  5807      1.0000               365.0000       0.0150          0.0637     0.0258            0.0000              0.0000         0.0475
+MID  4546      1.0000               365.0000       0.0165          0.0629     0.0260            0.0000              0.0000         0.0466
+FWD  4507      1.0000               365.0000       0.0202          0.0677     0.0300            0.0000              0.0000         0.0568
+
+   GK   transfer_evidence  {'corroborated': np.float64(0.5235), 'inferred': np.float64(0.2609), 'verified': np.float64(0.2157)}
+   GK   stratum            {'primary': np.float64(1.0)}
+   GK   club_level_d       {'first': np.float64(0.9843), 'reserve': np.float64(0.0139), 'U23': np.float64(0.0017)}
+   GK   fmt_d              {'european': np.float64(0.733), 'calendar': np.float64(0.267)}
+
+   DEF  transfer_evidence  {'corroborated': np.float64(0.5054), 'inferred': np.float64(0.2587), 'verified': np.float64(0.2359)}
+   DEF  stratum            {'primary': np.float64(1.0)}
+   DEF  club_level_d       {'first': np.float64(0.9812), 'reserve': np.float64(0.0174), 'U23': np.float64(0.0007), 'youth': np.float64(0.0005)}
+   DEF  fmt_d              {'european': np.float64(0.7319), 'calendar': np.float64(0.2681)}
+
+   MID  transfer_evidence  {'corroborated': np.float64(0.5341), 'inferred': np.float64(0.2453), 'verified': np.float64(0.2206)}
+   MID  stratum            {'primary': np.float64(1.0)}
+   MID  club_level_d       {'first': np.float64(0.9853), 'reserve': np.float64(0.0141), 'youth': np.float64(0.0004), 'U23': np.float64(0.0002)}
+   MID  fmt_d              {'european': np.float64(0.742), 'calendar': np.float64(0.258)}
+
+   FWD  transfer_evidence  {'corroborated': np.float64(0.5239), 'inferred': np.float64(0.2512), 'verified': np.float64(0.225)}
+   FWD  stratum            {'primary': np.float64(1.0)}
+   FWD  club_level_d       {'first': np.float64(0.9842), 'reserve': np.float64(0.0144), 'youth': np.float64(0.0007), 'U23': np.float64(0.0004)}
+   FWD  fmt_d              {'european': np.float64(0.7222), 'calendar': np.float64(0.2778)}
+
+====================================================================================================
+d01 complete. 36 targets over 4 positions; every one paired to a source-side metric.

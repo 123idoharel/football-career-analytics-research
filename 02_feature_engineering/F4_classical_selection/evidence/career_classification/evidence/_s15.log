@@ -1,0 +1,132 @@
+   clsA_GK_single          34 features, 5 missingness groups, n=110
+   clsA_DEF_single         93 features, 12 missingness groups, n=500
+   clsA_MID_single         93 features, 10 missingness groups, n=500
+   clsA_FWD_single         91 features, 10 missingness groups, n=398
+   clsB_GK_single          34 features, 5 missingness groups, n=211
+   clsB_DEF_single         93 features, 12 missingness groups, n=500
+   clsB_MID_single         93 features, 10 missingness groups, n=500
+   clsB_FWD_single         91 features, 10 missingness groups, n=500
+   clsA_GK_multi           65 features, 9 missingness groups, n=330
+   clsA_DEF_multi         149 features, 19 missingness groups, n=500
+   clsA_MID_multi         151 features, 16 missingness groups, n=500
+   clsA_FWD_multi         150 features, 17 missingness groups, n=500
+   clsB_GK_multi           65 features, 9 missingness groups, n=319
+   clsB_DEF_multi         149 features, 19 missingness groups, n=500
+   clsB_MID_multi         151 features, 14 missingness groups, n=500
+   clsB_FWD_multi         150 features, 16 missingness groups, n=500
+============================================================================================================
+s15 -- alternative association measures
+============================================================================================================
+
+   1652 of 1652 feature-cells scored on every measure. 30 restricted permutations per dataset for
+   the distance-correlation null, on a seeded subsample of up to 500 rows.
+
+1. SOMERS D -- the ordinal coefficient for three ordered classes
+
+   Somers D (Kendall tau-c) is the standard ordinal association coefficient when the two
+   variables have different numbers of levels, and it handles the heavy tie structure of a
+   three-level target explicitly. It is therefore the most defensible single alternative to
+   Spearman rho for criterion 2.
+
+   rank correlation with |rho|          0.9934
+   mean absolute difference             0.0258
+   verdicts that change at a 0.10 cut   185 of 1652 (11.20%)
+   selections that change if D replaces rho   26 of 1652 (1.57%)
+
+   VERDICT: Somers D measures the same monotone ordinal association as Spearman on the same
+   ranks. The two agree almost perfectly here, so substituting it would change little, add a
+   threshold with no published small-effect benchmark of its own, and forfeit the Cohen
+   convention that justifies 0.10. No advantage on our data.
+
+2. DISTANCE CORRELATION -- the test for non-monotonic dependence
+
+   Distance correlation is zero if and only if the variables are independent, so unlike
+   Spearman it detects dependence of any shape. It is the strongest candidate for the brief`s
+   concern about nonlinear and non-monotonic relationships.
+
+   flagged by dCor (permutation p <= 0.05) but NOT selected by 2-of-3   72
+   selected by 2-of-3 but NOT flagged by dCor                           197
+   rank correlation of dCor with eta^2  0.878;  with |rho|  0.877;  with max|d|  0.771
+
+   Of the 72 dCor-only cells, criteria passed under the approved rule:
+      0 criteria:   34 cells
+      1 criteria:   38 cells
+
+   By block:
+      (block assignment is in s16_stats.csv; counts by dataset below)
+      clsA_DEF_multi          11
+      clsA_DEF_single          5
+      clsA_FWD_multi           9
+      clsA_MID_multi           7
+      clsA_MID_single          2
+      clsB_DEF_multi           6
+      clsB_DEF_single          7
+      clsB_FWD_multi           8
+      clsB_FWD_single          2
+      clsB_GK_single           1
+      clsB_MID_multi          11
+      clsB_MID_single          3
+
+   THE DECISIVE TEST -- genuinely non-monotonic cells, where |rho| is small but one Cliff
+   contrast is large. If dCor adds anything, it must find these.
+      120 such cells exist.
+      dCor flags    6 of them (5.0%)
+      2-of-3 selects  16 of them (13.3%)
+
+   If dCor were added as a fourth criterion in a 2-of-4 rule:
+      2-of-3 selects 820 of 1652 (49.6%)
+      2-of-4 selects 858 (51.9%), i.e. +38
+
+   VERDICT: see section 6.
+
+3. WHY A FOURTH CRITERION COSTS MORE THAN IT LOOKS
+
+   Holding k = 2 while raising m from 3 to 4 makes selection strictly easier: every feature
+   that passed two of the original three still passes, and new pairings qualify. The null pass
+   rate rises accordingly. To keep the error rate fixed, k would have to rise to 3, which
+   changes the rule rather than supplementing the measures -- and a 3-of-4 rule would reject
+   features the approved rule currently keeps on two strong criteria.
+
+4. REPEATED OBSERVATIONS ARE NOT A MEASURE PROBLEM
+
+   No association measure -- not Spearman, not Cliff, not Somers D, not distance correlation --
+   accounts for repeated observations of the same player. Clustering affects the SAMPLING
+   VARIABILITY of an estimate, not the quantity being estimated, so it is addressed by the
+   restricted player-block permutation null that is already in place. Substituting any measure
+   would leave the dependence exactly where it is. This is recorded so the dependence issue is
+   not mistaken for something a new statistic could fix.
+
+5. CLASS-SPECIFIC SIGNAL IS ALREADY COVERED BY THE EXISTING CLIFF CRITERION
+
+   The brief asks about features that distinguish one career-outcome class rather than the whole
+   ordered target. The three Cliff contrasts are computed separately and the criterion takes
+   their MAXIMUM, so a feature separating only Elite from Superstar already passes that
+   criterion on its own.
+
+   dominant contrast           cells  selected    sel %  med |rho|
+   ----------------------------------------------------------------
+   Elite->Superstar              279        18     6.5%      0.014
+   Regular->Elite                212        63    29.7%      0.074
+   Regular->Superstar           1062       682    64.2%      0.121
+
+   Cells where Elite->Superstar separates (|d| >= 0.147) while Regular->Elite does not (< 0.10)
+   -- the features a purely monotone criterion would miss:
+      216 cells, 80 selected (37.0%), median |rho| 0.052.
+      Of the selected ones, 27 pass Spearman and 53 do not -- the latter are kept by the Cliff
+      criterion alone in combination with eta^2.
+
+6. RECOMMENDATION ON MEASURES
+
+   Keep the three approved measures. Specifically:
+
+   - Somers D is equivalent to Spearman here (rank correlation %.3f, %.2f%% of selections
+     change) and would cost the published 0.10 benchmark. No advantage.
+   - Distance correlation does detect non-monotonic dependence, but the per-contrast Cliff
+     criterion already covers the class-specific case that motivates it, and adding a fourth
+     criterion to a 2-of-m rule raises the null pass rate without raising k.
+   - Clustering is handled by the permutation null, not by any choice of measure.
+   - The class-specific case the brief raises is the one place a measure could have been
+     missing, and section 5 shows the existing Cliff criterion already handles it.
+
+written: s15_measures.csv, s15_measures.txt
+exit=0

@@ -1,0 +1,274 @@
+# -*- coding: utf-8 -*-
+"""STAGE 1 / s07 - the destination-performance arrival population.
+
+Section 3 of the approved methodology, implemented literally:
+  3.1 source and destination at SPELL level (a spell = one continuous stay at one club, which at this
+      grain is a club-season; a club-season covering a league and a cup is ONE spell, not a transfer);
+      cross-season and within-season moves; returns; non-adjacent seasons; >=900 destination minutes.
+  3.2 transfer_evidence in {verified, corroborated, inferred}, from Transfermarkt records on normalised
+      club names; gap <= 1 is the primary population, gap >= 2 a separately reported stratum.
+  3.4 within-season observations are kept only where a Transfermarkt date can order them; source
+      performance is the source SPELL, which is already truncated at the transfer; labels come from the
+      destination spell.
+The ordered club history is built on the SENIOR universe (all competitions except the 52 youth exports),
+not on the 131-league scope: building it on the scope alone would reconnect a move through an unobserved
+club into a direct transfer that never happened. The scope filter is applied afterwards, as section 3.3
+orders it.
+
+Output: data/_core/s07_arrivals.parquet
+READ-ONLY on every source.
+"""
+import os, re, sys, json, hashlib, datetime, unicodedata
+import pandas as pd, numpy as np
+
+ROOT = r"C:\Users\idoha\OneDrive\שולחן העבודה\עבודות סמסטר ד'\סדנת הכנה לפרוייקט\Full Project\Final Data"
+STG  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CORE = os.path.join(STG, 'data', '_core'); LOGS = os.path.join(STG, 'logs')
+REF  = os.path.join(STG, 'reference')
+def P(*a): print(*a); sys.stdout.flush()
+def F(n): return format(int(n), ',')
+LOG = {'script': 's07_destination.py', 'run_utc': datetime.datetime.utcnow().isoformat(),
+       'checks': [], 'findings': []}
+def chk(n, g, e=None):
+    LOG['checks'].append({'check': n, 'observed': int(g), 'expected': e,
+                          'status': 'MATCH' if (e is None or g == e) else 'DIFF'})
+    P("  %-44s %10s %s" % (n, F(g), '' if e is None else '[published %s] %+d' % (F(e), g - e)))
+
+# ---------------------------------------------------------------- 1. the ordered senior club history
+YOUTH = set(pd.read_csv(os.path.join(ROOT, 'tiers', 'youth_tiers.csv'),
+                        encoding='utf-8-sig').competition)
+C = pd.read_parquet(os.path.join(CORE, 's06_club_seasons.parquet'))
+chk('club_seasons_all_competitions', len(C))
+C = C[~C.comp.isin(YOUTH)].copy()
+chk('club_seasons_senior_universe', len(C))
+chk('senior_player_seasons', C.groupby(['pid', 'season']).ngroups, 758622)
+
+# ---------------------------------------------------------------- 2. Transfermarkt records
+def norm(s):
+    if s is None or (isinstance(s, float) and np.isnan(s)): return ''
+    s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode('ascii').lower()
+    s = re.sub(r'\(.*?\)', ' ', s)
+    s = re.sub(r'[^a-z0-9 ]', ' ', s)
+    toks = [t for t in s.split() if t not in {
+        'fc', 'cf', 'sc', 'ac', 'cd', 'ad', 'sv', 'tsv', 'vfl', 'vfb', 'fk', 'nk', 'hk', 'ks',
+        'as', 'ss', 'us', 'rc', 'sk', 'if', 'bk', 'ik', 'aif', 'club', 'de', 'futbol', 'calcio',
+        'city', 'the', 'u21', 'u23', 'u19', 'ii', 'b', 'reserves', 'reserve', 'youth'}]
+    return ' '.join(toks) if toks else re.sub(r'[^a-z0-9]', '', s)
+
+TR = pd.read_csv(os.path.join(ROOT, 'Values_Transfers_Injuries', 'transfers.csv'),
+                 encoding='utf-8-sig', low_memory=False,
+                 usecols=['wyscout_id', 'date', 'from_club', 'to_club', 'is_loan'])
+chk('transfermarkt_transfer_rows', len(TR))
+TR['wy'] = TR.wyscout_id.astype('Int64').astype(str)
+TR['dt'] = pd.to_datetime(TR.date, format='%d/%m/%Y', errors='coerce')   # day-first, verified
+chk('transfer_rows_with_an_unparsable_date', int(TR.dt.isna().sum()))
+TR = TR[TR.dt.notna()].copy()
+NM = {}
+for s in pd.unique(pd.concat([TR.from_club, TR.to_club, C.club]).dropna()):
+    NM[s] = norm(s)
+TR['f_n'] = TR.from_club.map(NM); TR['t_n'] = TR.to_club.map(NM)
+C['club_n'] = C.club.map(NM)
+PSEUDO = {norm(x) for x in ['Without Club', 'Retired', 'Career break', 'Unknown', 'Ban',
+                            'Suspended', 'Pensioner']}
+TRr = TR[~TR.t_n.isin(PSEUDO) & ~TR.f_n.isin(PSEUDO)].copy()
+chk('transfer_rows_after_removing_status_pseudo_clubs', len(TRr))
+# the TM identifier is the Wyscout id, so map it onto the canonical player key through s06
+W2P = C[['wy', 'pid']].drop_duplicates()
+TRr = TRr.merge(W2P, on='wy', how='inner')
+chk('transfer_rows_matched_to_a_canonical_player', len(TRr))
+IN_T  = set(zip(TRr.pid, TRr.t_n))                      # player arrived at this club (any date)
+OUT_F = set(zip(TRr.pid, TRr.f_n))
+PAIR  = set(zip(TRr.pid, TRr.f_n, TRr.t_n))
+DATED = TRr.groupby(['pid', 't_n']).dt.apply(list).to_dict()
+
+# ---------------------------------------------------------------- 3. order the club history
+# within-season order comes from the Transfermarkt arrival date at the destination club; a multi-club
+# player-season with no such date is NOT ordered by assumption (section 3.4)
+C['season_start_d'] = pd.to_datetime(C.season_start, errors='coerce')
+C['season_end_d'] = pd.to_datetime(C.season_end, errors='coerce')
+mc = C.groupby(['pid', 'season']).club.transform('size')
+C['multi_club_season'] = mc > 1
+chk('senior_multi_club_player_seasons', C[C.multi_club_season].groupby(['pid', 'season']).ngroups)
+
+def arrival_date(pid, cn, s0, s1):
+    cand = [d for d in DATED.get((pid, cn), ())
+            if (pd.isna(s0) or d >= s0 - pd.Timedelta(days=90)) and (pd.isna(s1) or d <= s1)]
+    return min(cand) if cand else pd.NaT
+need = C[C.multi_club_season]
+ad = [arrival_date(p, c, a, b) for p, c, a, b
+      in zip(need.pid, need.club_n, need.season_start_d, need.season_end_d)]
+C['tm_arrival_date'] = pd.NaT
+C.loc[need.index, 'tm_arrival_date'] = ad
+dat = C[C.multi_club_season].groupby(['pid', 'season']).tm_arrival_date.apply(lambda s: s.notna().sum())
+tot = C[C.multi_club_season].groupby(['pid', 'season']).size()
+chk('multi_club_seasons_where_every_club_is_datable', int((dat == tot).sum()))
+chk('multi_club_seasons_where_no_club_is_datable', int((dat == 0).sum()))
+# a season is orderable when at least n-1 of its n clubs carry a date (the undated one is the opener)
+ORDERABLE = set((dat >= tot - 1)[(dat >= tot - 1)].index)
+chk('multi_club_seasons_that_are_orderable', len(ORDERABLE))
+# section 3.4's datable share is measured on its own candidate definition - two clubs each >=450 minutes
+cand = C[C.multi_club_season].groupby(['pid', 'season']).apply(
+    lambda d: (d.minutes >= 450).sum() >= 2, include_groups=False)
+CAND = set(cand[cand].index)
+chk('section_3_4_usable_candidates_two_clubs_over_450', len(CAND), 12988)
+chk('usable_candidates_that_are_datable', len(CAND & ORDERABLE))
+P("  datable share of the usable candidates: %.2f%%   [section 3.4 reports 84.39%%]"
+  % (100.0 * len(CAND & ORDERABLE) / max(len(CAND), 1)))
+
+C['_key'] = list(zip(C.pid, C.season))
+C['orderable'] = (~C.multi_club_season) | C._key.isin(ORDERABLE)
+# UNRESOLVED CASE, reported not resolved (section 10): section 3.4 forbids ordering a within-season
+# move by assumption, and the resulting WITHIN-SEASON arrival is therefore dropped below. It says
+# nothing about the CROSS-season adjacency that an unordered multi-club season also sits inside - its
+# first and last club are then undetermined. Dropping those seasons outright would discard every
+# cross-season arrival on either side of them. Here the sequence alone falls back to minutes
+# descending, the fallback is flagged on every affected arrival (src_order_inferred /
+# dst_order_inferred) and counted, and no arrival is admitted or excluded on its basis.
+C['_ord'] = C.tm_arrival_date
+C['_ord_fallback'] = C.multi_club_season & C.tm_arrival_date.isna()
+C['_ord2'] = np.where(C._ord.notna(), 0, 1)
+chk('club_seasons_sequenced_by_the_minutes_fallback', int(C._ord_fallback.sum()))
+
+# ---------------------------------------------------------------- 4. consecutive pairs = arrivals
+C = C.sort_values(['pid', 'season', '_ord2', '_ord', 'minutes', 'club'],
+                  ascending=[True, True, True, True, False, True]).reset_index(drop=True)
+C['k'] = C.groupby('pid').cumcount()
+a = C; b = C.copy(); b['k'] = b.k - 1
+A = a.merge(b, on=['pid', 'k'], suffixes=('_s', '_d'))
+A = A[A.club_s != A.club_d].copy()
+A['gap'] = A.season_d - A.season_s
+chk('STARTING_POPULATION_all_distinct_club_transitions', len(A))
+# section 3.4 says a within-season move that no Transfermarkt date can order is dropped rather than
+# ordered by assumption. Its own arithmetic does not compose with the 13,318 within-season arrivals of
+# section 3.3's primary population, so BOTH readings are carried and counted; nothing is excluded here.
+A['within_season_datable'] = ~((A.gap == 0) & (A._ord_fallback_s | A._ord_fallback_d))
+chk('within_season_arrivals_no_date_can_order', int((~A.within_season_datable).sum()))
+A['src_order_inferred'] = A._ord_fallback_s
+A['dst_order_inferred'] = A._ord_fallback_d
+chk('arrivals_whose_sequence_used_the_minutes_fallback',
+    int((A.src_order_inferred | A.dst_order_inferred).sum()))
+A = A[A.minutes_d >= 900].copy()
+chk('after_the_900_minute_destination_condition', len(A))
+chk('players', A.pid.nunique())
+P("  gap distribution: %s" % A.gap.clip(upper=5).value_counts().sort_index().to_dict())
+A = A[A.in_scope_s.astype(bool) & A.in_scope_d.astype(bool)].copy()
+chk('both_competitions_in_the_common_scope', len(A), 113744)
+chk('both_in_scope_players', A.pid.nunique(), 52793)
+P("  gap distribution: %s  [published 0->15,825 1->110,448 2->8,030 3->2,143 4->911 5+->725]"
+  % A.gap.clip(upper=5).value_counts().sort_index().to_dict())
+A['stratum'] = np.where(A.gap <= 1, 'primary', 'lower_evidence')
+PR = A[A.stratum == 'primary']
+chk('PRIMARY_gap_at_most_1_reading_B_all_within_season', len(PR), 105855)
+chk('PRIMARY_gap_at_most_1_reading_A_datable_only',
+    int(PR.within_season_datable.sum()), 105855)
+chk('PRIMARY_players_reading_B', PR.pid.nunique(), 49468)
+chk('primary_within_season_reading_B', int((PR.gap == 0).sum()), 13318)
+chk('primary_within_season_reading_A', int(((PR.gap == 0) & PR.within_season_datable).sum()), 13318)
+chk('primary_cross_season', int((PR.gap == 1).sum()), 92537)
+# the predictive inputs are read off the SOURCE season, so that season must itself be an eligible
+# player-season of section 2.6 - otherwise not even slot s1 can be populated (section 6.3)
+EL = pd.read_parquet(os.path.join(CORE, 's02_depth.parquet'), columns=['pid', 'season'])
+ELS = set(zip(EL.pid, EL.season))
+A['src_season_eligible'] = [(p, s) in ELS for p, s in zip(A.pid, A.season_s)]
+chk('arrivals_whose_source_season_is_not_an_eligible_player_season',
+    int((~A.src_season_eligible).sum()))
+PR = A[A.stratum == 'primary']
+chk('PRIMARY_reading_A_and_eligible_source',
+    int((PR.within_season_datable & PR.src_season_eligible).sum()), 105855)
+chk('PRIMARY_reading_B_and_eligible_source', int(PR.src_season_eligible.sum()), 105855)
+chk('PRIMARY_reading_B_eligible_source_players',
+    PR[PR.src_season_eligible].pid.nunique(), 49468)
+
+# ---------------------------------------------------------------- 5. transfer evidence
+A['ev_pair'] = [(p, f, t) in PAIR for p, f, t in zip(A.pid, A.club_n_s, A.club_n_d)]
+A['ev_in'] = [(p, t) in IN_T for p, t in zip(A.pid, A.club_n_d)]
+A['ev_out'] = [(p, f) in OUT_F for p, f in zip(A.pid, A.club_n_s)]
+A['transfer_evidence'] = np.where(A.ev_pair, 'verified',
+                          np.where(A.ev_in | A.ev_out, 'corroborated', 'inferred'))
+ev = A[A.stratum == 'primary'].transfer_evidence.value_counts(normalize=True) * 100
+P("  evidence on the primary population: verified %.1f%% corroborated %.1f%% inferred %.1f%%"
+  "   [published 15.8 / 43.3 / 36.0]"
+  % (ev.get('verified', 0), ev.get('corroborated', 0), ev.get('inferred', 0)))
+for g, lab in ((0, '0'), (1, '1'), (2, '2'), (3, '3'), (4, '4')):
+    s = A[A.gap == g]
+    if len(s): P("    gap %s: %s arrivals, exact pair on record %.1f%%"
+                 % (lab, F(len(s)), 100 * s.ev_pair.mean()))
+s = A[A.gap >= 5]
+P("    gap 5+: %s arrivals, exact pair on record %.1f%%" % (F(len(s)), 100 * s.ev_pair.mean()))
+
+# ---------------------------------------------------------------- 6. depth, position, returns
+D = pd.read_parquet(os.path.join(CORE, 's02_depth.parquet'), columns=['pid', 'season', 'qual_rank'])
+D = D.rename(columns={'season': 'season_s', 'qual_rank': 'depth_src'})
+A = A.merge(D, on=['pid', 'season_s'], how='left')
+# qualifying seasons at or before the source season, capped at five; a source season that is not itself
+# eligible takes the count of the last eligible season at or before it
+QS = pd.read_parquet(os.path.join(CORE, 's02_depth.parquet'), columns=['pid', 'season', 'qual_rank'])
+QS = QS.sort_values(['pid', 'season'])
+def depth_at(pid_arr, season_arr):
+    idx = QS.set_index('pid')
+    out = []
+    g = {k: (v.season.values, v.qual_rank.values) for k, v in QS.groupby('pid')}
+    for p, s in zip(pid_arr, season_arr):
+        v = g.get(p)
+        if v is None: out.append(0); continue
+        n = int((v[0] <= s).sum()); out.append(min(n, 5))
+    return out
+A['depth'] = depth_at(A.pid.values, A.season_s.values)
+PR = A[A.stratum == 'primary']
+dd = PR.depth.value_counts().sort_index().to_dict()
+P("  primary depth distribution: %s" % dd)
+P("  [published 1->22,344 2->21,180 3->17,225 4->13,582 5->31,523]")
+for k, e in ((1, 22344), (2, 21180), (3, 17225), (4, 13582), (5, 31523)):
+    chk('primary_depth_%d' % k, int(dd.get(k, 0)), e)
+A['setting'] = np.where(A.depth <= 1, 'single', 'multi')
+chk('primary_single_season_setting', int((PR.depth <= 1).sum()), 22344)
+
+POSMAP = pd.read_csv(os.path.join(ROOT, 'research', 'academic_research', 'full_research',
+                                  'feature_engineering', 'measurement', 'revision9',
+                                  'out', 'posmap.csv'), encoding='utf-8-sig') \
+    if os.path.exists(os.path.join(ROOT, 'research', 'academic_research', 'full_research',
+                                   'feature_engineering', 'measurement', 'revision9',
+                                   'out', 'posmap.csv')) else None
+E = pd.read_parquet(os.path.join(CORE, 's02_player_seasons.parquet'), columns=['pid', 'season', 'pos'])
+A = A.merge(E.rename(columns={'season': 'season_d', 'pos': 'pos'}), on=['pid', 'season_d'], how='left')
+PR = A[A.stratum == 'primary']
+pc = PR.pos.value_counts().to_dict()
+P("  primary position distribution: %s   [published ATT 39,374 DEF 39,264 MID 20,867 GK 6,350]" % pc)
+for p, e in (('FWD', 39374), ('DEF', 39264), ('MID', 20867), ('GK', 6350)):
+    chk('primary_pos_%s' % p, int(pc.get(p, 0)), e)
+
+# a return is an arrival at a club the player has represented at any earlier point of the observed
+# history - not only one he was last seen leaving
+HIST = {}
+for p, s, c in zip(C.pid, C.season, C.club):
+    HIST.setdefault(p, []).append((s, c))
+A['is_return'] = [any(cc == cd and ss < sd for ss, cc in HIST.get(p, ()))
+                  for p, sd, cd in zip(A.pid, A.season_d, A.club_d)]
+chk('primary_returns', int(A[A.stratum == 'primary'].is_return.sum()), 9273)
+A['obs_id'] = ['DP_' + p + '_' + str(int(s)) + '_' + str(c)[:24]
+               for p, s, c in zip(A.pid, A.season_d, A.club_d)]
+chk('duplicate_observation_ids', int(A.obs_id.duplicated().sum()))
+
+# The dataset is built on the LITERAL text of section 3.4 (reading A) plus an eligible source season.
+# Reading B - admitting every within-season arrival - reconciles considerably better against section
+# 3.3's reference figures, and the choice between them is referred for approval (section 10), not made
+# here. Both are one filter apart: within_season_datable separates them.
+A['in_primary_dataset'] = ((A.stratum == 'primary') & A.within_season_datable
+                           & A.src_season_eligible)
+chk('ARRIVALS_ADMITTED_TO_THE_DATASETS_reading_A', int(A.in_primary_dataset.sum()))
+chk('recoverable_by_switching_to_reading_B',
+    int(((A.stratum == 'primary') & ~A.within_season_datable & A.src_season_eligible).sum()))
+A = A.drop(columns=[c for c in A.columns if c.startswith('_key')])
+for c in A.columns:
+    if A[c].dtype == object and len(A) and isinstance(A[c].dropna().iloc[0] if A[c].notna().any()
+                                                      else '', tuple):
+        A[c] = A[c].astype(str)
+f = os.path.join(STG, 'investigation', 'out', 'm05_arrivals_PRE_CORRECTION.parquet')
+A.to_parquet(f, index=False, compression='zstd')
+P("saved s07_arrivals.parquet  %.1f MB  %s x %d" % (os.path.getsize(f) / 1e6, F(len(A)), A.shape[1]))
+LOG['output'] = {'rows': int(len(A)), 'cols': int(A.shape[1]),
+                 'sha256': hashlib.sha256(open(f, 'rb').read()).hexdigest()}
+json.dump(LOG, open(os.path.join(STG, 'investigation', 'out', 'm05_s07_PRE_CORRECTION.json'), 'w', encoding='utf-8'),
+          indent=1, ensure_ascii=False)
+bad = [c for c in LOG['checks'] if c['status'] == 'DIFF']
+P("\nchecks: %d MATCH, %d DIFF" % (len(LOG['checks']) - len(bad), len(bad)))

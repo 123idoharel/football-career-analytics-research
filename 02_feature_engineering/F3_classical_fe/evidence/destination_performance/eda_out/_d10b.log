@@ -1,0 +1,75 @@
+d10b -- per-position norm variants: resolving the goalkeeper coverage cost
+====================================================================================================================
+
+1. THE THREE VARIANTS
+
+   variant                                       cover      |rho|  |partial|   positional
+   A per-position gate 10                       0.7985     0.1572     0.0653        79.9%
+   B per-position gate 5                        0.9226     0.1756     0.0768        92.3%
+   C per-position gate 5 + pooled fallback      0.9463     0.1764     0.0728        92.3%
+   pooled (round two, for reference)            0.9430     0.1337        n/a        0.0%
+
+   `positional` is the share of rows served by a position-specific cell rather than the
+   pooled fallback.
+
+2. COVERAGE BY POSITION
+
+   pos                 A gate 10               B gate 5    C gate 5 + fallback
+   GK                     0.1861                 0.4678                 0.9400
+   DEF                    0.8567                 0.9392                 0.9463
+   MID                    0.7985                 0.9226                 0.9463
+   FWD                    0.7357                 0.9033                 0.9445
+
+3. ASSOCIATION BY POSITION  (median |rho| / median |partial rho|)
+
+   pos                     A                  B                  C pooled |rho|
+   GK        0.2067 / 0.1495    0.1850 / 0.1204    0.1993 / 0.1397       0.1837
+   DEF       0.2170 / 0.1007    0.2472 / 0.1030    0.2454 / 0.1019       0.1755
+   MID       0.1808 / 0.0570    0.1988 / 0.0614    0.1977 / 0.0616       0.1637
+   FWD       0.1112 / 0.0468    0.1383 / 0.0677    0.1251 / 0.0547       0.0797
+
+4. VARIANT C AGAINST THE POOLED NORM, PER TARGET
+
+   pos   target                                 rho   partial    pooled     delta    cover
+   GK    Conceded goals per 90              +0.2082   +0.1828   +0.2263   -0.0181   0.9322
+   GK    Shots against per 90               +0.1980   +0.1631   +0.2269   -0.0289   0.9322
+   GK    Exits per 90                       +0.2006   +0.1088   +0.2188   -0.0182   0.9322
+   GK    Accurate passes, %                 +0.1001   +0.0392   +0.0827   +0.0174   0.9478
+   GK    Passes per 90                      +0.1929   +0.1164   +0.0946   +0.0983   0.9478
+   GK    Forward passes per 90              +0.3525   +0.1632   +0.1486   +0.2040   0.9478
+   DEF   Accurate passes, %                 +0.2881   +0.1054   +0.2781   +0.0100   0.9463
+   DEF   Progressive passes per 90          +0.2027   +0.0984   +0.1518   +0.0508   0.9463
+   DEF   Passes per 90                      +0.2971   +0.1670   +0.1992   +0.0979   0.9463
+   DEF   Forward passes per 90              +0.1562   +0.0780   +0.0793   +0.0768   0.9463
+   DEF   Defensive duels per 90             +0.1746   +0.0692   +0.1245   +0.0500   0.9463
+   DEF   Defensive duels won, %             +0.1115   +0.0445   +0.1300   -0.0185   0.9463
+   DEF   Aerial duels per 90                +0.2883   +0.1097   +0.2661   +0.0221   0.9463
+   DEF   Aerial duels won, %                +0.1086   +0.0200   +0.0585   +0.0501   0.9463
+   DEF   Interceptions per 90               +0.2911   +0.1304   +0.2579   +0.0331   0.9463
+   DEF   Sliding tackles per 90             +0.2906   +0.1126   +0.3100   -0.0194   0.9463
+   MID   Passes per 90                      +0.1657   +0.0575   +0.1373   +0.0284   0.9463
+   MID   Accurate passes, %                 +0.2286   +0.0550   +0.2395   -0.0108   0.9463
+   MID   Progressive passes per 90          +0.2249   +0.0790   +0.2011   +0.0238   0.9463
+   MID   Key passes per 90                  +0.1192   +0.0617   +0.0959   +0.0233   0.9463
+   MID   Smart passes per 90                +0.4103   +0.0767   +0.4817   -0.0714   0.9463
+   MID   Progressive runs per 90            +0.2192   +0.0761   +0.2254   -0.0062   0.9463
+   MID   Defensive duels per 90             +0.1636   +0.0362   +0.1003   +0.0633   0.9463
+   MID   Defensive duels won, %             +0.2077   +0.1499   +0.1761   +0.0317   0.9463
+   MID   Interceptions per 90               +0.1877   +0.0616   +0.1512   +0.0365   0.9463
+   MID   Duels won, %                       +0.0969   +0.0189   +0.0656   +0.0313   0.9463
+   FWD   xG per 90                          +0.1227   +0.0215   +0.0491   +0.0736   0.9445
+   FWD   Goals per 90                       +0.0943   +0.0534   +0.0478   +0.0466   0.9445
+   FWD   Shots per 90                       +0.1614   +0.0667   +0.0627   +0.0986   0.9445
+   FWD   Touches in box per 90              +0.1276   +0.0521   +0.0698   +0.0578   0.9445
+   FWD   xA per 90                          +0.1351   +0.0827   +0.1046   +0.0306   0.9445
+   FWD   Key passes per 90                  +0.1176   +0.0798   +0.0896   +0.0280   0.9445
+   FWD   Dribbles per 90                    +0.1213   +0.0178   +0.1139   +0.0074   0.9445
+   FWD   Progressive runs per 90            +0.1782   +0.0484   +0.2404   -0.0623   0.9445
+   FWD   Offensive duels per 90             +0.1556   +0.0560   +0.0543   +0.1013   0.9445
+   FWD   Offensive duels won, %             +0.1222   +0.0695   +0.1037   +0.0185   0.9445
+
+   variant C is the stronger of the two on 27 of 36 (position, target) pairs
+   all signs positive: True
+
+====================================================================================================================
+d10b complete.

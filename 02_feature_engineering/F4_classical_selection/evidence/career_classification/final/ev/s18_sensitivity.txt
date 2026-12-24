@@ -1,0 +1,144 @@
+==============================================================================================================
+s18 -- consolidated threshold sensitivity analysis
+==============================================================================================================
+
+   Uniform ladder. Every configuration keeps 2-of-3, the approved categorical procedure and the
+   approved Pearson redundancy procedure.
+
+   relaxation      eta^2      |rho|     max|d|
+   --------------------------------------------
+   0%            0.01000     0.1000    0.14700
+   15%           0.00850     0.0850    0.12495   <- ADOPTED
+   30%           0.00700     0.0700    0.10290
+   50%           0.00500     0.0500    0.07350
+
+1. STAGE COUNTS -- TWO UNITS, REPORTED SEPARATELY
+
+   CANDIDATE VARIABLES (1,692 = 1,664 numeric + 28 categorical variables)
+
+   relaxation   relevant     rel %      FINAL   final %
+   ----------------------------------------------------
+   0%                829     49.0%        707     41.8%
+   15%               925     54.7%        796     47.0%
+   30%              1022     60.4%        881     52.1%
+   50%              1183     69.9%       1022     60.4%
+
+   FEATURE COLUMNS (what a model receives: numeric features + one-hot indicators)
+
+   relaxation   relevant  redundant      FINAL of which num of which ind
+   ----------------------------------------------------------------------
+   0%                875        126        749          698           51
+   15%               971        133        838          787           51
+   30%              1068        145        923          872           51
+   50%              1229        165       1064         1013           51
+
+   The two units differ because 9 categorical VARIABLES are selected in every configuration
+   (the omega^2 criterion is untouched) and expand to 55 indicator COLUMNS, of which 51 survive
+   redundancy. A retention percentage is quoted only within one unit, never across the two.
+
+2. RETENTION BY FEATURE CATEGORY (feature columns, after redundancy)
+
+   category                      offered         0%        15%        30%        50%
+   --------------------------------------------------------------------------------------
+   raw professional                  924  416 (45%)  473 (51%)  525 (57%)  598 (65%)
+   engineered current                156  112 (72%)  121 (78%)  127 (81%)  131 (84%)
+   economic information               32  32 (100%)  32 (100%)  32 (100%)  32 (100%)
+   other current context             172  123 (72%)  127 (74%)  129 (75%)  137 (80%)
+   economic development               48   41 (85%)   43 (90%)   44 (92%)   46 (96%)
+   professional development          312    21 (7%)   35 (11%)   55 (18%)  102 (33%)
+   other historical                   48     4 (8%)    7 (15%)   11 (23%)   18 (38%)
+   --------------------------------------------------------------------------------------
+   TOTAL                            1692        749        838        923       1064
+
+   The two categories the brief singles out:
+
+   raw professional metrics            416        473        525        598
+      gain over 0%                      +0        +57       +109       +182
+   professional development             21         35         55        102
+      gain over 0%                      +0        +14        +34        +81
+
+3. RESTRICTED PLAYER-BLOCK PERMUTATION NULL, BEFORE AND AFTER REDUNDANCY
+
+   Shares of the 1,652 screened NUMERIC candidates. 50 restricted permutations per dataset.
+   These are NULL PASS RATES -- the proportion of feature-cells the rule admits when the labels
+   carry no information. They are not false-discovery proportions; see section 4.
+
+   relaxation null relevance  null complete  obs relevance   obs complete
+   ------------------------------------------------------------------------
+   0%                   6.0%           5.4%          49.6%          42.3%
+   15%                  9.1%           8.2%          55.4%          47.6%
+   30%                 14.2%          12.5%          61.3%          52.8%
+   50%                 26.9%          23.5%          71.1%          61.3%
+
+4. INFORMATION RETAINED AGAINST SUSCEPTIBILITY TO CHANCE
+
+   The excess (observed minus null) is how much the rule admits beyond what pure chance would
+   admit. The ratio is how many observed passes accompany each null pass. A permissive rule
+   raises both the signal and the noise; the ratio says which is growing faster.
+
+   relaxation obs complete null complete     excess      ratio       est. FDP
+   ----------------------------------------------------------------------------
+   0%                42.3%          5.4%      36.8%       7.81           7.8%
+   15%               47.6%          8.2%      39.5%       5.84           9.8%
+   30%               52.8%         12.5%      40.3%       4.21          12.8%
+   50%               61.3%         23.5%      37.8%       2.60          19.4%
+
+   ASSUMPTIONS BEHIND THE FDP ESTIMATE. It is Storey`s pi0 = (1 - observed) / (1 - null)
+   applied to a FIXED threshold, and it assumes (a) the permutation null pass rate estimates the
+   probability that a truly uninformative feature passes, (b) the candidate pool is a mixture in
+   which the uninformative part behaves as the permuted data do, and (c) the rule does not adapt
+   to the data. It is an ESTIMATE of the proportion of selected features that are uninformative,
+   not a bound, and it carries no confidence statement.
+
+5. POSITION AND HISTORY SETTING
+
+   Feature columns retained, and the null pass rate after the complete procedure.
+
+   single-season datasets
+      dataset                   cand              0%             15%             30%             50%
+      ------------------------------------------------------------------------------------------
+      clsA_GK_single              36        20 / 31%        22 / 39%        24 / 48%        26 / 61%
+      clsA_DEF_single             95         24 / 4%         30 / 7%        37 / 13%        48 / 27%
+      clsA_MID_single             95         23 / 6%        38 / 10%        47 / 17%        54 / 32%
+      clsA_FWD_single             95        60 / 12%        67 / 18%        70 / 26%        75 / 42%
+      clsB_GK_single              36        26 / 31%        27 / 39%        27 / 48%        27 / 63%
+      clsB_DEF_single             95         36 / 0%         44 / 1%         47 / 3%        57 / 10%
+      clsB_MID_single             95         43 / 1%         48 / 2%         51 / 5%        62 / 15%
+      clsB_FWD_single             95         61 / 2%         63 / 5%        67 / 10%        72 / 23%
+
+   multi-season datasets
+      dataset                   cand              0%             15%             30%             50%
+      ------------------------------------------------------------------------------------------
+      clsA_GK_multi               68        31 / 17%        36 / 24%        40 / 32%        48 / 46%
+      clsA_DEF_multi             151         49 / 1%         55 / 2%         67 / 4%        75 / 11%
+      clsA_MID_multi             153         64 / 2%         70 / 3%         79 / 5%       100 / 15%
+      clsA_FWD_multi             153         74 / 3%         82 / 5%         94 / 9%       107 / 21%
+      clsB_GK_multi               68        37 / 26%        38 / 34%        41 / 42%        49 / 55%
+      clsB_DEF_multi             151         51 / 0%         58 / 1%         61 / 3%         68 / 9%
+      clsB_MID_multi             153         78 / 1%         82 / 3%         88 / 6%        99 / 15%
+      clsB_FWD_multi             153         72 / 5%         78 / 8%        83 / 13%        97 / 24%
+
+   Each cell is "columns retained / null pass rate after the complete procedure".
+
+6. THE GOALKEEPER LIMITATION
+
+   relaxation    GK cols      GK null other cols   other null      ratio
+   ----------------------------------------------------------------------
+   0%                114        24.6%        635         2.8%        8.8
+   15%               123        32.4%        715         4.9%        6.7
+   30%               132        40.7%        791         8.7%        4.7
+   50%               150        54.5%        914        19.3%        2.8
+
+   The goalkeeper populations are 110 to 211 distinct players against up to 1,154 elsewhere.
+   Every effect size is estimated far more noisily there, so more estimates cross a fixed line
+   by chance. The disparity is a property of the populations, not of the thresholds: it is
+   present at every configuration and widens as the thresholds relax.
+
+7. THE ONE APPROXIMATION IN THIS TABLE
+
+   Observed figures use the approved five-step retention rule, which recomputes both features
+   on each pair`s COMMON rows. The null figures apply the same walk order and the same |r| >=
+   0.90 criterion but resolve ties on full-row statistics, because recomputing common-row
+   statistics inside 50 permutations x 16 datasets x 4 configurations is not affordable. The
+   two differ only where a correlated pair has unequal coverage -- 6 of 126 decisions at the
+   0% configuration. No OBSERVED number anywhere in this study uses the approximation.

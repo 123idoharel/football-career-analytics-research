@@ -1,0 +1,196 @@
+
+========================================================================================================
+   1.  A5 -- LEAGUE-ONLY REFERENCE (the tier substitution removed)
+========================================================================================================
+
+  Standing instruction: "A5 must use the actual league as its reference, rather than substituting
+  the league tier."  The round-two build honoured that for the rows it could and fell back to
+  tier x season for the rest.  Under the corrected rule those rows carry NO A5 value.  Absence is
+  structural -- the player's league is too thin, before season Y, to say what normal costs there
+  -- and it is recorded as absence rather than filled with a different quantity.
+
+  GK   coverage 0.9990 -> 0.8800   (475 rows lose their reference)
+  DEF  coverage 1.0000 -> 0.9798   (331 rows lose their reference)
+  MID  coverage 1.0000 -> 0.9755   (338 rows lose their reference)
+  FWD  coverage 0.9993 -> 0.9721   (334 rows lose their reference)
+
+  coverage under the two rules:
+pos     n  coverage_with_fallback  coverage_league_only  rows_lost  share_lost  identical_on_shared_rows  rule_league_window  rule_league_all_prior
+ GK  3993                  0.9990                0.8800        475      0.1190                      True              0.8800                 0.0000
+DEF 16420                  1.0000                0.9798        331      0.0202                      True              0.9798                 0.0000
+MID 13815                  1.0000                0.9755        338      0.0245                      True              0.9755                 0.0000
+FWD 12249                  0.9993                0.9721        334      0.0273                      True              0.9721                 0.0000
+
+  the corrected construction:
+pos  horizon  n_common  coverage     rho  rho_best_component    gain  gain_lo  gain_hi  partial_age_value  exact_discordant_share
+ GK        1      2955   +0.8925 -0.1033             -0.1138 -0.0105  -0.0382  +0.0233            -0.0961                 +0.2275
+ GK        2      2460   +0.8910 -0.1481             -0.1925 -0.0444  -0.0774  -0.0124            -0.0984                 +0.2360
+ GK        3      2087   +0.8907 -0.1543             -0.2217 -0.0675  -0.1042  -0.0229            -0.1046                 +0.2419
+DEF        1     14180   +0.9806 -0.1252             -0.1417 -0.0165  -0.0313  -0.0012            -0.0811                 +0.2421
+DEF        2     11771   +0.9799 -0.1769             -0.2069 -0.0300  -0.0435  -0.0125            -0.1056                 +0.2467
+DEF        3     10022   +0.9815 -0.1905             -0.2397 -0.0491  -0.0654  -0.0296            -0.0952                 +0.2494
+MID        1     11969   +0.9764 -0.0889             -0.1376 -0.0487  -0.0657  -0.0303            -0.0462                 +0.2534
+MID        2      9927   +0.9766 -0.1280             -0.1864 -0.0584  -0.0759  -0.0427            -0.0718                 +0.2577
+MID        3      8508   +0.9779 -0.1532             -0.2264 -0.0733  -0.0926  -0.0551            -0.0693                 +0.2579
+FWD        1     10406   +0.9735 -0.1104             -0.1228 -0.0124  -0.0303  +0.0047            -0.0682                 +0.2431
+FWD        2      8831   +0.9740 -0.1599             -0.1831 -0.0231  -0.0397  -0.0030            -0.0953                 +0.2483
+FWD        3      7484   +0.9751 -0.1734             -0.2124 -0.0389  -0.0602  -0.0183            -0.0917                 +0.2512
+
+  against the round-two (tier-fallback) measurement:
+pos  horizon  rho_with_fallback  rho_league_only   d_rho  partial_with_fallback  partial_league_only  n_with_fallback  n_league_only
+ GK        1            -0.1143          -0.1033 +0.0110                -0.0976              -0.0961             3308           2955
+ GK        2            -0.1597          -0.1481 +0.0116                -0.0969              -0.0984             2759           2460
+ GK        3            -0.1636          -0.1543 +0.0093                -0.1014              -0.1046             2342           2087
+DEF        1            -0.1288          -0.1252 +0.0035                -0.0815              -0.0811            14460          14180
+DEF        2            -0.1818          -0.1769 +0.0049                -0.1071              -0.1056            12013          11771
+DEF        3            -0.1947          -0.1905 +0.0042                -0.0959              -0.0952            10211          10022
+MID        1            -0.0927          -0.0889 +0.0038                -0.0479              -0.0462            12258          11969
+MID        2            -0.1339          -0.1280 +0.0059                -0.0743              -0.0718            10165           9927
+MID        3            -0.1578          -0.1532 +0.0046                -0.0729              -0.0693             8700           8508
+FWD        1            -0.1132          -0.1104 +0.0028                -0.0698              -0.0682            10682          10406
+FWD        2            -0.1608          -0.1599 +0.0008                -0.0945              -0.0953             9060           8831
+FWD        3            -0.1751          -0.1734 +0.0017                -0.0930              -0.0917             7670           7484
+  largest move in rho: +0.0116; median |move| 0.0044
+
+========================================================================================================
+   2.  C2 -- TEMPORAL REFERENCE VALIDITY
+========================================================================================================
+
+  C2 = log(mv_season_end_eur) - median log(mv_season_end_eur) within club_tier.  Round one took
+  that median over every development row of the cell.  A row in season Y was therefore positioned
+  against seasons after Y, which the row could not have known and which the build's own temporal
+  rule forbids everywhere else.  The reference here is restricted to seasons <= Y, exactly as A5's
+  is, with the same min_n floor.  The two versions are measured side by side.
+
+  GK   reference shift: median 0.2877, p95 0.8109, reorders 0.0645 of pairs
+  DEF  reference shift: median 0.2231, p95 0.6931, reorders 0.0658 of pairs
+  MID  reference shift: median 0.2231, p95 0.7673, reorders 0.0691 of pairs
+  FWD  reference shift: median 0.1823, p95 0.6931, reorders 0.0581 of pairs
+
+  the size of the temporal leak:
+pos     n  coverage_atemporal  coverage_trailing  rows_lost  median_abs_reference_shift  p95_abs_reference_shift  max_abs_reference_shift  share_moving_over_0p05  rho_old_vs_new  exact_discordant_old_vs_new
+ GK  3993              0.9977             0.9977          0                      0.2877                   0.8109                   0.8755                  0.7189          0.9546                       0.0645
+DEF 16420              0.9984             0.9984          0                      0.2231                   0.6931                   0.9808                  0.7959          0.9608                       0.0658
+MID 13815              0.9975             0.9975          0                      0.2231                   0.7673                   0.9163                  0.7306          0.9598                       0.0691
+FWD 12249              0.9978             0.9978          0                      0.1823                   0.6931                   0.9163                  0.6341          0.9660                       0.0581
+
+  the corrected construction:
+pos  horizon  n_common  coverage     rho  rho_best_component    gain  gain_lo  gain_hi  partial_age_value  exact_discordant_share     nearest_input  rho_nearest  discordant_vs_nearest
+ GK        1      3304   +0.9979 -0.1132             -0.1222 -0.0090  -0.0218  +0.0051            -0.0442                 +0.0775 mv_season_end_eur      +0.9299                +0.0758
+ GK        2      2757   +0.9986 -0.1858             -0.2108 -0.0251  -0.0395  -0.0128            -0.0241                 +0.0780 mv_season_end_eur      +0.9299                +0.0758
+ GK        3      2337   +0.9974 -0.2175             -0.2332 -0.0156  -0.0289  -0.0036            -0.0577                 +0.0745 mv_season_end_eur      +0.9299                +0.0758
+DEF        1     14434   +0.9982 -0.1240             -0.1459 -0.0219  -0.0285  -0.0162            -0.0183                 +0.0833 mv_season_end_eur      +0.9278                +0.0823
+DEF        2     12006   +0.9994 -0.1892             -0.2118 -0.0226  -0.0283  -0.0167            -0.0369                 +0.0832 mv_season_end_eur      +0.9278                +0.0823
+DEF        3     10195   +0.9984 -0.2266             -0.2443 -0.0177  -0.0239  -0.0103            -0.0578                 +0.0809 mv_season_end_eur      +0.9278                +0.0823
+MID        1     12229   +0.9976 -0.1265             -0.1390 -0.0125  -0.0200  -0.0044            -0.0496                 +0.0925 mv_season_end_eur      +0.9200                +0.0925
+MID        2     10149   +0.9984 -0.1718             -0.1907 -0.0190  -0.0262  -0.0115            -0.0523                 +0.0926 mv_season_end_eur      +0.9200                +0.0925
+MID        3      8679   +0.9976 -0.2131             -0.2276 -0.0145  -0.0211  -0.0068            -0.0698                 +0.0908 mv_season_end_eur      +0.9200                +0.0925
+FWD        1     10665   +0.9978 -0.1148             -0.1254 -0.0106  -0.0172  -0.0042            -0.0292                 +0.0812 mv_season_end_eur      +0.9299                +0.0806
+FWD        2      9059   +0.9991 -0.1719             -0.1862 -0.0143  -0.0217  -0.0060            -0.0373                 +0.0826 mv_season_end_eur      +0.9299                +0.0806
+FWD        3      7661   +0.9982 -0.2034             -0.2148 -0.0115  -0.0186  -0.0024            -0.0529                 +0.0822 mv_season_end_eur      +0.9299                +0.0806
+
+  against the round-one (atemporal) measurement:
+pos  horizon  rho_atemporal  rho_trailing   d_rho  gain_atemporal  gain_trailing
+ GK        1        -0.1335       -0.1132 +0.0204         +0.0113        -0.0090
+ GK        2        -0.2188       -0.1858 +0.0330         +0.0080        -0.0251
+ GK        3        -0.2401       -0.2175 +0.0225         +0.0069        -0.0156
+DEF        1        -0.1534       -0.1240 +0.0294         +0.0075        -0.0219
+DEF        2        -0.2216       -0.1892 +0.0324         +0.0098        -0.0226
+DEF        3        -0.2535       -0.2266 +0.0269         +0.0091        -0.0177
+MID        1        -0.1526       -0.1265 +0.0261         +0.0136        -0.0125
+MID        2        -0.2029       -0.1718 +0.0311         +0.0122        -0.0190
+MID        3        -0.2391       -0.2131 +0.0260         +0.0115        -0.0145
+FWD        1        -0.1326       -0.1148 +0.0178         +0.0072        -0.0106
+FWD        2        -0.1915       -0.1719 +0.0196         +0.0053        -0.0143
+FWD        3        -0.2216       -0.2034 +0.0183         +0.0068        -0.0115
+  largest move in rho: +0.0330; median |move| 0.0260
+  gain interval still above zero in 0 of 12 cells
+
+========================================================================================================
+   3.  D2, D3, D7 -- RE-MEASURED ON THE ROUND-TWO INSTRUMENT
+========================================================================================================
+
+  These three were approved in round one and have never been measured with a partial association,
+  an exact discordant share or a whole-vocabulary nearest-input screen.  The inventory promises
+  seven documentation items per feature and could deliver four for them.  Nothing here reopens the
+  approval; it supplies the evidence the entry is supposed to carry.
+
+  DEF  done
+  MID  done
+  FWD  done
+
+pos id  horizon  n_common  coverage     rho best_component  rho_best_component    gain  gain_lo  gain_hi  partial_age_value  exact_discordant_share
+DEF D2        1     14458   +0.9999 -0.0111 Assists per 90             -0.0223 -0.0111  -0.0233  +0.0046            +0.0254                 +0.0796
+DEF D2        2     12011   +0.9998 -0.0310 Assists per 90             -0.0363 -0.0053  -0.0181  +0.0096            +0.0217                 +0.0797
+DEF D2        3     10211   +1.0000 -0.0393 Assists per 90             -0.0446 -0.0053  -0.0211  +0.0085            +0.0229                 +0.0797
+DEF D3        1     14458   +0.9999 -0.0281      xG per 90             +0.0338 -0.0057  -0.0248  +0.0133            -0.0169                 +0.5622
+DEF D3        2     12011   +0.9998 -0.0366   Goals per 90             -0.0247 +0.0119  -0.0041  +0.0260            -0.0204                 +0.1225
+DEF D3        3     10211   +1.0000 -0.0338   Goals per 90             -0.0294 +0.0044  -0.0118  +0.0209            -0.0123                 +0.1223
+DEF D7        1     14458   +0.9999 +0.0620   Duels per 90             +0.0485 +0.0135  +0.0049  +0.0220            +0.0720                 +0.1628
+DEF D7        2     12011   +0.9998 +0.1006   Duels per 90             +0.0905 +0.0101  +0.0016  +0.0190            +0.1163                 +0.1628
+DEF D7        3     10211   +1.0000 +0.0990   Duels per 90             +0.0946 +0.0044  -0.0073  +0.0145            +0.1167                 +0.1658
+MID D2        1     12249   +0.9993 -0.0019 Assists per 90             -0.0068 -0.0049  -0.0145  +0.0107            +0.0391                 +0.1471
+MID D2        2     10161   +0.9996 -0.0213   Goals per 90             -0.0255 -0.0042  -0.0149  +0.0064            +0.0338                 +0.1219
+MID D2        3      8697   +0.9997 -0.0374 Assists per 90             -0.0454 -0.0081  -0.0248  +0.0054            +0.0267                 +0.1494
+MID D3        1     12249   +0.9993 -0.0069      xG per 90             +0.0122 -0.0053  -0.0241  +0.0169            +0.0075                 +0.5129
+MID D3        2     10161   +0.9996 -0.0300   Goals per 90             -0.0255 +0.0044  -0.0140  +0.0201            -0.0123                 +0.2239
+MID D3        3      8697   +0.9997 -0.0369   Goals per 90             -0.0323 +0.0047  -0.0144  +0.0244            -0.0149                 +0.2210
+MID D7        1     12249   +0.9993 +0.0621   Duels per 90             +0.0459 +0.0163  +0.0056  +0.0283            +0.0904                 +0.1813
+MID D7        2     10161   +0.9996 +0.0910   Duels per 90             +0.0800 +0.0111  +0.0007  +0.0238            +0.1256                 +0.1839
+MID D7        3      8697   +0.9997 +0.1090   Duels per 90             +0.0995 +0.0095  -0.0030  +0.0236            +0.1472                 +0.1868
+FWD D2        1     10687   +0.9998 -0.0317   Goals per 90             -0.0338 -0.0021  -0.0107  +0.0078            +0.0329                 +0.1436
+FWD D2        2      9063   +0.9996 -0.0634   Goals per 90             -0.0566 +0.0068  -0.0030  +0.0186            +0.0222                 +0.1435
+FWD D2        3      7672   +0.9996 -0.0649   Goals per 90             -0.0530 +0.0120  +0.0005  +0.0231            +0.0358                 +0.1434
+FWD D3        1     10687   +0.9998 -0.0307   Goals per 90             -0.0338 -0.0030  -0.0193  +0.0133            -0.0156                 +0.2706
+FWD D3        2      9063   +0.9996 -0.0506   Goals per 90             -0.0566 -0.0060  -0.0257  +0.0115            -0.0297                 +0.2701
+FWD D3        3      7672   +0.9996 -0.0541   Goals per 90             -0.0530 +0.0011  -0.0169  +0.0218            -0.0319                 +0.2717
+FWD D7        1     10687   +0.9998 +0.0728   Duels won, %             +0.0620 +0.0108  -0.0092  +0.0306            +0.0884                 +0.3514
+FWD D7        2      9063   +0.9996 +0.0980   Duels won, %             +0.0747 +0.0233  +0.0024  +0.0426            +0.1176                 +0.3516
+FWD D7        3      7672   +0.9996 +0.1166   Duels per 90             +0.0960 +0.0205  +0.0067  +0.0347            +0.1352                 +0.2010
+
+  nearest approved input over the WHOLE vocabulary:
+pos id      nearest_input  rho_nearest  discordant_vs_nearest     n  is_own_component
+DEF D2     Assists per 90       0.7153                 0.0768 16417              True
+DEF D3 Goal conversion, %       0.6276                 0.1240 16417             False
+DEF D7       Duels per 90       0.8600                 0.1628 16417              True
+MID D2       Goals per 90       0.8306                 0.1202 13805              True
+MID D3 Goal conversion, %       0.6453                 0.2052 13805             False
+MID D7       Duels per 90       0.8279                 0.1819 13805              True
+FWD D2       Goals per 90       0.8573                 0.1434 12242              True
+FWD D3 Goal conversion, %       0.6656                 0.2435 12242             False
+FWD D7       Duels per 90       0.7934                 0.2007 12242              True
+
+  the round-one discordant column, restated: round one reported (1 - tau_b)/2 for these
+  pairs.  The exact share and the round-one figure, side by side:
+pos id  reported_1_minus_tau_over_2  exact_discordant_share
+DEF D2                       0.1887                  0.0796
+DEF D3                       0.2420                  0.5622
+DEF D7                       0.1622                  0.1628
+MID D2                       0.1579                  0.1471
+MID D3                       0.2699                  0.5129
+MID D7                       0.1825                  0.1813
+FWD D2                       0.1506                  0.1436
+FWD D3                       0.2841                  0.2706
+FWD D7                       0.2016                  0.3514
+
+========================================================================================================
+   4.  APPLICABILITY OF THE TRANSFER CANDIDATES
+========================================================================================================
+
+  The inventory intersects a review DECISION about scope with MEASURED applicability, and refuses
+  to print a scope the data does not support.  T1 was approved at review three and had no
+  applicability row, because m20 measured the transfer family without writing one.  Applicability
+  is the same question it always is: does this cell's approved vocabulary contain every component?
+
+id                                     name classification_id    GK   DEF   MID   FWD
+T1              expected involvement per 90              F001 False  True  True  True
+T2              offensive share of contests              F005 False  True  True  True
+T3              smart-pass share of passing              F086 False  True  True  True
+T4            through-pass share of passing              F087 False  True  True  True
+T5 forward share of goalkeeper distribution              F024  True False False False
+
+  T1 is inapplicable to goalkeepers because `xG per 90` and `xA per 90` are not in the
+  goalkeeper vocabulary at all -- a property of the approved input specification, not a
+  decision taken here.
+
+m25 complete

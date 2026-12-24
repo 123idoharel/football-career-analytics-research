@@ -1,0 +1,209 @@
+
+========================================================================================================
+F04 -- PERFORMANCE AGAINST AGE, EXPOSURE, TIER, ECONOMICS, POSITION AND INJURY
+========================================================================================================
+
+========================================================================================================
+4.1 AGE -- why Superstars are observed YOUNGER, and what that means
+========================================================================================================
+   ver  pos    med_Reg   med_Eli    med_SS    d_SS_Reg       shape
+--------------------------------------------------------------------------------------------------------
+   A    GK        26.0      24.5      23.0      -0.537 monotone-down
+   A    DEF       23.0      22.0      21.0      -0.450 monotone-down
+   A    MID       23.0      22.0      22.0      -0.264 monotone-down
+   A    FWD       23.0      22.0      24.0       0.118 U/non-monotone
+   B    GK        27.0      25.0      24.0      -0.444 monotone-down
+   B    DEF       23.0      22.0      22.0      -0.208 monotone-down
+   B    MID       23.0      22.0      24.0      -0.069 U/non-monotone
+   B    FWD       23.0      22.0      23.0      -0.008 U/non-monotone
+
+   INTERPRETATION. The negative age effect is an OBSERVATION-WINDOW property, not a claim that
+   young players perform better. A player who became a Superstar is observed in the season that
+   made him eligible, which for a future Superstar is typically a breakout season in his early
+   twenties; a Regular is observed at whatever age he met the same eligibility rule, which is
+   on average later. The consequence for feature engineering is precise: AGE IS NOT A QUALITY
+   SIGNAL AND MUST NOT BE READ AS ONE, but it is the correct CONDITIONING variable, because the
+   professionally meaningful quantity is performance ACHIEVED AT A GIVEN AGE.
+
+   Evidence for the conditioning reading: does the same metric separate differently by age band?
+   (Cliff's delta Superstar vs Regular, within age bands, Version B where cells are largest)
+   pos  metric                                  age<=21    age 22-25      age>=26
+--------------------------------------------------------------------------------------------------------
+   DEF  Passes per 90                             0.467        0.639        0.840
+   MID  Received passes per 90                    0.492        0.402        0.769
+   FWD  Shots per 90                              0.491        0.683        0.908
+   FWD  Touches in box per 90                     0.729        0.750        0.801
+   GK   Accurate passes, %                          n/a        0.211        0.539
+
+========================================================================================================
+4.2 EXPOSURE -- minutes, matches, and the reliability problem for percentages
+========================================================================================================
+   ver  pos     min_Reg    min_Eli     min_SS    d_SS_Reg   d_Eli_Reg       reading
+--------------------------------------------------------------------------------------------------------
+   A    GK         2553       3105        952      -0.470       0.246      inverted
+   A    DEF        2024       2216       1691      -0.143       0.049          flat
+   A    MID        1912       1742       2090       0.043      -0.075          flat
+   A    FWD        1690       1898       2822       0.473       0.119   monotone-up
+   B    GK         2518       2852       2265      -0.228      -0.011          flat
+   B    DEF        1914       2100       2287       0.149       0.102   monotone-up
+   B    MID        1816       1863       2474       0.259       0.021   monotone-up
+   B    FWD        1500       1816       2223       0.307       0.189   monotone-up
+
+   THE GK INVERSION is the clearest single anomaly in the data: Elite goalkeepers play MORE than
+   Regular ones, while Superstar goalkeepers play LESS. Combined with 4.1 this is the signature
+   of a young understudy -- a future Superstar keeper observed in a partial first season. It
+   means exposure cannot enter a GK feature as "more is better".
+
+   RELIABILITY. An accuracy percentage computed on few attempts is mostly noise. Measured as
+   the standard deviation of the percentage within the lowest and highest exposure third:
+   pos  efficiency metric                    sd low-min  sd high-min      ratio
+--------------------------------------------------------------------------------------------------------
+   DEF  Accurate passes, %                        7.110        6.528       1.09
+   MID  Accurate smart passes, %                 23.835       12.109       1.97
+   FWD  Goal conversion, %                       10.332        5.967       1.73
+   FWD  Shots on target, %                       14.597        8.558       1.71
+   GK   Save rate, %                              7.591        4.058       1.87
+   MID  Accurate through passes, %               22.189       11.468       1.93
+
+   Every efficiency metric is more variable at low exposure. A feature that uses a percentage
+   without regard to its denominator therefore treats a 10-attempt player and a 300-attempt
+   player as equally informative, which they are not.
+
+========================================================================================================
+4.3 TIER -- how much of the label is competition strength?
+========================================================================================================
+   IMPORTANT SCOPE FACT: in this objective tier takes only TWO values (1 and 2) across eight
+   competitions. Tier here is a binary "top-five-league vs the rest of the eight" contrast, not
+   the 1-8 ladder of the broader objectives.
+
+   A    GK   tier-1 share: Regular 0.600  Elite 0.786  Superstar 0.857   (spread 0.257)
+   A    DEF  tier-1 share: Regular 0.598  Elite 0.758  Superstar 0.857   (spread 0.259)
+   A    MID  tier-1 share: Regular 0.561  Elite 0.819  Superstar 0.875   (spread 0.314)
+   A    FWD  tier-1 share: Regular 0.574  Elite 0.739  Superstar 1.000   (spread 0.426)
+   B    GK   tier-1 share: Regular 0.333  Elite 0.838  Superstar 0.857   (spread 0.524)
+   B    DEF  tier-1 share: Regular 0.525  Elite 0.873  Superstar 0.806   (spread 0.281)
+   B    MID  tier-1 share: Regular 0.501  Elite 0.832  Superstar 0.917   (spread 0.415)
+   B    FWD  tier-1 share: Regular 0.505  Elite 0.783  Superstar 0.971   (spread 0.466)
+
+   Tier alone separates the classes: the tier-1 share rises from Regular to Elite to Superstar
+   in every cell. This is why the stratified analysis of F03.3 matters -- and it is why a
+   feature must never be allowed to encode tier implicitly through a metric that happens to
+   scale with league strength.
+
+========================================================================================================
+4.4 ECONOMICS -- market value is the strongest single separator in every cell
+========================================================================================================
+   ver  pos   mv_end_Reg  mv_end_Eli   mv_end_SS       d_end     d_start  coverage
+--------------------------------------------------------------------------------------------------------
+   A    GK         3.25M       8.00M      10.00M       0.534       0.204    0.9636
+   A    DEF        3.00M       8.00M      12.00M       0.709       0.357    0.9326
+   A    MID        5.00M      11.00M      18.00M       0.525       0.483    0.9313
+   A    FWD        4.00M      10.00M      60.00M       0.942       0.845    0.9246
+   B    GK         1.50M       8.00M       8.50M       0.647       0.317    0.9716
+   B    DEF        2.00M       9.00M      15.00M       0.878       0.638    0.9402
+   B    MID        3.00M      12.00M      31.50M       0.907       0.748    0.9478
+   B    FWD        3.00M      10.00M      35.00M       0.877       0.755    0.9304
+
+   Within-season value GROWTH: does the change over the season carry information beyond level?
+   ver  pos        g_Reg       g_Eli        g_SS    d_growth
+   A    GK         0.511       0.805       0.000      -0.020
+   A    DEF        0.470       0.875       1.099       0.276
+   A    MID        0.470       0.811       0.511       0.037
+   A    FWD        0.470       0.693       0.357      -0.075
+   B    GK         0.511       0.693       1.421       0.257
+   B    DEF        0.470       0.693       0.757       0.177
+   B    MID        0.470       0.525       0.336       0.016
+   B    FWD        0.470       0.629       0.405      -0.029
+
+   Market value is an EXTERNAL EXPERT ASSESSMENT of the same latent quantity the label encodes,
+   formed with information no performance metric contains (scouting, transfer interest,
+   reputation). It is approved, known at the cutoff, and legitimately predictive. Two
+   consequences follow, and they pull in opposite directions:
+     (a) it will dominate any model, so the professional value of a performance feature must be
+         judged on its INCREMENTAL contribution over market value, not in isolation;
+     (b) its coverage is 0.89-0.97, so a model leaning on it inherits that incompleteness,
+         while the performance metrics are essentially complete.
+
+========================================================================================================
+4.5 INJURY -- does availability carry class information?
+========================================================================================================
+   ver  pos    days_Reg   days_Eli    days_SS     d_count      d_days       d_max
+--------------------------------------------------------------------------------------------------------
+   A    GK            0          0          2       0.158       0.082       0.095
+   A    DEF           0          8         12       0.179       0.172       0.179
+   A    MID           0          4          2       0.097       0.060       0.048
+   A    FWD           0         15         29       0.382       0.353       0.309
+   B    GK            0          0          4       0.275       0.225       0.220
+   B    DEF           0          8         10       0.178       0.121       0.116
+   B    MID           0          6         16       0.375       0.258       0.232
+   B    FWD           0         10         30       0.384       0.332       0.306
+
+   Share of players with NO recorded injury spell in the season: A/GK 0.573, A/DEF 0.536, A/MID 0.561, A/FWD 0.520, B/GK 0.630, B/DEF 0.525, B/MID 0.544, B/FWD 0.533
+
+========================================================================================================
+4.6 POSITION AND PHYSIQUE -- pos_primary, height, foot
+========================================================================================================
+   DEF  pos_primary values: {'RB': np.int64(252), 'LB': np.int64(252), 'LCB': np.int64(224), 'RCB': np.int64(208), 'RCB3': np.int64(53), 'RWB': np.int64(53), 'LCB3': np.int64(41), 'LWB': np.int64(41)}
+        Superstar rate by sub-position: LCB 0.049 (n=224), LWB 0.049 (n=41), RCB 0.034 (n=208), LCB3 0.024 (n=41), RB 0.020 (n=252), LB 0.016 (n=252), RCB3 0.000 (n=53), RWB 0.000 (n=53)
+   MID  pos_primary values: {'AMF': np.int64(160), 'LCMF': np.int64(115), 'RCMF': np.int64(114), 'DMF': np.int64(96), 'RAMF': np.int64(94), 'RCMF3': np.int64(83), 'LAMF': np.int64(77), 'LCMF3': np.int64(72)}
+        Superstar rate by sub-position: RCMF3 0.072 (n=83), LCMF3 0.056 (n=72), LAMF 0.039 (n=77), RAMF 0.032 (n=94), LCMF 0.026 (n=115), DMF 0.021 (n=96), RDMF 0.015 (n=65), AMF 0.013 (n=160), LDMF 0.000 (n=62), RCMF 0.000 (n=114)
+   FWD  pos_primary values: {'CF': np.int64(414), 'LW': np.int64(120), 'RW': np.int64(116), 'RWF': np.int64(47), 'LWF': np.int64(36)}
+        Superstar rate by sub-position: LWF 0.222 (n=36), RWF 0.064 (n=47), CF 0.048 (n=414), RW 0.026 (n=116), LW 0.000 (n=120)
+
+   ver  pos      ht_Reg     ht_Eli      ht_SS    d_height   ht_cover
+   A    GK        192.0      190.5      190.0      -0.110     1.0000
+   A    DEF       185.0      185.0      184.0       0.031     1.0000
+   A    MID       180.0      181.0      178.5      -0.094     1.0000
+   A    FWD       181.0      180.5      178.0      -0.067     1.0000
+   B    GK        190.0      190.0      191.0       0.288     1.0000
+   B    DEF       184.0      185.0      183.0      -0.024     1.0000
+   B    MID       180.0      181.0      177.5      -0.218     1.0000
+   B    FWD       182.0      180.0      179.0      -0.044     1.0000
+
+========================================================================================================
+4.7 WHY VERSION B SEPARATES MORE STRONGLY THAN VERSION A
+========================================================================================================
+   F03 found materially larger effect sizes in B than in A (Version A / DEF: 8 metrics above
+   |d|=0.33 and none above 0.47; Version B / DEF: 16 and 10). Since every Version A player is
+   also in Version B, this cannot be a difference in the player population. It is tested here
+   by characterising the players whose label CHANGES between the versions.
+
+   pos      moved    stayed  tier1 moved tier1 stayed     mv moved    mv stayed
+--------------------------------------------------------------------------------------------------------
+   GK          37        37       0.8649       0.3243        5.50M        2.00M
+   DEF         98       431       0.9490       0.5151        7.50M        2.50M
+   MID         89       342       0.8539       0.4795       12.00M        3.25M
+   FWD         66       220       0.8333       0.4909        9.00M        3.00M
+
+   Cliff's delta, moved versus stayed:
+   GK   mv_end +0.716   minutes -0.015   age -0.058
+   DEF  mv_end +0.525   minutes +0.088   age +0.103
+   MID  mv_end +0.573   minutes +0.033   age +0.148
+   FWD  mv_end +0.474   minutes +0.217   age +0.125
+
+   RESOLUTION. The players Version B promotes from Regular to Elite are overwhelmingly tier-1
+   (0.83-0.95 against 0.32-0.52 for those who stay Regular) and are valued 2.2-3.7x higher
+   (Cliff's delta on market value +0.47 to +0.72). Version B's broader eligibility window
+   therefore REMOVES the strongest players from the Regular class, leaving a purer low-end
+   baseline and widening every Regular-versus-above contrast.
+
+   This is a LABEL-DEFINITION difference concentrated at the Regular/Elite boundary, not a
+   population difference. Two consequences for feature engineering: effect sizes measured on
+   Version B are systematically optimistic relative to Version A and the two must never be
+   compared directly; and because the versions share players and metric sets, one shared
+   feature family is justified, fitted and evaluated separately per version.
+
+========================================================================================================
+SUMMARY OF F04
+========================================================================================================
+   1. Age is an observation-window artefact, not a quality signal; it belongs in features as a
+      CONDITIONING variable (performance achieved at a given age), never as a main-effect proxy.
+   2. Exposure is non-monotone for goalkeepers (Elite play more, Superstars less) and governs
+      the reliability of every efficiency percentage.
+   3. Tier is binary here and separates the classes on its own; metrics that scale with league
+      strength must not be allowed to smuggle it in.
+   4. Market value is the strongest single separator everywhere and is an external assessment
+      of the same latent quantity; professional features must be judged incrementally over it.
+   5. Injury carries little class information in this setting.
+   6. Version B separates more strongly because its window promotes the best Regulars to Elite,
+      purifying the Regular baseline -- a label-definition effect, not a population effect.

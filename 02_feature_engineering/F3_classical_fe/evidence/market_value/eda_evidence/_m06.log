@@ -1,0 +1,201 @@
+
+========================================================================================================
+   m06  --  SHAPE AND CONDITIONING
+========================================================================================================
+
+1  THE AGE PROFILE, YEAR BY YEAR
+--------------------------------------------------------------------------------------------------------
+  mean y_1 by age:
+pos    DEF    FWD     GK    MID
+age                            
+16     NaN  0.630    NaN  0.751
+17   0.637  0.581    NaN  0.654
+18   0.476  0.414  0.487  0.468
+19   0.413  0.306  0.308  0.378
+20   0.314  0.261  0.319  0.313
+21   0.262  0.180  0.246  0.199
+22   0.206  0.179  0.205  0.189
+23   0.172  0.142  0.159  0.153
+24   0.110  0.102  0.154  0.096
+25   0.096  0.050  0.138  0.080
+26   0.077  0.047  0.083  0.001
+27   0.012  0.005  0.044  0.012
+28  -0.029 -0.008  0.009 -0.073
+29  -0.106 -0.147 -0.021 -0.110
+30  -0.133 -0.175 -0.031 -0.213
+31  -0.233 -0.231 -0.088 -0.227
+32  -0.287 -0.378 -0.228 -0.259
+33  -0.367 -0.366 -0.367 -0.368
+34  -0.372 -0.424 -0.283 -0.348
+35  -0.375    NaN -0.279 -0.286
+36  -0.277    NaN    NaN -0.246
+
+  mean y_3 by age:
+pos    DEF    FWD     GK    MID
+age                            
+16     NaN  1.576    NaN    NaN
+17   1.252  0.950    NaN  1.355
+18   0.931  0.817  0.900  1.002
+19   0.805  0.729  0.531  0.778
+20   0.661  0.581  0.671  0.647
+21   0.556  0.458  0.533  0.475
+22   0.430  0.372  0.453  0.379
+23   0.335  0.333  0.347  0.296
+24   0.253  0.209  0.383  0.143
+25   0.141  0.124  0.274  0.125
+26   0.025  0.013  0.131 -0.072
+27  -0.116 -0.151  0.012 -0.128
+28  -0.282 -0.234 -0.171 -0.325
+29  -0.507 -0.476 -0.189 -0.534
+30  -0.640 -0.677 -0.220 -0.768
+31  -0.744 -0.723 -0.526 -0.746
+32  -1.034 -0.649 -0.697 -0.912
+33  -0.996 -0.892 -0.958 -0.832
+34  -0.794 -0.890 -0.683    NaN
+
+  Where does the profile cross zero (mean y_H = 0)?
+    GK   +1y 29 · +2y 28 · +3y 28
+    DEF  +1y 28 · +2y 27 · +3y 27
+    MID  +1y 28 · +2y 27 · +3y 26
+    FWD  +1y 28 · +2y 27 · +3y 27
+
+  Monotonicity of the age profile (Spearman of mean y against age):
+    GK   +1y  rho -0.990 over 18 ages · curvature of the raw relation +0.0025
+    GK   +2y  rho -0.986 over 18 ages · curvature of the raw relation +0.0058
+    GK   +3y  rho -0.983 over 17 ages · curvature of the raw relation +0.0126
+    DEF  +1y  rho -0.985 over 20 ages · curvature of the raw relation +0.0014
+    DEF  +2y  rho -0.989 over 19 ages · curvature of the raw relation +0.0051
+    DEF  +3y  rho -0.992 over 18 ages · curvature of the raw relation +0.0087
+    MID  +1y  rho -0.981 over 21 ages · curvature of the raw relation +0.0006
+    MID  +2y  rho -1.000 over 18 ages · curvature of the raw relation +0.0027
+    MID  +3y  rho -0.995 over 17 ages · curvature of the raw relation +0.0042
+    FWD  +1y  rho -0.998 over 19 ages · curvature of the raw relation +0.0014
+    FWD  +2y  rho -1.000 over 19 ages · curvature of the raw relation +0.0033
+    FWD  +3y  rho -0.993 over 19 ages · curvature of the raw relation +0.0057
+
+2  WHICH OTHER INPUTS BEND?
+--------------------------------------------------------------------------------------------------------
+  Extra rank-space variance a quadratic reading explains over a linear one. A description of
+  shape; no polynomial feature is proposed from it without the professional case being made
+  separately.
+
+  Largest curvature at +1y:
+    DEF  mv_season_end_eur                            curvature +0.0116   |rho| 0.146
+    MID  mv_season_end_eur                            curvature +0.0087   |rho| 0.140
+    GK   mv_season_end_eur                            curvature +0.0080   |rho| 0.124
+    FWD  mv_season_end_eur                            curvature +0.0062   |rho| 0.125
+    MID  Accurate through passes, %                   curvature +0.0045   |rho| 0.008
+    DEF  matches                                      curvature +0.0040   |rho| 0.096
+    GK   clean_sheet_rate                             curvature +0.0039   |rho| 0.010
+    MID  matches                                      curvature +0.0036   |rho| 0.078
+    GK   Save rate, %                                 curvature +0.0035   |rho| 0.040
+    GK   Aerial duels per 90                          curvature +0.0035   |rho| 0.020
+    DEF  minutes                                      curvature +0.0030   |rho| 0.101
+    GK   Prevented goals per 90                       curvature +0.0030   |rho| 0.050
+    DEF  Accurate smart passes, %                     curvature +0.0026   |rho| 0.061
+    MID  Successful defensive actions per 90          curvature +0.0026   |rho| 0.019
+    GK   age                                          curvature +0.0025   |rho| 0.251
+    GK   minutes                                      curvature +0.0025   |rho| 0.111
+
+  Median curvature by category (+1y):
+category
+age             0.00142
+context         0.00008
+economic        0.00379
+exposure        0.00240
+injury          0.00002
+physical        0.00066
+professional    0.00020
+
+3  THE CONDITIONING SCAN
+--------------------------------------------------------------------------------------------------------
+  For each (input X, conditioner Z) the association rho(X, y_1) is re-measured inside strata
+  of Z. A relationship that is the same in every stratum needs no interaction; one that
+  changes sign or size across strata is a candidate for one. Reported as the SPREAD of rho
+  across strata, with the per-stratum values kept in the evidence file.
+
+  393 (input x conditioner x position) scans.
+
+  conditioner age        median spread 0.0579 · sign flips 29 of 131
+  conditioner tier       median spread 0.0573 · sign flips 22 of 131
+  conditioner club_tier  median spread 0.0512 · sign flips 14 of 131
+
+  The largest conditioning effects:
+    MID  mv_season_end_eur                  by tier       overall -0.140  strata +0.035 -0.071 -0.147 -0.203
+    FWD  mv_season_end_eur                  by tier       overall -0.125  strata +0.024 -0.070 -0.138 -0.191
+    DEF  mv_season_end_eur                  by tier       overall -0.146  strata -0.016 -0.096 -0.159 -0.220
+    GK   Short / medium passes per 90       by age        overall +0.095  strata +0.056 +0.115 -0.067 +0.019
+    GK   Passes per 90                      by age        overall +0.105  strata +0.090 +0.132 -0.044 +0.029
+    MID  age                                by tier       overall -0.287  strata -0.401 -0.298 -0.275 -0.228
+    DEF  age                                by tier       overall -0.278  strata -0.392 -0.311 -0.247 -0.234
+    MID  tier                               by age        overall +0.061  strata +0.002 +0.007 +0.077 +0.158
+    FWD  age                                by tier       overall -0.235  strata -0.352 -0.265 -0.209 -0.199
+    FWD  Duels per 90                       by tier       overall +0.043  strata -0.061 +0.039 +0.047 +0.087
+    GK   Accurate vertical passes, %        by club_tier  overall +0.027  strata +0.071 -0.073 +0.067 +0.043
+    GK   Vertical passes per 90             by age        overall +0.120  strata +0.055 +0.103 -0.038 +0.045
+    GK   Forward passes per 90              by age        overall +0.045  strata +0.095 +0.099 -0.042 +0.008
+    GK   Conceded goals per 90              by club_tier  overall -0.009  strata +0.104 +0.010 -0.027 -0.007
+    GK   Accurate long passes, %            by tier       overall -0.024  strata +0.088 -0.042 -0.013 -0.042
+    DEF  tier                               by age        overall +0.045  strata -0.025 +0.009 +0.036 +0.105
+    GK   Successful defensive actions per 9 by club_tier  overall +0.070  strata +0.164 +0.035 +0.048 +0.099
+    GK   Accurate passes, %                 by tier       overall +0.024  strata +0.106 -0.009 +0.054 -0.022
+
+4  THE FOUR PROFESSIONALLY MOTIVATED CONDITIONALS, STATED AND TESTED
+--------------------------------------------------------------------------------------------------------
+  Each is a claim about the transfer market made BEFORE looking, then measured.
+
+  (1) "A high valuation is a stronger brake on future growth for an older player than for a
+      younger one" -- because a young expensive player is priced on expectation.
+    GK
+      age <=21   rho(log MV_end, y_1) -0.1111   q1 +0.431 (n=366) · q2 +0.192 (n=414) · q3 +0.229 (n=277) · q4 +0.327 (n=193)
+      age 22-24  rho(log MV_end, y_1) -0.0988   q1 +0.251 (n=268) · q2 +0.170 (n=384) · q3 +0.142 (n=283) · q4 +0.135 (n=208)
+      age 25-27  rho(log MV_end, y_1) -0.0853   q1 +0.197 (n=147) · q2 +0.065 (n=213) · q3 +0.117 (n=203) · q4 +0.028 (n=197)
+      age 28+    rho(log MV_end, y_1) -0.0839   q1 -0.094 (n=215) · q2 -0.103 (n=277) · q3 -0.101 (n=254) · q4 -0.134 (n=278)
+    DEF
+      age <=21   rho(log MV_end, y_1) -0.0843   q1 +0.455 (n=1681) · q2 +0.275 (n=2133) · q3 +0.261 (n=1806) · q4 +0.371 (n=1481)
+      age 22-24  rho(log MV_end, y_1) -0.1384   q1 +0.334 (n=1001) · q2 +0.146 (n=1590) · q3 +0.117 (n=1389) · q4 +0.119 (n=1123)
+      age 25-27  rho(log MV_end, y_1) -0.1686   q1 +0.242 (n=401) · q2 +0.086 (n=824) · q3 +0.039 (n=783) · q4 -0.002 (n=915)
+      age 28+    rho(log MV_end, y_1) -0.1423   q1 -0.076 (n=458) · q2 -0.140 (n=711) · q3 -0.169 (n=732) · q4 -0.214 (n=814)
+    MID
+      age <=21   rho(log MV_end, y_1) -0.0779   q1 +0.415 (n=1496) · q2 +0.251 (n=1658) · q3 +0.274 (n=1444) · q4 +0.323 (n=1448)
+      age 22-24  rho(log MV_end, y_1) -0.1261   q1 +0.270 (n=804) · q2 +0.127 (n=1114) · q3 +0.111 (n=1009) · q4 +0.107 (n=934)
+      age 25-27  rho(log MV_end, y_1) -0.1576   q1 +0.173 (n=326) · q2 +0.033 (n=538) · q3 +0.026 (n=597) · q4 -0.026 (n=705)
+      age 28+    rho(log MV_end, y_1) -0.1854   q1 -0.038 (n=332) · q2 -0.155 (n=469) · q3 -0.195 (n=535) · q4 -0.244 (n=639)
+    FWD
+      age <=21   rho(log MV_end, y_1) -0.0703   q1 +0.339 (n=1318) · q2 +0.210 (n=1450) · q3 +0.248 (n=1270) · q4 +0.272 (n=1188)
+      age 22-24  rho(log MV_end, y_1) -0.1427   q1 +0.250 (n=773) · q2 +0.147 (n=1036) · q3 +0.083 (n=926) · q4 +0.080 (n=760)
+      age 25-27  rho(log MV_end, y_1) -0.1324   q1 +0.171 (n=331) · q2 +0.030 (n=547) · q3 +0.003 (n=527) · q4 -0.023 (n=530)
+      age 28+    rho(log MV_end, y_1) -0.1252   q1 -0.075 (n=256) · q2 -0.171 (n=435) · q3 -0.167 (n=438) · q4 -0.244 (n=496)
+
+  (2) "Playing time is evidence of trajectory for a young player and merely a description of
+      role for an established one."
+    GK   <=21 -0.056 · 22-24 -0.041 · 25-27 -0.093 · 28+ -0.026
+    DEF  <=21 -0.038 · 22-24 -0.048 · 25-27 -0.002 · 28+ -0.007
+    MID  <=21 -0.012 · 22-24 -0.027 · 25-27 +0.036 · 28+ +0.041
+    FWD  <=21 -0.018 · 22-24 +0.027 · 25-27 -0.030 · 28+ +0.005
+
+  (3) "The same performance means more in a stronger division."  Measured as the association
+      of a position-appropriate headline metric with y_1 inside tier groups.
+    GK   Save rate, %                       t1-2 +0.064 · t3-4 +0.061 · t5-6 +0.020 · t7-8 +0.051
+    DEF  Successful defensive actions per 9 t1-2 -0.044 · t3-4 -0.035 · t5-6 -0.005 · t7-8 +0.022
+    MID  Accurate passes, %                 t1-2 +0.085 · t3-4 +0.036 · t5-6 +0.034 · t7-8 +0.028
+    FWD  Goals per 90                       t1-2 +0.051 · t3-4 -0.022 · t5-6 -0.066 · t7-8 -0.029
+
+  (4) "A valuation that already moved this season keeps moving."  Measured where both
+      economic inputs are observed.
+    GK   n  2542 · rho(within-season log change, y_1) +0.0902 · median within-season change +0.4055
+         +2y  n  2132 · rho +0.1164
+         +3y  n  1797 · rho +0.0838
+    DEF  n  9983 · rho(within-season log change, y_1) +0.1711 · median within-season change +0.4055
+         +2y  n  8416 · rho +0.1882
+         +3y  n  7138 · rho +0.1858
+    MID  n  8618 · rho(within-season log change, y_1) +0.1925 · median within-season change +0.4055
+         +2y  n  7236 · rho +0.2108
+         +3y  n  6207 · rho +0.2024
+    FWD  n  7421 · rho(within-season log change, y_1) +0.1310 · median within-season change +0.4055
+         +2y  n  6406 · rho +0.1132
+         +3y  n  5401 · rho +0.1086
+
+========================================================================================================
+   m06 complete
+========================================================================================================

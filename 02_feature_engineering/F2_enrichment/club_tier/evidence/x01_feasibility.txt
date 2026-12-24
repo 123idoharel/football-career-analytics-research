@@ -1,0 +1,151 @@
+
+========================================================================================================
+X01 -- CLUB TIER FEASIBILITY: WHAT CLUB-LEVEL INFORMATION EXISTS?
+========================================================================================================
+
+========================================================================================================
+1.1 THE CLUB-SEASON UNIVERSE
+========================================================================================================
+   spell rows                      : 629,633
+   distinct competitions           : 131
+   distinct seasons                : 11  (2015 - 2025)
+   distinct clubs (raw label)      : 3,529
+   distinct club-season-competition: 21,733
+   distinct club-season            : 21,496
+
+   season        clubs      comps   spell rows
+   2015          1,162         69       30,790
+   2016          1,538         93       42,254
+   2017          1,759        110       48,042
+   2018          1,828        114       51,443
+   2019          2,001        124       56,380
+   2020          2,093        128       60,584
+   2021          2,261        131       67,436
+   2022          2,258        131       68,200
+   2023          2,197        129       67,293
+   2024          2,210        130       68,710
+   2025          2,184        128       68,501
+
+   clubs and competitions by LEAGUE TIER:
+      tier 1.0     165 clubs across   5 competitions
+      tier 2.0     210 clubs across   6 competitions
+      tier 3.0     231 clubs across   8 competitions
+      tier 4.0     542 clubs across  17 competitions
+      tier 5.0     519 clubs across  18 competitions
+      tier 6.0   1,039 clubs across  27 competitions
+      tier 7.0   1,057 clubs across  28 competitions
+      tier 8.0     946 clubs across  22 competitions
+
+========================================================================================================
+1.2 IS SQUAD COVERAGE COMPLETE ENOUGH TO AGGREGATE?
+========================================================================================================
+   A club-season is usable for team-level aggregation only if the panel holds most of the
+   minutes actually played. A complete league campaign satisfies the identity
+        total outfield+GK minutes  =  11 players x 90 minutes x matches played.
+   "matches" here is the MAXIMUM matches recorded for any player of that club-season, which is
+   a lower bound on the fixtures played. coverage = observed minutes / (11 x 90 x matches).
+
+   club-season-competition cells   : 21,711
+   median squad size in the panel  : 29 players
+   median max matches              : 33
+
+   quantile        0.05      0.25    median      0.75      0.95      mean
+   coverage      0.9322    1.0475    1.0925    1.1376    1.2228    1.0813
+   players           22        26        29        32        39        29
+
+   club-seasons with coverage >= 0.50 :  21,494  (0.9900)
+   club-seasons with coverage >= 0.70 :  21,455  (0.9882)
+   club-seasons with coverage >= 0.80 :  21,374  (0.9845)
+   club-seasons with coverage >= 0.90 :  20,933  (0.9642)
+   club-seasons with coverage >= 0.95 :  20,337  (0.9367)
+
+   coverage by LEAGUE TIER (this decides whether the tier can be built uniformly):
+   tier        cells  med cover med players     >=0.80  med matches
+   1.0         1,074     1.0758         26     0.9711           36
+   2.0         1,281     1.1000         29     0.9930           34
+   3.0         1,540     1.0906         29     0.9838           35
+   4.0         3,045     1.0896         28     0.9859           33
+   5.0         2,721     1.1101         31     0.9897           32
+   6.0         4,653     1.0876         28     0.9811           33
+   7.0         4,254     1.0932         29     0.9824           31
+   8.0         3,143     1.0905         28     0.9879           30
+
+========================================================================================================
+1.3 CAN TEAM GOALS SCORED AND CONCEDED BE RECONSTRUCTED?
+========================================================================================================
+   The spell panel carries ABSOLUTE season totals per player. Summing them over a club-season
+   should reproduce team goals scored; summing goalkeepers' conceded goals should reproduce
+   team goals conceded. The test of whether these are REAL team results is the league identity:
+   within one competition-season, total goals SCORED must equal total goals CONCEDED.
+
+   competition-seasons tested      : 1,287
+   ratio conceded/scored -- if team results are complete this is ~1.00
+      q05 0.6331 | q25 0.9784 | MEDIAN 1.0169 | q75 1.0310 | q95 1.0552
+      within 10% of parity        : 0.8632 of competition-seasons
+      within 20% of parity        : 0.9231
+
+   Worst and best competition-seasons by |ratio - 1|:
+      BEST  Albanian Kategoria Superiore       2020  scored     366 conceded     366 ratio 1.000 (clubs 10)
+      BEST  Armenian Premier League            2022  scored     435 conceded     435 ratio 1.000 (clubs 10)
+      BEST  Azeri Birinci Dasta                2023  scored     354 conceded     354 ratio 1.000 (clubs 10)
+      BEST  Azeri Premyer Liqa                 2020  scored     261 conceded     261 ratio 1.000 (clubs 9)
+      BEST  Belarusian Premier League          2020  scored     674 conceded     674 ratio 1.000 (clubs 16)
+      WORST Irish Premier Division             2018  scored     484 conceded      46 ratio 0.095 (clubs 11)
+      WORST 2. HNL                             2018  scored     412 conceded      72 ratio 0.175 (clubs 14)
+      WORST Thai League 1                      2017  scored     981 conceded     217 ratio 0.221 (clubs 19)
+      WORST El Salvador Primera División       2017  scored     742 conceded     171 ratio 0.230 (clubs 12)
+      WORST 2. HNL                             2019  scored     367 conceded      85 ratio 0.232 (clubs 16)
+
+========================================================================================================
+1.4 SQUAD MARKET VALUE COVERAGE PER CLUB-SEASON
+========================================================================================================
+   Squad value is the component the prior club-strength work found most defensible, but it was
+   also the one with the worst coverage (0.7369 on the LIVE population). Measured here as the
+   share of each club-season's PANEL MINUTES contributed by players carrying a start-of-season
+   valuation -- minutes-weighted, because a value present only on fringe players is not a
+   usable squad value.
+
+   minutes-weighted valuation coverage per club-season:
+      q05 0.0228 | q25 0.5897 | MEDIAN 0.8905 | q75 0.9760 | q95 1.0000
+
+   tier        cells   med mv cover  share >= 0.70 share >= 0.50
+   1.0         1,074         0.9981         0.9991       1.0000
+   2.0         1,281         0.9679         0.9672       0.9891
+   3.0         1,540         0.9667         0.9182       0.9318
+   4.0         3,045         0.9644         0.9297       0.9478
+   5.0         2,721         0.8533         0.6964       0.8019
+   6.0         4,653         0.8933         0.7294       0.7909
+   7.0         4,254         0.7999         0.6178       0.6998
+   8.0         3,143         0.2372         0.2752       0.3891
+
+========================================================================================================
+1.5 ARE PROMOTION AND RELEGATION OBSERVABLE?
+========================================================================================================
+   A club that changes competition between consecutive seasons has been promoted, relegated or
+   has moved country. This is observable WITHOUT sporting results, from the competition and
+   league tier the club appears in each season.
+
+   consecutive club-season pairs   : 17,283
+   changed competition             : 2,095  (0.1212)
+   moved UP a league tier (promoted): 1,046  (0.0605)
+   moved DOWN a league tier (relegated): 1,015  (0.0587)
+   same tier, different competition : 74  (0.0043)
+
+   How many club-seasons have a PRIOR season observed at all? (this bounds any method that
+   uses only pre-season information, which is what cutoff-safety requires)
+      club-seasons                 : 21,491
+      with an immediately prior season observed: 17,283  (0.8042)
+         season 2015:  1,162 club-seasons, 0.0000 have the prior season
+         season 2016:  1,538 club-seasons, 0.6840 have the prior season
+         season 2017:  1,759 club-seasons, 0.7828 have the prior season
+         season 2018:  1,828 club-seasons, 0.8589 have the prior season
+         season 2019:  2,001 club-seasons, 0.8256 have the prior season
+         season 2020:  2,093 club-seasons, 0.8667 have the prior season
+         season 2021:  2,261 club-seasons, 0.8390 have the prior season
+         season 2022:  2,258 club-seasons, 0.8928 have the prior season
+         season 2023:  2,197 club-seasons, 0.9003 have the prior season
+         season 2024:  2,210 club-seasons, 0.8923 have the prior season
+         season 2025:  2,184 club-seasons, 0.8951 have the prior season
+========================================================================================================
+END OF X01 -- no club tier has been assigned; this is a feasibility measurement only.
+========================================================================================================

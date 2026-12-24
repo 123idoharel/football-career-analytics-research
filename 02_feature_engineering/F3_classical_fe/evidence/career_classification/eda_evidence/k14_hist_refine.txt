@@ -1,0 +1,113 @@
+
+========================================================================================================
+k14 -- refinement questions on correctly oriented data
+========================================================================================================
+
+1. IS AN OVERALL TRAJECTORY FEATURE NECESSARY BEYOND THE THREE KEPT ECONOMIC FEATURES?
+   The reviewer kept mv-vs-peak, time-since-peak and change-vs-previous, and asked whether a
+   separate trajectory construction earns its place.
+
+   1a. How much of the slope is already carried by the three kept features?
+       Reported as the Spearman of the slope against each, and against the RESIDUAL ordering
+       left after ranking on the three (a descriptive check, not a fitted model: the three
+       are combined by averaging their RANKS, which involves no estimation).
+
+   pos  ver       n    slope~combo  slope~class  combo~class
+   --------------------------------------------------------------
+   GK   A       381          0.794        0.243        0.228
+   DEF  A      2229          0.772        0.210        0.163
+   MID  A      1842          0.774        0.231        0.203
+   FWD  A      1391          0.768        0.156        0.148
+   GK   B       366          0.824        0.301        0.222
+   DEF  B      2084          0.814        0.227        0.180
+   MID  B      1681          0.815        0.173        0.140
+   FWD  B      1319          0.801        0.165        0.144
+
+   median slope~combo 0.798   median slope~class 0.219   median combo~class 0.171
+
+   1b. Does a recent-change feature mislabel a strong riser who dipped once?
+       The reviewer warned against calling an otherwise strongly positive history negative
+       because of a small recent decline. Measured on depth 3 and 5 rows only, where the two
+       can disagree at all.
+
+   share of players in the TOP QUARTILE of long-run trajectory whose most recent change was
+   NEGATIVE: median 0.161  (range 0.121 to 0.215)
+   Superstar rate among those dipped risers: 0.0331   among risers still rising: 0.0861
+
+2. THE LINEAR IDENTITY DOES NOT EXTEND TO A HISTORICAL MAXIMUM
+   The reviewer cautioned against generalising the linear identity to nonlinear operators.
+   For a SUM and a LINEAR operator L, L(a+b) == L(a)+L(b) exactly -- k13 measured that. The
+   peak-relative construction uses max(), which is NOT linear, so the same reasoning must not
+   be carried over. Measured here on F001 = xG+xA and F009 = Goals+Assists.
+
+   aggregate                    n rows differing    rho(agg, sum) rho(agg, class)
+   ------------------------------------------------------------------------------
+   F001 (xG+xA)             11461          50.9%            0.900          0.059
+   F009 (Goals+Assists)     11461          49.8%            0.891          0.029
+
+   -> the aggregate's peak-relative value differs from the sum of the components' in the
+      large majority of rows, because a player's best COMBINED season is usually not the
+      season of his best xG and the season of his best xA at once. The peak-relative
+      construction on F001 and F009 is therefore NOT redundant and is admitted. The LINEAR
+      constructions on those aggregates remain excluded.
+
+3. IS "VERSUS HISTORICAL AVERAGE" A DIFFERENT PROFESSIONAL CONCEPT FROM "VERSUS PEAK"?
+   The reviewer directed that correlation alone is not grounds for removing it. Correlation
+   says how often two features order players alike; it cannot say whether they MEAN the same
+   thing. Measured here: how often do they disagree, and on whom?
+
+   median rho(vs_peak, vs_mean_prior) at depth>=3 : 0.888
+   share of players ABOVE their historical average but BELOW their peak:
+        median 0.179   range 0.109 to 0.270
+
+   -> that group is the whole point of keeping both. A player there is performing better than
+      he usually has, yet has not matched his best season. "Above his normal level" and "at
+      his ceiling" are different professional statements about the same player, and the two
+      constructions disagree about him by construction. Retained, as directed.
+
+4. WHICH EXPOSURE CONSTRUCTIONS EXPRESS DIFFERENT ASPECTS OF OPPORTUNITY?
+
+   pairwise |rho| among exposure constructions (depth >= 3, median over 8 cells):
+     D1_minutes_vs_prev           D2_minutes_vs_mean_prior     0.786
+     D1_minutes_vs_prev           D3_minutes_slope             0.409
+     D1_minutes_vs_prev           D4_minutes_total             0.104
+     D1_minutes_vs_prev           D5_minutes_worst_season      0.034
+     D2_minutes_vs_mean_prior     D3_minutes_slope             0.833
+     D2_minutes_vs_mean_prior     D4_minutes_total             0.081
+     D2_minutes_vs_mean_prior     D5_minutes_worst_season      0.088
+     D3_minutes_slope             D4_minutes_total             0.081
+     D3_minutes_slope             D5_minutes_worst_season      0.109
+     D4_minutes_total             D5_minutes_worst_season      0.488
+
+   association with class (median rho, significant cells):
+     D1_minutes_vs_prev              0.030   1/8
+     D2_minutes_vs_mean_prior        0.079   5/8
+     D3_minutes_slope                0.091   5/8
+     D4_minutes_total                0.120   6/8
+     D5_minutes_worst_season         0.095   6/8
+
+5. BLOCK E ON CORRECTED DATA
+
+   economic x exposure:
+      down / down  n=1920   Superstar 0.0172
+      down / up    n=984    Superstar 0.0183
+      up   / down  n=2566   Superstar 0.0499
+      up   / up    n=5160   Superstar 0.0591
+      spread 0.0419 ; richest cell up/up
+
+   economic x professional:
+      down / down  n=1539   Superstar 0.0182
+      down / up    n=1223   Superstar 0.0180
+      up   / down  n=3041   Superstar 0.0395
+      up   / up    n=4273   Superstar 0.0674
+      spread 0.0494 ; richest cell up/up
+
+   professional x exposure:
+      down / down  n=2547   Superstar 0.0236
+      down / up    n=2797   Superstar 0.0361
+      up   / down  n=2443   Superstar 0.0430
+      up   / up    n=3801   Superstar 0.0560
+      spread 0.0325 ; richest cell up/up
+
+written: k14_trajectory_necessity.csv, k14_riser_dip.csv, k14_max_nonlinear.csv,
+         k14_avg_vs_peak.csv, k14_exposure.csv, k14_joint.csv

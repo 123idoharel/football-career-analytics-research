@@ -1,0 +1,132 @@
+============================================================================================================
+s17 -- verifying PROPOSAL.md (round 3) against evidence/
+============================================================================================================
+
+1. PART 1 -- STAGE COUNTS
+   [PASS] original 1692 -> 875 relevant -> 126 removed -> 749 final (44.3%) measured 1692/875/126/749 = 44.3%
+   [PASS] relaxed 971 relevant (57.4%) -> 133 removed -> 838 final (49.5%) measured 971/133/838 = 49.5%
+   [PASS] all 16 stage-count rows transcribed                              mismatched: none
+   [PASS] s13 original final reproduces s10 exactly (749)                  
+
+2. PART 1 -- BLOCK RETENTION
+   [PASS] raw professional           offered 924, orig 416, relaxed 473    measured 924/416/473
+   [PASS] engineered current         offered 156, orig 112, relaxed 121    measured 156/112/121
+   [PASS] economic information       offered  32, orig  32, relaxed  32    measured 32/32/32
+   [PASS] other current context      offered 172, orig 123, relaxed 127    measured 172/123/127
+   [PASS] economic development       offered  48, orig  41, relaxed  43    measured 48/41/43
+   [PASS] professional development   offered 312, orig  21, relaxed  35    measured 312/21/35
+   [PASS] other historical           offered  48, orig   4, relaxed   7    measured 48/4/7
+   [PASS] block totals reconcile to 1692 offered and 749 / 838 final       
+
+3. PART 1 -- GAINS AND NESTEDNESS
+   [PASS] 96 gained at relevance, 89 survive redundancy, 7 displaced       measured 96/89/7
+   [PASS] selection is strictly nested: 0 lost, Jaccard 0.887              measured 0 lost, Jaccard 0.887
+   [PASS] 14 professional-development features recovered, all 14 listed    measured 14
+   [PASS] 59 raw professional gained / 57 survive                          
+   [PASS] `PAdj Sliding tackles` gained in 5 datasets                      measured 5
+   [PASS] `Accurate through passes, %` gained in 4 datasets                measured 4
+
+4. PART 1 -- PERMUTATION NULL, RELEVANCE AND COMPLETE
+   [PASS] original   null: relevance 6.0%, complete 5.4%                   measured 6.0% / 5.4%
+   [PASS] relaxed15  null: relevance 9.1%, complete 8.2%                   measured 9.1% / 8.2%
+   [PASS] original   FDP: relevance 6.5%, complete 7.8%                    measured 6.5% / 7.8%
+   [PASS] relaxed15  FDP: relevance 8.1%, complete 9.8%                    measured 8.1% / 9.8%
+   [PASS] the complete procedure lowers the null but RAISES the FDP        null 6.0 -> 5.4, FDP 6.5 -> 7.8
+   [PASS] original   GK complete null 24.6% vs other 2.8%                  measured 24.6% / 2.8%
+   [PASS] relaxed15  GK complete null 32.4% vs other 4.9%                  measured 32.4% / 4.9%
+
+5. PART 2 -- RULES
+   [PASS] 2-of-3 original         875 relevant, 126 removed,  749 final    measured 875/126/749
+   [PASS] 2-of-3 relaxed 15%      971 relevant, 133 removed,  838 final    measured 971/133/838
+   [PASS] R1 or 3-of-3 relaxed    889 relevant, 126 removed,  763 final    measured 889/126/763
+   [PASS] Fisher + BH q=0.10      973 relevant, 136 removed,  837 final    measured 973/136/837
+   [PASS] 1-of-3 original        1135 relevant, 155 removed,  980 final    measured 1135/155/980
+   [PASS] R1 (fast pruner) equals s13 original exactly                     
+   [PASS] R1 observed 49.6%, null 6.0%, ratio 8.24                         measured 49.6% / 6.0% / 8.24
+   [PASS] R2 observed 55.4%, null 9.1%, ratio 6.06                         measured 55.4% / 9.1% / 6.06
+   [PASS] R3 observed 50.5%, null 6.6%, ratio 7.60                         measured 50.5% / 6.6% / 7.60
+   [PASS] R5 observed 65.4%, null 26.5%, ratio 2.47                        measured 65.4% / 26.5% / 2.47
+   [PASS] R1 has the best observed-to-null ratio of the fixed-threshold rules 
+   [PASS] R3 admits only 14 cells of 1652 (0.85%), all surviving redundancy measured 14 admitted, 14 survive
+   [PASS] R3 by block: raw 6, prof devel 4, engineered 2, context 1, other hist 1 measured {'raw professional': np.int64(6), 'professional development': np.int64(4), 'engineered current': np.int64(2), 'other current context': np.int64(1), 'other historical': np.int64(1)}
+   [PASS] R4/R1 ranges 0.50 (clsA_GK_single) to 1.38 (clsA_MID_multi)      measured 0.50 / 1.38
+   [PASS] R4 selects fewer in every GK cell and more in every large multi cell 
+   [PASS] the document does NOT present R4`s 0.2% as a comparable FDP      
+
+6. PART 3 -- MEASURES
+   [PASS] 1652 feature-cells scored on every measure                       measured 1652
+   [PASS] Somers D vs |rho| rank correlation 0.9934                        measured 0.9934
+   [PASS] substituting Somers D changes 26 of 1652 selections (1.57%)      measured 26 (1.57%)
+   [PASS] Somers D changes 185 criterion verdicts at a 0.10 cut (11.2%)    measured 185
+   [PASS] 120 non-monotonic cells; dCor flags 6 (5.0%), 2-of-3 selects 16 (13.3%) measured 120 cells, 6 flagged, 16 selected
+   [PASS] dCor detects them at its own nominal rate -- i.e. not at all     dCor 5.0% vs 2-of-3 13.3%
+   [PASS] 72 dCor-only cells, 34 of which pass no approved criterion       measured 72, 34 at zero
+   [PASS] 2-of-4 with dCor would admit +38                                 measured +38
+   [PASS] dominant d_RS: 1062 cells, 682 selected                          measured 1062 / 682
+   [PASS] dominant d_RE: 212 cells, 63 selected                            measured 212 / 63
+   [PASS] dominant d_ES: 279 cells, 18 selected                            measured 279 / 18
+   [PASS] 216 Elite->Superstar-only cells, 80 selected, 53 of those fail Spearman measured 216 / 80 / 53
+
+7. PART 4 -- DISCREPANCIES
+   [PASS] all 16 population rows transcribed                               mismatched: none
+   [PASS] 90 candidates shared by DEF/MID/FWD; 5 FWD-only; 0 DEF- or MID-only measured shared 90
+   [PASS] clsA_DEF_single    shared 88, median eta^2 0.0048, pass 31.8%    measured 88 / 0.0048 / 31.8%
+   [PASS] clsA_FWD_single    shared 87, median eta^2 0.0258, pass 69.0%    measured 87 / 0.0258 / 69.0%
+   [PASS] clsA_MID_single    shared 88, median eta^2 0.0063, pass 30.7%    measured 88 / 0.0063 / 30.7%
+   [PASS] clsB_FWD_single    shared 87, median eta^2 0.0177, pass 71.3%    measured 87 / 0.0177 / 71.3%
+   [PASS] forward advantage appears in ALL THREE criteria, not one         FWD 70.3/64.8/80.2 vs DEF 33.3/29.0/49.5
+   [PASS] clsA_FWD_single    eta^2 70.3% rho 64.8% Cliff 80.2%             measured 70.3 / 64.8 / 80.2
+   [PASS] clsA_DEF_single    eta^2 33.3% rho 29.0% Cliff 49.5%             measured 33.3 / 29.0 / 49.5
+   [PASS] FWD_single has FEWER rows than DEF_single (398 vs 653) yet larger effects 
+   [PASS] economic information       n  16, eta^2 0.3593, pass 100.0%      measured 16 / 0.3593 / 100.0%
+   [PASS] engineered current         n  78, eta^2 0.0372, pass 85.9%       measured 78 / 0.0372 / 85.9%
+   [PASS] economic development       n  48, eta^2 0.0204, pass 85.4%       measured 48 / 0.0204 / 85.4%
+   [PASS] raw professional           n 460, eta^2 0.0149, pass 62.0%       measured 460 / 0.0149 / 62.0%
+   [PASS] other historical           n  46, eta^2 0.0034, pass 8.7%        measured 46 / 0.0034 / 8.7%
+   [PASS] professional development   n 312, eta^2 0.0023, pass 7.7%        measured 312 / 0.0023 / 7.7%
+   [PASS] professional development holds 45.0% of variance within player vs 22.2% raw measured 45.0% / 22.2%
+   [PASS] version A label within-player variance is 0.0%, version B 8.6-12.0% 
+
+8. PART 4 -- THE VARIANCE-ALLOCATION TEST
+   [PASS] clsA   professional development   0.0025 -> 0.0053 (ratio 2.14)  measured 0.0025 -> 0.0053 = 2.14
+   [PASS] clsA   raw professional           0.0135 -> 0.0198 (ratio 1.47)  measured 0.0135 -> 0.0198 = 1.47
+   [PASS] clsB   professional development   0.0022 -> 0.0029 (ratio 1.32)  measured 0.0022 -> 0.0029 = 1.32
+   [PASS] clsB   raw professional           0.0171 -> 0.0217 (ratio 1.27)  measured 0.0171 -> 0.0217 = 1.27
+   [PASS] the prediction holds overall: prof devel 1.66 > raw 1.36         measured 1.66 vs 1.36
+   [PASS] the effect is strongest in version A, as predicted               
+   [PASS] collapsing would newly select 50 of 288 rejected prof-devel cells measured 50 of 288
+   [PASS] the document calls the collapse a diagnostic, not a proposal     
+
+9. PART 4 -- THE VERSION A/B FORWARD GAP IS NOT REAL
+   [PASS] 46 features offered to both forward datasets; A selects 2, B selects 0 measured 46 / 2 / 0
+   [PASS] ALL 46 clsB_FWD prof-devel features pass ZERO criteria           measured 46
+   [PASS] clsA_FWD: 37 pass zero, 7 pass one, 2 pass three                 measured {0: np.int64(37), 1: np.int64(7), 3: np.int64(2)}
+   [PASS] eta^2 higher in A for only 26 of 46 -- a coin flip               measured 26 of 46
+   [PASS] `BA_off_duel_pct_vs_peak` eta^2 0.0131 (A) vs 0.0051 (B)         measured 0.0131 / 0.0051
+   [PASS] `BB_dribbles_slope` eta^2 0.0130 (A) vs 0.0011 (B)               measured 0.0130 / 0.0011
+   [PASS] the current-season counterparts are selected in BOTH versions    measured 4 of 4 selected
+
+10. HISTORICAL INVENTORY (carried from s12)
+   [PASS] 408 historical candidates -> 66 selected; 337 rejected at relevance, 3 at redundancy, 2 parked 
+   [PASS] s12 selected total agrees with s13 historical blocks (41+21+4 = 66) measured 66
+
+11. THE CIRCULARITY FINDING
+   [PASS] economic information (multi): 16 cells, all selected, eta^2 to 0.479, max|d| to 0.951 measured 16, eta^2 max 0.4788, delta max 0.9505
+   [PASS] its median eta^2 (0.3593) is ~10x the next block (0.0372)        ratio 9.67
+   [PASS] 151 of 311 single-criterion Elite labels rest on market value alone (48.6%) measured 151 of 311 = 48.6%
+   [PASS] A_market 136 and MV_ELITE 15                                     
+
+12. THE FAST PRUNER IS EXACTLY EQUIVALENT
+   [PASS] clsA_MID_single: redundancy_fast == s05_core.redundancy          23 kept / 6 dropped both ways
+   [PASS] clsB_FWD_multi: redundancy_fast == s05_core.redundancy           61 kept / 13 dropped both ways
+   [PASS] clsA_GK_multi: redundancy_fast == s05_core.redundancy            31 kept / 3 dropped both ways
+
+13. SCOPE BOUNDARY
+   [PASS] no estimator, resampling, selection, imputation or scaling call  hits: none
+   [PASS] every dataset loader filters to the development split            checked 7
+   [PASS] no literal %% artefacts in the document                          
+   [PASS] the document states no claim that retention implies performance  
+
+============================================================================================================
+99 checks, 99 passed, 0 FAILED
+============================================================================================================

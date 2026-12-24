@@ -1,0 +1,106 @@
+  FINAL admitted destination-performance observations                    92,925  
+    distinct players                                                     47,386  
+  candidate arrivals the earlier 124,695 figure described               130,099  that figure was measured on this wider frame, not on the admitted population
+
+=== section 6. pre-transfer valuation coverage on the FINAL population ===
+  observations with a valid pre-transfer valuation                       86,380  92.96%
+  observations without one - preserved as missing                         6,545  7.04%
+    distinct players with at least one valuation                         43,899  
+  on the wider candidate frame, for comparison                          119,024  the previously reported 124,695
+
+  coverage by position and history setting:
+             observations  with_valuation  coverage_pct
+pos setting                                            
+DEF multi           27345           25887         94.67
+    single           7280            6164         84.67
+FWD multi           19798           18834         95.13
+    single           5671            4838         85.31
+GK  multi            4367            4151         95.05
+    single           1416            1221         86.23
+MID multi           21315           20345         95.45
+    single           5733            4940         86.17
+
+  coverage by transfer type:
+               observations  with_valuation  coverage_pct
+kind                                                     
+cross-season          90362           83942         92.90
+within-season          2563            2438         95.12
+    cross-season observations                                            90,362  83,942 with a valuation (92.90%)
+    within-season observations                                            2,563  2,438 with a valuation (95.12%)
+
+  coverage by cross-calendar status:
+                observations  with_valuation  coverage_pct
+cross_calendar                                            
+False                  85858           79574         92.68
+True                    7067            6806         96.31
+
+  the valuation-to-transfer gap, in days:
+count    86380.0
+mean       107.3
+std        262.3
+min          0.0
+5%           3.0
+25%         14.0
+50%         29.0
+75%         85.0
+95%        394.0
+max       5001.0
+    lag min                                                                 0.0  days
+    lag 5%                                                                  3.0  days
+    lag 25%                                                                14.0  days
+    lag 50%                                                                29.0  days
+    lag 75%                                                                85.0  days
+    lag 95%                                                               394.0  days
+    lag max                                                              5001.0  days
+
+  distribution:
+      same day            170    0.2%
+      1-30 d           44,765   51.8%
+      31-90 d          20,942   24.2%
+      91-182 d          7,423    8.6%
+      183-365 d         7,823    9.1%
+      1-2 years         2,966    3.4%
+      over 2 years      2,291    2.7%
+  observations whose pre-transfer valuation is dated AFTER the transfer          0  must be 0 - the merge is backward-looking by construction
+
+  what the correction replaced:
+  observations whose SOURCE SEASON-END valuation post-dates the transfer     15,550  16.73% of the admitted population
+    replaced by a genuine pre-transfer valuation                         15,209  
+    not recoverable - the economic information is left MISSING              341  
+  observations whose season-end valuation was already at or before the transfer     60,625  no replacement needed
+
+=== section 6/7. the predictive allow-list, read back off the saved datasets ===
+  economic columns inside the destination allow-list                          7  ['ctx_mv_pre_transfer_date', 'ctx_mv_pre_transfer_eur', 'ctx_mv_pre_transfer_lag_days', 'mv_pre_transfer_date', 'mv_pre_transfer_eur', 'mv_pre_transfer_lag_days', 'mv_pre_transfer_source']
+    of those, capable of post-dating the transfer                             0  none
+  destination-side columns inside the allow-list                              0  none
+  outcome columns inside the allow-list                                       0  none
+
+=== section 7. every ctx_ field, and what establishes it before the transfer ===
+  ctx_ columns present in a destination dataset                              18  
+    without a documented provenance                                           0  none
+  column                         role     established by                       why it is prediction-time valid
+  ctx_dst_club                   context  the destination club itself          named by the transfer; the observation is defined by it
+  ctx_dst_club_level             context  the club label                       first team / reserve side, read from the label by clublib
+  ctx_dst_competition            context  the CLUB-season, squad-wide          the approved competition the destination club fielded most minutes in;
+  ctx_dst_tier                   context  leagues.csv                          the approved tier of that club-level competition
+  ctx_dst_tier_best              context  the CLUB-season, squad-wide          best approved tier the destination club competed in
+  ctx_dst_season_format          context  season_windows.csv                   European or calendar, a property of the league
+  ctx_src_competition            context  the CLUB-season, squad-wide          the same, on the source side
+  ctx_src_tier                   context  leagues.csv                          the approved tier of the source club-level competition
+  ctx_tier_change                context  the two club-level tiers             derived; no new information
+  ctx_cross_calendar             context  the two club-level season formats    derived; no new information
+  ctx_same_club_family           context  the two club labels                  derived from clublib
+  ctx_within_season              context  the two competition season windows   whether the move sits inside one season in real time
+  ctx_is_return                  context  the club history BEFORE this spell   only positions strictly earlier than the destination are consulted
+  ctx_transfer_evidence          validation_provenance Transfermarkt records                grades OUR RECORDS, not the football - provenance, never an input
+  ctx_mv_pre_transfer_eur        INPUT    market_values.csv                    last valuation dated at or before the transfer cutoff
+  ctx_mv_pre_transfer_date       INPUT    market_values.csv                    the date that valuation carries
+  ctx_mv_pre_transfer_lag_days   INPUT    derived                              cutoff minus valuation date; non-negative by design
+  ctx_age_at_transfer            INPUT    the SOURCE spell in the approved-sco the player's age before the cutoff
+
+  the corrected competition labels, checked against the approved scope:
+  dataset rows whose ctx_dst_competition is outside the approved scope          0  must be 0
+  dataset rows whose ctx_src_competition is outside the approved scope          0  must be 0
+  dataset rows with no destination tier                                       0  
+
+wrote k05_checks.csv and the supporting tables

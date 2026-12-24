@@ -1,0 +1,64 @@
+{
+ "unit": "destination_performance/GK/multi",
+ "method": "score",
+ "repetition": 1,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 12,
+ "n_scored": 12,
+ "errors": [],
+ "scores": {
+  "mv_pre_transfer_eur": {
+   "score": 0.35,
+   "reasoning": "Market value before the move is a proxy for overall reputation and quality, which correlates with the level of club and playing style, and so loosely with goalkeeper workload (shots against, passes, accurate passing). However, it is a noisy, indirect signal for goalkeeper per-90 output and says little about the player's actual match behaviour, so its predictive power is moderate at best."
+  },
+  "height": {
+   "score": 0.22,
+   "reasoning": "Height is a static physical attribute that has some plausible link to goalkeeping style (aerial dominance, shot-stopping reach), which could weakly relate to conceded goals and distribution metrics. However, its predictive power for passing accuracy, pass volume and exits is likely minimal, and it carries no information about the player's recent form or the new club's context."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, long-pass completion in the prior season reflects distribution quality and is a strong persistent skill indicator, closely tied to passing accuracy and forward-pass tendencies in the outcome set. It is a player-level trait that should carry over to the new club, making it quite useful across the passing metrics, though it says little about conceded goals or shots against."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.82,
+   "reasoning": "Short and medium pass completion in the season before the move is a direct measure of a goalkeeper's distribution quality and likely carries over strongly to the destination club's accurate pass percentage and passes per 90, which are both outcome metrics. It is less directly tied to conceded goals or shots against, so its usefulness is high but not universal across the set."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.85,
+   "reasoning": "Pass completion percentage in the season before the move is a strong persistence indicator for goalkeepers, since distribution quality is a stable skill and directly relates to the outcome metric 'Accurate passes, %' and correlates with passes and forward passes volume. It is a lagged version of a target-adjacent metric, so it should carry substantial predictive signal across the set, though it says little about conceded goals or shots against."
+  },
+  "foot": {
+   "score": 0.08,
+   "reasoning": "A goalkeeper's dominant foot has essentially no bearing on conceded goals, shots against, exits, or passing accuracy and volume, though it may weakly relate to distribution style (e.g., forward passing direction). Its predictive value across this metric set is minimal."
+  },
+  "tier_d": {
+   "score": 0.72,
+   "reasoning": "The destination league tier is known at the move and strongly shapes the level of opposition, shots faced, possession share and pass volume and accuracy, so it should meaningfully inform conceded goals, shots against, passes and exits across the set. It is a coarse, club-level context variable rather than a direct measure of the goalkeeper's own skill, so its influence is substantial but not dominant."
+  },
+  "club_tier_d": {
+   "score": 0.72,
+   "reasoning": "Destination club strength is a strong, plausible driver of goalkeeper outcomes: stronger clubs typically face fewer shots and concede fewer goals, and tend to have higher pass completion and possession-based passing volumes, so it relates to all listed metrics. However, the tier window is centred on the destination season and thus partly reflects the very period being predicted, a leakage-like retrospective quality that inflates apparent usefulness relative to what is knowable at the move. Still, as a known-at-move signal it remains highly relevant."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.72,
+   "reasoning": "Vertical-pass completion in the season before the move is a direct measure of a goalkeeper's distribution quality and passing style, which strongly relates to the destination outcomes of accurate passes %, passes per 90, and forward passes per 90. It is less directly tied to conceded goals or shots against, but a persistent passing profile carries over across clubs, making it a fairly strong predictor across the full metric set."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.5,
+   "reasoning": "For goalkeepers, aerial duels per 90 in the prior season reflects how often they come off their line for crosses and claim high balls, which relates to exits per 90 and somewhat to conceded and shots-against workload, giving it moderate relevance. It says little directly about passing accuracy or pass volume, which are more tied to distribution style, so its usefulness across the full metric set is partial."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.4,
+   "reasoning": "Aerial duels won percentage for goalkeepers reflects high-ball command and claiming ability, which relates to conceded goals and shots against somewhat, and it is a stable player trait carried into a new club. However, it says little about distribution metrics like passing accuracy, passes, and forward passes, and goalkeeper aerial stats are often noisy with small samples, limiting its breadth across the full outcome set."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.72,
+   "reasoning": "For goalkeepers, average long pass length in the prior season reflects distribution style and is a strong indicator of how the keeper will play in the new club: it likely correlates with passing volume, forward pass share, and pass accuracy, all of which are targets. It is a player-specific stylistic trait that persists across clubs, making it a useful predictor across the outcome set, though it does not directly capture conceding or shots against."
+  }
+ },
+ "elapsed_s": 3.18,
+ "workers": 8,
+ "sec_per_call_wall": 0.265,
+ "written_at": "2026-12-23T23:53:18"
+}

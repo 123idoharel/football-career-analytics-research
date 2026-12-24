@@ -1,0 +1,108 @@
+============================================================================================================
+BROADER-POPULATION RAW FIELD REVIEW - market_value and destination_performance
+Development split. Independent of the classification findings.
+============================================================================================================
+
+1. POPULATION SCALE AND COMPETITION SCOPE
+   objective                  setting   dev rows   players    comps   tiers
+   classification_A           single       1 714     1 714        8     1-2
+   classification_A           multi        5 142     1 873        -       -
+   classification_B           single       3 036     3 036        8     1-2
+   classification_B           multi        4 851     2 423        -       -
+   market_value               single      46 477    46 477      131     1-8
+   market_value               multi      163 014    54 074        -       -
+   destination_performance    single      16 010    15 832      134     1-8
+   destination_performance    multi       58 072    34 259        -       -
+
+2. STATIC PHYSICAL AND NATIONALITY FIELDS - VALID COVERAGE BY TIER
+   Combined Data writes 0 for an unknown height or weight, so valid = (> 0).
+   Classification covered 8 competitions in tiers 1-2 only; these populations go to tier 8.
+
+   --- market_value (single, development, n=46477) ---
+   tier          n  height>0  weight>0     foot     birth   passport
+   1          1833    0.9951    0.9875   0.9978    1.0000     1.0000
+   2          2744    0.9869    0.9800   0.9964    1.0000     1.0000
+   3          3421    0.9828    0.9740   0.9889    1.0000     1.0000
+   4          6975    0.9690    0.9480   0.9834    0.9999     1.0000
+   5          6516    0.8593    0.7793   0.9133    0.9998     1.0000
+   6         11644    0.8872    0.8232   0.9194    0.9997     1.0000
+   7          9037    0.8296    0.7090   0.8704    0.9997     1.0000
+   8          4307    0.7434    0.5726   0.7592    0.9988     1.0000
+   ALL       46477    0.8882    0.8172   0.9165    0.9997     1.0000
+
+   --- destination_performance (single, development, n=16010) ---
+   tier          n  height>0  weight>0     foot     birth   passport
+   1           489    0.9918    0.9877   0.9939    1.0000     1.0000
+   2           854    0.9930    0.9813   0.9953    1.0000     1.0000
+   3          1106    0.9882    0.9801   0.9928    1.0000     1.0000
+   4          1981    0.9748    0.9586   0.9849    1.0000     1.0000
+   5          1904    0.9118    0.8367   0.9270    1.0000     1.0000
+   6          3857    0.9095    0.8613   0.9404    0.9997     1.0000
+   7          3293    0.8886    0.7999   0.9053    0.9997     1.0000
+   8          2519    0.7205    0.5554   0.7602    0.9992     1.0000
+   ALL       16010    0.8963    0.8281   0.9169    0.9998     1.0000
+
+
+3. DOES THE birth_country REDUNDANCY HOLD ON THE BROADER POPULATION?
+   Classification: birth_country == first element of passport_country on 1.0000 of rows.
+
+   market_value               GK   n=3993    parse ok 1.0000  birth==first 0.9997  birth in list 0.9997  passport distinct 434
+   market_value               DEF  n=16420   parse ok 0.9998  birth==first 0.9997  birth in list 0.9997  passport distinct 1064
+   market_value               MID  n=13815   parse ok 0.9999  birth==first 0.9997  birth in list 0.9997  passport distinct 1083
+   market_value               FWD  n=12249   parse ok 1.0000  birth==first 0.9998  birth in list 0.9998  passport distinct 1091
+   destination_performance    GK   n=1150    parse ok 1.0000  birth==first 1.0000  birth in list 1.0000  passport distinct 213
+   destination_performance    DEF  n=5807    parse ok 1.0000  birth==first 0.9997  birth in list 0.9997  passport distinct 585
+   destination_performance    MID  n=4546    parse ok 0.9996  birth==first 0.9996  birth in list 0.9996  passport distinct 537
+   destination_performance    FWD  n=4507    parse ok 1.0000  birth==first 1.0000  birth in list 1.0000  passport distinct 569
+
+4. MARKET VALUE - THE ANCHOR, AND WHAT mv_end_eur / mv_start_eur ARE
+   The market-value prediction cutoff is the ANCHOR, not a season end.
+
+   GK   n=3993    anchor non-null 1.0000 | mv_end == anchor 0.9940 | mv_end non-null 0.9945 | mv_start non-null 0.7541 | mv_start_anchor non-null 0.7543
+   DEF  n=16420   anchor non-null 1.0000 | mv_end == anchor 0.9907 | mv_end non-null 0.9914 | mv_start non-null 0.6776 | mv_start_anchor non-null 0.6775
+   MID  n=13815   anchor non-null 1.0000 | mv_end == anchor 0.9925 | mv_end non-null 0.9933 | mv_start non-null 0.6903 | mv_start_anchor non-null 0.6897
+   FWD  n=12249   anchor non-null 1.0000 | mv_end == anchor 0.9889 | mv_end non-null 0.9907 | mv_start non-null 0.6810 | mv_start_anchor non-null 0.6796
+
+   MID: anchor_date - season_end (days)  min -273  p05 -72  median -14  p95 37  max 224
+   -> mv_end_eur IS the anchor valuation on ~99%% of rows: the same number under two names.
+      mv_start_eur_anchor is the start-of-window partner of the anchor and is the
+      temporally correct "season start" value for this objective.
+
+5. DESTINATION PERFORMANCE - PRE-TRANSFER INFORMATION versus DESTINATION CONTEXT
+   The prediction cutoff is `transfer_cutoff`.
+
+   pos  setting dev rows src ends AFTER   cross_cal    mv_pre nn mv_src_end nn
+   GK   single      1150      67 (0.0583)      0.0461       0.8643       0.7226
+   GK   multi       3461     273 (0.0789)      0.0679       0.9500       0.8362
+   DEF  single      5807     333 (0.0573)      0.0637       0.8462       0.7265
+   DEF  multi      21763    1794 (0.0824)      0.0753       0.9457       0.8442
+   MID  single      4546     271 (0.0596)      0.0629       0.8583       0.7246
+   MID  multi      17006    1588 (0.0934)      0.0788       0.9537       0.8496
+   FWD  single      4507     305 (0.0677)      0.0677       0.8498       0.7191
+   FWD  multi      15842    1558 (0.0983)      0.0886       0.9509       0.8481
+
+   MID single: of the 271 rows whose SOURCE season ends after the cutoff (5.96%),
+     mv_end_eur present on 0.7048 - those valuations are resolved AFTER the prediction cutoff.
+   mv_pre_transfer_eur: non-null 0.8583, median lag 35 days before the cutoff
+   mv_end_eur == mv_source_season_end_eur on 0.7063 of rows
+
+   The destination-side blocks, which describe the OUTCOME period:
+     dst_minutes / dst_matches non-null 1.0000 / 1.0000  - post-transfer exposure, NOT an input
+     minutes_d non-null 1.0000 - the destination season itself
+   The ctx_* block, which is destination context KNOWN AT PREDICTION TIME:
+     ctx_dst_tier non-null 1.0000   ctx_dst_club non-null 1.0000
+
+6. EXPOSURE AND POSITION ON THE BROADER POPULATIONS
+   market_value               GK   n=3993    minutes>0 1.0000  matches>0 1.0000  min minutes 450  minutes>120*matches 0
+   market_value               DEF  n=16420   minutes>0 1.0000  matches>0 1.0000  min minutes 450  minutes>120*matches 0
+   market_value               MID  n=13815   minutes>0 1.0000  matches>0 1.0000  min minutes 450  minutes>120*matches 0
+   market_value               FWD  n=12249   minutes>0 1.0000  matches>0 1.0000  min minutes 450  minutes>120*matches 0
+   destination_performance    GK   n=1150    minutes_s>0 1.0000  matches_s>0 1.0000  min minutes_s 1  minutes>120*matches 0
+   destination_performance    DEF  n=5807    minutes_s>0 1.0000  matches_s>0 1.0000  min minutes_s 3  minutes>120*matches 0
+   destination_performance    MID  n=4546    minutes_s>0 1.0000  matches_s>0 1.0000  min minutes_s 2  minutes>120*matches 0
+   destination_performance    FWD  n=4507    minutes_s>0 1.0000  matches_s>0 1.0000  min minutes_s 3  minutes>120*matches 0
+
+   destination pos_primary_s  GK   non-null 0.9991  distinct 1
+   destination pos_primary_s  DEF  non-null 0.9993  distinct 21
+   destination pos_primary_s  MID  non-null 0.9993  distinct 21
+   destination pos_primary_s  FWD  non-null 0.9982  distinct 19

@@ -1,0 +1,83 @@
+d12 -- proposal 5 from the full player-season panel
+====================================================================================================================
+
+1. THE PANEL
+
+   development player-seasons used: GK 3993, DEF 16420, MID 13815, FWD 12249  (total 46477)
+   transfer source rows previously used: GK 1,150, DEF 5,807, MID 4,546, FWD 4,507 (16,010)
+
+   pos       cells   median n     n>=10      n>=5
+   GK          875          3     11.3%     30.3%
+   DEF        1064          9     48.5%     77.2%
+   MID        1048          7     39.4%     72.7%
+   FWD        1063          7     38.4%     69.2%
+
+   from transfer rows only, the same table read:
+   GK      515          1       1.9%      9.5%
+   DEF     984          3      15.2%     34.2%
+   MID     895          2      12.6%     28.8%
+   FWD     930          3      12.0%     28.7%
+
+2. THE VARIANTS, BUILT FROM THE PANEL
+
+   variant                                           cover     |rho|  |partial|  positional
+   P10 panel, per-position, gate 10                 0.7934    0.1873     0.0888       79.3%
+   P10f panel, per-position, gate 10 + fallback     0.8698    0.1570     0.0752       79.3%
+   P5 panel, per-position, gate 5                   0.8505    0.1941     0.0877       85.1%
+   P5f panel, per-position, gate 5 + fallback       0.8698    0.1851     0.0860       85.1%
+   P3f panel, per-position, gate 3 + fallback       0.8799    0.1880     0.0815       87.0%
+   C  transfer rows, gate 5 + fallback (previous)   0.9463    0.1764     0.0728       92.3%
+
+3. COVERAGE BY POSITION
+
+   pos    P10 panel, per-position, gate 10 P5 panel, per-position, gate 5   previous C
+   GK                         0.6139                     0.7409       0.9400
+   DEF                        0.8092                     0.8505       0.9463
+   MID                        0.7816                     0.8355       0.9463
+   FWD                        0.7934                     0.8507       0.9445
+
+4. P5f panel, per-position, gate 5 + fallback AGAINST THE PREVIOUS VARIANT C, PER TARGET
+
+   pos   target                               rho   partial  prev rho     delta    cover
+   GK    Conceded goals per 90            +0.2274   +0.2128   +0.2082   +0.0192   0.8478
+   GK    Shots against per 90             +0.2625   +0.2387   +0.1980   +0.0645   0.8478
+   GK    Exits per 90                     +0.1366   +0.0866   +0.2006   -0.0640   0.8478
+   GK    Accurate passes, %               +0.1935   +0.1141   +0.1001   +0.0935   0.8583
+   GK    Passes per 90                    +0.3147   +0.2195   +0.1929   +0.1218   0.8583
+   GK    Forward passes per 90            +0.4756   +0.2968   +0.3525   +0.1231   0.8583
+   DEF   Accurate passes, %               +0.2787   +0.1110   +0.2881   -0.0093   0.8777
+   DEF   Progressive passes per 90        +0.2645   +0.1583   +0.2027   +0.0619   0.8777
+   DEF   Passes per 90                    +0.2934   +0.1676   +0.2971   -0.0037   0.8777
+   DEF   Forward passes per 90            +0.1574   +0.0954   +0.1562   +0.0013   0.8777
+   DEF   Defensive duels per 90           +0.1705   +0.0593   +0.1746   -0.0040   0.8777
+   DEF   Defensive duels won, %           +0.1348   +0.0771   +0.1115   +0.0233   0.8777
+   DEF   Aerial duels per 90              +0.2883   +0.1311   +0.2883   -0.0000   0.8777
+   DEF   Aerial duels won, %              +0.1464   +0.0717   +0.1086   +0.0378   0.8777
+   DEF   Interceptions per 90             +0.3401   +0.1606   +0.2911   +0.0491   0.8777
+   DEF   Sliding tackles per 90           +0.3418   +0.1437   +0.2906   +0.0511   0.8777
+   MID   Passes per 90                    +0.1692   +0.0282   +0.1657   +0.0036   0.8698
+   MID   Accurate passes, %               +0.2361   +0.0841   +0.2286   +0.0075   0.8698
+   MID   Progressive passes per 90        +0.2926   +0.1026   +0.2249   +0.0677   0.8698
+   MID   Key passes per 90                +0.1267   +0.0724   +0.1192   +0.0075   0.8698
+   MID   Smart passes per 90              +0.6074   +0.2157   +0.4103   +0.1971   0.8698
+   MID   Progressive runs per 90          +0.2878   +0.1059   +0.2192   +0.0686   0.8698
+   MID   Defensive duels per 90           +0.1767   +0.0566   +0.1636   +0.0131   0.8698
+   MID   Defensive duels won, %           +0.2222   +0.1638   +0.2077   +0.0144   0.8698
+   MID   Interceptions per 90             +0.1966   +0.0457   +0.1877   +0.0088   0.8698
+   MID   Duels won, %                     +0.0827   +0.0092   +0.0969   -0.0142   0.8698
+   FWD   xG per 90                        +0.1093   +0.0179   +0.1227   -0.0134   0.8618
+   FWD   Goals per 90                     +0.0905   +0.0520   +0.0943   -0.0038   0.8618
+   FWD   Shots per 90                     +0.1475   +0.0541   +0.1614   -0.0138   0.8618
+   FWD   Touches in box per 90            +0.1637   +0.0658   +0.1276   +0.0362   0.8618
+   FWD   xA per 90                        +0.1226   +0.0711   +0.1351   -0.0125   0.8618
+   FWD   Key passes per 90                +0.1240   +0.0854   +0.1176   +0.0064   0.8618
+   FWD   Dribbles per 90                  +0.1709   +0.0555   +0.1213   +0.0496   0.8618
+   FWD   Progressive runs per 90          +0.2707   +0.0884   +0.1782   +0.0925   0.8618
+   FWD   Offensive duels per 90           +0.1728   +0.0622   +0.1556   +0.0171   0.8618
+   FWD   Offensive duels won, %           +0.0986   +0.0397   +0.1222   -0.0236   0.8618
+
+   stronger than the previous variant C on 25 of 36 pairs; all signs positive: True
+   median positional share 85.1% -- the fallback is now needed on 14.9% of rows
+
+====================================================================================================================
+d12 complete.

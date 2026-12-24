@@ -1,0 +1,106 @@
+=== every _s / _d / ctx_ column in the destination datasets, with its role ===
+                      column                       role                                                                                                        justification
+                       age_d destination_side_not_input                                                                        describes the destination spell after arrival
+                     level_d destination_side_not_input                                                                                          measured after the transfer
+                   n_comps_d destination_side_not_input                                                                        describes the destination spell after arrival
+               pos_primary_d destination_side_not_input                                                                        describes the destination spell after arrival
+                  src_file_d destination_side_not_input                                                                        describes the destination spell after arrival
+                        wy_d destination_side_not_input                                                                        describes the destination spell after arrival
+                      club_d                 identifier                                                                                           identifies the observation
+                      club_s                 identifier                                                                                           identifies the observation
+                      comp_d                 identifier                                                                                           identifies the observation
+                      comp_s                 identifier                                                                                           identifies the observation
+                       fmt_s                 identifier                                                                                          identifies the source spell
+                    season_d                 identifier                                                                                           identifies the observation
+                    season_s                 identifier                                                                                           identifies the observation
+               club_family_d  known_destination_context                                identifies the destination environment, fixed by the transfer and known at the cutoff
+                  club_key_d  known_destination_context                                identifies the destination environment, fixed by the transfer and known at the cutoff
+                club_level_d  known_destination_context                                identifies the destination environment, fixed by the transfer and known at the cutoff
+                       fmt_d  known_destination_context                                identifies the destination environment, fixed by the transfer and known at the cutoff
+                 tier_best_d  known_destination_context                                                             competitive tier of the destination, known at the cutoff
+                      tier_d  known_destination_context                                                             competitive tier of the destination, known at the cutoff
+           tm_arrival_date_d  known_destination_context                                                                     the destination season window and arrival timing
+                   win_end_d  known_destination_context                                                                     the destination season window and arrival timing
+                 win_start_d  known_destination_context                                                                     the destination season window and arrival timing
+              any_in_scope_d     population_eligibility                                                                            decided admission on the destination side
+              any_in_scope_s     population_eligibility                                                                                 decided admission on the source side
+                  in_scope_d     population_eligibility                                                                                                    decided admission
+             in_scope_repr_d     population_eligibility                                                                            decided admission on the destination side
+                  in_scope_s     population_eligibility                                                                                                    decided admission
+             in_scope_true_d     population_eligibility                                                                            decided admission on the destination side
+                   matches_d     population_eligibility destination exposure - decides the 900-minute condition and validates the outcome; never an input and never a target
+             matches_scope_d     population_eligibility destination exposure - decides the 900-minute condition and validates the outcome; never an input and never a target
+                   minutes_d     population_eligibility                                                                                                    decided admission
+                   minutes_s     population_eligibility                                                                                                    decided admission
+             minutes_scope_d     population_eligibility destination exposure - decides the 900-minute condition and validates the outcome; never an input and never a target
+         multi_club_season_d     population_eligibility                                                                            decided admission on the destination side
+         multi_club_season_s     population_eligibility                                                                                 decided admission on the source side
+                 orderable_d     population_eligibility                                                                            decided admission on the destination side
+                 orderable_s     population_eligibility                                                                                 decided admission on the source side
+                       age_s           predictive_input                                                                       raw age at the source spell, before the cutoff
+         ctx_age_at_transfer           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+          ctx_cross_calendar           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+                ctx_dst_club           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+          ctx_dst_club_level           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+         ctx_dst_competition           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+       ctx_dst_season_format           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+                ctx_dst_tier           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+           ctx_dst_tier_best           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+               ctx_is_return           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+    ctx_mv_pre_transfer_date           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+     ctx_mv_pre_transfer_eur           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+ctx_mv_pre_transfer_lag_days           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+        ctx_same_club_family           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+         ctx_src_competition           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+                ctx_src_tier           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+             ctx_tier_change           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+       ctx_transfer_evidence           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+           ctx_within_season           predictive_input                                  destination or transfer context, established at or before the transfer (section 11)
+                   matches_s           predictive_input                                                                   raw matches at the source spell, before the cutoff
+                   n_comps_s           predictive_input                                                                   raw n_comps at the source spell, before the cutoff
+                 tier_best_s           predictive_input                                                                                   approved field at the source spell
+                      tier_s           predictive_input                                                                                   approved field at the source spell
+                     _ord2_d      validation_provenance                                                                                       internal reconstruction helper
+                     _ord2_s      validation_provenance                                                                                       internal reconstruction helper
+                     _ord3_d      validation_provenance                                                                                       internal reconstruction helper
+                     _ord3_s      validation_provenance                                                                                       internal reconstruction helper
+             _ord_fallback_d      validation_provenance                                                                                       internal reconstruction helper
+             _ord_fallback_s      validation_provenance                                                                                       internal reconstruction helper
+               _ord_source_d      validation_provenance                                                                                       internal reconstruction helper
+               _ord_source_s      validation_provenance                                                                                       internal reconstruction helper
+               club_family_s      validation_provenance                                                                                               source-side diagnostic
+                  club_key_s      validation_provenance                                                                                               source-side diagnostic
+                club_level_s      validation_provenance                                                                                               source-side diagnostic
+             in_scope_repr_s      validation_provenance                                                                                               source-side diagnostic
+             in_scope_true_s      validation_provenance                                                                                               source-side diagnostic
+                     level_s      validation_provenance                                                                                               source-side diagnostic
+             matches_scope_s      validation_provenance                                                                                               source-side diagnostic
+             minutes_scope_s      validation_provenance                                                                                               source-side diagnostic
+               pos_primary_s      validation_provenance                                                                                               source-side diagnostic
+                season_end_d      validation_provenance                                                                                              evidence kept for audit
+                season_end_s      validation_provenance                                                                                              evidence kept for audit
+              season_start_d      validation_provenance                                                                                              evidence kept for audit
+              season_start_s      validation_provenance                                                                                              evidence kept for audit
+                  src_file_s      validation_provenance                                                                                               source-side diagnostic
+           tm_arrival_date_s      validation_provenance                                                                                               source-side diagnostic
+                   win_end_s      validation_provenance                                                                                               source-side diagnostic
+                 win_start_s      validation_provenance                                                                                               source-side diagnostic
+                        wy_s      validation_provenance                                                                                               source-side diagnostic
+
+  by role: {'validation_provenance': 26, 'predictive_input': 23, 'population_eligibility': 15, 'known_destination_context': 9, 'identifier': 7, 'destination_side_not_input': 6}
+
+=== D5: club entity matching ===
+  distinct club labels                     6,024
+  distinct club identities after matching  5,948
+  labels present in the project register   5,921  (98.3%)
+  labels NOT in the register               103
+  by declared team level: {'first': 4853, 'U19': 400, 'U17': 289, 'reserve': 277, 'U23': 57, 'U18': 42, 'U16': 32, 'U21': 32, 'U20': 24, 'U15': 15, 'third': 2, 'youth': 1}
+  alias groups resolved onto one identity  75  (151 labels)
+
+=== D5/D6 effect on admitted arrivals ===
+  admitted                                 96,494
+  order from a Transfermarkt date          11,386
+  order from continuity (D6)               2,634
+  order from the minutes fallback          10,264
+  between two sides of one club family     225
+  transfer evidence: {'corroborated': 48582, 'verified': 26499, 'inferred': 21413}

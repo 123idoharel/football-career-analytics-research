@@ -1,0 +1,95 @@
+
+========================================================================================================
+C00 -- VALUATION-COVERAGE THRESHOLD
+========================================================================================================
+   club-season-competition cells : 21,711
+   competition-seasons           : 1,287
+
+   league valuation coverage: min 0.0058 | q05 0.0622 | q25 0.6805 | median 0.8622 | q95 0.9884
+
+========================================================================================================
+A. PERSISTENCE -- does the value ordering reproduce itself in the adjacent season?
+========================================================================================================
+   For each competition and each consecutive season pair, the Spearman correlation between the
+   clubs' value ranks in S and in S+1, over clubs present in both. A measure that cannot
+   reproduce its own ordering one season later is measuring noise.
+
+   league coverage       cells value persistence   GD persistence
+--------------------------------------------------------------------------------------------------------
+   [0.00, 0.30)             215           0.3005           0.4259
+   [0.30, 0.50)              22           0.5218           0.3994
+   [0.50, 0.65)              40           0.6023           0.3216
+   [0.65, 0.75)             107           0.6023           0.4428
+   [0.75, 0.85)             167           0.6903           0.4974
+   [0.85, 0.95)             316           0.7244           0.5198
+   [0.95, 1.01)             284           0.8118           0.5576
+
+========================================================================================================
+B. EXTERNAL AGREEMENT -- value ordering against the gated goal-difference ordering
+========================================================================================================
+   Within competition-season, over the 86.32%% of competition-seasons whose defensive fields
+   pass the validity gate. Goal difference is not ground truth, but it is sourced entirely
+   independently of market value.
+
+   league coverage       cells        value vs GD
+--------------------------------------------------------------------------------------------------------
+   [0.00, 0.30)             229             0.2700
+   [0.30, 0.50)              23             0.3650
+   [0.50, 0.65)              45             0.4272
+   [0.65, 0.75)             123             0.5492
+   [0.75, 0.85)             186             0.5803
+   [0.85, 0.95)             367             0.6036
+   [0.95, 1.01)             314             0.6074
+
+========================================================================================================
+DECISION
+========================================================================================================
+   At a 0.60 league-coverage threshold:
+      persistence   >= 0.60 : 0.7295   vs  < 0.60 : 0.3548   (gap +0.3747)
+      agreement     >= 0.60 : 0.5936   vs  < 0.60 : 0.2878   (gap +0.3058)
+
+   threshold 0.40 ->  1044 of 1287 competition-seasons use value (0.8112); of the remainder 0.6831 are gate-valid and can use goal difference
+   threshold 0.50 ->  1035 of 1287 competition-seasons use value (0.8042); of the remainder 0.6944 are gate-valid and can use goal difference
+   threshold 0.60 ->  1016 of 1287 competition-seasons use value (0.7894); of the remainder 0.7085 are gate-valid and can use goal difference
+   threshold 0.70 ->   936 of 1287 competition-seasons use value (0.7273); of the remainder 0.7151 are gate-valid and can use goal difference
+   threshold 0.80 ->   782 of 1287 competition-seasons use value (0.6076); of the remainder 0.7465 are gate-valid and can use goal difference
+
+   Competition-seasons that would have NEITHER measure, by threshold:
+      threshold 0.40 ->  77 competition-seasons (0.0598), 1,193 club-seasons
+      threshold 0.50 ->  77 competition-seasons (0.0598), 1,193 club-seasons
+      threshold 0.60 ->  79 competition-seasons (0.0614), 1,301 club-seasons
+      threshold 0.70 -> 100 competition-seasons (0.0777), 1,682 club-seasons
+      threshold 0.80 -> 128 competition-seasons (0.0995), 2,077 club-seasons
+
+========================================================================================================
+C. LOCATING THE CROSSOVER, AND A PER-CLUB COVERAGE FLOOR
+========================================================================================================
+   The threshold that matters is where the value measure stops being MORE reliable than the
+   fallback it would be replaced by. Finer bins around the crossover:
+
+   league coverage       cells    value persist       GD persist value wins
+--------------------------------------------------------------------------------------------------------
+   [0.00, 0.15)             134           0.2446           0.4173         no
+   [0.15, 0.25)              64           0.3344           0.4727         no
+   [0.25, 0.35)              25           0.4168           0.3475        YES
+   [0.35, 0.45)              12           0.6491           0.4325        YES
+   [0.45, 0.55)              11           0.6058           0.3002        YES
+   [0.55, 0.70)              77           0.6112           0.3955        YES
+
+   A PER-CLUB floor is needed as well: a club whose own valuation coverage is low has an
+   unrepresentative squad-value mean even inside a well-covered league. Persistence of a
+   the value rank of a club, binned by that same club OWN sv_cover, in well-covered leagues:
+
+   club sv_cover        club-seasons mean |rank shift| S->S+1
+--------------------------------------------------------------------------------------------------------
+   [0.00, 0.30)                  80                 0.1196
+   [0.30, 0.50)                 120                 0.0820
+   [0.50, 0.70)                 430                 0.0644
+   [0.70, 0.90)                2884                 0.0636
+   [0.90, 1.01)                7624                 0.0505
+
+   A lower |rank shift| means a more stable, more trustworthy club-level estimate.
+
+========================================================================================================
+END OF C00 -- threshold evidence only; no tier assigned.
+========================================================================================================

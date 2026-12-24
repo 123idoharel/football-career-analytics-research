@@ -1,0 +1,127 @@
+h07 -- metric screen, missing economic constructions, corrected competitive-level block
+========================================================================================================================
+
+GK     3461 rows,  21 approved metrics,  21 carry history slots, 6 of them are targets
+DEF   21763 rows,  71 approved metrics,  71 carry history slots, 10 of them are targets
+MID   17006 rows,  71 approved metrics,  71 carry history slots, 10 of them are targets
+FWD   15842 rows,  68 approved metrics,  68 carry history slots, 10 of them are targets
+
+1. METRIC SCREEN -- historical mean, by whether the metric is a target of that position
+
+   pos   group           n     peak2    median  balanced
+   GK    target          6    0.1399    0.0456    0.0908
+   GK    non-target     15    0.0979    0.0458    0.0779
+   DEF   target         10    0.2773    0.1029    0.1904
+   DEF   non-target     61    0.0919    0.0977    0.1019
+   MID   target         10    0.3219    0.1553    0.2333
+   MID   non-target     61    0.2446    0.1527    0.2005
+   FWD   target         10    0.3185    0.1714    0.2363
+   FWD   non-target     58    0.1796    0.1246    0.1481
+
+2. THE STRONGEST NON-TARGET METRICS -- candidates for historical treatment
+
+   pos   metric                                 peak2    median  balanced   n_pos
+   GK    Long passes per 90                    0.2483    0.0423    0.1453    4/6 
+   GK    Short / medium passes per 90          0.1834    0.0915    0.1375    5/6 
+   GK    Vertical passes per 90                0.1765    0.0950    0.1358    4/6 
+   GK    Successful defensive actions per 9    0.1158    0.0665    0.0911    4/6 
+   GK    Accurate long passes, %               0.0965    0.0693    0.0829    4/6 
+   GK    Accurate short / medium passes, %     0.1139    0.0511    0.0825    5/6 
+   GK    xG against per 90                     0.0979    0.0633    0.0806    5/6 
+   GK    Aerial duels per 90                   0.1338    0.0220    0.0779    3/6 
+   GK    Accurate vertical passes, %           0.1001    0.0525    0.0763    4/6 
+   GK    Back passes received as GK per 90     0.0787    0.0407    0.0597    5/6 
+
+   DEF   Shots blocked per 90                  0.3107    0.1942    0.2525    7/10
+   DEF   Duels won, %                          0.3037    0.1789    0.2413    8/10
+   DEF   PAdj Interceptions                    0.3286    0.1392    0.2339    9/10
+   DEF   Head goals per 90                     0.2796    0.1591    0.2194    7/10
+   DEF   Average long pass length, m           0.2169    0.1415    0.1792    9/10
+   DEF   Vertical passes per 90                0.2594    0.0952    0.1773    8/10
+   DEF   Average pass length, m                0.2278    0.1232    0.1755    9/10
+   DEF   Long passes per 90                    0.2068    0.1421    0.1745    8/10
+   DEF   Accurate short / medium passes, %     0.2378    0.1098    0.1738    7/10
+   DEF   Accurate vertical passes, %           0.2255    0.1087    0.1671    7/10
+
+   MID   Accelerations per 90                  0.3705    0.2292    0.2998    2/10
+   MID   Assists per 90                        0.3468    0.2365    0.2916    3/10
+   MID   Crosses to goalie box per 90          0.3307    0.2335    0.2821    3/10
+   MID   Shots blocked per 90                  0.3599    0.2042    0.2821    7/10
+   MID   Goals per 90                          0.3072    0.2535    0.2804    3/10
+   MID   Non-penalty goals per 90              0.3070    0.2536    0.2803    3/10
+   MID   PAdj Interceptions                    0.3579    0.1950    0.2765    7/10
+   MID   xA per 90                             0.3086    0.2142    0.2614    3/10
+   MID   xG per 90                             0.2702    0.2231    0.2467    3/10
+   MID   Aerial duels won, %                   0.3312    0.1615    0.2463    7/10
+
+   FWD   Non-penalty goals per 90              0.3693    0.2672    0.3182    4/10
+   FWD   Accelerations per 90                  0.3953    0.1780    0.2866    6/10
+   FWD   Head goals per 90                     0.3106    0.2565    0.2835    4/10
+   FWD   Successful attacking actions per 9    0.3644    0.1814    0.2729    6/10
+   FWD   Crosses to goalie box per 90          0.3209    0.2210    0.2709    6/10
+   FWD   Goal conversion, %                    0.2654    0.2269    0.2462    4/10
+   FWD   Deep completed crosses per 90         0.2624    0.2050    0.2337    6/10
+   FWD   Successful dribbles, %                0.2802    0.1659    0.2231    6/10
+   FWD   Shot assists per 90                   0.2746    0.1670    0.2208    6/10
+   FWD   Duels won, %                          0.2592    0.1730    0.2161    5/10
+
+3. HOW THE MARKET-VALUE OUTFIELD VOCABULARY SCORES HERE
+
+   metric                                 DEF       MID       FWD    median  target of
+   xG per 90                           0.0649    0.2467    0.3040    0.2467  FWD
+   xA per 90                           0.1154    0.2614    0.2418    0.2418  FWD
+   Goals per 90                        0.0381    0.2804    0.3346    0.2804  FWD
+   Assists per 90                      0.1274    0.2916    0.1834    0.1834  none
+   Progressive passes per 90           0.1635    0.2714    0.1668    0.1668  DEF,MID
+   Progressive runs per 90             0.0784    0.2204    0.2077    0.2077  MID,FWD
+   Accurate passes, %                  0.1568    0.2160    0.0445    0.1568  DEF,MID
+   Duels won, %                        0.2413    0.2840    0.2161    0.2413  MID
+   Aerial duels won, %                 0.2860    0.2463    0.0651    0.2463  DEF
+   Key passes per 90                   0.1178    0.2935    0.2307    0.2307  MID,FWD
+   Touches in box per 90               0.0483    0.2178    0.2487    0.2178  FWD
+
+   GK vocabulary:
+   Prevented goals per 90           balanced 0.0303 (peak2 0.0343, median 0.0263), target: False
+   Save rate, %                     balanced 0.0265 (peak2 0.0223, median 0.0308), target: False
+
+4. THE CORRECTED COMPETITIVE-LEVEL BLOCK AND THE MISSING ECONOMIC CONSTRUCTIONS
+
+   construction                                   pos       peak2    median  balanced    cover  values
+   HA2 valuation vs the previous season           GK       0.0066    0.0199    0.0132   0.7408     668
+   HA2 valuation vs the previous season           DEF      0.0231    0.0095    0.0163   0.7540    1730
+   HA2 valuation vs the previous season           MID      0.0334    0.0175    0.0254   0.7667    1829
+   HA2 valuation vs the previous season           FWD      0.0286    0.0162    0.0224   0.7533    1786
+
+   HC1 at the best level of the window            GK       0.0457    0.0391    0.0424   1.0000       2
+   HC1 at the best level of the window            DEF      0.0573    0.0419    0.0496   1.0000       2
+   HC1 at the best level of the window            MID      0.0486    0.0222    0.0354   1.0000       2
+   HC1 at the best level of the window            FWD      0.0421    0.0416    0.0418   1.0000       2
+
+   HC2 direction of the most recent level step    GK       0.0296    0.0239    0.0267   1.0000       3
+   HC2 direction of the most recent level step    DEF      0.0137    0.0167    0.0152   1.0000       3
+   HC2 direction of the most recent level step    MID      0.0174    0.0149    0.0161   1.0000       3
+   HC2 direction of the most recent level step    FWD      0.0285    0.0137    0.0211   1.0000       3
+
+   HC3 net level progression across the window    GK       0.0593    0.0313    0.0453   1.0000       7
+   HC3 net level progression across the window    DEF      0.0216    0.0273    0.0245   1.0000       7
+   HC3 net level progression across the window    MID      0.0287    0.0309    0.0298   1.0000       7
+   HC3 net level progression across the window    FWD      0.0439    0.0242    0.0340   1.0000       7
+
+   (published HC1, as written)                    GK       0.0050    0.0019    0.0035   1.0000       1
+   (published HC1, as written)                    DEF      0.0068    0.0006    0.0037   1.0000       1
+   (published HC1, as written)                    MID      0.0005    0.0011    0.0008   1.0000       1
+   (published HC1, as written)                    FWD      0.0007    0.0007    0.0007   1.0000       1
+
+   (what h01 actually measured as tier vs_peak)   GK       0.0223    0.0316    0.0270   1.0000       8
+   (what h01 actually measured as tier vs_peak)   DEF      0.0556    0.0298    0.0427   1.0000       8
+   (what h01 actually measured as tier vs_peak)   MID      0.0861    0.0238    0.0549   1.0000       8
+   (what h01 actually measured as tier vs_peak)   FWD      0.0297    0.0161    0.0229   1.0000       8
+
+   THE DEGENERACY CHECK: distinct values taken by the published HC1 formula
+      GK    1 distinct value(s)  <-- CONSTANT, the formula is degenerate
+      DEF   1 distinct value(s)  <-- CONSTANT, the formula is degenerate
+      MID   1 distinct value(s)  <-- CONSTANT, the formula is degenerate
+      FWD   1 distinct value(s)  <-- CONSTANT, the formula is degenerate
+
+========================================================================================================================
+h07 complete.

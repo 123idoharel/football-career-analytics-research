@@ -1,0 +1,608 @@
+{
+ "unit": "market_value/FWD/single",
+ "method": "score",
+ "repetition": 5,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 148,
+ "n_scored": 148,
+ "errors": [],
+ "scores": {
+  "Accurate crosses from right flank, %": {
+   "score": 0.15,
+   "reasoning": "Right-flank crossing accuracy is a narrow technical skill that captures only one aspect of a forward's output and says little about overall quality, age, or market demand, which drive transfer value trajectories. It is a niche positional metric with weak, likely confounded links to future value growth, though it may add minor signal for wide forwards."
+  },
+  "Accurate forward passes, %": {
+   "score": 0.18,
+   "reasoning": "Forward-pass completion percentage is a passing-quality metric that is only weakly tied to a forward's market value, which is driven mainly by goals, age, league and contract situation. Forwards are not typically valued for pass accuracy, and the percentage is confounded with playing style and role, so it offers limited signal for predicting value growth over one to three years."
+  },
+  "Accurate crosses from left flank, %": {
+   "score": 0.15,
+   "reasoning": "Left-flank crossing accuracy is a narrow technical skill with weak ties to overall market value trajectory for forwards; value change is driven more by age, league, goal output and contract situation. It is a minor, position-specific detail that carries little signal about future value growth, though it may slightly reflect wing-forward role and creative output."
+  },
+  "Accurate long passes, %": {
+   "score": 0.2,
+   "reasoning": "Long-pass completion reflects passing range and technical quality, which is a weak and indirect signal for a forward's future market value; forwards are valued mainly on goals, creativity and athleticism, so this feature likely adds little beyond what is captured by other attacking metrics. It may carry some signal about playing style or a team's build-up, but its relevance to value trajectory over one to three years is modest."
+  },
+  "Accurate crosses, %": {
+   "score": 0.15,
+   "reasoning": "Cross accuracy is a narrow technical skill that matters mainly for wingers and some wide forwards; it says little about goal threat, age, or league-level pricing, which drive market value changes. Accuracy percentages also often reflect volume and role rather than quality, so the signal for future value growth is weak and largely confounded."
+  },
+  "Accurate back passes, %": {
+   "score": 0.12,
+   "reasoning": "Back-pass completion percentage is a low-signal passing metric for forwards and mostly reflects risk-averse possession habits or role rather than the attacking quality or marketability that drives transfer value growth. It may weakly proxy for technical composure or team style, but it is unlikely to explain changes in market value over one to three years for forwards."
+  },
+  "Accelerations per 90": {
+   "score": 0.35,
+   "reasoning": "Accelerations with the ball per 90 measure a forward's explosive ball-carrying and progression ability, which scouts associate with athleticism and projected development, so it plausibly carries some signal for future value change. However, it is a single snapshot per-90 stat that mostly reflects playing style and minutes-independent output, and market value movements are driven more by age, contract, league, and club context, so its incremental predictive power is moderate at best."
+  },
+  "Accurate passes to final third, %": {
+   "score": 0.3,
+   "reasoning": "Accurate passes into the final third is a pass-completion rate that reflects forward passing quality and progression, which scouts value, so it carries some signal about future market value for forwards. However, it is a percentage that is partly role-dependent (e.g., deep-lying or high-volume passers versus direct strikers), is a rate rather than volume, and says little about goal threat, which drives forward valuations; it also captures a single-season snapshot with no trajectory, so its predictive power for multi-year value change is modest."
+  },
+  "Accurate passes, %": {
+   "score": 0.17,
+   "reasoning": "Pass completion percentage is a passing-quality metric that matters little for a forward's market value, which is driven mainly by goals, age, league and contract situation. It is only weakly related to value growth for forwards, though a crude signal of technical quality and team integration may carry some small information."
+  },
+  "Accurate passes to penalty area, %": {
+   "score": 0.35,
+   "reasoning": "Accurate passes into the penalty area measures a forward's chance-creation execution quality, which is a meaningful performance signal for a striker or winger, but it is a passing metric that mainly applies to creative roles and says little about finishing or sustained market demand. Its link to future value change over 1-3 years is indirect and likely weaker than goal-scoring or age-related features, and it is a percentage that may be noisy with low volume."
+  },
+  "Accurate through passes, %": {
+   "score": 0.22,
+   "reasoning": "Through-pass accuracy measures a specific chance-creation skill for forwards, which can signal technical quality and creativity, but it is a narrow, low-volume metric that correlates only weakly with market value trajectory, which is driven more by age, league, goals, and contract status. Its predictive contribution for multi-year value growth is likely modest."
+  },
+  "Accurate short / medium passes, %": {
+   "score": 0.22,
+   "reasoning": "Short and medium pass completion measures technical security and build-up competence, which is a modest signal of a forward's overall quality and profile, but for forwards it is a weak proxy for the goal-scoring and attacking output that mostly drives market value trajectories. It carries little direct information about age-related value growth or future market momentum, so its usefulness is limited but not zero."
+  },
+  "Accurate smart passes, %": {
+   "score": 0.3,
+   "reasoning": "Accurate smart passes percentage measures press-piercing passing quality, a skill-based chance-creation trait for forwards that may signal technical ability and style, but it is a rate that says little about volume, scoring output, or age-driven value trajectory, which dominate transfer value changes. Its predictive link to future market value change is modest and likely confounded by role and league."
+  },
+  "Accurate progressive passes, %": {
+   "score": 0.3,
+   "reasoning": "Progressive pass completion measures a forward's ability to advance play with accurate passing, a proxy for technical quality and style that marketability-minded clubs value, so it plausibly carries some signal about future value trajectory. However, it is a rate that depends heavily on role and team context, is noisy for forwards who make few passes, and is a single snapshot with no trend information, so its predictive power for multi-year log value change is likely modest."
+  },
+  "Aerial duels per 90": {
+   "score": 0.2,
+   "reasoning": "Aerial duels per 90 measures a forward's involvement in aerial contests, which relates to playing style and target-man role rather than overall quality or development trajectory. Market value change is driven mainly by age, performance output, and contract situation, so this feature is weakly informative for forwards and likely offers little incremental signal beyond more central output metrics."
+  },
+  "Accurate vertical passes, %": {
+   "score": 0.22,
+   "reasoning": "Vertical-pass completion percentage is a passing-accuracy metric that reflects technical quality and progressive play, which may weakly signal a forward's overall skill and development trajectory. However, it is mainly a midfield/playmaker-type measure, is only loosely related to a forward's goal-scoring or market value growth, and is likely confounded by playing style and role, so its predictive value for value change over one to three years is modest."
+  },
+  "Aerial duels won, %": {
+   "score": 0.2,
+   "reasoning": "Aerial duels won percentage measures a narrow aerial skill that matters mainly for target men and set-piece threats, and is weakly tied to overall market value trajectory for forwards. It is a niche, role-specific descriptor with limited predictive power for value growth over one to three years, which depends more on age, output, league and contract factors."
+  },
+  "Average long pass length, m": {
+   "score": 0.18,
+   "reasoning": "Average long pass length reflects a forward's passing range and style, which may weakly signal positional role or playing profile, but it is a narrow passing metric with little direct link to future market value growth for forwards. Its predictive contribution over goals, age, and league context is likely minimal."
+  },
+  "Assists per 90": {
+   "score": 0.45,
+   "reasoning": "Assists per 90 is a meaningful measure of a forward's end-product and creative output, which market valuations often reflect, so it carries real signal about current perceived quality. However, it is a single-season rate with noise from small samples and team context, and it says little about future value change beyond the current level, so its predictive power for multi-year log growth is moderate rather than high."
+  },
+  "Crosses from left flank per 90": {
+   "score": 0.2,
+   "reasoning": "Crossing volume from the left flank is a narrow, role-specific style metric that says little about overall quality, age, or market demand for a forward, which drive transfer value changes. It is also a partial, side-specific slice of a crossing behaviour that is weakly linked to valuation trajectories, so its predictive value for multi-year value growth is limited."
+  },
+  "Average pass length, m": {
+   "score": 0.22,
+   "reasoning": "Average pass length reflects a forward's playing style and distribution tendencies rather than quality or market demand directly, and it is weakly tied to the drivers of value change such as age trajectory, goal output, and league prestige. For forwards it may carry a small signal about role (deep-lying link forward versus penalty-box finisher), which could marginally inform how a club values them, but it is unlikely to explain much variance in logarithmic value growth over one to three years."
+  },
+  "Back passes per 90": {
+   "score": 0.08,
+   "reasoning": "Back passes per 90 measures a tendency to recycle possession backwards, which relates to a forward's playing style and technical security but has little direct link to market value growth or the drivers of it, such as age, goals, league, or contract status. For forwards it is a weak, indirect signal of value trajectory, with at most marginal predictive contribution across the three horizons."
+  },
+  "Crosses per 90": {
+   "score": 0.2,
+   "reasoning": "Crosses per 90 measures a volume-based wide delivery style, which is a role descriptor rather than a clear quality or durability signal for forwards, and it is only weakly tied to future market value trajectory. It may proxy for wide attacking roles or team system, giving modest but limited predictive relevance over one to three year value changes."
+  },
+  "Crosses from right flank per 90": {
+   "score": 0.18,
+   "reasoning": "Crossing volume from the right flank is a narrow, role-specific output measure for forwards; it says little about overall quality, age, or league level, which drive transfer value trajectories. Its signal is likely weak and redundant with broader creative or goal-related metrics, and the right-side restriction adds noise without clear value beyond total crossing volume."
+  },
+  "Crosses to goalie box per 90": {
+   "score": 0.22,
+   "reasoning": "Forwards' crossing into the six-yard box is a narrow, role-specific output that mostly reflects playing style and team delivery rather than underlying quality or market-relevant attributes like age, goal output or league level. It may weakly signal a target-man or wide-threat profile, which could carry some information about market trajectory, but it is unlikely to be a strong driver of future value change over one to three years."
+  },
+  "Deep completed crosses per 90": {
+   "score": 0.3,
+   "reasoning": "Deep completed crosses per 90 measures a forward's crossing output in dangerous areas, which is a narrow, role-dependent skill: it mainly reflects wide-player or crossing-heavy styles rather than overall quality, and it is weakly tied to future value change. Its predictive signal for market value trajectory across one to three years is likely modest, though it may carry some information about role and age-independent output."
+  },
+  "Defensive duels per 90": {
+   "score": 0.12,
+   "reasoning": "Defensive duels per 90 measures defensive workload and is mostly relevant to defenders and midfielders; for forwards it is a weak, indirect signal of work rate and little relation to market value trajectory, which depends mainly on goals, age, and league. Its predictive value for forwards' value growth is likely low."
+  },
+  "Deep completions per 90": {
+   "score": 0.45,
+   "reasoning": "Deep completions per 90 measures a forward's ability to progress play into dangerous areas, a useful signal of attacking quality that scouts and markets often reward, so it plausibly relates to future value growth. However, it is a single-season rate that says little about age trajectory, league context, or injury risk, which drive most value changes over one to three years, so its predictive power on its own is moderate."
+  },
+  "Duels won, %": {
+   "score": 0.22,
+   "reasoning": "Duels won percentage captures physical and aerial/ground contest success, which matters somewhat for forwards, but it is a generic, rate-based measure that says little about the goal-scoring, creativity or age-related trajectory that mainly drive transfer value changes. It is likely a weak-to-moderate predictor of future valuation growth, and its signal is partly redundant with other performance metrics."
+  },
+  "Dribbles per 90": {
+   "score": 0.55,
+   "reasoning": "Dribbles per 90 captures a forward's ability to beat defenders, a skill valued by scouts and clubs and linked to on-pitch impact and marketability, so it plausibly signals future value growth. However, it is a single per-90 rate with no age, trajectory, or career history, and its effect on value change over one to three years is likely modest and partly confounded by playing style and league."
+  },
+  "Defensive duels won, %": {
+   "score": 0.08,
+   "reasoning": "Defensive duels won percentage measures ground defending success, which is largely irrelevant to a forward's market value trajectory; forwards are valued on goals, chance creation and output, so this feature likely carries little signal for predicting value growth. It may weakly proxy for work rate or positional versatility, but its link to future valuation changes is tenuous and likely confounded."
+  },
+  "Duels per 90": {
+   "score": 0.3,
+   "reasoning": "Duels per 90 measures general physical involvement (ground and aerial contests) and is more a function of playing style and role than of quality; for forwards it carries a modest signal about work rate and physicality, which may weakly relate to market value trajectory. It lacks direct links to goal threat or age-related decline, so its predictive value for multi-year log value change is limited."
+  },
+  "Fouls per 90": {
+   "score": 0.08,
+   "reasoning": "Fouls per 90 measures a defensive, technical-discipline behaviour that is largely irrelevant to a forward's attacking value; it is unlikely to drive transfer market value growth, and for forwards it mostly reflects low defensive involvement rather than quality or marketability. Some weak signal might exist through work-rate or playing-style proxies, but it is far from a primary driver."
+  },
+  "Forward passes per 90": {
+   "score": 0.35,
+   "reasoning": "Forward passes per 90 measures passing volume toward goal, which reflects a forward's involvement in build-up and creativity, a moderate signal of quality and role that market valuations often reflect. However, it is a volume metric that is heavily influenced by team style and playing position, and it says little about finishing or goal threat, which likely drive most value changes for forwards, so its predictive power for multi-year value growth is limited."
+  },
+  "Goal conversion, %": {
+   "score": 0.55,
+   "reasoning": "Goal conversion (goals per shot) reflects finishing quality, which is a recognized driver of forward valuations and can signal future scoring output that market values track. However, it is a noisy single-season ratio, sensitive to small shot counts and penalties, and it is only one component of value change alongside age, league, and contract factors not captured here."
+  },
+  "Fouls suffered per 90": {
+   "score": 0.3,
+   "reasoning": "Fouls suffered per 90 reflects a forward's willingness to carry the ball into contact and draw fouls, a style and involvement signal that may loosely relate to perceived attacking threat and market interest, but it is a narrow, style-specific measure with weak direct links to future value trajectory. Its predictive contribution for multi-year value growth is likely modest and mostly confounded by league and playing time."
+  },
+  "Goals per 90": {
+   "score": 0.72,
+   "reasoning": "Goals per 90 is a core productivity measure for forwards and strongly signals current quality and market demand, which drive transfer value trajectories. Its predictive power for future value change is moderate, since value growth depends heavily on age and trajectory, which a single cross-sectional snapshot cannot capture, and penalties inflate the figure somewhat."
+  },
+  "Head goals per 90": {
+   "score": 0.22,
+   "reasoning": "Head goals per 90 is a narrow finishing-style metric that captures one scoring mode of a forward; it may weakly signal aerial threat and a goal-scoring profile, but it is a sparse, noisy, low-volume rate and says little about overall ability, age, or market demand that drive future value changes. Useful as a minor component rather than a primary signal."
+  },
+  "Long passes per 90": {
+   "score": 0.2,
+   "reasoning": "Long passes per 90 measures passing range and switching, which is a role-specific style trait for forwards rather than a strong driver of market value growth. It may weakly proxy for a deeper or link-up style, but forwards are primarily valued on goals, age and league context, so its predictive contribution to multi-year value change is likely modest."
+  },
+  "Key passes per 90": {
+   "score": 0.45,
+   "reasoning": "Key passes per 90 measures a forward's chance creation, a per-90 productivity signal that market valuations often track, so it plausibly relates to value trajectory. However, it is a narrow, role-dependent metric for forwards (more relevant to wingers and link players), ignores chance quality, and tells little about age-driven value decline or contract situation, which dominate multi-year value change."
+  },
+  "Offensive duels per 90": {
+   "score": 0.45,
+   "reasoning": "Offensive duels per 90 measures a forward's involvement and willingness to take on defenders, a signal of active, physical attacking play that scouts value and that correlates loosely with perceived quality and market interest. It captures current-season style rather than long-run trajectory, so its predictive power for multi-year value change is moderate and likely confounded by playing style and team context."
+  },
+  "Non-penalty goals per 90": {
+   "score": 0.8,
+   "reasoning": "For forwards, non-penalty goals per 90 is a core performance indicator that markets heavily price in, so recent scoring output should correlate with value trajectory and momentum. It is a rate measure, so it is less confounded by playing time than raw totals, though it is a single snapshot without career context and may be noisy at low minutes."
+  },
+  "PAdj Interceptions": {
+   "score": 0.12,
+   "reasoning": "The task concerns forwards' market value growth, and PAdj Interceptions is a defensive action metric that is weakly related to a forward's attacking output and market appeal, which drive valuations. Defensive volume adjusted for opponent possession has limited bearing on future value changes, though it could marginally signal work rate or role versatility."
+  },
+  "PAdj Sliding tackles": {
+   "score": 0.05,
+   "reasoning": "Sliding tackles are a defensive action metric that is largely irrelevant for forwards, whose value is driven by goals, attacking output, age, and league/club prestige. Adjusting for opponent possession share does not make a defensive stat meaningful for a forward's market value trajectory, so its predictive contribution is likely minimal."
+  },
+  "Offensive duels won, %": {
+   "score": 0.4,
+   "reasoning": "Offensive duel success is a per-90 style, role-dependent percentage that reflects a forward's dribbling and ball-retention quality, which plausibly signals ability and market appeal. However, it is a single snapshot without age, league, or minutes context, and market value trajectories depend more on age, scoring output, and league level, so its marginal predictive value for multi-year value growth is moderate."
+  },
+  "Passes to final third per 90": {
+   "score": 0.4,
+   "reasoning": "Passes into the final third per 90 measures a forward's involvement in progressive build-up play, which scouts and clubs value when pricing attacking players, so it plausibly signals future market value growth. However, it is a playmaking/progression metric that fits forwards only moderately well, and it reflects current-season output rather than the trajectory, age or contract factors that drive multi-year value changes."
+  },
+  "Passes per 90": {
+   "score": 0.22,
+   "reasoning": "Passes per 90 measures possession involvement and volume, which is a weak proxy for forward quality and marketability; for forwards, market value change is driven more by goal output, age, and league/club context. Passing volume may carry some signal about a forward's role in build-up and general technical level, but it is likely a modest contributor relative to attacking output and age."
+  },
+  "Passes to penalty area per 90": {
+   "score": 0.4,
+   "reasoning": "Passes into the penalty area per 90 measure a forward's involvement in chance creation and team attacking style, which plausibly correlates with perceived quality and market interest, but it is a narrow, playmaker-oriented measure for forwards and says little directly about future value trajectory, age, or contract situation that drive market value changes."
+  },
+  "Penalty conversion, %": {
+   "score": 0.12,
+   "reasoning": "Penalty conversion reflects a narrow set-piece skill that is largely determined by who is assigned penalties, with small sample sizes and noisy percentages; it says little about overall attacking quality or future market value trajectory. Its signal for value change over one to three years is weak, though it may slightly proxy for being a trusted first-choice taker at a good club."
+  },
+  "Penalties taken": {
+   "score": 0.15,
+   "reasoning": "Penalties taken is a narrow set-piece role indicator that reflects being a team's designated penalty taker, which correlates weakly with status and minutes but says little about future transfer value trajectory for forwards. Its signal for log value growth over one to three years is likely small and largely redundant with goals and playing time features."
+  },
+  "Progressive passes per 90": {
+   "score": 0.4,
+   "reasoning": "Progressive passes per 90 measures a forward's involvement in advancing play, a playmaking/progression trait that signals technical quality and tactical role, which plausibly relates to future market value growth. However, it is a passing metric for forwards, is a single-snapshot rate with no age or career trajectory, and value change is driven mostly by age, league, and contract factors, so its predictive contribution is moderate rather than strong."
+  },
+  "Received long passes per 90": {
+   "score": 0.22,
+   "reasoning": "Received long passes per 90 reflects a forward's involvement in hold-up and target play, which is a style/role marker rather than a direct driver of market value trajectory. It may weakly signal a target-man profile that the market values differently, and it is only a snapshot with no career history, so its predictive power for multi-year value change is likely modest."
+  },
+  "Second assists per 90": {
+   "score": 0.3,
+   "reasoning": "Second assists per 90 measures chance creation one step removed from the goal, which signals playmaking quality and could weakly indicate future value growth for forwards. However, it is a noisy, low-volume metric, largely redundant with assists and key passes, and its link to transfer value change over one to three years is indirect and likely modest."
+  },
+  "Short / medium passes per 90": {
+   "score": 0.3,
+   "reasoning": "Short and medium passes per 90 measure possession volume and build-up involvement, which is a weak proxy for a forward's overall quality and role; it says little about the goal-scoring or end-product attributes that mostly drive forward market values. It may still carry some signal about technical security and playing style that affects long-run value trajectories, but the effect is likely modest and partly confounded with age and team style."
+  },
+  "Progressive runs per 90": {
+   "score": 0.45,
+   "reasoning": "Progressive carries per 90 measure a forward's ability to advance the ball toward goal, a skill signal that scouts and clubs value and that correlates with a player's perceived quality and marketability, so it plausibly relates to future valuation growth. However, it captures only one facet of on-ball output, is a current-state snapshot without trajectory or age context, and market value changes are driven heavily by age, contract length and league factors not reflected here."
+  },
+  "Received passes per 90": {
+   "score": 0.3,
+   "reasoning": "Received passes per 90 measures how often a forward is involved in build-up play and link-up, which reflects team role and involvement but says little directly about the scarcity, ability ceiling, age profile or market demand that drive valuation changes. It is a volume-based usage signal that may weakly correlate with perceived quality, so it is modestly informative for forecasting value growth across one to three years, but not a strong driver on its own."
+  },
+  "Shot assists per 90": {
+   "score": 0.4,
+   "reasoning": "Shot assists per 90 measures chance creation by a forward's passing, a skill that signals quality and role importance, which plausibly relates to future market value growth. However, it is a narrow, noisy per-90 metric that overlaps heavily with other chance-creation and output measures, and it says little about age or trajectory, the main drivers of value change."
+  },
+  "Shots on target, %": {
+   "score": 0.35,
+   "reasoning": "Shots on target percentage reflects finishing and shot quality, which the market partly prices in, so it carries some signal about future value trajectory for forwards. However, it is a noisy per-season rate with small samples, is only one narrow dimension of performance, and says little about age, contract, or league-level factors that mainly drive transfer value changes over one to three years."
+  },
+  "Shots per 90": {
+   "score": 0.6,
+   "reasoning": "Shots per 90 measures attacking volume and involvement in the final third, which is a core driver of how forwards are valued by the market. It captures current output but says little on its own about conversion quality or future trajectory, so it is useful but not decisive for multi-year value change."
+  },
+  "Smart passes per 90": {
+   "score": 0.4,
+   "reasoning": "Smart passes per 90 measures creative penetrative passing for forwards, a skill-based performance indicator that scouts and clubs value and that plausibly signals future market value growth, though it captures only one dimension of a forward's quality and says little about age, injuries or market dynamics. It is likely moderately useful, but weaker than goal-scoring or broader output measures for forwards."
+  },
+  "Successful attacking actions per 90": {
+   "score": 0.45,
+   "reasoning": "Successful attacking actions per 90 is a composite of on-ball attacking involvement, which is a meaningful signal of forward quality and likely drives market value level, but it captures current performance rather than trajectory, age, or contract situation, which largely determine future value change. Its usefulness for predicting log growth in value over one to three years is therefore moderate, with some signal from performance momentum and recognition by clubs and agents."
+  },
+  "Third assists per 90": {
+   "score": 0.15,
+   "reasoning": "Third assists are a very rare, noisy event that captures the pre-assist pass in a build-up sequence, offering little stable signal about a forward's underlying quality or market trajectory beyond what standard chance creation and goal-involvement metrics already convey. Per-90 rates for such a rare event have high sampling variance at the single-season level, limiting predictive value for multi-year value changes."
+  },
+  "Through passes per 90": {
+   "score": 0.35,
+   "reasoning": "Through passes per 90 measures a forward's or playmaker's ability to unlock defences, a skill that signals quality and tactical value, which plausibly correlates with future market value trajectory. However, it is a narrow chance-creation metric, mostly relevant to creators rather than finishers, it is a single snapshot without career history, and value growth depends more on age, league, and goal output than on this one specific passing action."
+  },
+  "Successful dribbles, %": {
+   "score": 0.42,
+   "reasoning": "Dribble success rate for forwards is a meaningful skill indicator tied to technical quality and on-ball threat, which market valuations often reward and which can signal sustained ability over the horizon. However, it is a single per-90-style efficiency measure without volume or age context, so its predictive power for future value change is moderate rather than strong, and it is partly confounded by playing position and style."
+  },
+  "Touches in box per 90": {
+   "score": 0.55,
+   "reasoning": "Touches in the box per 90 measures how often a forward gets into dangerous attacking positions, a strong indicator of role quality and goal-scoring opportunity, which market valuations tend to track. It is a single-season snapshot, so it captures current quality rather than trajectory, and it is correlated with other volume measures, limiting its unique predictive contribution for value change over multiple horizons."
+  },
+  "Vertical passes per 90": {
+   "score": 0.35,
+   "reasoning": "Vertical passes per 90 captures a forward's progressive, direct passing play and involvement in attacking build-up, which are plausibly linked to perceived quality and market demand. However, it is a single volumetric passing metric that says little about finishing, age, or contract situation, which drive most value trajectories, and it is only a partial proxy for the multi-year growth outcome."
+  },
+  "xA per 90": {
+   "score": 0.55,
+   "reasoning": "Expected assists per 90 measures the quality of chances a forward creates, a strong proxy for underlying attacking output and playmaking that markets reward, and it is less noisy than raw assists. For forwards, however, it is a secondary attacking metric relative to goals-based or xG measures, and it carries limited information about age, contract or career trajectory, which drive multi-year value changes."
+  },
+  "xG per 90": {
+   "score": 0.68,
+   "reasoning": "xG per 90 measures the underlying quality of a forward's chances, which is a strong signal of current performance level and likely future market value, since clubs and agents price goal-threat and sustainable output. It is less informative than age or trajectory for multi-year value change, and as a single-season snapshot it carries no career history, so its contribution to the growth-rate target is meaningful but moderate."
+  },
+  "height": {
+   "score": 0.12,
+   "reasoning": "Height is a static physical attribute with little plausible link to future changes in market value for forwards; it may weakly proxy for playing style or position in the market, but it carries almost no signal about age-driven trajectory, performance momentum, or contract situation that drive log value growth over one to three years."
+  },
+  "age": {
+   "score": 0.9,
+   "reasoning": "Age is a strong predictor of future market value trajectory: young forwards with high potential tend to appreciate, while players in their late 20s and beyond typically depreciate as they approach decline. Since the target is a log growth rate over 1-3 years and the population is forwards observed at a single cutoff, age directly governs expected remaining career length and value trend, making it highly informative across all horizons."
+  },
+  "foot": {
+   "score": 0.04,
+   "reasoning": "A player's dominant foot carries essentially no information about future transfer value growth; market value is driven by age, performance, contract length, and league, not handedness of kicking. For forwards, foot may matter marginally for tactical role perception, but its predictive contribution for log value change across one to three years is negligible."
+  },
+  "minutes": {
+   "score": 0.55,
+   "reasoning": "Season league minutes indicate a forward's current playing time and fitness, which signals first-team status and market confidence, both of which plausibly influence near-term value changes. However, minutes alone say little about trajectory, age, or quality, and without career history it captures only a snapshot of usage, so its predictive power for multi-year log growth is moderate."
+  },
+  "matches": {
+   "score": 0.55,
+   "reasoning": "League appearances in the cutoff season indicate playing time and first-team status, which are meaningful signals of a forward's current standing and likely near-term market value trajectory. However, it is a single-season volume measure that ignores quality, age, and injury context, and with no career history it cannot capture trends, so its predictive power for multi-year value change is moderate at best."
+  },
+  "tier": {
+   "score": 0.55,
+   "reasoning": "League tier is a meaningful proxy for player quality, visibility and transfer market demand, and strongly relates to where a player's value can grow or decline. However, it is a coarse, single categorical signal with no information on the individual's age, performance or trajectory, so it captures only part of the variation in value growth across horizons."
+  },
+  "club_tier": {
+   "score": 0.45,
+   "reasoning": "Club strength tier is a meaningful signal of transfer value trajectory: players at stronger clubs tend to have higher and more stable valuations, and moves up or down the tier ladder drive value growth or decline. However, it is a coarse 4-level categorical measure taken at a single cutoff with no career history, so it captures level more than change, and much of the variance in value growth is driven by age, performance and contract status that it does not measure."
+  },
+  "inj_count": {
+   "score": 0.45,
+   "reasoning": "Number of injury spells in the season is a plausible proxy for fitness risk and durability, which affects future playing time and therefore market value trajectory. However, it is a single-season count with no history, so it captures only part of the signal, and its effect on value change is likely modest and confounded with minutes played and age."
+  },
+  "inj_max_days": {
+   "score": 0.4,
+   "reasoning": "The longest single injury spell in a season signals injury severity and durability risk, which plausibly affects future market value through playing time and fitness concerns, and it is a reasonably informative signal for multi-year value change. However, it is a single-season snapshot without career history, so it captures only part of the injury-risk picture and its effect on value change is likely modest and inconsistent across the three horizons."
+  },
+  "inj_days_out": {
+   "score": 0.45,
+   "reasoning": "Days lost to injury during the season is a meaningful signal of physical durability and fitness risk, which clubs and buyers weigh when valuing a forward and which can depress future market value or signal decline. It is a single-season snapshot with no career history, and its effect on value growth over one to three years is probably modest and confounded by age and playing time, so it is useful but not a core driver."
+  },
+  "pos_primary": {
+   "score": 0.08,
+   "reasoning": "The population is forwards only, so pos_primary is constant across all rows and carries no variance to discriminate between players. Position subtypes within forwards (e.g., striker versus winger) might differ slightly in market value trajectories, but the field is described as the primary position, which is likely a single label for this population, offering essentially no predictive signal."
+  },
+  "log1p_accelerations_per90": {
+   "score": 0.35,
+   "reasoning": "Explosive acceleration with the ball is a plausible marker of attacking athleticism and physical profile for forwards, which may influence how clubs and markets value a player over time. However, the log1p transform only changes scale and skew, not information content, so it adds little beyond the raw per-90 metric for a tree or linear model, and the link to future value growth (rather than current level) is indirect."
+  },
+  "log1p_dribble_volume": {
+   "score": 0.35,
+   "reasoning": "Dribbles per 90 is a meaningful attacking-skill indicator for forwards and plausibly relates to market value, but the log1p transform is a monotonic reparameterization that tree-based or rank-sensitive models are indifferent to, and the description's claim of goalkeepers having many dribbles is odd for a forward-only population. Predicting value growth (not level) also means a single contemporaneous volume measure carries limited signal about future appreciation, so its usefulness is moderate-to-low."
+  },
+  "mv_season_end_eur": {
+   "score": 0.72,
+   "reasoning": "The current market value at the cutoff is the baseline the growth rate is measured against, so it should carry strong signal through mean reversion: very high or very low valuations tend to grow more slowly or more quickly. Since no career history is available, the level is also a main proxy for the player's standing and likely trajectory, though it says nothing about age or form on its own."
+  },
+  "mv_season_start_eur": {
+   "score": 0.5,
+   "reasoning": "The start-of-season value gives a prior snapshot of the player's value level, and combined with the cutoff value it reveals in-season momentum, which tends to persist. Its raw euro scale is heavily skewed and it carries no direct information about the cutoff-to-future change, so its usefulness is moderate rather than high."
+  },
+  "offensive_duel_win_logit": {
+   "score": 0.4,
+   "reasoning": "Offensive duel win rate is a meaningful per-90 performance indicator for forwards' attacking 1v1 ability, which market valuers reward, so it plausibly relates to value trajectory. However, the logit transform is a monotonic reparameterization that mainly affects tree-free linear modelling and adds little information beyond the raw percentage, and it captures only one facet of a forward's quality with a single-snapshot view and no career history."
+  },
+  "head_goal_share": {
+   "score": 0.3,
+   "reasoning": "Head goal share captures role identity (aerial target man versus feet-first finisher), which can plausibly influence how the market prices a forward and thus their value trajectory. However, it is a narrow stylistic descriptor with likely weak direct link to future value growth, is null for non-scorers, and is noisy in small samples; age, minutes, league and goal output would dominate."
+  },
+  "attacking_actions_per_box_touch": {
+   "score": 0.4,
+   "reasoning": "Transfer value growth for forwards depends heavily on age, current level, league, and performance output; an efficiency ratio of attacking actions per box touch captures some quality of contribution beyond box presence, which plausibly signals sustained productivity and scouting interest. However, it is a ratio that may be noisy, is undefined for players with few box touches, and is only one partial signal of value trajectory without age or market context."
+  },
+  "assists_minus_xa_per_90": {
+   "score": 0.22,
+   "reasoning": "Market value growth is driven largely by age, current level, contract status and perceived quality; assists-minus-xA is a noisy, regressing luck signal over a single season that is unlikely to carry much predictive power for multi-year value changes. It may weakly proxy for finishing context or team-mate quality, and it could mildly signal future regression in output that affects valuations, but its signal relative to other features is modest and only available for forwards with xA data."
+  },
+  "deep_cross_share": {
+   "score": 0.15,
+   "reasoning": "Transfer value changes over 1-3 years are driven mainly by age, performance level, league, contract and market demand; a crossing-quality ratio for forwards is a narrow tactical trait with weak direct link to future market value. It may add modest signal about a wide forward's productivity but is likely heavily dominated by other features, and its null-heavy definition for non-crossers limits usefulness."
+  },
+  "successful_offensive_duels_per90": {
+   "score": 0.45,
+   "reasoning": "Successful offensive duels per 90 captures a forward's volume of successful 1v1 attacking actions, a reasonable proxy for ball-carrying threat and general quality that scouts and market valuations often reward. It is a single-snapshot performance measure, so it likely explains only part of future value change, which also depends on age, league, contract and injuries; still, it is a meaningful, non-redundant signal for forwards."
+  },
+  "progressive_actions_per90": {
+   "score": 0.35,
+   "reasoning": "Progressive actions per 90 capture a forward's ball-progression and all-round involvement, which scouts and clubs value and which may signal a player's tactical versatility and market appeal. However, it measures current playing style rather than age, trajectory, or market demand, so its predictive power for multi-year value change is likely modest and it is probably weaker than age or performance trend features."
+  },
+  "pressing_defensive_actions_per90": {
+   "score": 0.15,
+   "reasoning": "Transfer value growth for forwards is driven mainly by age, goal-scoring output, league and club prestige, and contract situation; defensive pressing actions per 90 are a niche work-rate trait with weak expected relation to market value trajectory for strikers, and the feature is also restricted to interceptions and sliding tackles, which are rarely the defining metrics for forwards. It may carry a small signal about versatility or pressing-system fit, but is unlikely to be strongly predictive of value change."
+  },
+  "minutes_per_appearance_share": {
+   "score": 0.72,
+   "reasoning": "Playing time share is a well-established driver of transfer value: regular starters attract higher valuations and sustained market interest, while fringe or substitute forwards tend to see value decline. Since the feature is computed per player-season at the cutoff with no career history, it captures current trust and workload, which is informative for the direction of value change over one to three years, though it omits age, goals and market context."
+  },
+  "xg_per90_zscore_within_tier_clubtier": {
+   "score": 0.42,
+   "reasoning": "Within-tier xG z-scores capture a forward's standing relative to peers, which plausibly relates to perceived quality and thus market value momentum, and it adjusts for league strength. However, it is a within-group relative measure at a single cutoff, lacks age, price level, and contract information, and the market's value trajectory depends heavily on age and current valuation, so its predictive power for future log value change is moderate at best."
+  },
+  "carry_progression_share": {
+   "score": 0.2,
+   "reasoning": "Transfer value growth over 1-3 years is driven mainly by age, current market value, contract length, league and performance level, and total output rather than playing-style mix. The carry share is a style ratio that is scale-free and mostly describes how a forward progresses the ball, which may weakly relate to perceived quality or positional role, but it is unlikely to strongly predict logarithmic value change. It also ignores volume and is NaN for players with zero progression, adding missingness. It carries some modest signal for style-based market demand, so it is not useless."
+  },
+  "shots_on_target_per90": {
+   "score": 0.5,
+   "reasoning": "Shots on target per 90 is a direct measure of a forward's attacking output and end-product quality, which market valuations of forwards strongly track via goal-scoring reputation. However, it is a single-season snapshot with no career trajectory, age, or market-value momentum, so its predictive power for multi-year value change is moderate rather than dominant."
+  },
+  "successful_crosses_per90": {
+   "score": 0.2,
+   "reasoning": "Predicting future market value growth for forwards depends mainly on age, current level, contract status, and goal-scoring output; completed crosses per 90 is a narrow measure of wide delivery that matters mostly for specific profiles and is weakly tied to how the market prices a forward. It may carry some signal about versatility and playing style but is unlikely to be a strong driver of value trajectory on its own."
+  },
+  "injury_days_per_1000_minutes": {
+   "score": 0.45,
+   "reasoning": "Injury fragility is a plausible risk factor for future playing role and valuation, so it carries real signal for forward value trajectories. However, the rate is undefined for players with few minutes (NaN), it is noisy for low-minute players, and it captures only one aspect of value change alongside age, performance, and contract status that dominate market value movements."
+  },
+  "attacking_actions_z_within_tier": {
+   "score": 0.55,
+   "reasoning": "Forward productivity is a core driver of perceived quality and thus market value, and tier-relative standardisation corrects for league strength so comparisons are fairer across competitions. However, it captures only current attacking volume at a single cutoff, omits age, minutes, and contract context that dominate value trajectories, and volume metrics can be gamed by playing style, so its predictive power for multi-year value growth is moderate rather than high."
+  },
+  "fouls_drawn_share": {
+   "score": 0.22,
+   "reasoning": "Fouls-suffered share captures a forward's ability to draw contact and win dangerous free kicks, a style trait with weak and indirect ties to future market value change; it is a ratio that normalises away volume, so it says little about the scale of performance, age, or league prestige that mainly drive valuation movements over one to three years. It may carry some signal about ball-carrying quality but is likely a minor contributor."
+  },
+  "goals_per_box_touch": {
+   "score": 0.4,
+   "reasoning": "Transfer value growth depends mainly on age, current level, market trends and playing-time/contract situation; goals per box touch is a finishing-efficiency ratio for forwards that captures quality of box finishing, which could plausibly correlate with future value. However, it is a noisy ratio from a single season, can be unstable with small touch counts, and does not directly capture age or trajectory, so its marginal predictive value for value change is modest."
+  },
+  "market_premium_vs_output_gap": {
+   "score": 0.6,
+   "reasoning": "A within-tier gap between market-value z-score and xG-per-90 z-score captures valuation-versus-output mispricing, which plausibly predicts future mean reversion in market value. It ignores age, contract length and league, which drive most forward value changes, so it is a useful but partial signal."
+  },
+  "completed_passes_per90": {
+   "score": 0.22,
+   "reasoning": "For forwards, passing volume is a weak proxy for attacking value; completed passes per 90 mostly reflects playing style and team role rather than goal threat, which drives market value. Its link to future valuation change over 1-3 years is indirect and likely modest, though ball security and involvement could weakly signal a player's all-round quality and adaptability."
+  },
+  "forward_pass_directness": {
+   "score": 0.22,
+   "reasoning": "Forward pass directness describes a forward's playing style rather than their market-relevant quality, age, or contract situation, so its link to future value change is indirect and likely weak. Style might modestly correlate with tactical fit or perceived ceiling, but value trajectory is driven mainly by age, performance output, league, and contract status, which this feature does not capture."
+  },
+  "six_yard_cross_share": {
+   "score": 0.15,
+   "reasoning": "The feature captures a forward's crossing style (target-man or poacher service) rather than market-relevant quality, age, or league context, so its link to future value change over one to three years is weak and indirect. It is also a ratio that is null for low-volume players and may be noisy, and it is measured only at the cutoff with no trajectory information."
+  },
+  "long_ball_target_share": {
+   "score": 0.22,
+   "reasoning": "Transfer value growth for forwards is driven mainly by age, performance output, league/club context and contract status; a role-based ratio of long balls received says little about future value change, and it may proxy for a target-man archetype that the market tends to discount relative to goal-scoring or pressing profiles. It is also a per-90 style rate with limited direct link to valuation momentum, so its predictive contribution is likely weak though not zero."
+  },
+  "mv_end_log_rel_tier_median": {
+   "score": 0.4,
+   "reasoning": "The feature measures a forward's current valuation relative to the median valuation within their league tier, which captures market positioning and likely reflects expected future movement (mean reversion, upward momentum for players already priced high). However, it is a level-based snapshot without age, trajectory, or career context, and log value at cutoff is already implicitly available to the model, so its marginal information about future log growth is moderate rather than strong."
+  },
+  "xG_per90_z_within_club_tier": {
+   "score": 0.42,
+   "reasoning": "Expected goals per 90 is a meaningful indicator of an attacker's underlying chance-creation quality, which plausibly relates to future market value growth, especially for young forwards whose output is rising. However, standardising within club tier removes league-wide level differences and only partially captures value drivers like age, minutes, and contract status, and it is a single-season snapshot with no trajectory, so its predictive power for multi-year log value change is likely modest."
+  },
+  "minutes_share_of_tier_mean": {
+   "score": 0.42,
+   "reasoning": "Playing time relative to tier peers is a meaningful signal of current role and coach trust, which plausibly relates to near-term market value momentum for forwards. However, it is a single-season snapshot with no career history, is normalised within tier so it may lose absolute scale, and tier membership itself already largely encodes value, so the marginal predictive gain over raw minutes or value-tier variables is modest, and its link to multi-year log value growth is indirect."
+  },
+  "prog_passes_z_within_club_tier": {
+   "score": 0.3,
+   "reasoning": "Progressive passes per 90 is a relevant style and output signal for forwards, and standardizing within club tier controls for environment so the feature reflects individual contribution. However, it captures only one dimension of a forward's value (build-up involvement), while market value changes are driven mainly by age, goal output, contract length, and league/club prestige, which this feature does not directly measure; the within-tier z-score also removes absolute level differences that may matter for valuation."
+  },
+  "mv_end_log_rel_tier_age_median": {
+   "score": 0.72,
+   "reasoning": "The feature measures a player's current valuation relative to same-age, same-tier peers, which captures whether he is overpriced or underpriced for his cohort. Since transfer values tend to mean-revert and young players priced ahead of peers may grow or stall, this relative-valuation signal is plausibly informative for future log value change across all three horizons, though it is a cross-sectional snapshot with no career trajectory and the age-based effect is partly already covered by age itself."
+  },
+  "xG_per_shot": {
+   "score": 0.45,
+   "reasoning": "xG per shot measures shot quality and finishing opportunity profile, which relates to a forward's on-pitch quality and perceived ability, a plausible driver of market value trajectory. However, it is a per-shot efficiency ratio that says little about age, league, or contract status, which dominate transfer value changes, and it is undefined for low-shot players, so its incremental predictive power for multi-year value growth is moderate."
+  },
+  "goal_involvement_per90": {
+   "score": 0.55,
+   "reasoning": "Goal and assist production per 90 is a strong, widely recognised indicator of a forward's current quality and market appeal, so it likely carries real signal about value level and momentum. However, it is a single-season snapshot with no career trajectory, age, or market-price context, and it says little about future value change over one to three years, so its usefulness for predicting growth rates is moderate rather than high."
+  },
+  "aerial_duel_share_of_duel_load": {
+   "score": 0.2,
+   "reasoning": "Transfer value growth depends mainly on age, current level, performance trajectory, and market demand; a forward's aerial-versus-ground style is a playing-style descriptor that may modestly affect market demand for target men, but it is unlikely to strongly predict value change over one to three years. It is a ratio that removes volume information, so its signal for value trajectory is weak and mostly indirect."
+  },
+  "succ_attacking_actions_z_within_age": {
+   "score": 0.68,
+   "reasoning": "Predicting forward market value growth benefits strongly from age-adjusted productivity, since younger players who outperform their cohort tend to see rising valuations while older players face depreciation. The feature directly encodes this age-relative attacking output, though it is a single per-90 action count without minutes, role, or league context, and it is cross-sectional within a single snapshot, so its predictive power for future value change is moderate rather than dominant."
+  },
+  "shot_assisted_share": {
+   "score": 0.3,
+   "reasoning": "The feature captures how a forward's shooting chances are created (assisted versus self-created), a playing-style trait that plausibly relates to role and versatility, but it is a narrow ratio that says little directly about market value trajectory, which is driven mainly by age, output volume, league, contract and injury history. It is likely a weak-to-moderate contributor, most useful as a style descriptor rather than a primary predictor of value growth."
+  },
+  "aerial_wins_per_90": {
+   "score": 0.3,
+   "reasoning": "Aerial won duels per 90 captures target-man profile for forwards, a specialised role trait that may modestly influence market value, but it is a narrow stylistic measure that says little about the broader drivers of value change (age, league, contract, goal output, injury). Its predictive power for three-year valuation growth is likely limited, though it adds some role-specific signal for forwards."
+  },
+  "mv_end_log_tier_zscore": {
+   "score": 0.7,
+   "reasoning": "Predicting log value growth over 1-3 years benefits strongly from knowing where the player's current valuation sits relative to peers, since highly priced players tend to have less mean-reverting upside and valuation level is a known driver of subsequent market movement. The within-tier standardization makes the feature comparable across league levels, though it is a single cross-sectional snapshot without career trajectory, limiting how much it can explain growth."
+  },
+  "accurate_penalty_area_passes_per_90": {
+   "score": 0.35,
+   "reasoning": "Completed passes into the box per 90 for forwards is a reasonable proxy for chance creation and playing-style contribution, which can influence perceived quality and thus market value trajectory. However, it is a single-season, per-90 output measure that captures only one dimension of a forward's game, and market value changes over 1-3 years are driven more by age, contract, league, and injury/minutes history, which this feature does not directly encode. It is moderately informative rather than central."
+  },
+  "injury_severity_per_spell": {
+   "score": 0.45,
+   "reasoning": "Injury history is a recognised driver of transfer valuation, and average severity per spell captures whether a player's absences are frequent knocks or rarer serious layoffs, which bears on future availability and buyer risk. However, it is only one aspect of availability, the feature is undefined for injury-free players (a sizeable group that may not be handled well), and with no career history the signal about future value change is partial and likely modest relative to age, performance and contract status."
+  },
+  "box_touches_z_within_tier_age": {
+   "score": 0.42,
+   "reasoning": "Box touches per 90 are a meaningful attacking-role signal for forwards, and standardizing within tier and age helps isolate unusual production for a player's age, which plausibly relates to future value growth. However, it is a single performance-volume measure without minutes, quality of chances, or market context, and the within-age z-score mostly captures current form rather than the trajectory that drives value change, so its predictive power for multi-year log growth is moderate at best."
+  },
+  "injury_days_per_match": {
+   "score": 0.55,
+   "reasoning": "Injury history and durability are well-known drivers of transfer value trajectories, since chronically injured forwards tend to lose market value while available players hold or gain it. Normalising injury days by appearances makes the signal comparable across seasons, though it is a single-season snapshot and the null handling for zero matches removes some rows, so it is a useful but not dominant predictor of multi-year value change."
+  },
+  "mv_end_log_age_zscore": {
+   "score": 0.62,
+   "reasoning": "The feature standardises log market value within age cohorts, capturing whether a forward is priced high or low relative to peers of the same age, which is a meaningful signal for mean reversion or re-rating in future valuation growth. It uses only the valuation and age, avoiding leakage of future outcomes, though it is a cross-sectional snapshot that cannot capture trajectory or injuries on its own, and it is strongly tied to the raw log valuation already likely in the feature set, limiting its incremental value somewhat."
+  },
+  "pre_assist_involvement_per90": {
+   "score": 0.2,
+   "reasoning": "Transfer value changes are driven mainly by age, current quality, league, contract length and market demand; pre-assist involvement per 90 is a niche link-up creative metric for forwards that is only weakly related to valuation dynamics and is noisy at the player-season level. It may carry a small signal about playmaking or sustained attacking contribution, but it is unlikely to explain much of the future value change on its own."
+  },
+  "defensive_duels_won_per90": {
+   "score": 0.15,
+   "reasoning": "Market value growth for forwards is driven mainly by age, goal-scoring and attacking output, league and contract context; defensive duel volume is a weak, mostly role-specific signal with little link to future value appreciation. It may proxy work rate or versatility, giving a small amount of signal, but it is unlikely to be a strong predictor of value change for forwards."
+  },
+  "successful_final_third_passes_per90": {
+   "score": 0.22,
+   "reasoning": "Predicting transfer value growth for forwards depends mainly on age, performance output (goals, xG, key attacking contributions), league and contract situation. Completed final-third passes per 90 is a playmaking/link-up metric that is more typical of creative midfielders or wingers than of a centre-forward's value trajectory, so it likely carries weak signal for forward value growth, though it may proxy for overall attacking involvement and team style."
+  },
+  "mv_end_log_club_tier_zscore": {
+   "score": 0.45,
+   "reasoning": "Relative valuation within a peer group is a plausible mean-reversion signal for future log value change, so it has real predictive value for forwards. However, the description says peers are grouped by competitive quartile while the code groups by club_tier, and the z-score mostly restates current valuation level rather than adding a distinct club-context effect."
+  },
+  "market_price_vs_chance_output": {
+   "score": 0.62,
+   "reasoning": "Market value relative to chance-creation output captures whether a forward is over- or under-priced, which plausibly predicts mean reversion in valuation over 1-3 years. It ignores age, contract length and league, which drive valuation moves more strongly, so it is useful but not sufficient alone."
+  },
+  "penalty_goal_share": {
+   "score": 0.22,
+   "reasoning": "Penalty share captures whether a forward's scoring depends on set-piece penalty duties, which is a mildly informative signal about role security and a player's perceived quality, but it is a narrow, mostly descriptive proxy with weak direct link to future market value changes over one to three years. It is also dependent on a derived ratio that becomes null for low-scoring players, limiting coverage."
+  },
+  "finishing_over_expectation": {
+   "score": 0.4,
+   "reasoning": "Finishing over expectation captures a forward's current scoring efficiency relative to chance quality, which is a plausible signal for perceived quality and thus market value trajectory. However, it is a noisy, single-season rate that regresses toward zero, it says nothing about age, contract, or league, and its predictive value for multi-year value change is likely modest compared with other available features."
+  },
+  "direct_play_ratio": {
+   "score": 0.22,
+   "reasoning": "The feature measures playing style (direct versus possession-based passing) for forwards, which bears on positional value and marketability but is unlikely to strongly predict future market value changes, which are driven mainly by age, performance, contract length and league. It is a style descriptor with weak, indirect relevance to a growth-rate target, though it may capture some role-related demand signal."
+  },
+  "successful_progressive_passes_per90": {
+   "score": 0.2,
+   "reasoning": "Progressive passing is a midfield/creator trait and is only loosely tied to a forward's market value, which depends mainly on goals, age, league and contract situation. The feature is a volume-times-accuracy composite, so it mostly reflects playing style and role rather than the scoring or age signals that drive value growth, though it may weakly capture general quality and involvement."
+  },
+  "xA_per_key_pass": {
+   "score": 0.3,
+   "reasoning": "The feature measures chance quality per created chance for forwards, a performance-quality trait that may signal a skilled playmaker and thus some market value, but it is a per-action efficiency ratio rather than a direct driver of future value change, which depends more on age, contract, league and minutes trajectory. It is also noisy and null-heavy for forwards who rarely create chances, so its predictive contribution over the three horizons is likely modest."
+  },
+  "log_valuation_change_in_season": {
+   "score": 0.6,
+   "reasoning": "Within-season valuation momentum is a plausible leading indicator of future value trajectory, since markets often exhibit persistence in re-ratings and recent form drives valuation drift. However, it covers only the single season before cutoff, is missing for 32% of rows (and those missingness patterns may be informative but are not imputed), and it is a noisy short-window signal that may mostly reflect mean reversion rather than sustained growth over three years."
+  },
+  "box_arrival_pct_rank_within_tier": {
+   "score": 0.35,
+   "reasoning": "Touches in box per 90 is a meaningful attacking-threat indicator for forwards, and a within-tier percentile rank controls for league strength and skew. However, it captures only one dimension of performance, is a within-cutoff snapshot with no trajectory, and market value is driven heavily by age, contract length, club prestige and goals, which this feature does not address. Its predictive value for value change is moderate at best."
+  },
+  "shot_volume_z_within_tier": {
+   "score": 0.3,
+   "reasoning": "Market value growth over 1-3 years depends heavily on age, performance level, league prestige and contract status; a within-tier z-score of shots per 90 captures relative finishing volume within league strata, which is a modest proxy for current attacking quality and could partly signal future value. However, it is a single per-90 volume measure with no age or trajectory information, and the tier normalization removes the absolute league-level signal that drives market value, so its predictive power for value growth is likely limited."
+  },
+  "chronic_injury_flag": {
+   "score": 0.42,
+   "reasoning": "Injury history is a plausible driver of market value change: recurring or long absences signal durability risk and reduced playing time, which can lower future valuations. However, the flag is a coarse binary tail indicator that discards severity and timing, and it only captures injury burden at the cutoff rather than trajectory, so its incremental predictive power for value growth across three horizons is likely modest and largely overlaps with age, current value and performance features."
+  },
+  "minutes_per_available_day": {
+   "score": 0.55,
+   "reasoning": "Market value change over 1-3 years for forwards depends heavily on age, performance, and playing role; minutes per available day captures usage and fitness, which are plausibly tied to future valuation via club trust and injury risk. It is a reasonable but not dominant signal, since it lacks age, goals, and market context, and is a single-season snapshot."
+  },
+  "dribble_success_volume": {
+   "score": 0.4,
+   "reasoning": "Forward dribbling output is a plausible driver of market value since attacking carrying threat is rewarded by valuation, and the composite captures both volume and success. However, it is a single-season snapshot with no age or career trajectory, so it reflects current productivity more than future value change, and it overlaps with other attacking metrics, limiting its unique contribution to predicting growth over one to three years."
+  },
+  "shot_assist_per_penalty_area_pass": {
+   "score": 0.3,
+   "reasoning": "The feature captures a forward's box-passing efficiency, a plausible proxy for chance creation quality, which may weakly signal market appreciation. However, it is a narrow ratio of two per-90 rates for a single season, lacks any age, trajectory or contract context, and is a weak determinant of future valuation change, which depends mainly on age, league, and performance trends."
+  },
+  "xA_pct_rank_within_tier": {
+   "score": 0.42,
+   "reasoning": "Expected goals assisted per 90 within tier is a meaningful measure of a forward's chance-creation quality, and clubs and markets do value creative output, so it plausibly relates to valuation trajectory. However, it is a single-season, rank-normalised production metric that ignores age, contract length, position depth and market sentiment, which dominate transfer value changes, and it is a secondary signal to goal-scoring and arrival measures for forwards."
+  },
+  "finishing_overperformance_vs_xg": {
+   "score": 0.3,
+   "reasoning": "Finishing overperformance vs xG is a single-season, noisy measure of finishing luck that is known to regress toward zero; it says little about a forward's underlying quality, age, or market trajectory, which drive value change over 1-3 years. It may carry some signal (sustained elite finishing supports value, and hot streaks can inflate short-term perceived value), but with no career history the single-season gap is a weak and partly spurious predictor for multi-year market value growth."
+  },
+  "wide_delivery_side_imbalance": {
+   "score": 0.12,
+   "reasoning": "Predicting transfer value growth for forwards depends mainly on age, current level, league, contract, and productivity trends; a one-sided crossing imbalance reflects tactical role specialisation and says little about market value trajectory. It may weakly signal a narrow winger profile that the market could discount, but it is a niche positional descriptor with likely minimal predictive power over 1-3 year value changes."
+  },
+  "attacking_duel_share": {
+   "score": 0.22,
+   "reasoning": "The feature captures a forward's tactical role (attacking versus defensive duel load), which is a weak proxy for playing style and possibly for positional versatility, but it carries little direct information about market value trajectory, which depends more on age, performance output, league, contract length, and injury history. Its bounded ratio form and dependence on duel volume may add noise, and it is unlikely to be a strong standalone driver of value growth across horizons, though it may have modest marginal value."
+  },
+  "box_touch_to_shot_ratio": {
+   "score": 0.3,
+   "reasoning": "Transfer value growth depends mainly on age, level of performance, and market context, and this ratio captures only a narrow aspect of finishing style in the box. It is a per-90 efficiency measure with no direct link to value trajectory, though a high shot conversion from box touches may weakly signal a goal-scoring profile that clubs pay for. Its predictive contribution for multi-year value change is likely modest."
+  },
+  "aerial_target_profile_flag": {
+   "score": 0.22,
+   "reasoning": "Aerial target profile is a playing-style archetype that may carry some signal about a forward's role and market demand, but it is a narrow binary capturing only one niche type and says little about value trajectory over 1-3 years, which depends more on age, league, output and contract situation. Its usefulness as a standalone predictor of market value change is modest, and the thresholds are coarse."
+  },
+  "goal_conversion_z_within_tier": {
+   "score": 0.35,
+   "reasoning": "Goal conversion relative to tier captures finishing quality, which is a meaningful signal of a forward's current ability and likely future performance, and thus plausibly related to valuation trajectory. However, it is a single performance-efficiency metric with noisy season-level variance and small sample sizes for shots, and market value growth is driven more by age, contract, league, and potential than by within-tier finishing z-scores; the feature also lacks any trajectory information since no career history is available."
+  },
+  "cold_shooter_flag": {
+   "score": 0.15,
+   "reasoning": "Transfer value change depends mainly on age, current level, league, contract and recent performance trajectory; a binary flag for high-shot, zero-goal forwards captures a narrow slice of finishing form that is largely noise over a single season sample and is only weakly related to future market value. It is a sparse, mostly-zero indicator with limited marginal information beyond the continuous shots and goals features it is derived from."
+  },
+  "deep_completion_to_box_touch_ratio": {
+   "score": 0.2,
+   "reasoning": "The ratio describes playing style (link-up from deep versus box-finishing) rather than quality, age, league, or contract status, which drive transfer value changes over one to three years. It may carry weak signal, such as a versatile forward being valued differently, but it is likely a minor contributor. Its denominator is also unstable for low-touch players."
+  }
+ },
+ "elapsed_s": 26.61,
+ "workers": 8,
+ "sec_per_call_wall": 0.18,
+ "written_at": "2026-12-22T22:12:55"
+}

@@ -1,0 +1,261 @@
+========================================================================================================
+s12 -- the exact historical features retained under the current 2-of-3 rule
+========================================================================================================
+
+   Criteria column: E = eta^2 >= 0.010, S = |Spearman rho| >= 0.10, C = max|Cliff d| >= 0.147.
+   A dash is a criterion that did not pass. Selection requires at least two letters.
+   Historical features exist only in the eight MULTI-season datasets.
+
+   dataset                hist  parked rej rel rej red     SEL       A B / C / D / E
+   ----------------------------------------------------------------------------------------
+   clsA_GK_multi            32       1      22       0       9       5 3 / 1 / 0 / 0
+   clsA_DEF_multi           56       0      48       0       8       6 1 / 1 / 0 / 0
+   clsA_MID_multi           58       0      47       0      11       5 6 / 0 / 0 / 0
+   clsA_FWD_multi           58       0      51       0       7       5 2 / 0 / 0 / 0
+   clsB_GK_multi            32       1      21       0      10       5 3 / 1 / 1 / 0
+   clsB_DEF_multi           56       0      49       0       7       5 2 / 0 / 0 / 0
+   clsB_MID_multi           58       0      46       3       9       5 4 / 0 / 0 / 0
+   clsB_FWD_multi           58       0      53       0       5       5 0 / 0 / 0 / 0
+   ----------------------------------------------------------------------------------------
+   TOTAL                   408       2     337       3      66      41 21 / 3 / 1 / 0
+
+========================================================================================================
+1. THE SELECTED HISTORICAL FEATURES, BY DATASET
+========================================================================================================
+
+   clsA_GK_multi   --   9 of 32 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A3_mv_log_slope                economic               0.0643    0.258    0.229    ESC
+   A1_mv_vs_peak                  economic               0.0454    0.183    0.175    ESC
+   A2_mv_log_change               economic               0.0447    0.200    0.188    ESC
+   A5_max_fee_log                 economic               0.0385    0.257    0.315    ESC
+   A4_seasons_since_peak          economic               0.0223   -0.154    0.149    ESC
+   BA_prevented_vs_peak           professional           0.0283    0.134    0.113    ES-
+   BA_conceded_vs_peak            professional           0.0247    0.120    0.107    ES-
+   BC_fwd_passes_slope            professional           0.0217    0.106    0.068    ES-
+   C3_league_net_progression      contextual (league)    0.0357    0.173    0.141    ES-
+
+   clsA_DEF_multi   --   8 of 56 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A3_mv_log_slope                economic               0.0318    0.207    0.442    ESC
+   A1_mv_vs_peak                  economic               0.0246    0.144    0.277    ESC
+   A4_seasons_since_peak          economic               0.0216   -0.146    0.295    ESC
+   A5_max_fee_log                 economic               0.0207    0.228    0.555    ESC
+   A2_mv_log_change               economic               0.0186    0.143    0.295    ESC
+   A6_years_since_max_fee         economic               0.0117   -0.097    0.159    E-C
+   BB_pass_pct_vs_peak            professional           0.0134    0.112    0.182    ESC
+   C3_league_net_progression      contextual (league)    0.0175    0.111    0.140    ES-
+
+   clsA_MID_multi   --   11 of 58 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A1_mv_vs_peak                  economic               0.0423    0.201    0.256    ESC
+   A3_mv_log_slope                economic               0.0408    0.224    0.327    ESC
+   A4_seasons_since_peak          economic               0.0337   -0.193    0.248    ESC
+   A2_mv_log_change               economic               0.0250    0.186    0.281    ESC
+   A5_max_fee_log                 economic               0.0052    0.141    0.462    -SC
+   BA_key_passes_slope            professional           0.0131    0.101    0.305    ESC
+   BA_key_passes_vs_mean_prior    professional           0.0131    0.085    0.282    E-C
+   BA_goals_vs_mean_prior         professional           0.0115    0.081    0.245    E-C
+   BA_assists_vs_mean_prior       professional           0.0109    0.037    0.228    E-C
+   BA_xg_vs_mean_prior            professional           0.0101    0.109    0.203    ESC
+   BA_xg_slope                    professional           0.0091    0.141    0.240    -SC
+
+   clsA_FWD_multi   --   7 of 58 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A1_mv_vs_peak                  economic               0.0284    0.146    0.193    ESC
+   A4_seasons_since_peak          economic               0.0147   -0.133    0.175    ESC
+   A2_mv_log_change               economic               0.0128    0.138    0.181    ESC
+   A3_mv_log_slope                economic               0.0102    0.157    0.209    ESC
+   A5_max_fee_log                 economic               0.0090    0.235    0.551    -SC
+   BA_off_duel_pct_vs_peak        professional           0.0131    0.106    0.173    ESC
+   BB_dribbles_slope              professional           0.0130    0.115    0.149    ESC
+
+   clsB_GK_multi   --   10 of 32 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A3_mv_log_slope                economic               0.1041    0.359    0.560    ESC
+   A5_max_fee_log                 economic               0.0683    0.312    0.533    ESC
+   A2_mv_log_change               economic               0.0521    0.234    0.356    ESC
+   A1_mv_vs_peak                  economic               0.0318    0.167    0.205    ESC
+   A4_seasons_since_peak          economic               0.0210   -0.168    0.182    ESC
+   BA_conceded_slope              professional           0.0147   -0.003    0.230    E-C
+   BC_fwd_passes_slope            professional           0.0140    0.092    0.240    E-C
+   BA_prevented_slope             professional           0.0117    0.004    0.259    E-C
+   C3_league_net_progression      contextual (league)    0.0264    0.159    0.119    ES-
+   D1_minutes_vs_prev             contextual (time)      0.0199    0.143    0.254    ESC
+
+   clsB_DEF_multi   --   7 of 56 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A3_mv_log_slope                economic               0.0381    0.212    0.313    ESC
+   A5_max_fee_log                 economic               0.0311    0.275    0.567    ESC
+   A2_mv_log_change               economic               0.0248    0.159    0.220    ESC
+   A1_mv_vs_peak                  economic               0.0187    0.121    0.179    ESC
+   A4_seasons_since_peak          economic               0.0161   -0.132    0.202    ESC
+   BB_pass_pct_vs_peak            professional           0.0164    0.125    0.163    ESC
+   BB_pass_pct_vs_mean_prior      professional           0.0086    0.104    0.175    -SC
+
+   clsB_MID_multi   --   9 of 58 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A3_mv_log_slope                economic               0.0292    0.178    0.266    ESC
+   A1_mv_vs_peak                  economic               0.0202    0.134    0.147    ESC
+   A4_seasons_since_peak          economic               0.0191   -0.146    0.165    ESC
+   A2_mv_log_change               economic               0.0177    0.141    0.194    ESC
+   A5_max_fee_log                 economic               0.0091    0.213    0.388    -SC
+   BA_xa_slope                    professional           0.0177    0.090    0.338    E-C
+   BA_key_passes_slope            professional           0.0135    0.109    0.272    ESC
+   BA_assists_vs_mean_prior       professional           0.0127    0.062    0.204    E-C
+   BA_xg_slope                    professional           0.0049    0.109    0.165    -SC
+
+   clsB_FWD_multi   --   5 of 58 historical candidates selected
+   feature                        block                   eta^2      rho   max|d|   crit
+   --------------------------------------------------------------------------------------
+   A5_max_fee_log                 economic               0.0260    0.302    0.590    ESC
+   A2_mv_log_change               economic               0.0172    0.141    0.170    ESC
+   A6_years_since_max_fee         economic               0.0165   -0.027    0.205    E-C
+   A1_mv_vs_peak                  economic               0.0157    0.108    0.124    ES-
+   A3_mv_log_slope                economic               0.0139    0.153    0.185    ESC
+
+========================================================================================================
+2. THE SELECTED PROFESSIONAL (BLOCK B) FEATURES -- ORIGINAL METRIC AND HISTORICAL OPERATOR
+========================================================================================================
+
+   dataset              original metric  operator            eta^2      rho   max|d|   crit
+   ------------------------------------------------------------------------------------------------
+   clsA_GK_multi        conceded         vs_peak            0.0247    0.120    0.107    ES-
+   clsA_GK_multi        fwd_passes       slope              0.0217    0.106    0.068    ES-
+   clsA_GK_multi        prevented        vs_peak            0.0283    0.134    0.113    ES-
+   clsA_DEF_multi       pass_pct         vs_peak            0.0134    0.112    0.182    ESC
+   clsA_MID_multi       assists          vs_mean_prior      0.0109    0.037    0.228    E-C
+   clsA_MID_multi       goals            vs_mean_prior      0.0115    0.081    0.245    E-C
+   clsA_MID_multi       key_passes       slope              0.0131    0.101    0.305    ESC
+   clsA_MID_multi       key_passes       vs_mean_prior      0.0131    0.085    0.282    E-C
+   clsA_MID_multi       xg               slope              0.0091    0.141    0.240    -SC
+   clsA_MID_multi       xg               vs_mean_prior      0.0101    0.109    0.203    ESC
+   clsA_FWD_multi       dribbles         slope              0.0130    0.115    0.149    ESC
+   clsA_FWD_multi       off_duel_pct     vs_peak            0.0131    0.106    0.173    ESC
+   clsB_GK_multi        conceded         slope              0.0147   -0.003    0.230    E-C
+   clsB_GK_multi        fwd_passes       slope              0.0140    0.092    0.240    E-C
+   clsB_GK_multi        prevented        slope              0.0117    0.004    0.259    E-C
+   clsB_DEF_multi       pass_pct         vs_mean_prior      0.0086    0.104    0.175    -SC
+   clsB_DEF_multi       pass_pct         vs_peak            0.0164    0.125    0.163    ESC
+   clsB_MID_multi       assists          vs_mean_prior      0.0127    0.062    0.204    E-C
+   clsB_MID_multi       key_passes       slope              0.0135    0.109    0.272    ESC
+   clsB_MID_multi       xa               slope              0.0177    0.090    0.338    E-C
+   clsB_MID_multi       xg               slope              0.0049    0.109    0.165    -SC
+
+   Operator totals among selected professional features:
+      slope             10   (of 80 offered across the eight datasets)
+      vs_mean_prior      6   (of 70 offered across the eight datasets)
+      vs_peak            5   (of 82 offered across the eight datasets)
+
+========================================================================================================
+3. WHICH PROFESSIONAL METRICS KEPT A HISTORICAL REPRESENTATION, AND WHICH LOST ALL OF THEM
+========================================================================================================
+
+   A metric is "represented" in a dataset if at least one of its historical operators survived
+   to the final selection in that dataset.
+
+   clsA_GK_multi
+      kept   3/ 6: conceded (vs_peak), fwd_passes (slope), prevented (vs_peak)
+      lost   3/ 6: exits (2), pass_pct (4), save_pct (4)
+
+   clsA_DEF_multi
+      kept   1/13: pass_pct (vs_peak)
+      lost  12/13: F001 (1), F009 (1), aerial_pct (4), assists (4), def_duel_pct (4), dribbles (4), goals (4), intercept (2), prog (4), thru_pct (4), xa (4), xg (4)
+
+   clsA_MID_multi
+      kept   4/14: assists (vs_mean_prior), goals (vs_mean_prior), key_passes (slope+vs_mean_prior), xg (slope+vs_mean_prior)
+      lost  10/14: F001 (1), F009 (1), dribbles (4), duels (2), final_third (4), intercept (2), pass_pct (4), prog (4), thru_pct (4), xa (4)
+
+   clsA_FWD_multi
+      kept   2/13: dribbles (slope), off_duel_pct (vs_peak)
+      lost  11/13: F001 (1), F009 (1), assists (4), box_touches (4), goals (4), pass_pct (4), prog (4), shots (4), thru_pct (4), xa (4), xg (4)
+
+   clsB_GK_multi
+      kept   3/ 6: conceded (slope), fwd_passes (slope), prevented (slope)
+      lost   3/ 6: exits (2), pass_pct (4), save_pct (4)
+
+   clsB_DEF_multi
+      kept   1/13: pass_pct (vs_mean_prior+vs_peak)
+      lost  12/13: F001 (1), F009 (1), aerial_pct (4), assists (4), def_duel_pct (4), dribbles (4), goals (4), intercept (2), prog (4), thru_pct (4), xa (4), xg (4)
+
+   clsB_MID_multi
+      kept   4/14: assists (vs_mean_prior), key_passes (slope), xa (slope), xg (slope)
+      lost  10/14: F001 (1), F009 (1), dribbles (4), duels (2), final_third (4), goals (4), intercept (2), pass_pct (4), prog (4), thru_pct (4)
+
+   clsB_FWD_multi
+      kept   0/13: (none)
+      lost  13/13: F001 (1), F009 (1), assists (4), box_touches (4), dribbles (4), goals (4), off_duel_pct (4), pass_pct (4), prog (4), shots (4), thru_pct (4), xa (4), xg (4)
+
+   Across all eight datasets, metric-by-dataset cells:
+      18 of 92 metric-by-dataset cells kept at least one historical representation (19.6%)
+
+   By metric, pooled over the datasets that offer it:
+      metric             datasets    kept in    lost in
+      --------------------------------------------------
+      F001                      6          0          6
+      F009                      6          0          6
+      aerial_pct                2          0          2
+      assists                   6          2          4
+      box_touches               2          0          2
+      conceded                  2          2          0
+      def_duel_pct              2          0          2
+      dribbles                  6          1          5
+      duels                     2          0          2
+      exits                     2          0          2
+      final_third               2          0          2
+      fwd_passes                2          2          0
+      goals                     6          1          5
+      intercept                 4          0          4
+      key_passes                2          2          0
+      off_duel_pct              2          1          1
+      pass_pct                  8          2          6
+      prevented                 2          2          0
+      prog                      6          0          6
+      save_pct                  2          0          2
+      shots                     2          0          2
+      thru_pct                  6          0          6
+      xa                        6          1          5
+      xg                        6          2          4
+
+========================================================================================================
+4. HOW THE REJECTED HISTORICAL FEATURES WERE REMOVED
+========================================================================================================
+
+   stage                               count
+   --------------------------------------------
+   rejected at relevance screening       337
+   selected                               66
+   removed at redundancy removal           3
+   parked at the validity gate             2
+
+   By block:
+      block  name                     parked  rej rel  rej red      SEL
+      ----------------------------------------------------------------
+      A      economic                      0        7        0       41
+      B      professional                  0      288        3       21
+      C      contextual (league)           2       19        0        3
+      D      contextual (time)             0        7        0        1
+      E      contextual (window)           0       16        0        0
+
+   The 3 historical features removed at REDUNDANCY -- each passed relevance first:
+
+   dataset              dropped                        kept instead                      |r|  crit
+   ------------------------------------------------------------------------------------------------
+   clsB_MID_multi       BA_xa_vs_mean_prior            BA_xa_slope                     0.907   E-C
+   clsB_MID_multi       BA_assists_slope               BA_assists_vs_mean_prior        0.909   E-C
+   clsB_MID_multi       BA_key_passes_vs_mean_prior    BA_key_passes_slope             0.911   E-C
+
+   The 2 historical features parked at the VALIDITY GATE (never screened):
+      clsA_GK_multi        C1_league_at_best              coverage 1.000
+      clsB_GK_multi        C1_league_at_best              coverage 1.000
+
+   Near misses -- rejected at relevance with exactly one criterion passed:
+      84 of 337 relevance rejections passed exactly one criterion; 253 passed none.
+      The single criterion passed was: --C 69, E-- 10, -S- 5

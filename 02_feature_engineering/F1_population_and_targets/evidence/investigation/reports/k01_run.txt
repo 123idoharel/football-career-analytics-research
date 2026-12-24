@@ -1,0 +1,74 @@
+
+=== V1. the competition universe of the metric-bearing layer ===
+  distinct competitions present in s01_spells                               131  
+    of those, outside the approved scope                                      0  must be 0 - s01 filters the FILE before reading it
+  s01 spells whose competition is outside the approved scope                  0  must be 0
+  s01 spells whose competition has no approved tier                           0  must be 0
+  distinct export files behind s01_spells                                 1,290  
+
+=== the observations where the fold could bite ===
+  admitted destination-performance observations                          92,975  
+    whose DESTINATION club-season also holds out-of-scope football           97  
+    whose SOURCE club-season also holds out-of-scope football               166  
+    out-of-scope minutes inside those destination spells                 78,372  
+    out-of-scope minutes inside those source spells                     155,945  
+  eligible player-seasons that also hold out-of-scope football            8,406  
+  historical slot player-seasons that hold out-of-scope football          1,814  
+  distinct (player, season, club) spells to rebuild from the raw exports          242  
+  players to extract: 1,849
+
+=== reading the ORIGINAL competition-level exports for those players ===
+  wyscout ids: 1,875
+  the cached extract is missing 54 of the players this run needs - rescanning
+  files scanned 1,771   raw competition-level rows for those players: 19,309
+  raw rows in an approved competition                                    14,900  
+  raw rows outside the approved scope                                     4,409  
+
+=== V2/V3. destination targets and the source slot, against the raw exports ===
+  destination targets - metric values compared                              926  
+    reproduced from the APPROVED rows alone                                 926  100.0%
+    equal to the CONSOLIDATED all-competition value                          33  these are the values where the two readings coincide
+    where the scope filter genuinely changes the value                      893  
+    NOT reproduced from the approved rows - CONTAMINATED                      0  must be 0
+  source slot s1 - metric values compared                                 1,632  
+    reproduced from the APPROVED rows alone                               1,632  100.0%
+    equal to the CONSOLIDATED all-competition value                          72  these are the values where the two readings coincide
+    where the scope filter genuinely changes the value                    1,560  
+    NOT reproduced from the approved rows - CONTAMINATED                      0  must be 0
+
+=== V4. historical slots s2..s5, against the raw exports ===
+  historical slot metric values compared                                 45,350  
+    reproduced from the APPROVED rows alone                              45,350  100.0%
+    where the scope filter genuinely changes the value                   30,393  
+    NOT reproduced - CONTAMINATED                                             0  must be 0
+  wrote k01_metric_verification.csv (47,908 comparisons)
+
+=== V5. the contextual labels, which are NOT taken from s01 ===
+  admitted observations whose representative DESTINATION competition is out of scope            4  ctx_dst_competition / ctx_dst_tier
+  admitted observations whose representative SOURCE competition is out of scope           44  ctx_src_competition / ctx_src_tier
+    of those destination cases, tier_d is therefore missing                   4  
+  admitted observations where tier_best_d differs from the in-scope best tier            0  
+  admitted observations whose representative destination competition is NOT the approved one            4  the fold picked an out-of-scope or lower-minute competition
+  admitted observations whose representative SOURCE competition is NOT the approved one           44  
+
+  worked examples - a club-season holding approved and excluded football side by side:
+    TM596909  2024  Vélez Sarsfield
+        Argentina LPF                              APPROVED    2507 min   26 mp   Argentina LPF 2024.csv
+        Argentina Copa de la Liga                  EXCLUDED    1712 min   17 mp   Argentina Copa de la Liga 2024.csv
+        Conceded goals per 90              stored     0.540 | approved only     0.540 | all competitions     0.641
+        Shots against per 90               stored     3.050 | approved only     3.050 | all competitions     3.091
+        Exits per 90                       stored     0.830 | approved only     0.830 | all competitions     0.793
+    TM731722  2024  Estudiantes
+        Argentina LPF                              APPROVED    2537 min   26 mp   Argentina LPF 2024.csv
+        Argentina Copa de la Liga                  EXCLUDED    1694 min   17 mp   Argentina Copa de la Liga 2024.csv
+        Conceded goals per 90              stored     1.140 | approved only     1.140 | all competitions     0.940
+        Shots against per 90               stored     3.900 | approved only     3.900 | all competitions     3.275
+        Exits per 90                       stored     1.700 | approved only     1.700 | all competitions     1.744
+    TM90800  2024  Argentinos Juniors
+        Argentina LPF                              APPROVED    2656 min   27 mp   Argentina LPF 2024.csv
+        Argentina Copa de la Liga                  EXCLUDED    1571 min   16 mp   Argentina Copa de la Liga 2024.csv
+        Conceded goals per 90              stored     0.950 | approved only     0.950 | all competitions     0.917
+        Shots against per 90               stored     3.320 | approved only     3.320 | all competitions     3.662
+        Exits per 90                       stored     0.540 | approved only     0.540 | all competitions     0.808
+
+wrote k01_checks.csv

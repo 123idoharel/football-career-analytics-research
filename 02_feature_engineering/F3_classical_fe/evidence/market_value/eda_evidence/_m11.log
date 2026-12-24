@@ -1,0 +1,221 @@
+
+========================================================================================================
+   1  A2 COVERAGE -- WHICH DENOMINATOR
+========================================================================================================
+
+  The first round quoted A2's coverage as "0.44-0.64 of rows" in one place and 0.690-0.772 in the
+  evidence table of the same document.  Both numbers are correct and they count different things.
+  Four denominators are in use across this study; each row below names one and measures A2 under
+  it, so the figures can never again be compared across denominators by accident.
+
+    all          every development row of the cell
+    target       development rows carrying the target at that horizon
+    both_inputs  development rows where BOTH economic inputs are valid
+    scored       the common rows the construction instrument actually used (target + components)
+
+pos  horizon  rows_all  rows_target  a2_over_all  a2_over_target  a2_and_target_over_all  both_inputs_over_all  start_valid_over_all
+ GK        1      3993         3311       0.7548          0.7677                  0.6366                0.7548                0.7548
+ GK        2      3993         2761       0.7548          0.7722                  0.5339                0.7548                0.7548
+ GK        3      3993         2343       0.7548          0.7670                  0.4500                0.7548                0.7548
+DEF        1     16420        14460       0.6786          0.6904                  0.6080                0.6786                0.6786
+DEF        2     16420        12013       0.6786          0.7006                  0.5125                0.6786                0.6786
+DEF        3     16420        10211       0.6786          0.6991                  0.4347                0.6786                0.6786
+MID        1     13815        12258       0.6906          0.7031                  0.6238                0.6906                0.6906
+MID        2     13815        10165       0.6906          0.7119                  0.5238                0.6906                0.6906
+MID        3     13815         8700       0.6906          0.7134                  0.4493                0.6906                0.6906
+FWD        1     12249        10689       0.6821          0.6943                  0.6058                0.6821                0.6821
+FWD        2     12249         9067       0.6821          0.7065                  0.5230                0.6821                0.6821
+FWD        3     12249         7675       0.6821          0.7037                  0.4409                0.6821                0.6821
+
+  A2 over the TARGET rows (the evidence table's denominator): 0.6904 - 0.7722
+  A2 AND the target, over ALL development rows (the prose's denominator): 0.4347 - 0.6366
+  A2 over ALL development rows, ignoring the target: 0.6786 - 0.7548
+
+  Why the season-start valuation is missing (`mv_season_start_source`):
+    GK   valuation_table 3012 (0.754)  (absent) 979 (0.245)  player_season_panel 2 (0.001)
+    DEF  valuation_table 11125 (0.678)  (absent) 5277 (0.321)  player_season_panel 18 (0.001)
+    MID  valuation_table 9528 (0.690)  (absent) 4274 (0.309)  player_season_panel 13 (0.001)
+    FWD  valuation_table 8324 (0.680)  (absent) 3894 (0.318)  player_season_panel 31 (0.003)
+
+========================================================================================================
+   2  MEAN REVERSION AGAINST THE COUPLING IN THE TARGET DEFINITION
+========================================================================================================
+
+  y_H = log MV[Y+H] - log MV[Y], and log MV[Y] is also a candidate input.  The first round called
+  rho(log MV[Y], y_H) < 0 "mean reversion".  That reading is not safe on its own, because the two
+  quantities share a term.  What the sharing does and does not imply:
+
+    * A pure random walk, log MV[Y+H] = log MV[Y] + e with e independent of the level, gives
+      rho(level, y) = 0 exactly.  A negative correlation is therefore NOT created by the
+      subtraction itself.
+    * But if the observed valuation carries transient error, L = T + u and F = T + v, then
+      cov(L, y) = -var(u) < 0 for any T.  Measurement noise in the CURRENT valuation produces a
+      negative correlation with no economic reversion whatever.
+
+  So the sign is informative about one of two things and a single cross-section cannot separate
+  them.  Three descriptive quantities are reported instead, with what each model predicts:
+
+      b = slope of log MV[Y+H] on log MV[Y]     random walk: 1      reversion: < 1
+      sd(F) / sd(L)                             random walk: > 1    reversion: <= 1
+      r(L, F)                                   random walk: high   noise: attenuated
+
+pos  horizon     n  rho_level_target  slope_future_on_current  sd_current  sd_future  sd_ratio  pearson_current_future  spearman_current_future  distinct_values_current  tie_mass_current
+ GK        1  3311           -0.1238                   0.9369      1.1433     1.2285    1.0746                  0.8719                   0.8432                       87            0.0627
+ GK        2  2761           -0.2100                   0.8682      1.1545     1.3080    1.1330                  0.7663                   0.7249                       87            0.0601
+ GK        3  2343           -0.2318                   0.8348      1.1610     1.3685    1.1788                  0.7082                   0.6584                       87            0.0573
+DEF        1 14460           -0.1458                   0.9362      1.1705     1.2626    1.0787                  0.8680                   0.8371                      111            0.0534
+DEF        2 12013           -0.2117                   0.8699      1.1844     1.3349    1.1270                  0.7719                   0.7300                      111            0.0508
+DEF        3 10211           -0.2441                   0.8255      1.2026     1.3941    1.1593                  0.7121                   0.6663                      111            0.0485
+MID        1 12258           -0.1402                   0.9429      1.2475     1.3323    1.0679                  0.8829                   0.8551                      131            0.0457
+MID        2 10165           -0.1907                   0.8885      1.2524     1.4116    1.1270                  0.7884                   0.7502                      131            0.0435
+MID        3  8700           -0.2284                   0.8318      1.2681     1.4743    1.1626                  0.7154                   0.6690                      131            0.0417
+FWD        1 10689           -0.1255                   0.9475      1.2097     1.3145    1.0866                  0.8720                   0.8393                      127            0.0490
+FWD        2  9067           -0.1857                   0.8845      1.2227     1.3978    1.1433                  0.7737                   0.7304                      127            0.0468
+FWD        3  7675           -0.2147                   0.8384      1.2427     1.4635    1.1777                  0.7119                   0.6670                      127            0.0447
+
+  slope b of the future level on the current level: 0.8255 - 0.9475  (1.0 = random walk)
+  sd(future)/sd(current): 1.0679 - 1.1788
+  the current valuation takes only 87 - 131 DISTINCT values per cell, so 4.2-6.3% of
+  all row pairs are TIED on it -- the grid is coarse and that is itself a noise source.
+
+========================================================================================================
+   3  THE DISCORDANT SHARE UNDER TIES
+========================================================================================================
+
+  The first round reported (1 - tau_b)/2 and called it "the share of player pairs the two order
+  differently".  That identity holds only without ties.  Here it is recomputed exactly, from the
+  pair budget n0 = C + D + n1 + n2 - n3, for every construction cell of the first round.
+
+pos id           component  reported_1_minus_tau_over_2  exact_discordant_share  comparable_pair_share  tie_mass_candidate  tie_mass_component   diff
+ GK B3        inj_days_out                       1.0000                  0.2447                 0.2447              0.7553              0.7553 0.7553
+FWD B3        inj_days_out                       1.0000                  0.2972                 0.2972              0.7028              0.7028 0.7028
+MID B3        inj_days_out                       1.0000                  0.3003                 0.3003              0.6997              0.6997 0.6997
+DEF B3        inj_days_out                       1.0000                  0.3036                 0.3036              0.6964              0.6964 0.6964
+DEF D3        Goals per 90                       0.2453                  0.1178                 0.6338              0.0599              0.3502 0.1275
+DEF D2      Assists per 90                       0.1882                  0.0761                 0.5926              0.1698              0.3994 0.1121
+ GK A2 mv_season_start_eur                       0.6764                  0.5896                 0.8541              0.0703              0.0864 0.0868
+DEF C1           club_tier                       0.1689                  0.0851                 0.7187              0.0461              0.2809 0.0838
+FWD C1           club_tier                       0.1612                  0.0777                 0.7142              0.0482              0.2855 0.0835
+MID C1           club_tier                       0.1679                  0.0850                 0.7218              0.0442              0.2780 0.0829
+ GK C1           club_tier                       0.1560                  0.0739                 0.7159              0.0478              0.2838 0.0821
+DEF A2 mv_season_start_eur                       0.6892                  0.6231                 0.8900              0.0485              0.0686 0.0661
+ GK A3   mv_season_end_eur                       0.4469                  0.3861                 0.8709              0.0795              0.0646 0.0608
+FWD A4                 age                       0.8400                  0.7814                 0.9141              0.0046              0.0858 0.0586
+
+  the two differ by -0.0000 to 0.7553 (median 0.0116); the expression OVERSTATES disagreement
+  in 86 of 91 cells, because tied pairs are counted as half-disagreements by it and
+  as no disagreement at all by the exact count.
+  comparable (untied) pairs are only 0.245 - 1.000 of all pairs.
+
+========================================================================================================
+   4  D10 AGAINST THE EXISTING PREVENTED-GOALS METRIC
+========================================================================================================
+
+  D10 = `xG against per 90` - `Conceded goals per 90`.  If the vendor computes `Prevented goals
+  per 90` from exactly those two rates then D10 is an identity and must be dropped.  Tested
+  directly rather than inferred from a correlation.
+
+ tolerance    n  share_equal
+  0.000001 3993     0.105435
+  0.001000 3993     0.203606
+  0.010000 3993     0.998247
+  0.050000 3993     0.999750
+  0.100000 3993     0.999750
+
+  max |(xGA - CG) - PG| = 0.325658 ; mean 0.003285 ; median 0.003000
+  Pearson r = 0.999684 ; Spearman rho = 0.999709
+  exact discordant share = 0.004327  (comparable pairs 0.9945)
+  correlation of the DIFFERENCE with each component: xGA 0.0274  CG 0.0077
+
+========================================================================================================
+   5  A5 RE-SPECIFIED AGAINST THE PLAYER'S OWN LEAGUE
+========================================================================================================
+
+  The approved A5 is the valuation relative to the typical valuation of the player's own LEAGUE,
+  not of other leagues sharing its League Tier.  The league is `mv_anchor_comp`, a supporting
+  field of the market-value cell: it names the competition the valuation is anchored in, so it is
+  the right stratum and it is not itself a candidate input.
+
+  Reference-period rule, stated before measuring.  For a row in season Y the reference is the
+  median log valuation of DEVELOPMENT rows of the same league in seasons within [Y-w+1, Y].
+  Seasons after Y are never consulted, so the quantity is temporally valid.  Same-season rows of
+  OTHER players are contemporaneous cross-sectional context, which is what a market reference is;
+  no row ever contributes to a reference used by a season it does not belong to.
+
+  Leagues too thin for a median fall back: league window -> league all prior -> tier x season ->
+  tier.  Three windows are measured so the rule is chosen on evidence.
+
+  stratum sizes of (league x season), which is why a window is needed:
+pos  leagues  league_seasons  median_rows  p25_rows  min_rows  share_cells_under_30
+ GK      150             900        3.000     1.000         1                 0.996
+DEF      178            1161        8.000     4.000         1                 0.898
+MID      168            1125        7.000     3.000         1                 0.912
+FWD      180            1155        6.000     3.000         1                 0.928
+
+  the measured feature, by window (rho is against the target; the raw level is the
+  component it has to be read against):
+pos window  horizon     n  coverage_over_target  share_league_rule  share_window_rule  share_tier_fallback     rho  rho_raw_level  rho_vs_tier_version
+ GK      1        1  3288                0.9931             0.3346             0.0495               0.6584 -0.1052        -0.1246                  NaN
+ GK      1        2  2743                0.9935             0.3006             0.0518               0.6929 -0.1714        -0.2128                  NaN
+ GK      1        3  2329                0.9940             0.2778             0.0516               0.7162 -0.1826        -0.2325                  NaN
+ GK      3        1  3288                0.9931             0.3346             0.1483               0.6584 -0.1076        -0.1246                  NaN
+ GK      3        2  2743                0.9935             0.3006             0.1434               0.6929 -0.1729        -0.2128                  NaN
+ GK      3        3  2329                0.9940             0.2778             0.1443               0.7162 -0.1810        -0.2325                  NaN
+ GK    all        1  3288                0.9931             0.3346             0.3346               0.6584 -0.1084        -0.1246                  NaN
+ GK    all        2  2743                0.9935             0.3006             0.3006               0.6929 -0.1735        -0.2128                  NaN
+ GK    all        3  2329                0.9940             0.2778             0.2778               0.7162 -0.1829        -0.2325                  NaN
+DEF      1        1 14451                0.9994             0.9306             0.4609               0.0688 -0.1246        -0.1459                  NaN
+DEF      1        2 12008                0.9996             0.9236             0.4732               0.0760 -0.1765        -0.2120                  NaN
+DEF      1        3 10209                0.9998             0.9265             0.4936               0.0733 -0.1891        -0.2442                  NaN
+DEF      3        1 14451                0.9994             0.9306             0.7898               0.0688 -0.1241        -0.1459                  NaN
+DEF      3        2 12008                0.9996             0.9236             0.7961               0.0760 -0.1781        -0.2120                  NaN
+DEF      3        3 10209                0.9998             0.9265             0.8080               0.0733 -0.1925        -0.2442                  NaN
+DEF    all        1 14451                0.9994             0.9306             0.9306               0.0688 -0.1293        -0.1459                  NaN
+DEF    all        2 12008                0.9996             0.9236             0.9236               0.0760 -0.1840        -0.2120                  NaN
+DEF    all        3 10209                0.9998             0.9265             0.9265               0.0733 -0.1989        -0.2442                  NaN
+MID      1        1 12240                0.9985             0.9089             0.4239               0.0897 -0.0890        -0.1406                  NaN
+MID      1        2 10154                0.9989             0.9085             0.4431               0.0904 -0.1279        -0.1906                  NaN
+MID      1        3  8691                0.9990             0.9116             0.4637               0.0874 -0.1512        -0.2276                  NaN
+MID      3        1 12240                0.9985             0.9089             0.7310               0.0897 -0.0910        -0.1406                  NaN
+MID      3        2 10154                0.9989             0.9085             0.7478               0.0904 -0.1303        -0.1906                  NaN
+MID      3        3  8691                0.9990             0.9116             0.7666               0.0874 -0.1573        -0.2276                  NaN
+MID    all        1 12240                0.9985             0.9089             0.9089               0.0897 -0.0936        -0.1406                  NaN
+MID    all        2 10154                0.9989             0.9085             0.9085               0.0904 -0.1330        -0.1906                  NaN
+MID    all        3  8691                0.9990             0.9116             0.9116               0.0874 -0.1584        -0.2276                  NaN
+FWD      1        1 10682                0.9993             0.8687             0.3450               0.1307 -0.1137        -0.1254                  NaN
+FWD      1        2  9060                0.9992             0.8692             0.3679               0.1300 -0.1613        -0.1855                  NaN
+FWD      1        3  7670                0.9993             0.8676             0.3932               0.1317 -0.1758        -0.2143                  NaN
+FWD      3        1 10682                0.9993             0.8687             0.6676               0.1307 -0.1167        -0.1254                  NaN
+FWD      3        2  9060                0.9992             0.8692             0.6875               0.1300 -0.1631        -0.1855                  NaN
+FWD      3        3  7670                0.9993             0.8676             0.7067               0.1317 -0.1778        -0.2143                  NaN
+FWD    all        1 10682                0.9993             0.8687             0.8687               0.1307 -0.1156        -0.1254                  NaN
+FWD    all        2  9060                0.9992             0.8692             0.8692               0.1300 -0.1628        -0.1855                  NaN
+FWD    all        3  7670                0.9993             0.8676             0.8676               0.1317 -0.1776        -0.2143                  NaN
+
+  window 1    league rule used on 0.278-0.931 of rows, tier fallback 0.069-0.716
+  window 3    league rule used on 0.278-0.931 of rows, tier fallback 0.069-0.716
+  window all  league rule used on 0.278-0.931 of rows, tier fallback 0.069-0.716
+
+  sensitivity to the thinness floor (window = all prior seasons):
+min_n   10    20    30    50    100
+pos                                
+DEF   0.981 0.956 0.931 0.827 0.452
+FWD   0.974 0.927 0.869 0.682 0.291
+GK    0.892 0.577 0.335 0.142 0.053
+MID   0.976 0.948 0.909 0.785 0.347
+  ... and the association it produces:
+min_n     10      20      30      50      100
+pos                                          
+DEF   -0.1288 -0.1281 -0.1293 -0.1282 -0.1387
+FWD   -0.1132 -0.1162 -0.1156 -0.1207 -0.1190
+GK    -0.1143 -0.1133 -0.1084 -0.1093 -0.1202
+MID   -0.0927 -0.0936 -0.0936 -0.0919 -0.1053
+
+  league version against the tier-and-season version it replaces:
+pos     n  pearson  spearman  exact_discordant_share  tau_b
+ GK  3965   0.9643    0.9585                  0.0477 0.8820
+DEF 16410   0.8973    0.8701                  0.1247 0.7136
+MID 13797   0.9050    0.8769                  0.1241 0.7209
+FWD 12241   0.9177    0.8916                  0.1138 0.7422
+
+m11 complete

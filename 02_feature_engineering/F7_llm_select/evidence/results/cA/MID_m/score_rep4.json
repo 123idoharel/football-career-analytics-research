@@ -1,0 +1,648 @@
+{
+ "unit": "classification_A/MID/multi",
+ "method": "score",
+ "repetition": 4,
+ "model": "claude-haiku-5-5",
+ "offline": false,
+ "n_candidates": 158,
+ "n_scored": 158,
+ "errors": [],
+ "scores": {
+  "Accurate back passes, %_s1": {
+   "score": 0.15,
+   "reasoning": "Back-pass completion percentage is a low-variance, low-stakes passing metric that mostly reflects conservative play and defensive recycling rather than quality or ceiling; it is weakly related to long-run elite status for midfielders compared with progressive passing, key passes, or duels won. Measured only in the cutoff season, it is also noisy with small samples."
+  },
+  "height": {
+   "score": 0.15,
+   "reasoning": "Height is a static physical attribute that carries little direct information about a midfielder's future level, which depends mainly on technical quality, decision-making, consistency and output. It may have a minor association with certain midfield profiles (e.g. aerial presence or physical duels) but is a weak, confounded predictor of Regular versus Elite versus Superstar outcomes."
+  },
+  "Accelerations per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Accelerations with the ball capture explosive ball-carrying ability, a plausible marker of progression and athleticism that scouts value in midfielders, so it likely carries real signal about future level. However, it is a single-season per-90 rate, noisy and heavily tied to playing time and role, and it overlaps with other progression metrics, so its marginal predictive value over multi-season history is moderate."
+  },
+  "foot": {
+   "score": 0.04,
+   "reasoning": "A player's dominant foot is a physical trait with essentially no causal link to long-run career quality for midfielders; it carries at most negligible signal, and any apparent association would be spurious or confounded with position-specific playing style. It is unlikely to meaningfully help distinguish Regular, Elite and Superstar outcomes."
+  },
+  "Accurate forward passes, %_s1": {
+   "score": 0.4,
+   "reasoning": "Forward-pass completion in the cutoff season is a meaningful indicator of technical quality and risk-taking for midfielders, which relates to long-term level. However, it is a single-season rate that is heavily influenced by role, tactical system and passing style, so it is a noisy proxy for eventual Regular/Elite/Superstar status compared with volume, progression or output measures."
+  },
+  "Accurate crosses from left flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "Left-flank crossing accuracy in a single cutoff season is a narrow, role-specific skill measure that depends heavily on tactical position and sample size (few crosses per season for many midfielders), so it is noisy and weakly tied to eventual Regular/Elite/Superstar status. Overall crossing quality or broader attacking/passing metrics would likely be more predictive, making this a modest-value feature."
+  },
+  "Accurate crosses from right flank, %_s1": {
+   "score": 0.2,
+   "reasoning": "Right-flank crossing accuracy is a narrow, role-specific technical skill measured in one season; it may reflect wide midfield involvement but says little about overall quality, and its signal for long-term Regular/Elite/Superstar status is weak. Crossing percentages are also noisy at small sample sizes and depend heavily on tactical role and team style rather than intrinsic ability."
+  },
+  "Accurate crosses, %_s1": {
+   "score": 0.2,
+   "reasoning": "Cross accuracy in a single cutoff season is a narrow, role-dependent stat: wingers and full-backs dominate crossing volume, and a midfielder's cross completion rate says little about long-run elite status. It is also noisy at the single-season level and measured only at the cutoff, so its signal for a fixed later 5-season window is weak, though not zero since passing quality correlates with success."
+  },
+  "Accurate passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Pass completion percentage in the cutoff season is a useful indicator of technical quality and composure for midfielders, which correlates with long-term success. However, it is a single-season, single-season-suffix measure that can be inflated by playing style (safe sideways passing) and is less discriminating than volume or progressive passing metrics for elite versus regular status over a later window."
+  },
+  "Accurate passes to penalty area, %_s1": {
+   "score": 0.55,
+   "reasoning": "Accurate passes into the penalty area percentage reflects a midfielder's quality in final-third delivery and execution under pressure, a recognised marker of creative skill that tends to persist across seasons. However, it is a single-season rate that is noisy and sensitive to team style and role, so its predictive power for a long-term career tier is moderate rather than dominant."
+  },
+  "Accurate short / medium passes, %_s1": {
+   "score": 0.62,
+   "reasoning": "Short and medium pass completion is a core marker of midfield technical quality and possession security, which scouts and recruiters associate with sustained higher-level play. Measured only in the cutoff season, it is a single noisy snapshot, but it still carries meaningful signal about a midfielder's baseline technical level relative to peers for predicting later career tier."
+  },
+  "Accurate long passes, %_s1": {
+   "score": 0.45,
+   "reasoning": "Long-pass completion percentage in the cutoff season is a passing-quality signal for midfielders, reflecting range, vision and technical security that scouts associate with top-level play. However, it is a single-season rate that can be inflated by playing style and team role (deep-lying playmakers versus press-oriented midfielders), and it is measured on only one season, so its predictive power for a long-run tier is moderate rather than strong."
+  },
+  "Accurate progressive passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Progressive-pass completion in the cutoff season is a meaningful measure of midfield press-resistant passing quality and technical security, which plausibly correlates with long-term elite status. However, it is a single-season rate, noisy with small samples and sensitive to role and team style, and it is only one season of a 2-5 season history, so its predictive power for seasons 6-10 outcomes is moderate rather than strong."
+  },
+  "Accurate through passes, %_s1": {
+   "score": 0.42,
+   "reasoning": "Through-ball completion rate is a chance-creation quality measure that reflects press-resistant, incisive passing, a trait associated with top midfielders. However, it is a single-season rate, noisy because through passes are rare, and it captures only one facet of midfield quality, so its predictive power for a long-run career tier over seasons 6-10 is moderate at best."
+  },
+  "Accurate passes to final third, %_s1": {
+   "score": 0.42,
+   "reasoning": "Final-third pass completion is a meaningful quality indicator for midfielders, reflecting technical execution in advanced areas, and single-season measurement is noisy but still informative about underlying ability. However, it is a rate that depends on role, team style and volume, and it captures only one dimension of midfield quality, so its predictive power for a long-term career tier over seasons 6 to 10 is moderate at best."
+  },
+  "Accurate smart passes, %_s1": {
+   "score": 0.45,
+   "reasoning": "Smart passes are a chance-creation metric, and completion rate in the cutoff season reflects technical quality and risk-taking of a midfielder, which plausibly correlates with long-run success. However, it is a single-season rate that is noisy, partly role-dependent (deeper players complete more passes), and measured only at the cutoff rather than across the history, so its predictive value for a seasons 6-10 outcome is moderate at best."
+  },
+  "Accurate vertical passes, %_s1": {
+   "score": 0.55,
+   "reasoning": "Vertical-pass completion percentage in the cutoff season captures a midfielder's progressive, penetrative passing accuracy, a recognised marker of quality in central midfield. It is a single-season rate, so it is noisier than multi-season averages and is partly confounded by passing style and role, but it plausibly carries real signal about eventual level."
+  },
+  "Aerial duels won, %_s1": {
+   "score": 0.15,
+   "reasoning": "Aerial duel success is a fairly niche, role-dependent metric for midfielders; it reflects height and set-piece or central-box involvement more than overall quality. Its single-season measurement is noisy and it is weakly tied to the long-run Regular/Elite/Superstar distinction, which depends more on passing, progression, output and sustained performance."
+  },
+  "Average long pass length, m_s1": {
+   "score": 0.35,
+   "reasoning": "Average long pass length in the cutoff season reflects a midfielder's range and passing style, which can signal quality of distribution and tactical role, but it is a single-season, style-dependent measure that correlates weakly with long-run career level and is heavily influenced by team tactics and position deployment. It is moderately informative at best, likely less predictive than volume or accuracy-based measures sustained over multiple seasons."
+  },
+  "Assists per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Assists per 90 in the cutoff season is a direct measure of a midfielder's end-product and creative output, which is strongly tied to sustained high-level performance. However, it is a single-season, noisy count-based rate (assists are sparse and team-quality dependent), and the outcome is a long-horizon career tier, so its predictive value is moderate, likely weaker than multi-season or non-outcome-adjusted measures of overall contribution."
+  },
+  "Average pass length, m_s1": {
+   "score": 0.3,
+   "reasoning": "Average pass length in the cutoff season captures a midfielder's passing style (direct vs. short possession), which is a weak proxy for quality; it reflects tactical role and team system more than talent. Long-term career tier depends more on sustained output, efficiency and consistency across seasons, so this single-season style metric is only marginally informative, though it may add a little signal about deep-lying playmaker profiles."
+  },
+  "Crosses from left flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Left-flank crossing volume in a single cutoff season is a narrow, role-specific measure that mainly reflects tactical deployment (wide left midfielder or winger) rather than overall quality. Long-term elite or superstar status for midfielders depends more on broader output, consistency and ability across many dimensions, so this single-season, side-specific crossing count is likely weakly informative."
+  },
+  "Aerial duels per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Aerial duel volume in a midfielder's cutoff season is a weak proxy for overall quality; it reflects playing style and positional role (deeper or box-arriving midfielders contest more aerials) more than the underlying ability that drives elite or superstar status over a later five-season window. It may carry marginal signal about physicality or set-piece involvement, but it is one season only and confounded by team tactics."
+  },
+  "Back passes per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Back passes per 90 mostly reflect playing style and build-up tempo, and are a weak signal of a midfielder's long-run quality. Elite and superstar midfielders are more defined by progressive passing, creativity, and goal contribution than by backward passing volume, which can even reflect a conservative or possession-recycling role. Some marginal value as a style descriptor, but unlikely to separate Regular, Elite and Superstar outcomes strongly."
+  },
+  "Crosses from right flank per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Crossing volume from the right flank in a single cutoff season is a narrow, role-specific measure that reflects tactical deployment (wide midfielder or winger-type) more than overall quality. It is measured only in one season, noisy, and its link to long-term Regular/Elite/Superstar status for midfielders is weak, though high crossing volume can loosely signal an attacking-midfield role or a productive wide creator."
+  },
+  "Crosses per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Crosses per 90 for a midfielder in the cutoff season reflects a role (wide or wide-playing midfielder, crossing volume) more than quality, and high crossing volume is often associated with lower-level or system-dependent play rather than elite output. It carries some signal about playing time and usage but is a narrow, role-specific measure with limited bearing on long-run career tier compared with broader production or quality metrics."
+  },
+  "Crosses to goalie box per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Crosses into the six-yard box is a narrow, low-volume crossing action that is mostly a function of team style and wide-play tendencies rather than overall quality for midfielders. It is measured in a single cutoff season and is noisy, so it carries little signal about long-run Regular/Elite/Superstar status compared with broader measures of passing, progression, or output."
+  },
+  "Deep completions per 90_s1": {
+   "score": 0.62,
+   "reasoning": "Deep completions per 90 measures a midfielder's ability to deliver the ball into dangerous attacking areas, a core attacking-midfield skill that correlates with sustained high-level output. Measured only in the single cutoff season, it is a noisy snapshot of a player's level, but it is a meaningful, position-relevant indicator of quality for predicting later Regular/Elite/Superstar status."
+  },
+  "Deep completed crosses per 90_s1": {
+   "score": 0.22,
+   "reasoning": "Deep completed crosses per 90 in a single cutoff season captures a specific crossing output for midfielders, which is a narrow skill-based attribute with modest relevance to long-run career level. It is a single-season, low-volume, role-dependent metric (wide players and full-backs produce far more), so its predictive value for Regular/Elite/Superstar status over seasons 6 to 10 is limited compared with broader indicators of overall productivity, quality, or sustained output."
+  },
+  "Defensive duels won, %_s1": {
+   "score": 0.3,
+   "reasoning": "Defensive duel win rate in the cutoff season is a single-season, percentage-based measure of ground 1v1 defending. For midfielders it captures some defensive contribution but is noisy, heavily role-dependent, and weakly tied to long-run elite status compared with attacking output, passing or overall ratings. It is a plausible but modest predictor of eventual career level."
+  },
+  "Defensive duels per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Defensive duels per 90 measures workload and defensive involvement in the cutoff season, which for midfielders partly reflects role and team style rather than quality; it correlates weakly with long-term elite status since high volume can signal a defensive-minded or struggling side. Still, it is a plausible signal of ball-winning ability and a commonly used scouting metric, so it has moderate but limited predictive value for a fixed-window career tier."
+  },
+  "Dribbles per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Dribbling volume in the cutoff season is a meaningful signal for midfielders, since take-on ability and ball-carrying are markers of technical quality and a player's role in progressing play. However, it is a single-season snapshot, noisy, and heavily influenced by tactical role and league, so its predictive power for a fixed later window of career level is moderate rather than strong, and it is likely outweighed by multi-season and output-based measures."
+  },
+  "Duels per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Duels per 90 measures defensive and physical activity volume, which is a general indicator of work rate and involvement but is high for many non-elite midfielders and is not a strong marker of quality. It is measured only in the cutoff season, so it is a noisy single-season snapshot, and its link to a long-run Regular/Elite/Superstar outcome is weak and partly confounded by playing time and team style."
+  },
+  "Duels won, %_s1": {
+   "score": 0.4,
+   "reasoning": "Duels won percentage in the cutoff season measures physical contesting and defensive/competitive intensity, which is a meaningful but partial indicator of midfielder quality; it is a single-season rate that is noisy and heavily style- and role-dependent, so it is only moderately predictive of long-run elite status compared with broader output or progression metrics."
+  },
+  "Forward passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Forward passes per 90 in the cutoff season captures a midfielder's progressive, attacking-oriented passing volume, which is a meaningful indicator of role quality and can correlate with later elite status. However, it is a single-season volume metric that can be inflated by possession-heavy team systems and does not account for accuracy or difficulty, so its predictive power for a long-run career tier is moderate rather than strong."
+  },
+  "Fouls per 90_s1": {
+   "score": 0.15,
+   "reasoning": "Fouls per 90 in the cutoff season is a single-season discipline measure that mainly reflects playing style, role and team tactics (pressing intensity, defensive midfield deployment) rather than ability. Elite and superstar midfielders are not reliably distinguished by committing fewer or more fouls, so its predictive value for long-run career tier is weak, though it may carry a small signal about defensive engagement and role."
+  },
+  "Goals per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Goals per 90 for midfielders in the cutoff season is a meaningful signal of attacking contribution and sustained quality, and elite midfielders often show higher goal output. However, it is a single-season, noisy, role-dependent measure (many midfielders score rarely regardless of level), and it is only one snapshot at the cutoff, so its predictive value for long-run tier is moderate rather than strong."
+  },
+  "Fouls suffered per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Fouls suffered per 90 in the cutoff season reflects how often a midfielder is fouled, which loosely indicates ball-carrying, dribbling threat and being a focal point for opponents, traits associated with technically strong attacking midfielders who progress to higher levels. However, it is a single-season, noisy discipline metric heavily influenced by role, team tactics and playing style rather than overall quality, so its predictive value for a long-run career tier is modest."
+  },
+  "Goal conversion, %_s1": {
+   "score": 0.2,
+   "reasoning": "Goal conversion in a single cutoff season is a noisy, small-sample finishing metric for midfielders, whose output is mostly creation and progression rather than goals. It is measured only in the cutoff season, so it captures little of the longer history, and conversion rates regress heavily to the mean year to year. It may carry some signal about attacking quality but is likely weak for predicting a seasons 6-10 career tier."
+  },
+  "Head goals per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Head goals per 90 in the cutoff season is a narrow, situational finishing metric driven largely by positional role (central strikers and set-piece specialists) rather than overall quality. It is a single-season, low-volume measure, so it is noisy and carries little signal about eventual elite or superstar status for midfielders, where aerial scoring is incidental."
+  },
+  "Interceptions per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Interceptions per 90 in the cutoff season is a defensive-activity rate that partly reflects positional role and team style rather than quality alone, so it carries some signal about a midfielder's game-reading ability but is a single noisy season measure. Its predictive value for a long-run Regular/Elite/Superstar tier is moderate at best, likely weaker than overall output or progression metrics."
+  },
+  "Key passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Key passes per 90 is a direct measure of a midfielder's chance-creation output, a core attacking skill that scouts and analysts associate with top-level midfield quality. Measured in the cutoff season, it reflects current production rather than the full history, so it is informative but noisy as a single-season snapshot and likely overlaps with other creation metrics. It should carry meaningful signal for predicting later career tier."
+  },
+  "Long passes per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Long passes per 90 in the cutoff season captures range and switching ability, a trait midfielders at higher levels often display, so it carries some signal about eventual quality. However, it is a single-season volume measure that is heavily tied to playing style and tactical role, so it is a weak standalone predictor of a long-horizon career tier compared with broader output or sustained performance metrics."
+  },
+  "Offensive duels won, %_s1": {
+   "score": 0.4,
+   "reasoning": "Offensive duel win rate in the cutoff season is a per-season efficiency measure of 1v1 attacking ability, which is a real but partial indicator of midfield quality; it is noisy from a single season and heavily influenced by role and playing style, so it is moderately informative about a long-term career tier rather than decisive."
+  },
+  "Non-penalty goals per 90_s1": {
+   "score": 0.45,
+   "reasoning": "For midfielders, non-penalty goals per 90 in the cutoff season is a meaningful signal of attacking output and box threat, which correlates with sustained high-level careers at top clubs. However, it is a single-season, noisy rate heavily dependent on role, minutes sample size, and tactical position, so it is only a partial indicator of long-run Regular/Elite/Superstar status compared with broader quality measures."
+  },
+  "PAdj Interceptions_s1": {
+   "score": 0.45,
+   "reasoning": "Possession-adjusted interceptions in the cutoff season is a per-90-style defensive output that reflects a midfielder's ball-winning and positional quality, which correlates with sustained professional level. However, it is a single-season, context-adjusted metric with limited standalone predictive power for a long-horizon career tier, and it is likely redundant with other defensive and overall performance features."
+  },
+  "Offensive duels per 90_s1": {
+   "score": 0.35,
+   "reasoning": "Offensive duels per 90 measures how often a midfielder contests the ball while in possession of attacking actions, reflecting physical involvement and activity in the attacking phase. It is a reasonable proxy for work-rate and ball-carrying involvement, which scouts associate with midfield quality, but it is a volume metric that is heavily influenced by playing style, team tempo and position (e.g., wide or advanced roles), and it is a single-season snapshot rather than a sustained indicator. Its predictive value for a 5-season-later career tier is therefore moderate at best."
+  },
+  "Passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Passes per 90 in the cutoff season captures possession involvement, which is relevant for midfielders since high-level midfielders typically handle more of the ball. However, volume alone is confounded by team style and possession tactics, and it says little about quality, so it is a moderate rather than strong predictor of long-run elite status."
+  },
+  "PAdj Sliding tackles_s1": {
+   "score": 0.2,
+   "reasoning": "Sliding tackles adjusted for opponent possession share is a defensive-action rate measure in a single cutoff season. For midfielders, defensive volume is a weak and often role-dependent signal of long-term elite status compared with progressive passing, creation, or goal contribution, and a single season of a fairly niche defensive metric carries limited predictive power for a seasons 6 to 10 career tier. It may add a small amount of signal about a ball-winning profile but is unlikely to be a strong discriminator."
+  },
+  "Progressive passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Progressive passes per 90 is a core midfielder skill metric that captures press-resistant, forward-advancing distribution, which scouts and analysts associate with higher-level midfielders. Measured in the cutoff season only, it is a single-season snapshot and may be noisy or role-dependent, so it is informative but not decisive for a long-horizon career-level outcome."
+  },
+  "Passes to final third per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Passes into the final third per 90 is a direct measure of a midfielder's attacking progression and key involvement in build-up, which are core traits of higher-level midfielders. Measured in the cutoff season, it reflects current quality, though it is one season of data and may be partly role-dependent (e.g., deep playmakers versus box-to-box players), so it is informative but not decisive on its own."
+  },
+  "Passes to penalty area per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Passes into the penalty area per 90 is a direct measure of a midfielder's end-product creativity in the final third, a core attribute of attacking midfielders who reach elite levels. Measured in the cutoff season, it reflects current quality and role, which should carry meaningful signal about long-term career tier, though it is a single-season, role-dependent metric that is noisier than multi-season history and is partly confounded by team style and possession."
+  },
+  "Progressive runs per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Progressive carries per 90 in the cutoff season capture a midfielder's ability to advance the ball through carrying, a skill tied to press-resistance and team-level influence that scouts value. It is a single-season, per-90 rate, so it is noisier than multi-season averages and may be confounded by team style and role, but it still plausibly signals future elite or superstar status for midfielders."
+  },
+  "Received long passes per 90_s1": {
+   "score": 0.3,
+   "reasoning": "Received long passes per 90 captures a midfielder's role as a target or deep-lying receiver, which is a modest proxy for positional function and involvement in build-up, but it says little about quality or ceiling. Career tier (Regular, Elite, Superstar) depends far more on sustained output, ability and productivity measures, so this feature is likely weakly informative on its own and mostly redundant with broader passing and possession metrics."
+  },
+  "Second assists per 90_s1": {
+   "score": 0.45,
+   "reasoning": "Second assists per 90 measures the pass before an assist, a creative-passing contribution that correlates with playmaking quality and involvement in chance creation for midfielders. It is a single-season, per-90 rate, so it is noisier and less informative than multi-season creation totals, and it overlaps heavily with assists and key passes already in the data. It is a plausible but modest signal for long-run elite versus regular status."
+  },
+  "Received passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Received passes per 90 reflects a midfielder's involvement in the team's build-up and how central they are to possession, which is a plausible signal of technical quality and role importance that tends to persist. However, it is heavily driven by team style and tactical system, so it is a noisy proxy for individual ability, and it captures only the single cutoff season rather than the longer history. It is moderately informative rather than decisive for a long-horizon Regular/Elite/Superstar classification."
+  },
+  "Short / medium passes per 90_s1": {
+   "score": 0.6,
+   "reasoning": "Short and medium pass volume per 90 is a core midfielder skill indicator, reflecting involvement, possession retention and role in build-up, which correlate with sustained top-level careers. However, it is a single-season volume metric that can be inflated by team style and tactical role, so it is informative but not decisive for a long-horizon career tier."
+  },
+  "Shot assists per 90_s1": {
+   "score": 0.72,
+   "reasoning": "Shot assists per 90 measure a midfielder's direct chance creation in the cutoff season, a core attacking-midfield skill that plausibly relates to sustained elite or superstar output. It is a single-season snapshot with noise from small samples and role dependence, so it is informative but not decisive for a long-horizon career tier."
+  },
+  "Shots on target, %_s1": {
+   "score": 0.25,
+   "reasoning": "Shots on target percentage in a single cutoff season reflects finishing quality, which for midfielders is a minor component of their overall value and is noisy year to year due to small shot counts. It carries some signal about attacking quality and shot selection, but it is a narrow, volatile metric and unlikely to be a strong predictor of a 6-10 season career tier on its own."
+  },
+  "Shots per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Shots per 90 in the cutoff season captures attacking involvement and shot volume, which for midfielders is a moderately informative signal of attacking quality and role importance that often correlates with long-term elite status. However, it is a single-season, role-dependent metric (volume shooters vs. deep-lying playmakers) and says little on its own about sustained performance across seasons 6 to 10, so its predictive value is partial rather than strong."
+  },
+  "Shots blocked per 90_s1": {
+   "score": 0.25,
+   "reasoning": "Shots blocked per 90 is a single-season defensive-action rate that mostly reflects a midfielder's tactical role and defensive workload rather than overall quality. It is a noisy, one-season snapshot with little direct link to eventual Regular, Elite or Superstar status, though it may weakly signal a sustained defensive midfield profile."
+  },
+  "Sliding tackles per 90_s1": {
+   "score": 0.2,
+   "reasoning": "Sliding tackles per 90 in the cutoff season capture a defensive-style, tackle-by-ground behaviour that is only weakly tied to long-run midfield quality; elite midfielders are typically distinguished by passing, progression, and overall involvement rather than sliding tackles, which also vary with team style and league. It is a single-season, noisy measure with limited signal for predicting seasons 6 to 10 career tier."
+  },
+  "Smart passes per 90_s1": {
+   "score": 0.68,
+   "reasoning": "Smart passes per 90 measures creative penetrative passing, a skill central to midfielders and one that tends to persist and distinguish higher-level players. Measured in the cutoff season, it reflects current quality, though it is a single-season snapshot of a volume-dependent metric and may be noisier than deeper history, so it is strongly but not decisively predictive of a fixed later-window career tier."
+  },
+  "Successful defensive actions per 90_s1": {
+   "score": 0.4,
+   "reasoning": "Successful defensive actions per 90 in the cutoff season captures a midfielder's defensive work rate and ball-winning involvement, which is a meaningful but position-typical signal. It is a single-season, volume-based measure that conflates tactical role (defensive midfielders accumulate more) with quality, so its predictive value for a fixed later career tier is moderate at best, and it is a noisy one-season snapshot."
+  },
+  "Successful attacking actions per 90_s1": {
+   "score": 0.62,
+   "reasoning": "Successful attacking actions per 90 in the cutoff season is a broad, volume-based measure of attacking involvement for midfielders, which correlates with creative quality and team role. It is a single-season snapshot, so it captures current form rather than sustained level, but it is still a meaningful signal of the player's attacking contribution that tends to persist into later career outcomes. It is likely moderately useful, though somewhat noisy and confounded by team style and playing time."
+  },
+  "Successful dribbles, %_s1": {
+   "score": 0.4,
+   "reasoning": "Dribble success rate in the cutoff season is a meaningful indicator of ball-carrying quality for midfielders, a skill that tends to persist and correlates with higher-level play. However, it is a single-season rate that is noisy at low take-on volumes and only one of many attacking metrics, so its predictive power for a long-run career tier over seasons 6 to 10 is moderate rather than dominant."
+  },
+  "Third assists per 90_s1": {
+   "score": 0.18,
+   "reasoning": "Third assists are an extremely rare, noisy event that is hard to attribute and rarely recorded consistently; a single season's per-90 value for midfielders is dominated by small-sample variance. Chance creation generally signals quality, but this specific metric adds little beyond standard key passes or assists and is unlikely to be a strong predictor of long-run career tier."
+  },
+  "Touches in box per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Touches in the opposition box per 90 in the cutoff season is a strong indicator of attacking positioning and involvement for midfielders, which correlates with progression to higher levels. However, it is a single-season measure of one attacking dimension, so it is noisier than multi-season history and misses defensive and passing quality that matter for midfielders."
+  },
+  "Through passes per 90_s1": {
+   "score": 0.42,
+   "reasoning": "Through passes per 90 is a specific, skilled chance-creation metric for midfielders that signals press-breaking vision and penetrating distribution, which scouts associate with top-level play. However, it is a single cutoff-season rate, sensitive to role, team style and sample noise, and it captures only one dimension of a midfielder's long-term level, so it is a moderately useful but not dominant predictor of a seasons 6-10 outcome."
+  },
+  "Vertical passes per 90_s1": {
+   "score": 0.55,
+   "reasoning": "Vertical passing per 90 in the cutoff season captures forward-progressive, penetrative distribution, a trait scouts and analytics associate with midfielders who advance play and create chances at a high level. It is a single-season rate, so it is noisier than multi-season history and may partly reflect team style or role, but it plausibly carries real signal about long-run quality for midfielders over a fixed later window."
+  },
+  "Yellow cards per 90_s1": {
+   "score": 0.12,
+   "reasoning": "Yellow cards per 90 in the cutoff season is a weak proxy for quality; it reflects playing style, tactical role and aggression more than ability, and while a defensive midfielder may collect more cards, it carries little signal about whether a player becomes elite or superstar years later. Some weak relation to playing time or competitiveness may exist, but it is largely noise relative to attacking output, passing or minutes-based measures."
+  },
+  "xA per 90_s1": {
+   "score": 0.72,
+   "reasoning": "xA per 90 measures the quality of chances a midfielder creates, a core attacking skill that strongly signals the offensive value and elite potential expected of midfielders. Measured in the cutoff season, it is a single-season snapshot that is noisier than multi-season averages and only partly captures long-term level, but it is still a highly relevant indicator of future Regular/Elite/Superstar status for midfielders."
+  },
+  "xG per 90_s1": {
+   "score": 0.35,
+   "reasoning": "For midfielders, xG per 90 in the cutoff season is a single-season, position-specific attacking-quality measure that captures some goal-threat ability, which may correlate with eventual elite status. However, midfielders generate far fewer shots than forwards, so the metric is noisy at the single-season level, and it captures only one facet of a midfielder's value (passing, defensive work, progression matter more). Its predictive signal for a long-horizon career tier is modest."
+  },
+  "minutes_s1": {
+   "score": 0.7,
+   "reasoning": "Minutes played in the cutoff season is a strong proxy for current coach trust, fitness and starting status, which are closely tied to whether a midfielder becomes a regular, elite or superstar over the later window. It is a single-season measure, so it is noisier than multi-season history and can be distorted by injuries or late-season arrivals, but it still carries substantial signal about the trajectory."
+  },
+  "age_s1": {
+   "score": 0.6,
+   "reasoning": "Age in the cutoff season is a strong contextual signal for long-run career level: younger players at the cutoff have more years of the fixed seasons 6-10 window ahead and may be on a steeper development trajectory, while older players have less runway. Since the outcome window is fixed and the cutoff varies, age_s1 directly indicates how much of the outcome window the player is likely to reach, and it also interacts with the history features. It is not a performance measure, so it is not decisive on its own, but it is a meaningful and easily available predictor."
+  },
+  "matches_s1": {
+   "score": 0.7,
+   "reasoning": "League appearances in the cutoff season directly capture playing time and whether a midfielder is a first-team regular, which is a strong early signal for later career level. It is measured at the cutoff for all players, though it reflects only one season and can be confounded by injury, rotation, or league size, so it is informative but not decisive."
+  },
+  "tier_s1": {
+   "score": 0.72,
+   "reasoning": "League tier in the cutoff season is a strong proxy for the level of competition a midfielder currently plays in, and top-tier placement at a young age is closely linked to later elite or superstar status. However, it is a single-season snapshot, so it misses history and form, and players in tier 1 may still fall to Regular while some lower-tier players rise, so it is useful but not decisive."
+  },
+  "club_tier_s1": {
+   "score": 0.7,
+   "reasoning": "Club strength tier in the cutoff season is a strong proxy for current player quality and access to elite competition, which correlates well with later career level (Regular, Elite, Superstar). It is measured at the cutoff, so it is legitimately available, though it captures only a snapshot and may be less informative than longer performance history; for midfielders, playing for a top-tier club is a meaningful signal of future elite status."
+  },
+  "mv_start_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the start of the cutoff season is a strong, widely used proxy for current perceived quality and is highly correlated with future career level, so it should carry substantial predictive signal for a Regular/Elite/Superstar outcome. Its main limitation is that it reflects a single point in time and may be inflated or lagging for players already in decline or on the rise, and it is only one season's snapshot rather than the full history."
+  },
+  "inj_count_s1": {
+   "score": 0.3,
+   "reasoning": "The number of distinct injury spells in the cutoff season is a proxy for fitness and availability, which plausibly relates to whether a midfielder sustains a long career at a high level. However, it is a single-season count, noisy, and confounded by playing time and workload, and its predictive signal for a distant seasons 6 to 10 outcome is likely modest compared with performance or history-based features."
+  },
+  "mv_end_eur_s1": {
+   "score": 0.8,
+   "reasoning": "Transfermarkt market value at the cutoff season-end is a strong, widely validated proxy for current perceived quality and is closely tied to how clubs and the market rate players, which correlates well with future elite or superstar status. However, it is a snapshot that can be inflated by hype or youth potential and does not directly capture on-pitch output, so it is informative but not decisive for a fixed later window."
+  },
+  "pos_primary_s1": {
+   "score": 0.05,
+   "reasoning": "The population is restricted to midfielders, so pos_primary_s1 is nearly constant across rows and carries almost no discriminative information about career tier. Any residual variation (e.g., central vs. wide midfield sub-labels) is weak and unlikely to add much beyond performance features."
+  },
+  "inj_days_out_s1": {
+   "score": 0.35,
+   "reasoning": "Days out injured in the cutoff season is a plausible signal of durability and availability, which bears on whether a midfielder sustains a long-run career at Regular or Elite level. However, it is a single-season snapshot that is noisy, heavily affected by bad luck, and only weakly predictive of performance quality over seasons 6 to 10, so its usefulness is modest rather than strong."
+  },
+  "inj_max_days_s1": {
+   "score": 0.3,
+   "reasoning": "The longest injury spell in the cutoff season is a proxy for injury severity and availability at that moment, which can signal fitness risk and reduced playing time that matter for long-run career trajectory. However, it is a single-season snapshot, noisy, and largely overlapping with other availability measures, so its predictive power for a seasons 6-10 outcome is modest."
+  },
+  "tm_prior_paid_transfer_count_s1": {
+   "score": 0.55,
+   "reasoning": "The count of prior fee-paying transfers reflects how often clubs have invested in a player, a meaningful market signal of perceived quality and demand, which plausibly correlates with later career level. However, it is measured only in the cutoff season (a single-season snapshot of a cumulative count), so it is partly confounded with age and career stage, and it is a noisy proxy compared with performance or playing-time measures. It is useful but moderate."
+  },
+  "tm_prior_move_count_s1": {
+   "score": 0.35,
+   "reasoning": "Number of club moves before the cutoff is a career-trajectory signal: players who move often may be seeking better opportunities or may be unsettled journeymen, so it carries some information about eventual level, but the direction is ambiguous and it is confounded with age and exposure. Since the cutoff is fixed and history is short (two to five seasons), the count is partly mechanical and mainly weakly informative about later elite status."
+  },
+  "tm_prior_max_fee_eur_s1": {
+   "score": 0.7,
+   "reasoning": "The highest prior transfer fee is a strong market-based signal of a player's perceived quality and club valuation before the cutoff, and high fees often reflect elite talent and sustained demand, which correlates with later career level. However, it is measured only up to the cutoff season and is partly a function of when a player last moved, so it is noisier than performance history and may lag form; the '_s1' suffix means it reflects the cutoff-season snapshot of a cumulative maximum."
+  },
+  "tm_prior_max_fee_date_s1": {
+   "score": 0.22,
+   "reasoning": "The date of the highest prior transfer fee is a timing marker rather than a measure of quality; it only indirectly reflects when a big move happened, and its main signal would be recency of a costly transfer, which could weakly hint at market valuation. It is not a direct performance measure and is confounded with how long a player has been at a club, so its predictive value for long-run career tier is modest at best."
+  },
+  "mean_full_match_equivalents": {
+   "score": 0.78,
+   "reasoning": "Average minutes per season over the observed history directly measures sustained regular selection, which is a strong signal of whether a midfielder will become a regular starter or elite performer over the later fixed window. It is a clean, interpretable workload measure, though it is a simple linear rescaling of mean minutes and may be partly redundant with other minutes-based features, and it ignores quality of performance beyond playing time."
+  },
+  "tm_prior_last_paid_date_s1": {
+   "score": 0.22,
+   "reasoning": "The date of the most recent paid transfer is a weak proxy for career level: it mainly reflects when a player last moved clubs, which correlates loosely with market interest but is confounded by contract cycles, loan moves and free transfers. A transfer date alone carries little signal about eventual Regular/Elite/Superstar status beyond what transfer fee or market value features would capture, and a raw date without fee context is only modestly informative."
+  },
+  "tm_prior_last_paid_fee_eur_s1": {
+   "score": 0.62,
+   "reasoning": "The most recent paid transfer fee is a market valuation signal that reflects scouts' and clubs' assessments of a midfielder's quality and potential, which correlates with later career level. However, it is measured only at the cutoff season, can be sparse or missing for players without recent moves, and is partly driven by club finances and transfer context rather than purely ability, so it is a moderately informative but noisy proxy."
+  },
+  "duel_win_rate_consistency": {
+   "score": 0.3,
+   "reasoning": "Duel win rate is a meaningful midfield attribute, but the coefficient of variation across seasons mainly captures volatility of a rate rather than its level, so it conveys stability more than quality. Elite or superstar status depends more on the level of contest success and overall output than on season-to-season consistency, and the feature is noisy with only 2-5 seasons and is null for low-mean cases. It likely has weak but non-trivial predictive value as a secondary signal."
+  },
+  "penalty_area_pass_accuracy_trend": {
+   "score": 0.4,
+   "reasoning": "The feature captures the trajectory of a chance-creation skill for midfielders, which plausibly signals development versus plateau and thus relates to future career level. However, it is a noisy per-match percentage with only 2 to 5 seasons, so the slope estimate is unstable, and the level of the skill (already partly captured by the mean) may carry most of the signal, so the trend adds modest incremental value."
+  },
+  "penalty_goal_share_s1": {
+   "score": 0.1,
+   "reasoning": "Penalty goal share in one season is a narrow set-piece signal that mostly reflects a team's penalty-taking duty rather than overall quality, and it is noisy and sparse for midfielders who rarely take penalties. It is only measured in the cutoff season, so it carries little information about career level over seasons 6 to 10 beyond what goal output and minutes already capture."
+  },
+  "smart_pass_rate_vs_own_history": {
+   "score": 0.3,
+   "reasoning": "The feature is a within-player ratio of the cutoff-season smart-pass rate to the player's own history mean, so it captures short-term form relative to personal norm rather than absolute creative level. Absolute penetrative passing volume is likely a stronger signal of elite midfield quality than a ratio near 1.0 that mostly reflects noise and regression to the mean; with only 1 to 5 slots the denominator is unstable, and the ratio discards level information that predicts long-run tier. It may add modest incremental value as a trajectory indicator, but is weak as a standalone predictor of later"
+  },
+  "injury_days_out_fraction_mean_obs": {
+   "score": 0.4,
+   "reasoning": "Average annual injury days lost is a meaningful availability signal: chronic injury burden limits minutes and appearances, which affects whether a midfielder sustains Regular, Elite or Superstar status over seasons 6-10. However, it is a noisy proxy that ignores injury severity and does not capture talent or performance, and it averages over a variable number of observed seasons, so its predictive power is moderate rather than strong."
+  },
+  "yellow_cards_mean_obs": {
+   "score": 0.3,
+   "reasoning": "Average yellow card rate over observed seasons captures a player's disciplinary profile, which plausibly relates weakly to availability and suitability for higher levels, but it is a noisy and confounded proxy for quality: booking rates are driven heavily by playing style, league, and role rather than talent. Averaging over history is sensible, though with only 2-5 seasons and a cutoff-based window the signal is likely modest and partly redundant with minutes or performance features."
+  },
+  "in_season_market_value_log_change_s1": {
+   "score": 0.35,
+   "reasoning": "Market valuation changes within a single season reflect form, injuries, and media attention, and carry some information about a player's trajectory, but they are noisy and short-window; the cross-season valuation trend and the level of valuation are likely stronger predictors of a fixed long-horizon career tier. The feature is available from the first season, so it is usable, but its signal for a 6-to-10-season outcome is modest."
+  },
+  "fouls_drawn_to_committed_ratio_s1": {
+   "score": 0.35,
+   "reasoning": "Fouls drawn relative to fouls committed captures a midfielder's ability to beat players and carry the ball into contact, a plausible marker of attacking dribbling quality that tends to separate elite midfielders from defensive or limited ones. However, it is a single-season ratio, noisy with small samples, and heavily shaped by playing style and team tactics rather than overall quality, so its predictive power for long-run career tier is likely modest and partly redundant with other per-90 dribbling and progression metrics."
+  },
+  "defensive_duels_won_volume_mean_obs": {
+   "score": 0.45,
+   "reasoning": "Defensive duels won per 90 is a meaningful volume measure of defensive contribution for midfielders, and averaging it across the observed career captures sustained defensive value, which is plausibly related to a player's long-term level. However, it is a single-dimension defensive stat that reflects playing style and role as much as quality, and it is weaker than attacking or overall impact measures for predicting elite or superstar status, so its predictive value is moderate."
+  },
+  "pass_accuracy_recent_deviation": {
+   "score": 0.3,
+   "reasoning": "Pass accuracy deviation from a player's own average captures short-term form relative to norm, which is a weak signal of long-term career level since it measures transient fluctuation around the mean rather than absolute quality. Absolute pass accuracy and volume-based metrics would likely carry more information about elite status, and the deviation is partly noise, though a sustained positive trend could hint at development trajectory for young midfielders."
+  },
+  "accelerations_mean_obs": {
+   "score": 0.42,
+   "reasoning": "Accelerations per 90 averaged across seasons is a plausible physical marker for midfielders who break lines, and it is distinct from dribbling and passing. However, it is a single athletic-output metric likely correlated with playing time, position role, and team style, so its standalone predictive power for long-run career tier is moderate rather than strong. Averaging over observed seasons also reduces noise but adds some dependence on history depth."
+  },
+  "forward_pass_directness_s1": {
+   "score": 0.35,
+   "reasoning": "Forward pass share in the cutoff season captures a midfielder's playing style, which is plausibly related to tier, but style alone is a weak and ambiguous signal of eventual level: directness and possession both appear at elite levels, and the feature is a single-season snapshot without volume or quality context. It is a reasonable but modest contributor, likely more useful as a style descriptor than a strong predictor."
+  },
+  "xA_per_key_pass_s1": {
+   "score": 0.45,
+   "reasoning": "xA per key pass captures chance quality per creative action, a meaningful signal of elite creative midfielders, but it is a single-season ratio measured at the cutoff and only partly captures long-run career level, which depends on sustained output, age, and consistency across seasons. It is informative but noisy and narrow, and it does not reflect the multi-season history the outcome depends on."
+  },
+  "finishing_over_xG_per_shot_s1": {
+   "score": 0.12,
+   "reasoning": "The feature captures single-season finishing over-performance per shot, which is a noisy, largely regression-to-the-mean metric for midfielders who take few shots; year-to-year finishing luck has low persistence, and midfielder career level depends more on passing, progression, defensive contribution and availability. It is measured only in the cutoff season, so it ignores the multi-season history, and it is a weak proxy for long-run elite status, though it may carry a small signal about quality of attacking midfielders."
+  },
+  "box_touches_per_shot_s1": {
+   "score": 0.3,
+   "reasoning": "Box touches per shot is a single-season ratio capturing a midfielder's late-arriving, creative profile versus pure shooting volume. It is a plausible but indirect signal of long-run quality, since it depends on one season and is distorted when shot volume is very low, and it ignores overall output and passing quality. It is likely a weak-to-moderate predictor of eventual Regular/Elite/Superstar status."
+  },
+  "successful_attacking_actions_trend_slope": {
+   "score": 0.45,
+   "reasoning": "A rising trend in successful attacking actions per 90 is a plausible development signal for midfielders and is distinct from level, so it could help separate players heading toward Elite or Superstar status. However, with only two to five seasons of history the slope is noisy, and it likely overlaps with the existing level and volatility features for the same metric."
+  },
+  "net_fouls_won_s1": {
+   "score": 0.35,
+   "reasoning": "Fouls suffered minus fouls committed per 90 in the cutoff season captures a midfielder's ball-carrying security and discipline, which plausibly relates to sustained quality and longevity at a higher level. However, it is a single-season, role-dependent metric that is noisy, heavily influenced by playing style and team tactics, and only weakly tied to ultimate career tier compared with output or durability measures. It is a reasonable but modest predictor."
+  },
+  "long_pass_accuracy_gap_vs_short_s1": {
+   "score": 0.35,
+   "reasoning": "Long-pass accuracy relative to short-pass accuracy captures a midfielder's range and willingness to play progressive, difference-making passes, which plausibly correlates with elite and superstar development. However, it is a single-season snapshot with noisy percentages, is confounded by team style and role, and the gap may be only weakly predictive of a long-run tier over seasons 6 to 10."
+  },
+  "yellow_cards_per_foul_s1": {
+   "score": 0.12,
+   "reasoning": "Yellow cards per foul in the cutoff season is a single-season disciplinary ratio that mostly reflects referee tendencies, team style and small-sample noise rather than underlying quality; it is unlikely to strongly predict a player's Regular/Elite/Superstar level over seasons 6 to 10. It also ignores the many other performance dimensions available, though it may weakly proxy for defensive tactical discipline in midfielders."
+  },
+  "paid_transfer_share_of_career_moves_s1": {
+   "score": 0.6,
+   "reasoning": "Paid transfer share reflects whether clubs have repeatedly invested fees in a player, a market-validated signal of perceived quality that plausibly correlates with later Regular/Elite/Superstar status. However, it is a ratio of counts that can be noisy with few moves, and it is measured only in the cutoff season (_s1) while the outcome spans seasons 6 to 10, so its predictive power is moderate rather than strong."
+  },
+  "cross_to_goalie_box_share_s1": {
+   "score": 0.12,
+   "reasoning": "The feature measures a delivery-style ratio for midfielders who cross in the cutoff season, which is a narrow tactical trait and only defined for players who cross at all. It is a single-season snapshot of style rather than a measure of overall quality, and its link to a seasons 6-10 career tier is weak and likely confounded by team role and crossing volume."
+  },
+  "defensive_duel_win_trend_slope": {
+   "score": 0.2,
+   "reasoning": "A slope of defensive duel win percentage over 2-5 seasons captures trajectory of a single defensive skill, which is a noisy and narrow signal for a midfielder's eventual Regular/Elite/Superstar level that depends heavily on attacking output, passing, and overall quality. Fitting a slope over at most five noisy points is unstable, and the feature is also confounded by the number of observed slots (fewer slots give noisier slopes), though the feature's definition ties it only to defensive duels. It has some marginal relevance as a development signal but is unlikely to be strongly predictive of o"
+  },
+  "defensive_to_attacking_action_ratio_s1": {
+   "score": 0.4,
+   "reasoning": "For midfielders, the balance between defensive and attacking output in the latest season is a meaningful playstyle descriptor, and attack-first midfielders may be more likely to become elite or superstar creators, though the ratio is a single-season snapshot that is noisy and only weakly tied to eventual level. It is also partly redundant with per-90 volume measures and has a null-handling quirk that could bias results."
+  },
+  "dribble_success_mean_obs": {
+   "score": 0.45,
+   "reasoning": "Dribble success rate is a meaningful technical attribute for midfielders and relates to ability to retain possession under pressure, which plausibly correlates with long-term quality. However, it is a rate that can be noisy and volume-dependent, the averaging over observed seasons is a rough approximation, and the restriction to slots with non-null dribbles per 90 adds selection quirks; it is one of many weak-to-moderate signals rather than a strong predictor of sustained elite status."
+  },
+  "minutes_per_appearance_s1": {
+   "score": 0.72,
+   "reasoning": "Minutes per appearance in the cutoff season is a direct proxy for being a trusted, regular starter, which is strongly associated with sustained higher career level for midfielders. It is measured at the cutoff, so it is available for prediction, though it captures only one season and may be partly redundant with other usage features, and it is null when a player has no appearances."
+  },
+  "prog_pass_accuracy_mean_obs": {
+   "score": 0.55,
+   "reasoning": "Progressive pass accuracy reflects technical quality and decision-making in midfielders, which plausibly correlates with long-term success in a fixed later window. However, it is a noisy, averaged percentage that varies with role and playing style, and its predictive power over a 5-season-ahead outcome is likely modest compared with volume, age, or broader output measures."
+  },
+  "injury_days_per_1000min_obs": {
+   "score": 0.4,
+   "reasoning": "Injury burden per minute played is a plausible proxy for fragility and availability, which affects whether a midfielder sustains a long-term career at Regular, Elite or Superstar level. However, it is a normalised rate computed over only 2 to 5 seasons, can be unstable when minutes are small, and is likely a weaker predictor than workload quality or output measures, so its usefulness is moderate rather than high."
+  },
+  "prog_pass_volume_slope_obs": {
+   "score": 0.45,
+   "reasoning": "A slope of progressive passing volume over the observed history is a plausible development signal for midfielders, and rising progressive passing is genuinely associated with elite midfield quality. However, the slope is computed over only 2-5 seasons, is noisy, and is partly confounded by minutes, role changes and team tactics, and the level of progressive passes itself may carry more signal than its trend. Its usefulness is real but moderate."
+  },
+  "minutes_trend_slope": {
+   "score": 0.5,
+   "reasoning": "The sign convention checks out: with x = -k and k=1 as the cutoff season, a positive slope means minutes are rising toward the present, matching the stated role-trust interpretation. Rising playing time is a plausible early signal of a player on an upward career path, but the slope is noisy over 2 to 5 seasons and largely overlaps with the level and recent-ratio features."
+  },
+  "progressive_runs_mean_obs": {
+   "score": 0.55,
+   "reasoning": "Progressive carries per 90 is a genuine, sustained on-ball skill for midfielders and averaging it over available seasons gives a stable profile signal of quality and role that plausibly relates to long-run elite status. However, it is one stat among many, captures only ball-carrying rather than overall quality, and its predictive power for a multi-year outcome is likely moderate rather than decisive."
+  },
+  "xA_per_90_mean_obs": {
+   "score": 0.72,
+   "reasoning": "Expected assists per 90 directly measures a midfielder's chance-creation quality, a core attacking skill that strongly distinguishes elite playmakers from regulars and superstars over a long career window. Averaging across observed seasons reduces noise, though the feature is limited to attacking output and may not capture defensive or positional value, and it is available only for midfielders with sufficient history."
+  },
+  "long_pass_accuracy_volume_weighted_obs": {
+   "score": 0.5,
+   "reasoning": "Long-pass accuracy weighted by long-pass volume captures a midfielder's distributive reliability and switch-play quality, which are plausible markers of sustained midfield quality over a long career window. However, it is a historical average over a few seasons, skews toward playing style and team system rather than pure talent, and is only partly predictive of elite versus regular status compared with output or progression metrics."
+  },
+  "successful_attacking_actions_mean_obs": {
+   "score": 0.55,
+   "reasoning": "Average successful attacking actions per 90 across seasons is a sensible proxy for a midfielder's offensive involvement, which plausibly relates to long-run elite status. However, it is a volume measure that may be heavily confounded by playing time, team style and role, and it overlaps with the chance-quality and progression features the description mentions, so its marginal information is moderate rather than high."
+  },
+  "offensive_duel_win_rate_volume_weighted_obs": {
+   "score": 0.55,
+   "reasoning": "Offensive duel win rate weighted by volume is a sensible, exposure-adjusted measure of a midfielder's ability to retain possession under pressure, a genuine marker of quality that scouts and models use. However, it is one dimension among many and likely correlates with other attacking and progression features, so its marginal predictive value for eventual Regular/Elite/Superstar tier is moderate rather than dominant; the weighting also reduces noise from low-volume seasons, which helps."
+  },
+  "long_receive_share_s1": {
+   "score": 0.22,
+   "reasoning": "Long-receive share is a positional-style signal for the cutoff season only; it describes role (deep-lying target vs. close combination player) rather than quality, and style alone carries weak information about eventual Regular/Elite/Superstar status over seasons 6 to 10. It is a single-season snapshot with no history depth, so it adds little beyond what multi-season quality metrics would provide, though role could modestly correlate with longevity or tier."
+  },
+  "competition_tier_mean_obs": {
+   "score": 0.8,
+   "reasoning": "Average league tier across observed seasons captures sustained exposure to top competition, which is a strong predictor of future career level for midfielders since players at elite clubs/leagues tend to become Elite or Superstar. Its main weakness is that it is averaged over a variable number of seasons (2 to 5), and it is a historical summary rather than the full cutoff-season signal, but it still adds meaningful level-of-competition information."
+  },
+  "goals_minus_xg_per90_mean_obs": {
+   "score": 0.22,
+   "reasoning": "Goals minus xG per 90 captures sustained finishing skill, which is a modest signal of quality for midfielders, but midfielders score few goals so the measure is noisy and small-sample driven, and it is only weakly related to overall career level compared with output, minutes, or chance creation. Averaging over observed seasons helps reduce noise, yet with only 2 to 5 seasons and a single-slot minimum the estimate is unstable."
+  },
+  "penalty_area_pass_accuracy_volume_weighted_obs": {
+   "score": 0.45,
+   "reasoning": "Penalty-area pass completion weighted by volume is a sensible proxy for a midfielder's final-third chance-creation quality, which is a plausible signal of future elite status. However, it is a rate over a narrow action type, is averaged across whatever seasons are available, and its volume weighting mainly rewards players who take many such passes, so it captures only part of midfield quality and is likely to be correlated with other creativity and volume features already in the model."
+  },
+  "net_fouls_drawn_per90_mean_obs": {
+   "score": 0.22,
+   "reasoning": "Net fouls drawn minus committed per 90 is a modest signal of game intelligence and ball security for midfielders, plausibly correlated with sustained quality, but it is a discipline/contact-profile metric with weak direct link to elite career outcomes compared with output, progression, or defensive value. Averaging over observed seasons adds stability, but the signal is likely small and confounded by playing style and team context."
+  },
+  "dribble_success_trend_slope": {
+   "score": 0.35,
+   "reasoning": "Dribble success trend over 2 to 5 seasons is a plausible signal of developing ball-carrying quality for midfielders, but it is noisy, depends on minutes and role, and is computed from a short window that varies in length across players. Its slope is also confounded by age and sample size, so it likely adds only modest predictive value beyond the level of dribble success itself."
+  },
+  "cross_accuracy_volume_weighted_obs": {
+   "score": 0.3,
+   "reasoning": "Crossing accuracy weighted by volume is a reasonable proxy for wide delivery quality, which matters for flank midfielders, but it is a narrow skill measure and crossing accuracy is often poor even among successful players. It is also observed over a variable window (1 to 4 slots), so it is noisier for players with less history, and its predictive power for long-run Regular/Elite/Superstar status across all midfielders is likely modest."
+  },
+  "recent_workload_vs_career_minutes": {
+   "score": 0.4,
+   "reasoning": "The ratio captures whether a player's current-season minutes are rising or falling relative to their own history, which can signal an emerging or declining role and thus partly inform future level. However, it is a noisy ratio that is undefined or unstable with only two seasons, mostly reflects injuries and squad rotation rather than underlying quality, and is weaker than absolute minutes or performance-level measures for predicting a fixed long-run career tier."
+  },
+  "log_market_value_growth": {
+   "score": 0.7,
+   "reasoning": "Market value growth over the player's observed history is a strong signal of how the market expects a player to develop, and rising valuations often precede sustained high-level careers. However, the growth is measured over a variable window (2 to 5 seasons) and is partly redundant with the level of current valuation, and it can be noisy for young players with small starting values, so its usefulness is substantial but not dominant."
+  },
+  "successful_attacking_actions_cv": {
+   "score": 0.42,
+   "reasoning": "The feature captures season-to-season stability of a midfielder's successful attacking output, a plausible signal of role consistency that relates to career level. However, it is a coefficient of variation computed from only 2-5 seasons, so it is noisy, partly confounded with mean output (dividing by the mean penalises or rewards players differently by volume), and the description's claim that high volatility precedes a level change is speculative. It likely adds modest incremental value beyond the level of attacking output itself."
+  },
+  "log_peak_fee_premium_s1": {
+   "score": 0.4,
+   "reasoning": "The feature compares a player's historical peak transfer fee with current market value, capturing whether valuation has fallen from a past peak; this is a meaningful signal of decline or trajectory that relates to future career tier. However, it is a single-season snapshot ratio, and its predictive power for a fixed later window is likely moderate, partly overlapping with age and recent market value information already available."
+  },
+  "defensive_duel_win_consistency": {
+   "score": 0.3,
+   "reasoning": "The feature measures season-to-season volatility of defensive duel win percentage, which relates to role stability and reliability, a plausible but weak signal for eventual career tier. It is also confounded by sample size (fewer seasons yield noisier SDs, and it is null for one-season histories) and by role changes that may simply reflect a midfielder's evolving position rather than quality. Its predictive value for Regular versus Elite versus Superstar is likely modest compared with level-of-performance features."
+  },
+  "long_pass_share_s1": {
+   "score": 0.35,
+   "reasoning": "Long pass share captures playing style (direct/vertical versus recycling), which is a plausible but indirect signal of a midfielder's eventual level; it describes role rather than quality, so its predictive power for Regular versus Elite versus Superstar is likely modest. It is measured only in the single cutoff season, so it is noisy, and stylistic mix may correlate with level mainly through correlated volume and quality metrics."
+  },
+  "aerial_duels_won_per90_mean_obs": {
+   "score": 0.3,
+   "reasoning": "Aerial duels won per 90 is a reasonable proxy for physical/aerial contribution, which matters for midfielders to a moderate degree, but it is a narrow stat that captures only one dimension of midfield quality and is partly driven by playing style and role rather than overall career level. Averaging over observed seasons gives a stable measure, though it is likely weaker than broader productivity or league-quality indicators for predicting elite versus regular status."
+  },
+  "key_passes_trend_slope": {
+   "score": 0.4,
+   "reasoning": "Rising chance-creation volume can signal a player whose creative role is growing, which plausibly relates to later elite status for midfielders. However, slopes fitted over only two to five noisy per-90 observations are unstable, and the feature captures a single statistic's direction rather than overall quality or level, so its predictive value is moderate."
+  },
+  "box_pass_volume_recent_ratio": {
+   "score": 0.3,
+   "reasoning": "The ratio captures recent change in a midfielder's box-passing relative to his own history, which is a short-term form signal, while the target is career level over a fixed later window of seasons 6 to 10. Short-term fluctuations in one season's ratio are weakly related to long-run quality, though it may carry some information about a changing creative role and is noisy with only two to five seasons of history. Level-based features such as the raw per-90 volume or sustained output would likely be more predictive than a relative-change ratio."
+  },
+  "defensive_workload_trend_slope_obs": {
+   "score": 0.22,
+   "reasoning": "Defensive duel volume trend reflects role evolution for midfielders, which may weakly signal a shift toward a holding/ball-winning role, but it is mainly a role descriptor rather than a quality measure, and the slope over 2-5 seasons is noisy and confounded by playing time and team style. Its link to eventual elite or superstar status is indirect and likely modest."
+  },
+  "fouls_suffered_cv_obs": {
+   "score": 0.22,
+   "reasoning": "Fouls suffered per 90 is a plausible indicator of a midfielder's ball-carrying and press-resistance, which relates to quality, but the coefficient of variation measures season-to-season instability rather than level, so it mainly captures role or team-context volatility. Its link to eventual Regular/Elite/Superstar status is weak and indirect, and it is computed over only 2 to 5 seasons, making it noisy."
+  },
+  "dribble_volume_cv": {
+   "score": 0.3,
+   "reasoning": "Dribble volume instability reflects role or minutes changes, which carry some signal about a midfielder's trajectory, but it is a second-order measure of consistency rather than quality. It is also confounded by history length (only two to five seasons) and by minutes played, so its predictive value for elite versus regular outcomes over seasons 6 to 10 is likely modest."
+  },
+  "through_pass_accuracy_trend_slope_obs": {
+   "score": 0.25,
+   "reasoning": "Through-pass accuracy is a genuine chance-creation skill indicator for midfielders, so its level is plausibly predictive of elite status. However, a slope fitted over only two to five noisy seasons of a low-volume, high-variance metric, with the volume filter shrinking the usable slots further, is likely unstable and weakly related to a fixed later career tier. Its signal probably overlaps with simpler level measures of the same skill, so marginal value is modest."
+  },
+  "aerial_duel_win_trend_slope_obs": {
+   "score": 0.17,
+   "reasoning": "Aerial duel win percentage is a weak proxy for a midfielder's overall quality, and a least-squares slope fitted over only 2 to 5 noisy seasonal observations is especially unstable. Career tier is driven mainly by broader output, consistency and league context, so this trend adds little beyond the level of aerial success itself."
+  },
+  "progression_to_final_third_ratio_s1": {
+   "score": 0.35,
+   "reasoning": "The feature captures a midfielder's style (line-breaking vs recycling) in the cutoff season, which is a plausible but indirect signal of quality; progressive passing is valued by scouts, yet the ratio is a single-season style measure with noise and weak direct link to sustained elite performance over seasons 6-10. It is useful as a contextual style descriptor rather than a strong predictor on its own."
+  },
+  "long_pass_length_trend_slope_obs": {
+   "score": 0.2,
+   "reasoning": "A slope in average long pass length over two to five seasons is a noisy, indirect proxy for playmaker development, and it says little about sustained elite output. It may carry a weak signal of a deepening role, but it is unlikely to separate Regular, Elite and Superstar outcomes well on its own."
+  },
+  "interception_history_percentile_s1": {
+   "score": 0.35,
+   "reasoning": "Interceptions per 90 is a relevant defensive-midfield quality signal, and a within-player percentile of the latest season tells whether the cutoff-season reading is high or low relative to the player's own history, which partly controls for drift. However, the percentile discards absolute level, so a consistently elite interceptor and a consistently average one at the same relative rank look alike, and it is only one dimension of midfield quality. Its usefulness is moderate, with the min_slots_required of 2 also limiting it for players with short histories."
+  },
+  "shot_to_box_touch_ratio_s1": {
+   "score": 0.5,
+   "reasoning": "Shots per box touch captures a midfielder's finishing willingness and late-arriving attacking threat, which relates to goal-scoring output that often distinguishes elite attacking midfielders from regular ones. However, it is a single-season ratio that is noisy at low touch counts, and it is one narrow aspect of a midfielder's overall level, so it likely adds moderate rather than dominant predictive value over broader history-based production and workload measures."
+  },
+  "finishing_overperformance_consistency_obs": {
+   "score": 0.12,
+   "reasoning": "The feature is a coefficient-of-variation-style measure of finishing over/under-performance relative to xG, which is a noisy, role-dependent signal for midfielders who take few shots; it is a ratio that becomes unstable when the mean difference is near zero, and it captures consistency rather than the level of quality that determines Regular versus Elite versus Superstar outcomes. Its link to eventual career tier is weak and likely confounded by small sample sizes."
+  },
+  "progressive_pass_load_weighted_accuracy_obs": {
+   "score": 0.68,
+   "reasoning": "Progressive pass completion weighted by volume is a sensible proxy for a midfielder's press-resistant, value-adding passing quality, which scouts and analysts associate with long-term elite development. It aggregates across seasons, so it uses the available history well, though it captures only one dimension of midfield quality and is partly confounded with playing style and team role."
+  },
+  "availability_ratio_obs": {
+   "score": 0.4,
+   "reasoning": "Availability (playing minutes relative to injury time lost) is a plausible signal of sustained professional durability, which tends to matter for long-run career level among midfielders. However, the formula is an odd, partly garbled construction that mixes minutes and injury days, it uses only observed slots (so it is noisy for players with only two seasons of history), and fitness alone is a weak proxy for elite quality compared with on-field production measures."
+  },
+  "duel_quality_balance_s1": {
+   "score": 0.25,
+   "reasoning": "The feature is a single-season snapshot (cutoff season) of a midfielder's relative success in offensive versus defensive duels, which captures a playing-style profile rather than sustained quality. Duel win percentages are noisy, role- and team-dependent, and only one season is used, so it likely carries weak signal for a long-horizon elite/superstar outcome, though style balance may offer some marginal information."
+  },
+  "aerial_win_volume_share_s1": {
+   "score": 0.12,
+   "reasoning": "The feature measures the share of a midfielder's contested actions that are aerial wins, a style descriptor rather than a quality measure. Aerial orientation is a playing-style trait that is weakly related to elite status for midfielders, since top midfielders are valued for passing, progression and ball recovery rather than aerial dominance. It is computed only from the single cutoff season, so it is noisy and ignores the deeper history, and it is a ratio that could be dominated by low-volume players."
+  },
+  "dribble_success_ratio_recent_to_mean_obs": {
+   "score": 0.2,
+   "reasoning": "The feature compares the cutoff-season dribble success rate to the player's own average over observed seasons, capturing short-term form deviation rather than level. Dribble success is a modest signal of technical quality for midfielders, but a ratio to personal mean mostly reflects noise and regression to the mean, so its link to a long-run career tier is weak. It also ignores the absolute level that would matter more for predicting elite status."
+  },
+  "long_pass_share_recent_vs_history_obs": {
+   "score": 0.22,
+   "reasoning": "The feature captures a within-player change in passing directness (current-season long-pass share versus own history), which is a style-shift signal rather than a level. Such style changes are weakly related to eventual elite status, which depends more on overall quality, output, and consistency than on a modest shift in passing mix. It is plausibly marginal, adding a little beyond the static long-pass share but with limited predictive power for a midfielder's later tier."
+  },
+  "tier_step_up_s1_vs_oldest_obs": {
+   "score": 0.62,
+   "reasoning": "Movement between league tiers over the observed window is a direct signal of a midfielder's upward trajectory, which plausibly correlates with later Regular, Elite or Superstar status. It is weaker than the current tier level itself, and it is null for players with only one observed season, so its missingness is tied to history depth and needs careful handling."
+  }
+ },
+ "elapsed_s": 27.31,
+ "workers": 8,
+ "sec_per_call_wall": 0.173,
+ "written_at": "2026-12-22T21:37:56"
+}

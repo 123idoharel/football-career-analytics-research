@@ -1,0 +1,141 @@
+============================================================================================================
+s16 -- diagnosing the two retention discrepancies
+============================================================================================================
+
+1. POPULATION COMPOSITION AND CLASS DISTRIBUTION
+
+   dataset                rows players   r/p |    Reg   Eli   Sup |   Reg*  Eli*  Sup* |  Sup %  E+S %
+                                             |       rows         |    distinct players |              
+   --------------------------------------------------------------------------------------------------------
+   clsA_GK_single          110     110  1.00 |     75    28     7 |     75    28     7 |   6.4%  31.8%
+   clsA_DEF_single         653     653  1.00 |    533    99    21 |    533    99    21 |   3.2%  18.4%
+   clsA_MID_single         553     553  1.00 |    435    94    24 |    435    94    24 |   4.3%  21.3%
+   clsA_FWD_single         398     398  1.00 |    291    92    15 |    291    92    15 |   3.8%  26.9%
+   clsB_GK_single          211     211  1.00 |    117    80    14 |    117    80    14 |   6.6%  44.5%
+   clsB_DEF_single        1154    1154  1.00 |    910   213    31 |    910   213    31 |   2.7%  21.1%
+   clsB_MID_single         938     938  1.00 |    712   202    24 |    712   202    24 |   2.6%  24.1%
+   clsB_FWD_single         733     733  1.00 |    533   166    34 |    533   166    34 |   4.6%  27.3%
+   clsA_GK_multi           330     110  3.00 |    225    84    21 |     75    28     7 |   6.4%  31.8%
+   clsA_DEF_multi         1981     685  2.89 |   1640   282    59 |    567    98    20 |   3.0%  17.2%
+   clsA_MID_multi         1604     608  2.64 |   1260   278    66 |    471   112    25 |   4.1%  21.4%
+   clsA_FWD_multi         1227     470  2.61 |    877   295    55 |    336   114    20 |   4.5%  28.5%
+   clsB_GK_multi           319     160  1.99 |    157   133    29 |    101    69    14 |   9.1%  50.8%
+   clsB_DEF_multi         1880     906  2.08 |   1416   384    80 |    759   209    37 |   4.3%  24.7%
+   clsB_MID_multi         1480     750  1.97 |   1047   360    73 |    582   197    38 |   4.9%  29.3%
+   clsB_FWD_multi         1172     607  1.93 |    733   369    70 |    439   194    33 |   6.0%  37.5%
+
+2. WHY FORWARD SINGLE-SEASON DATASETS RETAIN MORE
+
+   (a) Is the candidate pool the same across positions?
+       GK 36, DEF 95, MID 95, FWD 95 candidates.
+       DEF n MID n FWD shared: 90   DEF-only 0   MID-only 0   FWD-only 5
+
+   (b) Measured association on the SHARED candidates only -- same features, four populations.
+       If forwards still lead here, the difference is not the candidate pool.
+
+       dataset               shared med eta^2 med |rho| med max|d|    pass %
+       ----------------------------------------------------------------------
+       clsA_GK_single            24    0.0400     0.126     0.168     62.5%
+       clsA_DEF_single           88    0.0048     0.060     0.147     31.8%
+       clsA_MID_single           88    0.0063     0.075     0.154     30.7%
+       clsA_FWD_single           87    0.0258     0.141     0.322     69.0%
+       clsB_GK_single            24    0.0364     0.163     0.319     75.0%
+       clsB_DEF_single           88    0.0091     0.079     0.205     47.7%
+       clsB_MID_single           88    0.0173     0.118     0.260     59.1%
+       clsB_FWD_single           87    0.0177     0.125     0.291     71.3%
+
+   (c) Position-specific candidates, same comparison:
+
+       dataset              specific med eta^2 med |rho| med max|d|    pass %
+       ----------------------------------------------------------------------
+       clsA_GK_single            10    0.0394     0.161     0.177     80.0%
+       clsA_DEF_single            5    0.0043     0.051     0.142     20.0%
+       clsA_MID_single            5    0.0074     0.091     0.169     40.0%
+       clsA_FWD_single            4    0.1189     0.157     0.618    100.0%
+       clsB_GK_single            10    0.0277     0.137     0.297    100.0%
+       clsB_DEF_single            5    0.0017     0.027     0.085      0.0%
+       clsB_MID_single            5    0.0040     0.047     0.121     20.0%
+       clsB_FWD_single            4    0.0945     0.176     0.494    100.0%
+
+   (d) Which criterion carries the forward advantage?
+
+       clsA_GK_single       eta^2  79.4%   |rho|  58.8%   Cliff  61.8%   ->  2-of-3  67.6%
+       clsA_DEF_single      eta^2  33.3%   |rho|  29.0%   Cliff  49.5%   ->  2-of-3  31.2%
+       clsA_MID_single      eta^2  35.5%   |rho|  28.0%   Cliff  51.6%   ->  2-of-3  31.2%
+       clsA_FWD_single      eta^2  70.3%   |rho|  64.8%   Cliff  80.2%   ->  2-of-3  70.3%
+       clsB_GK_single       eta^2  79.4%   |rho|  76.5%   Cliff  88.2%   ->  2-of-3  82.4%
+       clsB_DEF_single      eta^2  44.1%   |rho|  37.6%   Cliff  66.7%   ->  2-of-3  45.2%
+       clsB_MID_single      eta^2  57.0%   |rho|  53.8%   Cliff  77.4%   ->  2-of-3  57.0%
+       clsB_FWD_single      eta^2  72.5%   |rho|  68.1%   Cliff  82.4%   ->  2-of-3  72.5%
+
+3. WHY PROFESSIONAL HISTORICAL (BLOCK B) RETENTION IS LOW
+
+   (a) Measured association by block, multi-season datasets only:
+
+       block                            n med eta^2 med |rho| med max|d|    pass %
+       --------------------------------------------------------------------------
+       economic development            48    0.0204     0.153     0.205     85.4%
+       economic information            16    0.3593     0.525     0.863    100.0%
+       engineered current              78    0.0372     0.170     0.313     85.9%
+       other current context           70    0.0309     0.177     0.244     70.0%
+       other historical                46    0.0034     0.047     0.056      8.7%
+       professional development       312    0.0023     0.035     0.097      7.7%
+       raw professional               460    0.0149     0.115     0.250     62.0%
+
+   (b) Version A against version B on the SAME historical professional features:
+
+       pos      comparison           med eta^2 med |rho| med max|d|    pass %
+       ------------------------------------------------------------------------
+       GK       clsA                    0.0066     0.061     0.063     15.0%
+       GK       clsB                    0.0037     0.013     0.118     15.0%
+       DEF      clsA                    0.0015     0.019     0.096      2.3%
+       DEF      clsB                    0.0013     0.022     0.096      4.5%
+       MID      clsA                    0.0033     0.044     0.163     13.0%
+       MID      clsB                    0.0037     0.047     0.157     15.2%
+       FWD      clsA                    0.0025     0.049     0.089      4.3%
+       FWD      clsB                    0.0014     0.042     0.076      0.0%
+
+   (c) The label-structure mechanism.
+
+       A historical feature is measured once per history-depth row and varies little within a
+       player. If the TARGET varies within player, that part of the label variation cannot be
+       explained by a near-constant feature, and every association statistic is attenuated.
+
+       dataset                 players  multi-class label within % blockB within %
+       ----------------------------------------------------------------------------
+       clsA_GK_multi               110            0           0.0%          58.1%
+       clsA_DEF_multi              685            0           0.0%          53.5%
+       clsA_MID_multi              608            0           0.0%          48.0%
+       clsA_FWD_multi              470            0           0.0%          51.3%
+       clsB_GK_multi               160           24          11.0%          43.7%
+       clsB_DEF_multi              906           98          12.0%          42.9%
+       clsB_MID_multi              750           66           9.0%          38.2%
+       clsB_FWD_multi              607           58           8.6%          40.1%
+
+   (d) Which Cliff contrast carries professional development, where it is retained:
+
+       dataset                Reg->Eli   Eli->Sup   Reg->Sup
+       ------------------------------------------------------
+       clsA_GK_multi             0.063        nan        nan
+       clsA_DEF_multi            0.034      0.056      0.078
+       clsA_MID_multi            0.051      0.123      0.152
+       clsA_FWD_multi            0.058      0.037      0.076
+       clsB_GK_multi             0.036      0.118      0.079
+       clsB_DEF_multi            0.032      0.063      0.065
+       clsB_MID_multi            0.041      0.122      0.150
+       clsB_FWD_multi            0.043      0.033      0.068
+
+4. THE FORWARD VERSION-A / VERSION-B GAP, FEATURE BY FEATURE
+
+   46 professional historical features are offered to both forward datasets.
+   clsA_FWD_multi selects 2; clsB_FWD_multi selects 0.
+
+   paired medians:  eta^2 A 0.0025 vs B 0.0014   |rho| A 0.049 vs B 0.042   max|d| A 0.089 vs B 0.076
+   eta^2 higher in A for 26 of 46 features; |rho| higher in A for 31; max|d| higher in A for 28.
+
+   The near misses in clsB_FWD_multi -- features at 1 criterion:
+   feature                              eta^2     |rho|    max|d|
+   ----------------------------------------------------------------
+
+   Would the 15%% relaxation recover any of them? (needs 2 of: eta^2>=.0085, rho>=.085, d>=.12495)
+      1 of the 46 currently rejected features would be recovered: BA_goals_vs_mean_prior

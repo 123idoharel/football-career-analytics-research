@@ -1,0 +1,177 @@
+
+========================================================================================================
+   1.  FIVE CANDIDATE MEASURES OVER EVERY CELL
+========================================================================================================
+  GK   96 cells
+  DEF  246 cells
+  MID  246 cells
+  FWD  237 cells
+
+  825 cells over 92 inputs
+
+       abs_rho  abs_pearson     F_reg      eta      eps       xi     dcor  abs_partial
+count 825.0000     825.0000  825.0000 822.0000 822.0000 825.0000 825.0000     801.0000
+mean    0.0469       0.0409   38.5778   0.0628   0.0639   0.0051   0.0583       0.0403
+std     0.0561       0.0497  161.9945   0.0519   0.0538   0.0137   0.0448       0.0274
+min     0.0000       0.0000    0.0000   0.0002   0.0001  -0.0318   0.0175       0.0000
+50%     0.0287       0.0261    6.2738   0.0471   0.0480   0.0034   0.0443       0.0367
+90%     0.1021       0.0873   68.6692   0.1098   0.1104   0.0142   0.1009       0.0793
+99%     0.2854       0.2937  683.6948   0.2951   0.2990   0.0604   0.2800       0.1122
+max     0.4157       0.4228 2208.0469   0.4212   0.4345   0.1277   0.3954       0.1318
+
+========================================================================================================
+   2.  THE REGRESSION F-TEST IS |PEARSON r| ON A DIFFERENT SCALE
+========================================================================================================
+
+  F = r^2 (n-2) / (1 - r^2) is strictly increasing in |r| whenever n is held fixed.  Across a set
+  of features whose coverage differs, n differs, so the two orderings need not agree exactly --
+  and the size of that disagreement is the only thing F could possibly contribute.  It is
+  measured here rather than argued.
+
+pos  horizon  cells  rank_agreement_all  cells_at_modal_n  rank_agreement_at_fixed_n  n_min  n_max
+DEF        1     82            0.999434                55                   1.000000   8941  14460
+DEF        2     82            0.999173                55                   1.000000   7445  12013
+DEF        3     82            0.999129                67                   1.000000   6349  10211
+FWD        1     79            0.998905                45                   1.000000   2014  10689
+FWD        2     79            0.990482                46                   1.000000   1743   9067
+FWD        3     79            0.994158                47                   1.000000   1501   7675
+ GK        1     32            1.000000                26                   1.000000   2542   3311
+ GK        2     32            0.999633                27                   1.000000   2132   2761
+ GK        3     32            1.000000                25                   1.000000   1797   2343
+MID        1     82            0.999608                52                   1.000000   8618  12258
+MID        2     82            0.999216                52                   1.000000   7236  10165
+MID        3     82            0.999848                54                   1.000000   6207   8700
+
+  rank agreement with |Pearson r|, pooled over all 825 cells: 0.975107
+  at FIXED n (features with identical coverage): 1.000000
+
+  The p-value of that F is a monotone transform of the same number, so a threshold on F, on
+  its p-value, or on |r| selects the same features in the same order.  The regression
+  F-test therefore CANNOT be the complementary measure the framework needs -- it is the
+  correlation criterion the framework already has.
+
+========================================================================================================
+   3.  THE CONTINUOUS-TARGET ANOVA ANALOGUE
+========================================================================================================
+
+  eta_bin decomposes the TARGET's variance across quantile bins of the FEATURE.  Unlike F it is
+  not a transform of r: it is free to see a relationship that rises and then falls.  What it
+  costs is a bin count, and what it buys is whatever non-monotone structure exists.  Both are
+  measured.
+
+ q  cells  median_eta  p99_eta  max_eta  median_omega2  median_excess  max_excess  cells_excess_over_0p005  median_bins_formed
+ 5    777    0.038639 0.286411 0.403695       0.001013       0.000469    0.059183                       31            5.000000
+10    822    0.047055 0.295148 0.421209       0.001379       0.001070    0.061759                       58           10.000000
+20    825    0.058193 0.299764 0.428017       0.001587       0.002184    0.064023                      108           20.000000
+
+  eta is inflated by the bin count by construction: more bins means more between-group
+  degrees of freedom and a larger eta-squared at the same underlying relationship.  The
+  omega-squared column is the bias-corrected version and is what a threshold would have to
+  be set on.
+
+  rank agreement of eta with the measures already in the set:
+    eta  vs |Spearman rho|   +0.7815  (822 cells)
+    eta  vs |Pearson r|      +0.7842  (822 cells)
+    eta  vs |partial rho|    +0.1375  (798 cells)
+    eta  vs dcor             +0.7999  (822 cells)
+    eta  vs xi               +0.3170  (822 cells)
+
+========================================================================================================
+   4.  COMPLEMENTARITY, AS A MEASUREMENT
+========================================================================================================
+
+  Two measures are the same relationship on a different scale exactly when one is a monotone
+  function of the other, cell for cell -- in which case their rank agreement is 1.000 and every
+  threshold on one has an equivalent threshold on the other.  Anything below 1.000 is information
+  one has and the other does not, and the useful question is how much of it reaches a decision.
+
+    measure  abs_rho  abs_pearson   F_reg     eta     eps      xi    dcor  abs_partial
+    abs_rho  +1.0000      +0.8848 +0.8497 +0.7815 +0.8020 +0.3110 +0.8381      +0.1269
+abs_pearson  +0.8848      +1.0000 +0.9751 +0.7842 +0.7556 +0.2597 +0.8173      +0.2095
+      F_reg  +0.8497      +0.9751 +1.0000 +0.7226 +0.6880 +0.2307 +0.7803      +0.2131
+        eta  +0.7815      +0.7842 +0.7226 +1.0000 +0.9669 +0.3170 +0.7999      +0.1375
+        eps  +0.8020      +0.7556 +0.6880 +0.9669 +1.0000 +0.3159 +0.7976      +0.1104
+         xi  +0.3110      +0.2597 +0.2307 +0.3170 +0.3159 +1.0000 +0.3048      +0.0395
+       dcor  +0.8381      +0.8173 +0.7803 +0.7999 +0.7976 +0.3048 +1.0000      +0.1467
+abs_partial  +0.1269      +0.2095 +0.2131 +0.1375 +0.1104 +0.0395 +0.1467      +1.0000
+
+  RATE-MATCHED DECISION MOVES.  Each measure is given the threshold that passes exactly as
+  many cells as |Spearman rho| >= 0.085 does, so the comparison is of WHICH cells, not how
+  many.
+
+  base: |Spearman rho| >= 0.085 passes 111 of 825 cells
+    measure  threshold  passes  disagreements  share  adds  drops
+    abs_rho     0.0849     111              0 0.0000     0      0
+abs_pearson     0.0768     111             46 0.0558    23     23
+      F_reg    52.9663     111             80 0.0970    40     40
+        eta     0.0933     111             22 0.0267    11     11
+        eps     0.0954     111             18 0.0218     9      9
+         xi     0.0122     111            106 0.1285    53     53
+       dcor     0.0881     111             24 0.0291    12     12
+abs_partial     0.0723     111            172 0.2085    86     86
+
+========================================================================================================
+   5.  WHAT FILLING THE ANOVA SLOT WOULD CHANGE
+========================================================================================================
+
+  Suppose the framework keeps its three-criterion shape: a variance-based measure, a correlation
+  measure and one complementary measure.  The candidate line-up is eta (variance), |rho|
+  (correlation) and |partial rho| (complementary).  The question is what eta adds to the union of
+  the other two.
+
+ threshold  union  union_rate  eta_passes  eta_adds  eta_adds_share  added_median_rho  added_median_partial  added_median_excess  added_professional
+    0.0500    425      0.5152         378       102          0.2400            0.0318                0.0223               0.0027                  99
+    0.0700    250      0.3030         205        47          0.1880            0.0483                0.0315               0.0039                  41
+    0.0850    147      0.1782         135        20          0.1361            0.0726                0.0392               0.0031                  17
+    0.1000     98      0.1188          99        12          0.1224            0.0930                0.0266               0.0037                   8
+    0.1200     69      0.0836          69         4          0.0580            0.1105                0.0192               0.0060                   1
+
+  the cells eta would add at 0.085, with their other measurements:
+pos  horizon                      column     category     n  abs_rho  abs_partial    eta  omega2  nonlinear_excess      xi
+ GK        1                      height     physical  3039   0.0804       0.0577 0.0932  0.0057            0.0011  0.0173
+ GK        2      Prevented goals per 90 professional  2761   0.0384       0.0757 0.0936  0.0055            0.0079  0.0001
+ GK        2            clean_sheet_rate professional  2761   0.0190       0.0386 0.0904  0.0049            0.0082  0.0172
+ GK        3     Accurate long passes, % professional  2343   0.0422       0.0034 0.0886  0.0040            0.0063  0.0099
+ GK        3         Aerial duels won, % professional  2293   0.0518       0.0206 0.0880  0.0051            0.0077  0.0292
+ GK        3       Conceded goals per 90 professional  2343   0.0205       0.0380 0.0912  0.0045            0.0068  0.0089
+DEF        1    Accurate smart passes, % professional 11509   0.0608       0.0030 0.0928  0.0080            0.0068  0.0036
+DEF        2    Accurate smart passes, % professional 10062   0.0748       0.0060 0.1116  0.0118            0.0087  0.0183
+DEF        2 Average long pass length, m professional 12011   0.0748       0.0397 0.0898  0.0073            0.0026  0.0150
+DEF        3    Accurate smart passes, % professional  8723   0.0655       0.0286 0.1082  0.0108            0.0094  0.0103
+DEF        3 Average long pass length, m professional 10211   0.0648       0.0652 0.0865  0.0066            0.0029  0.0050
+DEF        3      Average pass length, m professional 10211   0.0848       0.0255 0.0930  0.0078            0.0023  0.0061
+DEF        3      Offensive duels per 90 professional 10211   0.0638       0.0203 0.0853  0.0064            0.0020 -0.0063
+MID        1                     minutes     exposure 12258   0.0820       0.0440 0.0968  0.0086            0.0033  0.0122
+MID        1                     matches     exposure 12258   0.0777       0.0185 0.1046  0.0102            0.0049  0.0040
+MID        2        Accelerations per 90 professional 10161   0.0777       0.0647 0.0961  0.0084            0.0021  0.0072
+MID        3        Accelerations per 90 professional  8697   0.0825       0.0611 0.1072  0.0105            0.0022  0.0218
+MID        3      Defensive duels per 90 professional  8697   0.0757       0.0465 0.0867  0.0065            0.0022 -0.0021
+MID        3             Dribbles per 90 professional  8697   0.0733       0.0781 0.0915  0.0073            0.0019  0.0088
+MID        3      Offensive duels per 90 professional  8697   0.0720       0.0740 0.0971  0.0084            0.0030  0.0006
+
+  xi and dcor, for completeness -- what each would add to the same union at 0.085:
+measure  rate_matched_threshold  passes  adds  added_median_rho  added_median_partial
+     xi                  0.0103     147    82            0.0277                0.0363
+   dcor                  0.0763     147    30            0.0726                0.0299
+
+========================================================================================================
+   6.  IS THERE ANY NON-MONOTONE STRUCTURE FOR A VARIANCE MEASURE TO FIND?
+========================================================================================================
+  eta^2 - r^2 over 822 cells: median 0.001070, p99 0.039682, max 0.061759
+  cells where the excess exceeds 0.005: 58 (0.0706)
+
+pos  horizon              column category     n  abs_rho  abs_pearson    eta  nonlinear_excess     xi
+MID        3 mv_season_start_eur economic  6207   0.2816       0.1010 0.2682            0.0618 0.0598
+DEF        3 mv_season_start_eur economic  7138   0.2768       0.1098 0.2639            0.0576 0.0583
+MID        2 mv_season_start_eur economic  7236   0.2588       0.0779 0.2407            0.0518 0.0520
+DEF        3   mv_season_end_eur economic 10211   0.2441       0.0611 0.2338            0.0509 0.0606
+MID        3   mv_season_end_eur economic  8700   0.2284       0.0688 0.2301            0.0482 0.0488
+DEF        2 mv_season_start_eur economic  8416   0.2455       0.0853 0.2330            0.0470 0.0492
+DEF        2   mv_season_end_eur economic 12013   0.2117       0.0336 0.2172            0.0460 0.0577
+ GK        3   mv_season_end_eur economic  2343   0.2318       0.0596 0.2199            0.0448 0.0483
+FWD        3 mv_season_start_eur economic  5401   0.2138       0.0663 0.2102            0.0398 0.0275
+ GK        2   mv_season_end_eur economic  2761   0.2100       0.0475 0.2036            0.0392 0.0431
+ GK        2 mv_season_start_eur economic  2132   0.2189       0.0650 0.2083            0.0392 0.0299
+FWD        3   mv_season_end_eur economic  7675   0.2147       0.0549 0.2053            0.0391 0.0530
+
+m28 complete
