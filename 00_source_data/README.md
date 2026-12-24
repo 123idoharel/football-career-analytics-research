@@ -6,9 +6,9 @@ instructions needed to rebuild the research datasets from the originals.
 
 ## The two sources
 
-### 1. Professional match-performance data
+### 1. Professional performance data
 
-**https://github.com/btgriff/Wyscout_Data**
+Repository `btgriff/Wyscout_Data` — **https://github.com/btgriff/Wyscout_Data**
 
 Per-player, per-season performance metrics — passing, duels, defensive actions, attacking
 output, physical and positional measures — across the leagues and seasons in scope. Supplied as
@@ -17,9 +17,9 @@ one CSV per league-season.
 This is the source of the performance measurements that enter the enriched layer, and through
 it every performance-derived feature in both studies.
 
-### 2. Market value, transfers and injuries data
+### 2. Market value data, transfer history, injury history and supplementary player data
 
-**https://www.kaggle.com/datasets/davidcariboo/player-scores**
+Dataset `davidcariboo/player-scores` — **https://www.kaggle.com/datasets/davidcariboo/player-scores**
 
 Player valuations over time, transfer records with fees, injury spells, appearances, and club
 and competition reference tables. Updated periodically by its publisher.
@@ -30,7 +30,7 @@ of the club and competition identity used to resolve spells.
 ## How the sources relate to the research datasets
 
 ```
-  professional match-performance data          market value / transfers / injuries
+  professional performance data            market value / transfers / injuries
                  |                                            |
                  +---------------------+----------------------+
                                        |
@@ -67,8 +67,8 @@ of the club and competition identity used to resolve spells.
    `../02_feature_engineering/F1_population_and_targets/implementation/`. The ingest panels
    that are not published here are rebuilt at this step, and every later stage reads from them.
 
-Both providers continue to update their data, so a snapshot taken later will not reproduce the
-row counts reported in the papers exactly. The frozen results in this repository are the
+Both sources continue to be updated, so a snapshot taken later will not reproduce the row
+counts reported in the papers exactly. The frozen results in this repository are the
 reference.
 
 ## What is in this directory

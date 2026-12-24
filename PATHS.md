@@ -32,7 +32,7 @@ The scripts expect a workspace root containing:
 | expected under `ROOT` | provided in this repository at |
 |---|---|
 | `Combined Data_2026-09-01/` | **not in this repository** — obtain from the professional match-performance source in [`00_source_data/README.md`](00_source_data/README.md) |
-| `Values_Transfers_Injuries/transfers.csv` | **not in this repository** — obtain from the Transfermarkt source in [`00_source_data/README.md`](00_source_data/README.md) |
+| `Values_Transfers_Injuries/transfers.csv` | **not in this repository** — obtain from the market value and transfer history source in [`00_source_data/README.md`](00_source_data/README.md) |
 | `Values_Transfers_Injuries/injuries.csv` | **not in this repository** — same source as above |
 | `tiers/league_tiers.csv`, `tiers/youth_tiers.csv` | `00_source_data/reference/` |
 | `_seasons_dates_mapping/map_season_windows.csv` | `00_source_data/reference/` |

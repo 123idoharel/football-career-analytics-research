@@ -175,7 +175,7 @@ present those matrices as complete Test-ready datasets.
 
 ### Identifiers
 
-Both providers’ external identifiers are removed throughout. Each player carries an
+The external identifiers from both sources are removed throughout. Each player carries an
 opaque `research_id` instead, consistent across every stage of both studies and the
 index research, so an observation can be followed from one stage to the next. Our own
 keys — `obs_id`, `season`, `split`, `ref_code` — are unchanged, and player names are
@@ -191,7 +191,8 @@ links, how they relate to the research datasets, and rebuild instructions are in
 
 Results, analyses, selection inventories, models, papers and code are published in full.
 The per-player feature matrices are published as real, unmodified observations for about
-2% of players. Six ingest panels that mostly reproduce provider data are withheld. The
+2% of players. Six ingest panels that mostly reproduce the source performance data are
+withheld. The
 `status` column of `_manifest.tsv` marks each file, and `DATA_SAMPLING.md` explains why.
 
 ### Provenance

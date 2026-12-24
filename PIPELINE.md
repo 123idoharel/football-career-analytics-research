@@ -18,22 +18,21 @@ A stage without one of these simply did not produce that kind of artefact.
 
 ## Shared input — `00_source_data/`
 
-Both studies ingest the same two external datasets. **Those raw datasets are not stored in
-this repository** — we are not licensed to redistribute them. Obtain them from the source
-links in [`00_source_data/README.md`](00_source_data/README.md).
+Both studies ingest the same two external datasets. **Neither is stored in this repository.**
+Obtain them from the source links in [`00_source_data/README.md`](00_source_data/README.md).
 
 | | stored here? | |
 |---|---|---|
 | Professional match-performance data (`Combined Data_2026-09-01`, 2,044 league-season CSVs) | no — external | the performance records |
-| Transfermarkt-derived `transfers.csv`, `injuries.csv` | no — external | market valuations and transfer histories |
+| Market value, transfer history and injury history (`transfers.csv`, `injuries.csv`) | no — external | valuations over time, transfer records with fees, injury spells |
 | `reference/` | **yes** | league tiers, youth tiers, season-window mapping, population-scope gate — constructed by us |
 
 Each study ingests the source data exactly once, at the stage marked below, and every later
 stage reads the constructed panels instead.
 
-Six of those ingest panels are not published, because they mostly reproduce provider records
-rather than measure anything of ours; the published stage code rebuilds them from the two
-external sources. Every later stage is represented here, with its inputs and outputs shown as a
+Six of those ingest panels are not published, because they mostly reproduce the source
+performance records rather than measure anything of ours; the published stage code
+rebuilds them from the two external sources. Every later stage is represented here, with its inputs and outputs shown as a
 real sample of about 2% of players. The pipeline is therefore readable end to end from what is
 here, while re-running it from stage 1 requires obtaining the two external datasets first — see
 [`00_source_data/README.md`](00_source_data/README.md) and [`DATA_SAMPLING.md`](DATA_SAMPLING.md).

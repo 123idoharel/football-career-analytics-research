@@ -16,10 +16,10 @@ underlying datasets.
 
 Two external datasets underlie both studies. Neither is stored here.
 
-| source | contents | link |
+| contents | repository | link |
 |---|---|---|
-| Professional match-performance data | per-player, per-season performance metrics across leagues and seasons | https://github.com/btgriff/Wyscout_Data |
-| Market value, transfers and injuries data | player valuations, transfer records, injury spells, club and competition reference tables | https://www.kaggle.com/datasets/davidcariboo/player-scores |
+| Professional performance data — per-player, per-season match metrics across leagues and seasons | `btgriff/Wyscout_Data` | https://github.com/btgriff/Wyscout_Data |
+| Market value data, transfer history, injury history and supplementary player data — valuations over time, transfer records with fees, injury spells, appearances, club and competition tables | `davidcariboo/player-scores` | https://www.kaggle.com/datasets/davidcariboo/player-scores |
 
 Reconstruction instructions are in [`00_source_data/README.md`](00_source_data/README.md); the
 path constants to repoint are in [`PATHS.md`](PATHS.md).
@@ -44,9 +44,9 @@ classical feature engineering and selection, generated features, candidate pools
 selection arms, and the first paper's pool and modelling datasets. 448 files, 4,322,696 rows
 reduced to about 88,000.
 
-**Withheld** — six ingest panels in which 83–87% of columns are provider measurements
-reproduced directly. They are stage-1 products, not research findings, and the published
-`s01`–`s09` code rebuilds them from the two sources above.
+**Withheld** — six ingest panels in which 83–87% of columns are source performance
+measurements reproduced directly. They are stage-1 products, not research findings, and
+the published `s01`–`s09` code rebuilds them from the two sources above.
 
 | file | rows |
 |---|---:|
@@ -83,7 +83,7 @@ features and outputs reconcile with each other, which is the point of including 
 
 ## Identifiers
 
-Both providers' external identifiers are removed throughout. Each player instead carries an
+The external identifiers from both sources are removed throughout. Each player instead carries an
 opaque `research_id`, consistent across every stage of both studies and the index research, so
 observations remain traceable end to end. The mapping back to external identifiers is held
 locally by the research team and is not published.

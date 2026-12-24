@@ -10,8 +10,8 @@ player careers, plus a professional level index built two independent ways and c
 > **The underlying datasets are not republished.** The per-player input matrices are included
 > as a real sample of about 2% of players — actual observations, unmodified, so that inputs,
 > engineered features and outputs reconcile and the process can be followed end to end. Six
-> ingest panels that mostly reproduce provider data are withheld. Both providers' external
-> identifiers are removed and replaced with an internal `research_id`.
+> ingest panels that mostly reproduce the source performance data are withheld. External
+> identifiers from both sources are removed and replaced with an internal `research_id`.
 >
 > Read [`DATA_SAMPLING.md`](DATA_SAMPLING.md) before using any dataset here, and
 > [`00_source_data/README.md`](00_source_data/README.md) for the original sources and how to
