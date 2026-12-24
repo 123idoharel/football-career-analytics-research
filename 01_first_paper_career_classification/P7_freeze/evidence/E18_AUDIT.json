@@ -1,0 +1,171 @@
+{
+  "stage": "E18",
+  "title": "Freeze the RAW result set",
+  "n_assertions": 27,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E18",
+      "assertion": "representation identity is RAW, read from RUN_IDENTITY.json",
+      "verdict": "PASS",
+      "detail": "RAW (unadjusted representation)"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every PLAN 20 table is present except Table J (which is E19)",
+      "verdict": "PASS",
+      "detail": "10 tables: ['TABLE_A', 'TABLE_B2_selection_stability', 'TABLE_B_final_feature_sets', 'TABLE_C_cv_performance', 'TABLE_D2_overall_horizon_performance', 'TABLE_D_test_performance', 'TABLE_E1_algorithm_comparison', 'TABLE_G_shap_ranking', 'TABLE_H_misclassification', 'TABLE_I_statistical_comparison']"
+    },
+    {
+      "stage": "E18",
+      "assertion": "Table J is ABSENT, as it must be before E19",
+      "verdict": "PASS",
+      "detail": "no Table J in the RAW freeze"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every PLAN 20 figure group is present: E2 (x3), E3, F, H2, I",
+      "verdict": "PASS",
+      "detail": "{\"E2\": 3, \"E3\": 2, \"F\": 12, \"H2\": 1, \"I\": 1}"
+    },
+    {
+      "stage": "E18",
+      "assertion": "the 64 per-cell test predictions and the 16 pooled horizon predictions are present",
+      "verdict": "PASS",
+      "detail": "64 per-cell + 16 pooled"
+    },
+    {
+      "stage": "E18",
+      "assertion": "SHAP importances, registry, audits, the rank perspectives, the five family summaries and all 48 raw value arrays are present",
+      "verdict": "PASS",
+      "detail": "13 shap files + 48 raw arrays"
+    },
+    {
+      "stage": "E18",
+      "assertion": "feature-selection artefacts present: final sets, provenance, correlation decisions, checksums, ANOVA, stability",
+      "verdict": "PASS",
+      "detail": "10 files"
+    },
+    {
+      "stage": "E18",
+      "assertion": "configurations present: final configs, fold winners, cv_plan, SMOTE plan, both fold layers, both inner split sets, split manifest",
+      "verdict": "PASS",
+      "detail": "10 files"
+    },
+    {
+      "stage": "E18",
+      "assertion": "audit artefacts present: ASSERT 10-A..D, the cross-position guard log, AUDIT 09-A, the write-once log, both SHAP audits, the macro cross-check, all four undefined registers, the E06 machinery tests, the E05 hashes, the E03 fingerprints and every stage audit",
+      "verdict": "PASS",
+      "detail": "51 audit files"
+    },
+    {
+      "stage": "E18",
+      "assertion": "results_long.csv written with the 16-column canonical schema in fixed order",
+      "verdict": "PASS",
+      "detail": "17864 rows, 16 columns"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every step value is drawn from the frozen vocabulary",
+      "verdict": "PASS",
+      "detail": "['E09', 'E10', 'E11', 'E12', 'E13', 'E17']"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every scope value is drawn from the frozen vocabulary",
+      "verdict": "PASS",
+      "detail": "['CV_AGGREGATE', 'FINAL', 'OVERALL', 'fold_01', 'fold_02', 'fold_03']"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every class value is drawn from the frozen vocabulary",
+      "verdict": "PASS",
+      "detail": "['Elite', 'Regular', 'Superstar', 'macro']"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every metric_route value is drawn from the frozen vocabulary",
+      "verdict": "PASS",
+      "detail": "['13.1', '13.2.1', '13.2.2', '13.2.3']"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every row carries representation_id = RAW and schema_version = 1.0",
+      "verdict": "PASS",
+      "detail": "all 17864 rows"
+    },
+    {
+      "stage": "E18",
+      "assertion": "E17 rows carry scope CV_AGGREGATE, class macro and route 13.1",
+      "verdict": "PASS",
+      "detail": "96 E17 rows"
+    },
+    {
+      "stage": "E18",
+      "assertion": "all 16 datasets appear in every per-dataset record type",
+      "verdict": "PASS",
+      "detail": "E09/E10/E12 each cover 16 datasets"
+    },
+    {
+      "stage": "E18",
+      "assertion": "traceability: every E10 FINAL row carries its config_id and feature_set_sha",
+      "verdict": "PASS",
+      "detail": "1344 E10 rows"
+    },
+    {
+      "stage": "E18",
+      "assertion": "findings/EXPERIMENT_SUMMARY.md written BEFORE the manifest, so it is itself hashed",
+      "verdict": "PASS",
+      "detail": "present"
+    },
+    {
+      "stage": "E18",
+      "assertion": "the manifest holds one row per file, sorted byte-wise on path, excluding FROZEN.txt and itself",
+      "verdict": "PASS",
+      "detail": "249 artefacts"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every artefact has a recorded producing step",
+      "verdict": "PASS",
+      "detail": "18 distinct steps"
+    },
+    {
+      "stage": "E18",
+      "assertion": "root_sha256 binds the SET MEMBERSHIP; the manifest binds each file CONTENT - two distinct, non-circular quantities",
+      "verdict": "PASS",
+      "detail": "59d366a55effe077fc9441e9..."
+    },
+    {
+      "stage": "E18",
+      "assertion": "every input E19 reads exists INSIDE results/ - no file from elsewhere in the workspace is needed",
+      "verdict": "PASS",
+      "detail": "13 required inputs all present"
+    },
+    {
+      "stage": "E18",
+      "assertion": "results_long.csv is the join key for E19 and carries both representations schema",
+      "verdict": "PASS",
+      "detail": "representation_id + step + dataset_id + algorithm + scope + metric + class"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every collected artefact is byte-identical to its source - no stale, truncated or partial copy",
+      "verdict": "PASS",
+      "detail": "247 of 247 copies verified by digest"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every stage audit postdates the artefacts that stage consumed - the real dependency ordering holds",
+      "verdict": "PASS",
+      "detail": "E11..E17 all ordered after their inputs"
+    },
+    {
+      "stage": "E18",
+      "assertion": "every PASS condition held before FROZEN.txt was written",
+      "verdict": "PASS",
+      "detail": "FROZEN.txt is written LAST and only on a clean run"
+    }
+  ]
+}

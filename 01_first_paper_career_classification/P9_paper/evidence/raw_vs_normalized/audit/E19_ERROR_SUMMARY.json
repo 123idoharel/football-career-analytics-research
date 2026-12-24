@@ -1,0 +1,59 @@
+{
+  "extreme_error_shapes": {
+    "raw_totals": {
+      "A": 38,
+      "B": 174,
+      "C": 168
+    },
+    "normalized_totals": {
+      "A": 49,
+      "B": 184,
+      "C": 168
+    },
+    "delta": {
+      "A": 11,
+      "B": 10,
+      "C": 0
+    },
+    "raw_total_cases": 380,
+    "normalized_total_cases": 401
+  },
+  "player_level": {
+    "n_player_cells": 6736,
+    "correct_in_both": 4688,
+    "raw_wrong_normalized_correct": 266,
+    "raw_correct_normalized_wrong": 301,
+    "wrong_in_both_same_class": 1366,
+    "wrong_in_both_different_class": 115,
+    "net_change_in_correct": -35,
+    "raw_overall_accuracy": 0.7406472684085511,
+    "normalized_overall_accuracy": 0.7354513064133017
+  },
+  "e17": {
+    "boundary": "contextual only; no representation-level inferential test exists or was created",
+    "RAW": {
+      "n_tests": 32,
+      "n_significant_after_holm": 1,
+      "significant_cells": [
+        {
+          "metric": "roc_auc",
+          "dataset_id": "FWD_RS1_3",
+          "friedman_statistic": 17.159999999999997,
+          "p_raw": 0.0006551600624135,
+          "p_holm": 0.0104825609986162
+        }
+      ],
+      "n_nemenyi_runs": 1,
+      "min_p_holm": 0.0104825609986162
+    },
+    "NORMALIZED": {
+      "n_tests": 32,
+      "n_significant_after_holm": 0,
+      "significant_cells": [],
+      "n_nemenyi_runs": 0,
+      "min_p_holm": 0.2280911749680691
+    },
+    "comparison": "both arms find algorithm differences almost entirely non-significant after Holm correction on the shared outer folds; the single RAW exception is not reproduced in the NORMALIZED arm. This is contextual evidence about the ALGORITHM question, not H3."
+  },
+  "direction_definition": "DELTA = NORMALIZED - RAW"
+}

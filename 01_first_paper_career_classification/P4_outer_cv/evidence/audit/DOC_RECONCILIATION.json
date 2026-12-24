@@ -1,0 +1,296 @@
+{
+  "purpose": "methodology reconciliation of executed stages POOL->E09",
+  "n_checks": 48,
+  "n_mismatches": 0,
+  "all_match": true,
+  "checks": [
+    {
+      "doc_section": "AppxB GLOBAL_SEED 42",
+      "documented_claim": "GLOBAL_SEED = 42 in every cell",
+      "match": true,
+      "executed": "['42']"
+    },
+    {
+      "doc_section": "AppxB TEST_FRACTION 0.20",
+      "documented_claim": "realized test fraction is 0.20 after stratified rounding",
+      "match": true,
+      "executed": "TRAIN 1680 / TEST 421 of 2101 = 0.2004"
+    },
+    {
+      "doc_section": "PLAN 8.1 realized counts",
+      "documented_claim": "realized split is TRAIN 1,680 / TEST 421 of N = 2,101",
+      "match": true,
+      "executed": "1680 / 421"
+    },
+    {
+      "doc_section": "PLAN 4.1 / 5",
+      "documented_claim": "16 datasets = 4 positions x 4 horizons",
+      "match": true,
+      "executed": "16"
+    },
+    {
+      "doc_section": "PLAN 5",
+      "documented_claim": "positions are exactly GK, DEF, MID, FWD",
+      "match": true,
+      "executed": "['DEF', 'FWD', 'GK', 'MID']"
+    },
+    {
+      "doc_section": "PLAN 4.1",
+      "documented_claim": "horizons are exactly RS1, RS1_2, RS1_3, RS1_5",
+      "match": true,
+      "executed": "['RS1', 'RS1_2', 'RS1_3', 'RS1_5']"
+    },
+    {
+      "doc_section": "AppxB CANDIDATES per DATASET",
+      "documented_claim": "per-dataset candidate table governs X width in every cell",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc_section": "PLAN 6.1 union fact",
+      "documented_claim": "per-position union GK 30 / DEF 40 / MID 41 / FWD 39",
+      "match": true,
+      "executed": "{'GK': 30, 'DEF': 40, 'MID': 41, 'FWD': 39}"
+    },
+    {
+      "doc_section": "AppxB monotonically nested",
+      "documented_claim": "candidate sets monotonically nested",
+      "match": true,
+      "executed": "True"
+    },
+    {
+      "doc_section": "PLAN 8.2 / AppxB K",
+      "documented_claim": "K = min(10, smallest TRAIN class count); executed K equals E05 plan",
+      "match": true,
+      "executed": "{'DEF_RS1': [10], 'DEF_RS1_2': [10], 'DEF_RS1_3': [10], 'DEF_RS1_5': [10], 'FWD_RS1': [10], 'FWD_RS1_2': [10], 'FWD_RS1_3': [10], 'FWD_RS1_5': [10], 'GK_RS1': [8], 'GK_RS1_2': [8], 'GK_RS1_3': [8], 'GK_RS1_5': [8], 'MID_RS1': [10], 'MID_RS1_2': [10], 'MID_RS1_3': [10], 'MID_RS1_5': [10]}"
+    },
+    {
+      "doc_section": "PLAN 8.2",
+      "documented_claim": "K = 8 for the four GK datasets, 10 for the other twelve",
+      "match": true,
+      "executed": "GK=8, rest=10"
+    },
+    {
+      "doc_section": "PLAN 8.2",
+      "documented_claim": "outer folds total 152 across the 16 datasets",
+      "match": true,
+      "executed": "152"
+    },
+    {
+      "doc_section": "AppxB FOLD_INDEX 0-based",
+      "documented_claim": "fold indices are 0-based and contiguous 0..K-1",
+      "match": true,
+      "executed": "min 0 max 9"
+    },
+    {
+      "doc_section": "AppxB label = index+1",
+      "documented_claim": "fold_label equals index+1, zero-padded",
+      "match": true,
+      "executed": "[('0', 'fold_01'), ('1', 'fold_02'), ('2', 'fold_03')]"
+    },
+    {
+      "doc_section": "PLAN 11.1 / AppxB k_D",
+      "documented_claim": "SMOTE k_neighbors equals the E05 plan in every cell",
+      "match": true,
+      "executed": "{'DEF_RS1': [5], 'DEF_RS1_2': [5], 'DEF_RS1_3': [5], 'DEF_RS1_5': [5], 'FWD_RS1': [5], 'FWD_RS1_2': [5], 'FWD_RS1_3': [5], 'FWD_RS1_5': [5], 'GK_RS1': [4], 'GK_RS1_2': [4], 'GK_RS1_3': [4], 'GK_RS1_5': [4], 'MID_RS1': [5], 'MID_RS1_2': [5], 'MID_RS1_3': [5], 'MID_RS1_5': [5]}"
+    },
+    {
+      "doc_section": "PLAN 11.1",
+      "documented_claim": "k_D = 4 for GK datasets, 5 elsewhere",
+      "match": true,
+      "executed": "GK=4, rest=5"
+    },
+    {
+      "doc_section": "AppxB IMBALANCE ARMS",
+      "documented_claim": "exactly two arms, smote and weight, no none",
+      "match": true,
+      "executed": "['smote', 'weight']"
+    },
+    {
+      "doc_section": "AppxB GRID SIZES",
+      "documented_claim": "LOGREG 8, RF 1440, XGB 480, MLP 72 in every cell",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc_section": "PLAN 12.5",
+      "documented_claim": "the four grids sum to 2,000 per tuning event",
+      "match": true,
+      "executed": "2000"
+    },
+    {
+      "doc_section": "EXEC E08 no trimming",
+      "documented_claim": "every grid walked completely, nothing trimmed or early-stopped",
+      "match": true,
+      "executed": "0 short []"
+    },
+    {
+      "doc_section": "PLAN 13.1 / AppxB TUNING OBJECTIVE",
+      "documented_claim": "one tuning criterion everywhere: inner macro ROC AUC OvR",
+      "match": true,
+      "executed": "inner_macro_roc_auc_ovr present in all 608 cells"
+    },
+    {
+      "doc_section": "PLAN 13.1",
+      "documented_claim": "tuning score lies in [0,1]",
+      "match": true,
+      "executed": "min 0.5184 max 1.0000"
+    },
+    {
+      "doc_section": "PLAN 12",
+      "documented_claim": "exactly four algorithms LOGREG, MLP, RF, XGB",
+      "match": true,
+      "executed": "['LOGREG', 'MLP', 'RF', 'XGB']"
+    },
+    {
+      "doc_section": "PLAN 13.2 / AppxB WINNER",
+      "documented_claim": "winning grid_position lies inside its own grid (0-based)",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc_section": "AppxB config_id format",
+      "documented_claim": "config_id == \"{ALGO}:{grid_position:05d}\" in every winner row",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc_section": "PLAN 13.2",
+      "documented_claim": "tie-break recorded whenever more than one config tied",
+      "match": true,
+      "executed": "125 cells had ties at the top"
+    },
+    {
+      "doc_section": "PLAN 9.1 / AppxB ANOVA",
+      "documented_claim": "plan states f_classif with strict F > 0.4",
+      "match": true,
+      "executed": "F > 0.4 STRICT"
+    },
+    {
+      "doc_section": "PLAN 9.2 / AppxB CORRELATION",
+      "documented_claim": "plan states absolute Pearson with strict |r| > 0.90",
+      "match": true,
+      "executed": "|r| > 0.90 STRICT"
+    },
+    {
+      "doc_section": "AppxB IMPUTATION",
+      "documented_claim": "median imputation with keep_empty_features=True",
+      "match": true,
+      "executed": "documented in EXEC"
+    },
+    {
+      "doc_section": "PLAN 9.3",
+      "documented_claim": "selected set is non-empty and never exceeds candidates",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc_section": "PLAN 9.4 boundary",
+      "documented_claim": "selector output invariant across the grid in every cell",
+      "match": true,
+      "executed": "['True']"
+    },
+    {
+      "doc_section": "PLAN 9.5",
+      "documented_claim": "fold-level selection recorded for stability reporting",
+      "match": true,
+      "executed": "18408 fold feature-set rows"
+    },
+    {
+      "doc_section": "PLAN 4.4",
+      "documented_claim": "all hard leakage assertions true in every cell",
+      "match": true,
+      "executed": "['True']"
+    },
+    {
+      "doc_section": "PLAN 8.1",
+      "documented_claim": "split is player-level, stratified, 12 strata",
+      "match": true,
+      "executed": "documented"
+    },
+    {
+      "doc_section": "PLAN 13.3 sealed test",
+      "documented_claim": "TEST id universe exists and is untouched",
+      "match": true,
+      "executed": "421 test player ids"
+    },
+    {
+      "doc_section": "AppxB PROBABILITY INTEGRITY",
+      "documented_claim": "gate passed in every cell",
+      "match": true,
+      "executed": "['True']"
+    },
+    {
+      "doc_section": "AppxB dtype-aware tol",
+      "documented_claim": "both float64 and float32 occur, so the dtype-aware tol is needed",
+      "match": true,
+      "executed": "{'float64': 304, 'float32': 304}"
+    },
+    {
+      "doc_section": "AppxB NEVER renormalize",
+      "documented_claim": "documents forbid renormalizing to pass the gate",
+      "match": true,
+      "executed": "prohibition present"
+    },
+    {
+      "doc_section": "PLAN 14.2",
+      "documented_claim": "the six documented single-model metrics are aggregated (Accuracy included, descriptive only)",
+      "match": true,
+      "executed": "['accuracy', 'average_precision', 'f1', 'precision', 'recall', 'roc_auc']"
+    },
+    {
+      "doc_section": "PLAN 14.2",
+      "documented_claim": "Accuracy was never used as a selection metric",
+      "match": true,
+      "executed": "tuning objective is macro ROC AUC OvR; accuracy appears only in metrics"
+    },
+    {
+      "doc_section": "PLAN 4.3 / 14.1",
+      "documented_claim": "classes Regular, Elite, Superstar plus macro",
+      "match": true,
+      "executed": "['Elite', 'Regular', 'Superstar', 'macro']"
+    },
+    {
+      "doc_section": "AppxB CO-PRIMARY METRICS",
+      "documented_claim": "both co-primary metrics present as macro aggregates",
+      "match": true,
+      "executed": "macro roc_auc and macro average_precision present"
+    },
+    {
+      "doc_section": "PLAN 14 / EXEC E09",
+      "documented_claim": "mean and SD reported for every aggregate",
+      "match": true,
+      "executed": "mean and sd columns populated"
+    },
+    {
+      "doc_section": "AppxB UNDEFINED METRIC",
+      "documented_claim": "undefined fold metrics counted with effective n, never dropped",
+      "match": true,
+      "executed": "['effective_n']"
+    },
+    {
+      "doc_section": "EXEC E09 no refitting",
+      "documented_claim": "E09 fits no model: it only aggregates outer-validation results",
+      "match": true,
+      "executed": "e09_results.py docstring asserts it"
+    },
+    {
+      "doc_section": "PLAN 13.3",
+      "documented_claim": "no final-model artefact exists yet (E10 not started)",
+      "match": true,
+      "executed": "no e10 / final_model artefacts"
+    },
+    {
+      "doc_section": "PLAN 15-19",
+      "documented_claim": "no H1/H2/H3, SHAP or statistical-test artefact yet",
+      "match": true,
+      "executed": "no downstream analysis artefacts"
+    },
+    {
+      "doc_section": "PLAN 7",
+      "documented_claim": "this run is the RAW representation, per RUN_IDENTITY.json",
+      "match": true,
+      "executed": "RAW (unadjusted representation)"
+    }
+  ]
+}

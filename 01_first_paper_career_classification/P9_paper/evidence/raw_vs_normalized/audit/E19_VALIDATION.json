@@ -1,0 +1,133 @@
+{
+  "utc": "2026-10-20T19:53:30Z",
+  "n_gates": 20,
+  "n_pass": 20,
+  "n_fail": 0,
+  "verdict": "PASS",
+  "raw_root_sha256": "01075d5141587b274587cbe5fc5ebe3c87b9e6cb1a545c69fea7f6307960b4a5",
+  "normalized_root_sha256": "5b236cb66fb2f9d13eada19f9e6028d5bb938279d042494176e5fd65e071e10f",
+  "h3_label": "mixed / partial evidence",
+  "direction_definition": "DELTA = NORMALIZED - RAW",
+  "gates": [
+    {
+      "gate_id": "V01",
+      "gate": "RAW freeze root still equals the expected current root",
+      "verdict": "PASS",
+      "detail": "01075d5141587b274587cbe5fc5ebe3c87b9e6cb1a545c69fea7f6307960b4a5 (249 artefacts)"
+    },
+    {
+      "gate_id": "V02",
+      "gate": "NORMALIZED freeze root still equals the expected current root",
+      "verdict": "PASS",
+      "detail": "5b236cb66fb2f9d13eada19f9e6028d5bb938279d042494176e5fd65e071e10f (168 artefacts)"
+    },
+    {
+      "gate_id": "V03",
+      "gate": "no source frozen file was modified by E19",
+      "verdict": "PASS",
+      "detail": "RAW 249/249 digests verified, NORMALIZED 168/168 digests verified, 0 mismatches"
+    },
+    {
+      "gate_id": "V04",
+      "gate": "no E19 output was written into either freeze",
+      "verdict": "PASS",
+      "detail": "0 files matching *E19* or *TABLE_J* under either e18_freeze/results/"
+    },
+    {
+      "gate_id": "V05",
+      "gate": "all 64 matched cell pairs present for both co-primary metrics",
+      "verdict": "PASS",
+      "detail": "{'average_precision': 64, 'roc_auc': 64}; no duplicate (dataset_id, algorithm) within a metric"
+    },
+    {
+      "gate_id": "V06",
+      "gate": "all 16 overall-horizon pairs present for both co-primary metrics, the AP baseline and pooled Macro F1",
+      "verdict": "PASS",
+      "detail": "{'average_precision_baseline_strat': 16, 'average_precision_strat': 16, 'pooled_f1': 16, 'roc_auc_strat': 16}"
+    },
+    {
+      "gate_id": "V07",
+      "gate": "no duplicate E19 scientific keys in the machine-readable comparison table",
+      "verdict": "PASS",
+      "detail": "1152 paired rows, 0 duplicate keys on comparison_level+canonical_metric_id+metric_route+dataset_id+position+horizon+algorithm+class"
+    },
+    {
+      "gate_id": "V08",
+      "gate": "no mandatory pair is unmatched (every published comparison has both sides)",
+      "verdict": "PASS",
+      "detail": "0 rows with a missing RAW or NORMALIZED value"
+    },
+    {
+      "gate_id": "V09",
+      "gate": "every published delta equals NORMALIZED minus RAW, and the direction is never reversed",
+      "verdict": "PASS",
+      "detail": "6 numeric tables re-derived to 1e-12; 10 distinct direction labels, 0 declaring a reversed or undeclared direction"
+    },
+    {
+      "gate_id": "V10",
+      "gate": "AP baselines are carried wherever the protocol requires them",
+      "verdict": "PASS",
+      "detail": "16/16 overall-horizon AP comparisons carry both baselines and both lifts; baselines identical to 1e-9 in 16/16 (max |difference| 3.6e-13)"
+    },
+    {
+      "gate_id": "V11",
+      "gate": "every Table J row points at an existing detail table",
+      "verdict": "PASS",
+      "detail": "61 Table J rows, 0 broken detail references"
+    },
+    {
+      "gate_id": "V12",
+      "gate": "every figure exists and traces to an existing E19 table; no undocumented figure",
+      "verdict": "PASS",
+      "detail": "10 figures, 0 broken references, 0 undocumented files on disk"
+    },
+    {
+      "gate_id": "V13",
+      "gate": "all 33 harmonization mappings still valid and the validator still reports 40 PASS / 0 FAIL",
+      "verdict": "PASS",
+      "detail": "33 mappings ({'E12': 12, 'E13': 8, 'E11': 7, 'E17': 6}), 25 exact / 8 transformed, pre-registered ['E11-03', 'E11-05', 'E11-06', 'E11-07'], validator 40 PASS / 0 FAIL"
+    },
+    {
+      "gate_id": "V14",
+      "gate": "no H3 result is derived from an unmapped or semantically incompatible quantity",
+      "verdict": "PASS",
+      "detail": "all compared quantities are either identical metric identities (E09/E10) or one of the four pre-registered crosswalk mappings; co-primary set = ['average_precision', 'average_precision_baseline_strat', 'average_precision_strat', 'roc_auc', 'roc_auc_strat']"
+    },
+    {
+      "gate_id": "V15",
+      "gate": "no TEST model re-evaluation occurred: both write-once logs still hold exactly 64 entries",
+      "verdict": "PASS",
+      "detail": "RAW log 64 entries / 64 prediction files; NORMALIZED log 64 / 64; both logs are inside the verified manifests (V03), so any new evaluation would have broken the root"
+    },
+    {
+      "gate_id": "V16",
+      "gate": "no existing H1 / H2 / H2B result was altered",
+      "verdict": "PASS",
+      "detail": "the 6 frozen findings documents are inside the verified manifests (V03); the two h2b_market_valuation/ trees were read only - newest file there predates the first E19 script"
+    },
+    {
+      "gate_id": "V17",
+      "gate": "the H3 label is one of the three pre-specified PLAN 19.4 strings and no inferential test was added",
+      "verdict": "PASS",
+      "detail": "H3_LABEL = 'mixed / partial evidence'; inferential representation-level test: NONE"
+    },
+    {
+      "gate_id": "V18",
+      "gate": "no representation-level p-value or confidence interval was invented",
+      "verdict": "PASS",
+      "detail": "0 forbidden columns across 46 E19 tables"
+    },
+    {
+      "gate_id": "V19",
+      "gate": "every E19 table carries direction / route / source / basis metadata",
+      "verdict": "PASS",
+      "detail": "46 tables checked, 0 without any identity column"
+    },
+    {
+      "gate_id": "V20",
+      "gate": "H2B is kept outside the E19 comparison and outside the H3 decision",
+      "verdict": "PASS",
+      "detail": "0 H2B tables inside tables/, 0 H2B rows in the E19 comparison table; the paired H2B comparison lives in supplementary/ and is labelled not part of the H3 decision rule"
+    }
+  ]
+}

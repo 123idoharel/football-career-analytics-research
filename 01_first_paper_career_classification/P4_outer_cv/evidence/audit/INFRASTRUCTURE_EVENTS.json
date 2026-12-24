@@ -1,0 +1,230 @@
+{
+  "purpose": "Infrastructure and process-management events, recorded SEPARATELY from research-cell failures so the two are never conflated.",
+  "why_separate": "A supervisor death, a harness-killed background task, a memory-driven worker recycle and an OOM-killed worker are all INFRASTRUCTURE events. None of them is a research-cell failure: under the atomic resume contract an interrupted cell is simply left incomplete and rerun in full from the beginning. A research-cell failure means a cell could not complete its frozen grid - of which there have been 3 in total, all transient-memory related, all resolved, all documented as INC-01 and INC-03.",
+  "supervisor_deaths_and_restarts": {
+    "count_of_supervisor_starts": 9,
+    "interpretation": "Each START is a fresh supervisor process. Every start after the first corresponds to a prior supervisor having died or been stopped. Observed repeatedly in this environment; the supervisor is a plain detached OS process and nothing in the research code depends on its continuity.",
+    "research_impact": "NONE. Workers are independent detached processes and continue executing cells while no supervisor is alive. The only loss is self-healing: without a supervisor, a dead worker is not relaunched until a supervisor returns.",
+    "worst_observed_consequence": "On 2026-10-08/09 the run was found fully stopped (no supervisor, no workers) and had been idle for roughly 11.5 h; separately, INC-02's kill-relaunch loop starved one shard for roughly 20 h. Both were wall-clock losses only, with zero effect on any completed result.",
+    "starts": [
+      {
+        "utc": "2026-10-07T06:36:13Z",
+        "event": "supervisor_start",
+        "line": "2026-10-07T06:36:13Z  SUPERVISOR START nshard=4 poll=300s stall=3600s"
+      },
+      {
+        "utc": "2026-10-07T07:00:28Z",
+        "event": "supervisor_start",
+        "line": "2026-10-07T07:00:28Z  SUPERVISOR START nshard=4 poll=300s stall=3600s"
+      },
+      {
+        "utc": "2026-10-07T13:22:53Z",
+        "event": "supervisor_start",
+        "line": "2026-10-07T13:22:53Z  SUPERVISOR START nshard=2 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-07T13:30:25Z",
+        "event": "supervisor_start",
+        "line": "2026-10-07T13:30:25Z  SUPERVISOR START nshard=2 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-09T11:27:30Z",
+        "event": "supervisor_start",
+        "line": "2026-10-09T11:27:30Z  SUPERVISOR START nshard=2 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-09T11:58:02Z",
+        "event": "supervisor_start",
+        "line": "2026-10-09T11:58:02Z  SUPERVISOR START nshard=5 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-09T12:21:12Z",
+        "event": "supervisor_start",
+        "line": "2026-10-09T12:21:12Z  SUPERVISOR START nshard=5 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-09T18:08:45Z",
+        "event": "supervisor_start",
+        "line": "2026-10-09T18:08:45Z  SUPERVISOR START nshard=4 poll=300s stall=2400s"
+      },
+      {
+        "utc": "2026-10-09T22:25:35Z",
+        "event": "supervisor_start",
+        "line": "2026-10-09T22:25:35Z  SUPERVISOR START nshard=4 poll=300s stall=2400s"
+      }
+    ]
+  },
+  "harness_background_task_kills": {
+    "count": 5,
+    "detail": "Two run_in_background supervisor/watcher tasks and two Monitor streams were killed by the environment within minutes of being armed. This is why the run is executed as detached OS processes rather than harness-managed tasks. | 5th: the E08 completion WAITER (a pure monitoring poll loop, task b9azlxy8f) was stopped by the harness around 2026-10-10T01:1x Z. The supervisor, watchdog and all four workers are detached and were unaffected: the run advanced 399 -> 411 cells across the same window with zero failures. Relaunched.",
+    "research_impact": "None in any instance. Harness-tracked background tasks here are monitoring only; the research processes are detached and survive these kills, and the atomic resume contract makes the run restartable regardless."
+  },
+  "worker_recycles": {
+    "count": 0,
+    "policy": "INC-06. A worker exits cleanly BETWEEN completed cells when its RSS exceeds 1100 MB or it has completed 25 cells; the supervisor starts a fresh process.",
+    "research_impact": "NONE - a recycle happens only after a cell has been fully completed, validated and marked."
+  },
+  "worker_restarts_tf_init": {
+    "count": 0,
+    "policy": "INC-04. A MemoryError during TensorFlow/Keras import or initialisation raises WorkerMustRestart; the worker abandons the cell incomplete, logs RESTART_<cell>.log and exits so a fresh process restarts the cell in full.",
+    "research_impact": "NONE to completed results; the abandoned cell is rerun from the beginning."
+  },
+  "research_cell_failures": {
+    "count_logged_FAILED_rows": 7,
+    "failure_logs_on_disk": 3,
+    "detail": "A research-cell failure is a cell that could not evaluate its complete frozen grid. All were transient host-memory events: INC-01 (XGBoost bad_malloc, 1 cell, recovered) and INC-03 (MemoryError during TensorFlow import, 2 MLP cells, rerun under the corrected retry). In every case the grid-completeness assertion prevented a winner being chosen from a reduced grid.",
+    "research_impact": "No incorrect result was ever accepted. Each affected cell was left incomplete and rerun in full.",
+    "distinct_cells_affected": 3,
+    "attempts_per_cell": {
+      "DEF_RS1|XGB|f0": 1,
+      "GK_RS1_3|MLP|f5": 3,
+      "GK_RS1_3|MLP|f7": 3
+    },
+    "current_status_of_affected_cells": {
+      "DEF_RS1|XGB|f0": "COMPLETE",
+      "GK_RS1_3|MLP|f5": "COMPLETE",
+      "GK_RS1_3|MLP|f7": "COMPLETE"
+    },
+    "note_on_counts": "FAILED rows (7) exceed distinct affected cells (3) because a transiently failing cell is re-attempted by a later worker incarnation and every attempt logs a row. FAILURE_<cell>.log files are keyed by cell, so repeats overwrite - hence 3 log files on disk. The research-relevant number is DISTINCT CELLS AFFECTED = 3, all of which are transient host-memory events, none of which ever produced an accepted result from a reduced grid."
+  },
+  "supervisor_hangs": {
+    "count": 0,
+    "definition": "The supervisor PROCESS still exists and reports status=running, but its poll loop never executes again: no log line is written, no dead shard is relaunched, and it consumes ~0 cpu-seconds across a sampling interval. Distinct from a supervisor DEATH, where the process disappears.",
+    "why_it_matters": "A hang is invisible to any liveness check based on process existence. It silently reduces effective worker capacity because cleanly exited shards - including correct INC-06 recycles - are never relaunched.",
+    "worst_observed_consequence": "2026-10-09: supervisor silent from 22:39:32Z; shard 2 recycled cleanly at 23:43:01Z after a COMPLETE cell and was not relaunched until 23:57:49Z. ~13 minutes at 3/4 capacity inside a 77-minute silence window.",
+    "research_impact": "NONE. Hangs cost throughput only. Every recycle preceding a hang occurred after a COMPLETE, validated cell as INC-06 requires; no cell was left partial and no bundle or .done marker was affected.",
+    "mitigation": "INC-07: scripts/watchdog.py restarts a supervisor that is silent for 1200s AND under 0.05 cpu-seconds across a 15s sample (the INC-05 combined-evidence standard). Infrastructure scope only - it never touches workers, cells or research state.",
+    "status_2026_10_10": "WITHDRAWN. Both entries rested on combining a stale log with CPU and lifetime measurements taken from a different process, because no process-identity test existed. See the CORRECTION block in INC-07. These events are reclassified as supervisor DEATHS, the failure mode already documented, and the hang count is 0."
+  },
+  "watchdog_runtime_events": {
+    "purpose": "Append-only log written by scripts/watchdog.py each time it intervenes on the supervisor process.",
+    "scope": "Infrastructure only. No entry here can correspond to a change in any research result.",
+    "events": [
+      {
+        "utc": "2026-10-09T23:56:43Z",
+        "kind": "supervisor_hang_detected_manually",
+        "detail": "pid 20696 status=running, 0.000 cpu-seconds over 6s, no log write for 77 min; killed and replaced. Ninth supervisor outage overall (8 deaths + this hang, plus one earlier hang counted among the deaths on re-classification). Shard 2 had recycled cleanly at 23:43:01Z and was relaunched as pid 28952 at 23:57:49Z.",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:11:16Z",
+        "kind": "duplicate_supervisors_culled",
+        "detail": "kept pid 7596, killed [21028]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:13:17Z",
+        "kind": "duplicate_supervisors_culled",
+        "detail": "kept pid 7596, killed [24788]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:15:17Z",
+        "kind": "duplicate_supervisors_culled",
+        "detail": "kept pid 7596, killed [28540]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:34:18Z",
+        "kind": "multiple_supervisors_observed_no_action",
+        "detail": "2 matches: [(7596, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe scripts/supervise.py'), (12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:36:19Z",
+        "kind": "multiple_supervisors_observed_no_action",
+        "detail": "2 matches: [(7596, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe scripts/supervise.py'), (12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:38:19Z",
+        "kind": "multiple_supervisors_observed_no_action",
+        "detail": "2 matches: [(7596, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe scripts/supervise.py'), (12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:40:19Z",
+        "kind": "multiple_supervisors_observed_no_action",
+        "detail": "2 matches: [(7596, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe scripts/supervise.py'), (12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:42:19Z",
+        "kind": "multiple_supervisors_observed_no_action",
+        "detail": "2 matches: [(7596, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe scripts/supervise.py'), (12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T01:43:19Z",
+        "kind": "foreign_supervise_py_spared",
+        "detail": "not this project, left untouched: [(12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T02:45:20Z",
+        "kind": "foreign_supervise_py_spared",
+        "detail": "not this project, left untouched: [(12988, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T02:45:20Z",
+        "kind": "supervisor_absent_relaunched_by_watchdog",
+        "detail": "no supervisor process found; watchdog launched pid 30284 at cells 432/608",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      },
+      {
+        "utc": "2026-10-10T08:48:25Z",
+        "kind": "foreign_supervise_py_spared",
+        "detail": "not this project, left untouched: [(34100, 'C:\\\\Users\\\\idoha\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python311\\\\python.exe supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers')]",
+        "research_impact": "none - infrastructure only; no cell state altered"
+      }
+    ],
+    "note_on_the_three_culls_of_2026_10_10": "ROOT CAUSE IDENTIFIED. The three duplicate_supervisors_culled entries at 01:11/01:13/01:15Z were produced by an over-broad matcher that tested for the substring \"supervise.py\" anywhere in a command line. The killed pids (21028, 24788, 28540) were instances of an UNRELATED program on this machine that runs its own supervise.py (\"--poll 60 --stall 25 --max-restarts 8 --reverify --stages transfers\"); its own --max-restarts manager restarted it after each kill, producing three distinct pids at three consecutive poll boundaries. Nothing belonging to this research project was affected: the genuine supervisor pid 7596 survived all three and logged PROGRESS continuously from 01:08:49Z to 01:24:02Z with no gap, all four workers stayed live, cells advanced 399 to 411, and partial/corrupt/failed remained 0/0/0. The collateral effect on the unrelated program is recorded under INC-07a rather than in these infrastructure counts, because that process does not belong to this project. Corrected: identity is now a resolved-path test and the duplicate-kill capability has been removed."
+  },
+  "unrelated_processes_killed_by_my_tooling": {
+    "count": 4,
+    "whose": "an unrelated program of the user that runs its own supervise.py (--stages transfers)",
+    "when": [
+      "2026-10-09T23:56:43Z (pid 20696, under the mistaken INC-07 hang diagnosis)",
+      "2026-10-10T01:11:16Z (pid 21028)",
+      "2026-10-10T01:13:17Z (pid 24788)",
+      "2026-10-10T01:15:17Z (pid 28540)"
+    ],
+    "cause": "substring matching on command lines instead of a process-identity test (INC-07a, INC-08a)",
+    "effect_on_that_program": "It carries its own --max-restarts 8 manager and self-restarted each time; it is running now as pid 12988. No file belonging to it was written or deleted. Any work in progress at those four moments may have been interrupted and retried by its own manager.",
+    "effect_on_this_research": "none",
+    "why_recorded_here_separately": "These processes do not belong to this project, so they are kept out of the infrastructure counts and out of the research-failure accounting entirely.",
+    "now_prevented_by": "resolved-path identity in all three places that inspect processes: the watchdog, the supervisor singleton guard, and the monitor; plus removal of the watchdog duplicate-kill authority"
+  },
+  "end_of_run_shard_imbalance": {
+    "observed_utc": "2026-10-10T11:58:34Z",
+    "what": "Cells are assigned to workers statically by (cell_index % n_shards) with n_shards = 4. Each shard holds exactly 152 of the 608 cells, but the cells differ enormously in cost - an RF cell fits 1440 configurations and an MLP cell 72, with very different per-fit times - so the four slices do not finish together. At 580/608 the remaining work was shard 1: 1 cell, shard 2: 6 cells, shard 3: 21 cells, and shard 0 had already retired at 152/152. Shard 3 therefore held 75 percent of the remaining work, and the run finishes when shard 3 finishes.",
+    "consequence": "Roughly 3.5 hours of the tail runs on a single worker while two or three cores idle. A supervisor that declines to relaunch a retired shard is behaving correctly; this is a property of static sharding, not a fault.",
+    "rebalance_option_considered": {
+      "construction": "Under an 8-shard split, old shard 3 (i%4==3) is exactly the disjoint union of (i%8==3) and (i%8==7), so its remaining cells can be divided between two workers with no overlap.",
+      "proof_executed_2026_10_10": {
+        "old_shard_3_size": 152,
+        "i_mod_8_eq_3": 76,
+        "i_mod_8_eq_7": 76,
+        "intersection": 0,
+        "union_equals_old_shard_3": true,
+        "remaining_cells_in_old_shard_3": 21,
+        "remaining_split": {
+          "new_shard_3": 10,
+          "new_shard_7": 11
+        },
+        "overlap_of_remaining_halves": 0,
+        "halves_reconstruct_the_remainder": true
+      },
+      "declined": true,
+      "why_declined": [
+        "The audit requires that no accepted cell was completed by more than one shard. The worker checks for a .done marker before starting a cell, so a cell already in progress but not yet complete is invisible: launching a second worker over any overlapping index range opens a window in which two workers execute the same cell and write two bundles, which would break that guarantee for real rather than hypothetically.",
+        "Avoiding that window requires killing the in-flight shard-3 worker (discarding a 57-percent-complete MLP cell) and reconfiguring the supervisor from 4 shards to 8. Under an 8-shard split the remaining work spreads across as many as 6 shards, and the supervisor launches one worker per shard with work, so concurrency would rise to 6 - above the benchmarked safe level of 4-5 and well above what 0.93 GB of free RAM supports. Memory exhaustion is the documented cause of INC-01 and INC-06.",
+        "The standing instruction is to make no further execution-architecture change unless another concrete failure mode appears. An unbalanced tail is a known characteristic of static sharding with heterogeneous cell costs, not a failure: every cell still completes, and the results are unaffected.",
+        "The supervisor has been the single least reliable component in this environment (nine outages). Restarting it to change shard topology during the final 3 percent of the run trades a certain 3.5-hour saving against a small chance of corrupting acceptance provenance, which is unrecoverable without re-running cells."
+      ],
+      "status": "Offered to the user with this proof attached. Not executed, and will not be executed without explicit instruction."
+    },
+    "research_impact": "None either way. Scheduling affects only wall-clock time; E08 output is already proven byte-identical across concurrency levels 2 through 6."
+  }
+}

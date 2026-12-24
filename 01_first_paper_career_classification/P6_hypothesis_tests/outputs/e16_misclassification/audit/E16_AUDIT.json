@@ -1,0 +1,99 @@
+{
+  "stage": "E16",
+  "title": "Misclassification analysis",
+  "n_assertions": 15,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E16",
+      "assertion": "SHAP arrays available for all 48 RF/XGB/MLP cells",
+      "verdict": "PASS",
+      "detail": "48 cells"
+    },
+    {
+      "stage": "E16",
+      "assertion": "all 64 (dataset, algorithm) cells examined, including LOGREG",
+      "verdict": "PASS",
+      "detail": "64"
+    },
+    {
+      "stage": "E16",
+      "assertion": "error rates recorded for every (cell, shape): 64 x 3 = 192 rows",
+      "verdict": "PASS",
+      "detail": "192"
+    },
+    {
+      "stage": "E16",
+      "assertion": "percentages use the REALIZED test size of that dataset as the denominator",
+      "verdict": "PASS",
+      "detail": "n_test ranges 27..163"
+    },
+    {
+      "stage": "E16",
+      "assertion": "every shape-A case also appears as shape C - the overlap is kept, never de-duplicated",
+      "verdict": "PASS",
+      "detail": "A=38 B=174 C=168; A is a subset of C: True"
+    },
+    {
+      "stage": "E16",
+      "assertion": "every row carries its shape label",
+      "verdict": "PASS",
+      "detail": "380 case rows"
+    },
+    {
+      "stage": "E16",
+      "assertion": "shap_drivers is EXACTLY the literal \"SHAP = N/A\" for every LOGREG row",
+      "verdict": "PASS",
+      "detail": "137 LOGREG case rows"
+    },
+    {
+      "stage": "E16",
+      "assertion": "shap_drivers is non-empty for every RF/XGB/MLP row",
+      "verdict": "PASS",
+      "detail": "243 RF/XGB/MLP case rows"
+    },
+    {
+      "stage": "E16",
+      "assertion": "Logistic Regression was NOT added to the SHAP experiment to fill this column",
+      "verdict": "PASS",
+      "detail": "LOGREG carries probabilities and feature values but no attribution, and the absence is recorded explicitly"
+    },
+    {
+      "stage": "E16",
+      "assertion": "every case carries the player value for EVERY feature in that dataset final set",
+      "verdict": "PASS",
+      "detail": "checked on all 380 rows"
+    },
+    {
+      "stage": "E16",
+      "assertion": "one readable case file per case",
+      "verdict": "PASS",
+      "detail": "380 case files"
+    },
+    {
+      "stage": "E16",
+      "assertion": "every interpretation carries a \"descriptive only\" marker",
+      "verdict": "PASS",
+      "detail": "the Reading section of every case file"
+    },
+    {
+      "stage": "E16",
+      "assertion": "Figure H2 written with counts as a percentage of the realized test set",
+      "verdict": "PASS",
+      "detail": "H2_error_counts.png"
+    },
+    {
+      "stage": "E16",
+      "assertion": "no model was refitted, altered, re-tuned or re-evaluated",
+      "verdict": "PASS",
+      "detail": "stored E10 predictions and stored E14 SHAP values only"
+    },
+    {
+      "stage": "E16",
+      "assertion": "error cases never feed back into feature selection, model selection or reporting choices",
+      "verdict": "PASS",
+      "detail": "this stage writes only descriptive artefacts"
+    }
+  ]
+}

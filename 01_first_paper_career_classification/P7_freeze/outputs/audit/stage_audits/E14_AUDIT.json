@@ -1,0 +1,111 @@
+{
+  "stage": "E14",
+  "title": "SHAP over the 48 frozen RF/XGB/MLP final models",
+  "n_assertions": 17,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E14",
+      "assertion": "all 48 SHAP cells accepted (16 datasets x RF/XGB/MLP)",
+      "verdict": "PASS",
+      "detail": "48 of 48"
+    },
+    {
+      "stage": "E14",
+      "assertion": "Logistic Regression is absent from the SHAP workload (PLAN 17.2)",
+      "verdict": "PASS",
+      "detail": "['MLP', 'RF', 'XGB']"
+    },
+    {
+      "stage": "E14",
+      "assertion": "AUDIT 13-A passes for ALL 48 instances (members, order, checksum)",
+      "verdict": "PASS",
+      "detail": "48/48 PASS"
+    },
+    {
+      "stage": "E14",
+      "assertion": "AUDIT 13-B hard gate (atol=rtol=1e-2) passes for all 48",
+      "verdict": "PASS",
+      "detail": "worst max_abs_diff 3.783e-04"
+    },
+    {
+      "stage": "E14",
+      "assertion": "diagnostic band (atol=1e-6, rtol=1e-5) recorded; a breach warns and is not a stop",
+      "verdict": "PASS",
+      "detail": "45 of 48 within the diagnostic band"
+    },
+    {
+      "stage": "E14",
+      "assertion": "the resolved explainer class is recorded for all 48 and never overridden",
+      "verdict": "PASS",
+      "detail": "resolved: ['PermutationExplainer']"
+    },
+    {
+      "stage": "E14",
+      "assertion": "the background is SHAP's own 100-row auto-subsample of the 80% training rows",
+      "verdict": "PASS",
+      "detail": "100 rows in all 48"
+    },
+    {
+      "stage": "E14",
+      "assertion": "every cell applied ONLY already-fitted deterministic steps, with every resampler skipped",
+      "verdict": "PASS",
+      "detail": "applied sets: [('impute', 'select'), ('impute', 'select', 'scale')]"
+    },
+    {
+      "stage": "E14",
+      "assertion": "SMOTE was never applied at transform time; it was skipped wherever present",
+      "verdict": "PASS",
+      "detail": "17 cells had a sampler to skip"
+    },
+    {
+      "stage": "E14",
+      "assertion": "the helper is bit-identical to the literal pipe[:-1].transform on every arm where that call IS legal",
+      "verdict": "PASS",
+      "detail": "36 legal, 36 identical"
+    },
+    {
+      "stage": "E14",
+      "assertion": "the illegal-slice cells are exactly the RF|smote and XGB|smote shapes, as documented",
+      "verdict": "PASS",
+      "detail": "12 illegal-slice cells: ['RF', 'XGB']"
+    },
+    {
+      "stage": "E14",
+      "assertion": "importance_sum equals the sum of the three class columns in every row",
+      "verdict": "PASS",
+      "detail": "1452 rows, 0 offenders"
+    },
+    {
+      "stage": "E14",
+      "assertion": "one importance row per (cell, selected feature) across all 48 cells",
+      "verdict": "PASS",
+      "detail": "1452 rows"
+    },
+    {
+      "stage": "E14",
+      "assertion": "the complete raw SHAP artefact is retained for E15 and E16 (values, base_values, feature_names, row ids, importance)",
+      "verdict": "PASS",
+      "detail": "48 .npz files"
+    },
+    {
+      "stage": "E14",
+      "assertion": "Figure F written for every algorithm x position: 3 x 4 = 12 panels covering all four horizons each",
+      "verdict": "PASS",
+      "detail": "12 figures"
+    },
+    {
+      "stage": "E14",
+      "assertion": "Top-5 per cell recorded for all 48 cells",
+      "verdict": "PASS",
+      "detail": "240 rows"
+    },
+    {
+      "stage": "E14",
+      "assertion": "no model was refitted and SHAP never informed feature or model selection (PLAN 17.2)",
+      "verdict": "PASS",
+      "detail": "models loaded read-only from E10; selection came from E07/E10 only"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+stage,gate,verdict,detail
+INPUT,E04 TEST id set readable,PASS,421 ids
+INPUT,E07 final_feature_sets.json readable for 16 datasets,PASS,16
+E11,file present: pooled_hardlabel_metrics.csv,PASS,
+E11,file present: position_stratified_auc.csv,PASS,
+E11,file present: position_stratified_ap.csv,PASS,
+E11,file present: overall_horizon_metrics_macro.csv,PASS,
+E11,file present: assert_10A_10D.csv,PASS,
+E11,"ASSERT 10-A..10-D recorded for all 16 (horizon, algorithm) combos",PASS,16
+E11,every recorded assertion verdict is PASS,PASS,0 non-PASS
+E11,all four assertion names present per combo,PASS,"['ASSERT 10-A: pooled wyscout_id is unique', 'ASSERT 10-B: set(pooled ids) == TEST id set in SPLIT_MANIFEST', 'ASSERT 10-C: len(pooled) == number of unique TEST ids', 'ASSERT 10-D: pooled class totals == manifest TEST class totals']"
+E11,every AP row carries its baseline_strat,PASS,0 rows missing a baseline
+E11,AP rows are labelled route 13.2.3,PASS,['13.2.3']
+E11,every AP row names a single position,PASS,[]
+E11,AUC rows are labelled route 13.2.2,PASS,['13.2.2']
+E11,w == n_pos * n_neg in every AUC row,PASS,0 violations
+E11,pooled hard-label rows are labelled route 13.2.1,PASS,['13.2.1']
+E11,cross_position_guard_test.log present,PASS,
+E11,pooled_predictions holds 16 files,PASS,16
+E11,every pooled file holds the TEST id set exactly once,PASS,0 violations []
+E12,per-dataset ranking uses route 13.1 only,PASS,['13.1']
+E12,per-dataset ranking covers 16 datasets x 4 algorithms per metric,PASS,ok
+E12,"every rank lies in [1,4]",PASS,0 violations
+E12,co-primary overall rankings use route 13.2.2 / 13.2.3,PASS,0 violations []
+E12,no single metric mixes routes,PASS,[]
+E12,overall-horizon routes in use,RECORDED,"{'13.2.1': ['pooled_accuracy', 'pooled_f1', 'pooled_precision', 'pooled_recall'], '13.2.2': ['macro_roc_auc_strat'], '13.2.3': ['macro_average_precision_strat']}"
+E12,win_summary.csv present,PASS,
+E13,file present: horizon_performance_overall.csv,PASS,
+E13,file present: horizon_deltas.csv,PASS,
+E13,file present: direction_consistency.csv,PASS,
+E13,file present: monotonicity_observed.csv,PASS,
+E13,file present: coprimary_disagreement.csv,PASS,
+E13,"every delta row carries a direction in {+,-,0}",PASS,"['+', '-', '0']"
+E13,"three contrasts per (level, algorithm, metric)",PASS,ok
+E13,"every delta RECOMPUTED as v(RS1_x) - v(RS1), within 1e-9",PASS,"828 recomputed, 0 source rows unavailable"
+E13,direction agrees with the sign of the recomputed delta,PASS,828 rows
+E13,every overall AP row carries its baseline,PASS,0 AP rows missing a baseline
+E13,H1_FINDINGS states exactly one of the three frozen labels,PASS,['consistent evidence supporting H1']
+E14,AUDIT 13-A recorded for all 48 instances,PASS,48 rows
+E14,AUDIT 13-A names_match_e07 true for all 48,PASS,0 failures
+E14,AUDIT 13-A order_match_e07 true for all 48,PASS,0 failures
+E14,AUDIT 13-A checksum_match true for all 48,PASS,0 failures
+E14,n_cols equals your E07 set size in every instance,PASS,0 mismatches
+E14,AUDIT 13-B recorded for all 48,PASS,48
+E14,AUDIT 13-B HARD gate passes for all 48,PASS,0 failures
+E14,"diagnostic-band breaches (recorded, NOT a stop)",RECORDED,0
+E14,the explainer registry covers all 48,PASS,48 rows
+E14,every registry row records a resolved explainer class,PASS,ok
+E14,resolved explainer classes,RECORDED,{'PermutationExplainer': 48}
+E14,shap_importance has no LOGREG row,PASS,0 LOGREG rows
+E14,importance_sum equals the sum of the three class columns,PASS,0 violations []
+E14,every explained feature is in that dataset E07 final set,PASS,0 violations []
+E14,shap_values holds 48 .npz files,PASS,48
+E15,the family map holds exactly 65 candidates,PASS,65
+E15,the family map agrees with the frozen taxonomy v2 for all 65,PASS,0 disagreements
+E15,family sizes are 22 / 17 / 13 / 6 / 5 / 2,PASS,"{'ADVANCED_PERFORMANCE': 17, 'TRADITIONAL_OUTPUT': 22, 'PHYSICAL_DEMOGRAPHIC': 2, 'CONTEXT_EXPOSURE': 6, 'DEVELOPMENT_TREND': 13, 'MARKET_VALUATION': 5}"
+E15,Component D membership is exactly the 16 frozen features,PASS,16 members; symmetric diff []
+E15,all four Component D sub-domains are present,PASS,"['competition_tier_development', 'market_value_development', 'professional_development', 'role_development']"
+E15,"within-cell ranks cover the 48 (position, horizon, algorithm) cells",PASS,48
+E15,no LOGREG row in the within-cell ranks,PASS,ok
+E15,"every percentile lies in [0,1]",PASS,0 violations
+E15,"percentile == 1 - (rank-1)/(n_cell-1), recomputed",PASS,0 violations []
+E15,no feature is ranked in a cell where it was ineligible,PASS,0 violations []
+E15,family summary present: family_topk_frequency.csv,PASS,
+E15,family summary present: family_rank_percentile_summary.csv,PASS,
+E15,family summary present: advanced_vs_traditional_contrast.csv,PASS,
+E15,family summary present: contrast_consistency.csv,PASS,
+E15,family summary present: family_selection_frequency.csv,PASS,
+E15,H2_FINDINGS names Component A and Component D (the amended H2),PASS,A True · D True
+E15,H2_FINDINGS reports the development sub-domains,PASS,sub-domain mentions: 4 of 4
+E15,H2_FINDINGS uses only the three frozen labels,PASS,"['consistent evidence supporting H2', 'mixed evidence', 'no evidence supporting H2']"
+E16,"every error row carries a shape in {A,B,C}",PASS,"['A', 'B', 'C']"
+E16,"every LOGREG row carries exactly ""SHAP = N/A""",PASS,0 violations
+E16,every RF/XGB/MLP row carries non-empty shap_drivers,PASS,0 violations
+E16,every error case is a TEST player,PASS,0 violations
+E16,error cases exported,RECORDED,401
+E16,pct_of_test == 100 * n_cases / n_test in every row,PASS,0 violations
+E17,exactly two metric families are tested,PASS,"['Macro F1', 'Macro ROC AUC']"
+E17,all 16 datasets appear in each family,PASS,ok
+E17,every computable dataset reports BOTH raw and Holm-adjusted p,PASS,0 violations
+E17,every non-computable dataset records its block count,PASS,0 violations
+E17,every adjusted p is >= its raw p,PASS,0 violations
+E17,significant after Holm at 0.05,RECORDED,"{'Macro F1': 0, 'Macro ROC AUC': 0}"
+E17,every block matrix has all four algorithm columns and no surviving NaN,PASS,0 violations []
+E18,results/FROZEN.txt present,PASS,
+E18,results/ARTEFACT_MANIFEST.csv present,PASS,
+E18,results/RUN_IDENTITY.json present,PASS,
+E18,results/environment_lock.json present,PASS,
+E18,results/results_long.csv present,PASS,
+E18,results/tables/ present,PASS,
+E18,results/figures/ present,PASS,
+E18,results/predictions/ present,PASS,
+E18,results/shap/ present,PASS,
+E18,results/feature_sets/ present,PASS,
+E18,results/configurations/ present,PASS,
+E18,results/audit/ present,PASS,
+E18,results/findings/ present,PASS,
+E18,results_long.csv has the exact 16-column schema in order,PASS,got ok
+E18,results_long rows > 0,PASS,19612
+E18,results_long step drawn only from the frozen vocabulary,PASS,[]
+E18,results_long scope drawn only from the frozen vocabulary,PASS,[]
+E18,results_long class drawn only from the frozen vocabulary,PASS,[]
+E18,results_long metric_route drawn only from the frozen vocabulary,PASS,[]
+E18,results_long declares exactly one representation_id,PASS,['NORMALIZED']
+E18,results_long schema_version is 1.0 on every row,PASS,['1.0']
+E18,the matched-cell key set is the full 16 x 4 (scope FINAL),PASS,64 of 64 present
+E18,the overall-horizon key set is the full 4 x 4,PASS,16 combos
+E18,results_long rows,RECORDED,19612
+E18,every manifest row names an existing file,PASS,0 missing []
+E18,every manifest sha256 matches the file bytes,PASS,0 mismatches []
+E18,the manifest covers every file under results/ except the two excluded,PASS,unlisted 0 · listed-but-absent 0
+E18,manifest rows are sorted byte-wise on path,PASS,ok
+E18,the RECOMPUTED root_sha256 appears in FROZEN.txt,PASS,recomputed 5b236cb66fb2f9d13ead...
+E18,n_artefacts in the manifest,RECORDED,168
+E18,E19 self-sufficiency: every E19 input exists inside results/,PASS,all 11 present
+E18,Table J is NOT present (it belongs to E19),PASS,ok
+STOP,NO E19 / H3 artefact anywhere in the run directory,PASS,none

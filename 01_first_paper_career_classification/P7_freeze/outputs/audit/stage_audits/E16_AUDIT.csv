@@ -1,0 +1,16 @@
+stage,assertion,verdict,detail
+E16,SHAP arrays available for all 48 RF/XGB/MLP cells,PASS,48 cells
+E16,"all 64 (dataset, algorithm) cells examined, including LOGREG",PASS,64
+E16,"error rates recorded for every (cell, shape): 64 x 3 = 192 rows",PASS,192
+E16,percentages use the REALIZED test size of that dataset as the denominator,PASS,n_test ranges 27..163
+E16,"every shape-A case also appears as shape C - the overlap is kept, never de-duplicated",PASS,A=38 B=174 C=168; A is a subset of C: True
+E16,every row carries its shape label,PASS,380 case rows
+E16,"shap_drivers is EXACTLY the literal ""SHAP = N/A"" for every LOGREG row",PASS,137 LOGREG case rows
+E16,shap_drivers is non-empty for every RF/XGB/MLP row,PASS,243 RF/XGB/MLP case rows
+E16,Logistic Regression was NOT added to the SHAP experiment to fill this column,PASS,"LOGREG carries probabilities and feature values but no attribution, and the absence is recorded explicitly"
+E16,every case carries the player value for EVERY feature in that dataset final set,PASS,checked on all 380 rows
+E16,one readable case file per case,PASS,380 case files
+E16,"every interpretation carries a ""descriptive only"" marker",PASS,the Reading section of every case file
+E16,Figure H2 written with counts as a percentage of the realized test set,PASS,H2_error_counts.png
+E16,"no model was refitted, altered, re-tuned or re-evaluated",PASS,stored E10 predictions and stored E14 SHAP values only
+E16,"error cases never feed back into feature selection, model selection or reporting choices",PASS,this stage writes only descriptive artefacts

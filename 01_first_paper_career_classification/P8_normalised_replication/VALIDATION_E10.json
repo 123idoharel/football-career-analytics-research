@@ -1,0 +1,351 @@
+{
+ "overall": "PASS",
+ "n_pass": 56,
+ "n_fail": 0,
+ "configurations_rederived": 64,
+ "tuning_fits_verified": 32000,
+ "gates": [
+  {
+   "stage": "INPUT",
+   "gate": "expected cell universe is 64",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "E04 split readable; TRAIN and TEST non-empty and disjoint",
+   "verdict": "PASS",
+   "detail": "TRAIN 1680 TEST 421 overlap 0"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "SPLIT_MANIFEST gives a TEST id set for all 16 datasets",
+   "verdict": "PASS",
+   "detail": "16 datasets"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "INNER_SPLIT_FINAL readable for all 16 datasets",
+   "verdict": "PASS",
+   "detail": "16 datasets"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "no TEST id appears in INNER_SPLIT_FINAL",
+   "verdict": "PASS",
+   "detail": "violations 0"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "smote_neighborhood readable for 16 datasets",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "E07 final_feature_sets.json covers 16 datasets",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "E07 feature_set_checksums covers 16 datasets",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "E02 X readable for all 16 datasets",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: final_configurations.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: test_metrics_by_class.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: test_metrics_macro.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: audit_09A.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: test_evaluation_log.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: TABLE_D_test_performance.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "file present: undefined_metric_folds_e10.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "final_configurations covers every cell exactly once",
+   "verdict": "PASS",
+   "detail": "rows 64 · missing 0 · extra 0"
+  },
+  {
+   "stage": "E10",
+   "gate": "config_id == \"{ALGO}:{grid_position:05d}\" in every final_configurations row",
+   "verdict": "PASS",
+   "detail": "64 rows consistent"
+  },
+  {
+   "stage": "E10",
+   "gate": "test_evaluation_log holds EXACTLY 64 rows, one per cell",
+   "verdict": "PASS",
+   "detail": "64 rows, 64 distinct cells"
+  },
+  {
+   "stage": "E10",
+   "gate": "final_tuning_grid/ present with 64 files",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "every grid file holds exactly grid_size rows",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "grid_position contiguous 0..n-1 in every grid file",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E10",
+   "gate": "every evaluated configuration decodes to the frozen grid",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "every inner score finite and in [0,1]",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E10",
+   "gate": "total persisted final-tuning evaluations == 32,000",
+   "verdict": "PASS",
+   "detail": "32,000 of 32,000"
+  },
+  {
+   "stage": "E10",
+   "gate": "ALL 64 final configurations RE-DERIVED by min(-score, tie_break, grid_pos)",
+   "verdict": "PASS",
+   "detail": "64 / 64 reproduced; 0 differ []"
+  },
+  {
+   "stage": "E10",
+   "gate": "audit_09A covers every cell exactly once",
+   "verdict": "PASS",
+   "detail": "64 rows"
+  },
+  {
+   "stage": "E10",
+   "gate": "AUDIT 09-A members_match true for all 64",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E10",
+   "gate": "AUDIT 09-A checksum_match true for all 64",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E10",
+   "gate": "the e07_sha256 recorded in audit_09A matches YOUR E07 checksums",
+   "verdict": "PASS",
+   "detail": "0 mismatches []"
+  },
+  {
+   "stage": "E10",
+   "gate": "final_sha256 == e07_sha256 in every audit_09A row",
+   "verdict": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "stage": "E10",
+   "gate": "n_selected_e07 equals your E07 set size",
+   "verdict": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "stage": "E10",
+   "gate": "final_configurations.feature_set_sha matches your E07 checksum",
+   "verdict": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "stage": "E10",
+   "gate": "predictions/ present with 64 files",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "every prediction file has the exact frozen schema",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "every prediction file id set == the manifest TEST set of that dataset",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "no duplicate prediction row in any file",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E10",
+   "gate": "probability rows finite, in range, and summing to 1 within the dtype bound",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "y_true and y_pred are drawn from {0,1,2} only",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E10",
+   "gate": "total test rows predicted",
+   "verdict": "RECORDED",
+   "detail": "6,736"
+  },
+  {
+   "stage": "E10",
+   "gate": "test_metrics_by_class uses only the frozen metric tokens",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E10",
+   "gate": "test_metrics_by_class uses only the frozen class tokens",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E10",
+   "gate": "test_metrics_by_class covers every cell",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "every recorded metric value lies in [0,1] or is NaN",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "per-class n_support sums to the TEST size in every cell",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E10",
+   "gate": "TABLE_D covers the same (cell, class) keys as test_metrics_by_class",
+   "verdict": "PASS",
+   "detail": "0 keys missing from TABLE_D"
+  },
+  {
+   "stage": "E10",
+   "gate": "models/* count == 64",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "confusion_matrices/*.csv count == 64",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "confusion_matrices/*.csv names cover every cell (<DATASET_ID>_<ALGO> or __)",
+   "verdict": "PASS",
+   "detail": "missing 0 unexpected 0 []"
+  },
+  {
+   "stage": "E10",
+   "gate": "checkpoints/*.json count == 64",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "checkpoints/*.json names cover every cell (<DATASET_ID>_<ALGO> or __)",
+   "verdict": "PASS",
+   "detail": "missing 0 unexpected 0 []"
+  },
+  {
+   "stage": "E10",
+   "gate": "checkpoints/*.done count == 64",
+   "verdict": "PASS",
+   "detail": "64"
+  },
+  {
+   "stage": "E10",
+   "gate": "checkpoints/*.done names cover every cell (<DATASET_ID>_<ALGO> or __)",
+   "verdict": "PASS",
+   "detail": "missing 0 unexpected 0 []"
+  },
+  {
+   "stage": "E10",
+   "gate": "audit record present: E10_PRETEST_GATE.json",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "audit record present: E10_POSTTEST_VERIFICATION.json",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E10",
+   "gate": "audit record present: E10_GATE_PROVENANCE.json",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "STOP",
+   "gate": "NO E11+ artefact present in the E10 run directory",
+   "verdict": "PASS",
+   "detail": "none"
+  }
+ ]
+}

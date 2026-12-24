@@ -1,0 +1,15 @@
+stage,assertion,verdict,detail
+E17,inputs are E08 outer-fold metrics and the E05 cv_plan - NOT the test set,PASS,"12768 metric rows, 16 datasets"
+E17,no TEST artefact is read by this step,PASS,outer_fold_metrics.csv and cv_plan.csv only
+E17,only the per-fold macro values of f1 and roc_auc are used,PASS,"1216 (dataset, algorithm, fold, metric) values"
+E17,both metric families analysed for all 16 datasets: 2 x 16 = 32 rows,PASS,32
+E17,the blocks are the persisted outer validation folds; the SAME fold rows are used for all four algorithms in every matrix,PASS,"one matrix per (metric, dataset); rows are folds, columns are the four algorithms in frozen order"
+E17,block counts equal the E05 cv_plan K minus dropped rows,PASS,"GK K=8, others K=10; dropped total 0"
+E17,BOTH raw and Holm-adjusted p-values are reported for every computable dataset,PASS,32 computable
+E17,the two metric families are corrected SEPARATELY,PASS,Holm applied within each family over that family computable datasets only
+E17,every dropped row and every non-computable dataset is recorded with its reason,PASS,0 non-computable
+E17,no additional primary family of tests was introduced,PASS,exactly two families: Macro F1 and Macro ROC AUC
+E17,Nemenyi was run ONLY where the Holm-adjusted omnibus p < 0.05,PASS,1 significant -> 1 Nemenyi matrices
+E17,a critical-difference diagram accompanies every Nemenyi matrix,PASS,1 CD figures
+E17,nothing was fitted at this step,PASS,recorded fold metrics only
+E17,Table I holds both families x 16 datasets with raw and adjusted p,PASS,32

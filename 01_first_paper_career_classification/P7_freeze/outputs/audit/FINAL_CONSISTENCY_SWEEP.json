@@ -1,0 +1,243 @@
+{
+  "assertions": [
+    {
+      "assertion": "accepted checkpoint still present with its full file set",
+      "pass": true,
+      "detail": "173 files"
+    },
+    {
+      "assertion": "E08 machinery is byte-identical to the accepted checkpoint machinery",
+      "pass": true,
+      "detail": "selector.py identical=True; pipelines.py identical=True"
+    },
+    {
+      "assertion": "no E08/E09 artefact was written inside the accepted checkpoint",
+      "pass": true,
+      "detail": "checked recursively for e08/e09 artefacts"
+    },
+    {
+      "assertion": "selector.py hash appears in MACHINERY_PROVENANCE.json",
+      "pass": true,
+      "detail": "d177f3291122739183628b99a5dbcb4a21ecc0d0"
+    },
+    {
+      "assertion": "pipelines.py hash appears in MACHINERY_PROVENANCE.json",
+      "pass": true,
+      "detail": "0f8e871cc23205fdda9455e1f36f4ddc598032de"
+    },
+    {
+      "assertion": "608 .done markers and 608 bundles on disk",
+      "pass": true,
+      "detail": "608 / 608"
+    },
+    {
+      "assertion": "tuning fits recomputed from cell_provenance equals 304000",
+      "pass": true,
+      "detail": "304000"
+    },
+    {
+      "assertion": "every cell evaluated its FULL frozen grid (n_configs_evaluated == grid_size)",
+      "pass": true,
+      "detail": "0 short cells []"
+    },
+    {
+      "assertion": "outer refits equal one per cell (608)",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "total fitted models equal 304608",
+      "pass": true,
+      "detail": "304608"
+    },
+    {
+      "assertion": "outer_fold_metrics covers exactly 608 cells",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "cv_summary has 16 datasets x 4 algorithms x 5 metrics x 4 classes = 1280 plus macro rows",
+      "pass": true,
+      "detail": "1344"
+    },
+    {
+      "assertion": "E09 covers the 16 frozen dataset ids",
+      "pass": true,
+      "detail": "16"
+    },
+    {
+      "assertion": "recycle count in the self-audit equals the progress logs",
+      "pass": true,
+      "detail": "audit 37 vs logs 37"
+    },
+    {
+      "assertion": "self-audit recorded all_pass true",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "assertion": "self-audit recorded 0 recycle violations",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "self-audit recorded 0 cells completed by multiple shards",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "E09 reconciliation recorded all_pass true",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "assertion": "pre/post-recycle equivalence agreed in both sampled cells",
+      "pass": true,
+      "detail": "[('pre-recycle', 'GK_RS1_2|XGB|f5', True), ('post-recycle', 'FWD_RS1_5|XGB|f9', True)]"
+    },
+    {
+      "assertion": "TEST id universe is non-empty (so the check below is not vacuous)",
+      "pass": true,
+      "detail": "421 test ids"
+    },
+    {
+      "assertion": "the TEST check actually inspected id columns (not vacuous)",
+      "pass": true,
+      "detail": "608 files carry a wyscout_id column, 608 id columns inspected"
+    },
+    {
+      "assertion": "no TEST identifier appears in the wyscout_id column of any E08 or E09 output",
+      "pass": true,
+      "detail": "608 id-bearing files of 622 scanned, 0 offenders []"
+    },
+    {
+      "assertion": "no E09 script reads a TEST artefact",
+      "pass": true,
+      "detail": "static scan of e09_results.py and e09_reconcile.py"
+    },
+    {
+      "assertion": "both authoritative documents exist",
+      "pass": true,
+      "detail": "COMPLETE_RESEARCH_PLAN.md / EXECUTION_FROM_POOLS.md"
+    },
+    {
+      "assertion": "plan states the population N = 2,101",
+      "pass": true,
+      "detail": "N = 2,101"
+    },
+    {
+      "assertion": "plan states the K rule as min(10, smallest TRAIN class count)",
+      "pass": true,
+      "detail": "K_D = min(10, m_D)"
+    },
+    {
+      "assertion": "execution document states 2,000 configurations per dataset per fold",
+      "pass": true,
+      "detail": "2,000 configurations"
+    },
+    {
+      "assertion": "execution document names all 20 steps E00-E19",
+      "pass": true,
+      "detail": "E00..E19"
+    },
+    {
+      "assertion": "the documented K rule reproduces every executed K exactly",
+      "pass": true,
+      "detail": "all 16 datasets agree with e05 cv_plan"
+    },
+    {
+      "assertion": "summed K over the 16 datasets equals the 152 executed outer folds",
+      "pass": true,
+      "detail": "152"
+    },
+    {
+      "assertion": "K is 8 for the four GK datasets and 10 elsewhere (the rule binding)",
+      "pass": true,
+      "detail": "{'DEF_RS1': 10, 'DEF_RS1_2': 10, 'DEF_RS1_3': 10, 'DEF_RS1_5': 10, 'FWD_RS1': 10, 'FWD_RS1_2': 10, 'FWD_RS1_3': 10, 'FWD_RS1_5': 10, 'GK_RS1': 8, 'GK_RS1_2': 8, 'GK_RS1_3': 8, 'GK_RS1_5': 8, 'MID_RS1': 10, 'MID_RS1_2': 10, 'MID_RS1_3': 10, 'MID_RS1_5': 10}"
+    },
+    {
+      "assertion": "the four algorithm grids sum to 2,000 configurations in every (dataset, fold) tuning event",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "2,000 configurations x 152 outer folds reproduces the executed 304,000 tuning fits",
+      "pass": true,
+      "detail": "2000 x 152 = 304000 vs executed 304000"
+    },
+    {
+      "assertion": "304,000 tuning fits + 608 outer refits reproduces 304,608 models",
+      "pass": true,
+      "detail": "304608"
+    },
+    {
+      "assertion": "incident ids are unique",
+      "pass": true,
+      "detail": "['INC-01', 'INC-02', 'INC-03', 'INC-04', 'INC-05', 'INC-06', 'INC-07', 'INC-07a', 'INC-08', 'INC-08a', 'INC-09']"
+    },
+    {
+      "assertion": "every incident carries the full uniform field set ('id', 'utc_detected', 'classification', 'title', 'symptom', 'research_impact', 'status')",
+      "pass": true,
+      "detail": "11 incidents, all complete"
+    },
+    {
+      "assertion": "every incident is marked resolved",
+      "pass": true,
+      "detail": "['RESOLVED', 'RESOLVED - original diagnosis corrected 2026-10-10']"
+    },
+    {
+      "assertion": "no incident claims a research impact",
+      "pass": true,
+      "detail": "all 11 incidents report no research impact"
+    },
+    {
+      "assertion": "the two incidents that corrected an earlier claim say so explicitly",
+      "pass": true,
+      "detail": "INC-07 carries CORRECTION_2026_10_10; INC-08a carries correction_to_an_earlier_claim"
+    },
+    {
+      "assertion": "infrastructure events keep research_cell_failures separate",
+      "pass": true,
+      "detail": "['end_of_run_shard_imbalance', 'harness_background_task_kills', 'purpose', 'research_cell_failures']"
+    },
+    {
+      "assertion": "withdrawn supervisor-hang count is 0 and says so",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "the four kills of an unrelated program are recorded",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "assertion": "no script identifies a process by substring match on a command line",
+      "pass": true,
+      "detail": "all process tests resolve paths"
+    },
+    {
+      "assertion": "FINALIZATION_CHAIN names every step that was executed",
+      "pass": true,
+      "detail": "all five steps named"
+    },
+    {
+      "assertion": "E08 report states no fabricated figure: every count above was recomputed here from artefacts",
+      "pass": true,
+      "detail": "sweep recomputes rather than quotes"
+    }
+  ],
+  "n_assertions": 45,
+  "n_failed": 0,
+  "all_pass": true,
+  "recomputed": {
+    "done_markers": 608,
+    "bundles": 608,
+    "tuning_fits": 304000,
+    "outer_refits": 608,
+    "total_models": 304608,
+    "cells_in_metrics": 608,
+    "cv_summary_rows": 1344,
+    "recycle_events": 37,
+    "test_ids_in_universe": 421
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "purpose": "process-level concurrency choice - SCHEDULING ONLY",
+  "frozen_and_unchanged": [
+    "RF n_jobs=-1",
+    "XGB n_jobs=-1",
+    "MLP epochs=100 and all MLP settings",
+    "grids",
+    "seeds",
+    "inner splits",
+    "SMOTE k_neighbors",
+    "feature-selection rule"
+  ],
+  "machine": {
+    "logical_cpus": 12
+  },
+  "workload": "real E08-style fits: DEF_RS1 RF x18, MID_RS1_5 XGB x6, FWD_RS1_2 MLP x2, from the real inner splits, identical configurations at every level",
+  "levels": [
+    {
+      "n_workers": 1,
+      "fits_per_hour": 1227,
+      "mean_cpu_percent": 46,
+      "peak_rss_mb": 528
+    },
+    {
+      "n_workers": 2,
+      "fits_per_hour": 2456,
+      "mean_cpu_percent": 49,
+      "peak_rss_mb": 1052
+    },
+    {
+      "n_workers": 3,
+      "fits_per_hour": 4909,
+      "mean_cpu_percent": 63,
+      "peak_rss_mb": 1586
+    },
+    {
+      "n_workers": 4,
+      "fits_per_hour": 6105,
+      "mean_cpu_percent": 70,
+      "peak_rss_mb": 2114
+    },
+    {
+      "n_workers": 6,
+      "fits_per_hour": 5739,
+      "mean_cpu_percent": 68,
+      "peak_rss_mb": 2730
+    },
+    {
+      "n_workers": 8,
+      "fits_per_hour": 4997,
+      "mean_cpu_percent": 63,
+      "peak_rss_mb": 1587
+    },
+    {
+      "n_workers": 10,
+      "fits_per_hour": 3374,
+      "mean_cpu_percent": 87,
+      "peak_rss_mb": 2713
+    }
+  ],
+  "best_fits_per_hour": 6105,
+  "chosen_n_workers": 4,
+  "selection_rule": "the LOWEST concurrency within 5% of the best measured throughput; throughput DEGRADES beyond 4 workers, so 4 is both the peak and the lowest near-peak level",
+  "output_identical_across_all_levels": true,
+  "n_distinct_score_signatures": 1,
+  "evidence_scheduling_cannot_change_results": "every level fitted the identical configurations on the identical inner splits and produced one distinct score signature across all seven levels",
+  "projection": {
+    "sequential_hours_measured": 95.9,
+    "measured_speedup_at_4_workers": 4.98,
+    "projected_wall_hours": 19.3
+  }
+}

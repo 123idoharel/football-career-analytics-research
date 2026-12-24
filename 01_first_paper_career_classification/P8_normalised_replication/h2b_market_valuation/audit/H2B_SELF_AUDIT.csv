@@ -1,0 +1,11 @@
+n,confirmation,verdict,evidence
+1,H2B was derived entirely from existing frozen results,CONFIRMED,"inputs: E07, E09, E14, E15 files"
+2,every declared input exists and is an E07/E09/E14/E15 artefact,CONFIRMED,"final_feature_sets.json, feature_selection_stability.csv, shap_importance.csv (via E15), four E15 tables"
+3,the H2/E15 rules were followed consistently,CONFIRMED,"percentile, eligibility, per-member stats"
+4,"the MKT rank rows are E15 rows verbatim, not recomputed ranks",CONFIRMED,177 rows read from shap_rank_within_cell.csv
+5,both contrasts use the E15 both-families-present rule and the same five aggregations,CONFIRMED,"p2_e15.contrast_rows, levels cell/position/horizon/algorithm/overall"
+6,no required position / horizon / algorithm result was omitted,CONFIRMED,"12 level rows, 60+60"
+7,frozen E00-E18 remained untouched: every artefact digest still matches,CONFIRMED,168 digests re-verified
+8,the frozen root_sha256 is unchanged from immediately before H2B began,CONFIRMED,5b236cb66fb2f9d13eada19f9e6028d5bb938279d042494176e5fd65e071e10f
+9,no H2B artefact was written into the frozen result set,CONFIRMED,0 found
+10,"H2B lives in its own directory, outside the frozen set",CONFIRMED,h2b_market_valuation

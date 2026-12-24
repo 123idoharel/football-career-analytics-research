@@ -1,0 +1,28 @@
+stage,assertion,verdict,detail
+E18,"representation identity is RAW, read from RUN_IDENTITY.json",PASS,RAW (unadjusted representation)
+E18,every PLAN 20 table is present except Table J (which is E19),PASS,"10 tables: ['TABLE_A', 'TABLE_B2_selection_stability', 'TABLE_B_final_feature_sets', 'TABLE_C_cv_performance', 'TABLE_D2_overall_horizon_performance', 'TABLE_D_test_performance', 'TABLE_E1_algorithm_comparison', 'TABLE_G_shap_ranking', 'TABLE_H_misclassification', 'TABLE_I_statistical_comparison']"
+E18,"Table J is ABSENT, as it must be before E19",PASS,no Table J in the RAW freeze
+E18,"every PLAN 20 figure group is present: E2 (x3), E3, F, H2, I",PASS,"{""E2"": 3, ""E3"": 2, ""F"": 12, ""H2"": 1, ""I"": 1}"
+E18,the 64 per-cell test predictions and the 16 pooled horizon predictions are present,PASS,64 per-cell + 16 pooled
+E18,"SHAP importances, registry, audits, the rank perspectives, the five family summaries and all 48 raw value arrays are present",PASS,13 shap files + 48 raw arrays
+E18,"feature-selection artefacts present: final sets, provenance, correlation decisions, checksums, ANOVA, stability",PASS,10 files
+E18,"configurations present: final configs, fold winners, cv_plan, SMOTE plan, both fold layers, both inner split sets, split manifest",PASS,10 files
+E18,"audit artefacts present: ASSERT 10-A..D, the cross-position guard log, AUDIT 09-A, the write-once log, both SHAP audits, the macro cross-check, all four undefined registers, the E06 machinery tests, the E05 hashes, the E03 fingerprints and every stage audit",PASS,51 audit files
+E18,results_long.csv written with the 16-column canonical schema in fixed order,PASS,"17864 rows, 16 columns"
+E18,every step value is drawn from the frozen vocabulary,PASS,"['E09', 'E10', 'E11', 'E12', 'E13', 'E17']"
+E18,every scope value is drawn from the frozen vocabulary,PASS,"['CV_AGGREGATE', 'FINAL', 'OVERALL', 'fold_01', 'fold_02', 'fold_03']"
+E18,every class value is drawn from the frozen vocabulary,PASS,"['Elite', 'Regular', 'Superstar', 'macro']"
+E18,every metric_route value is drawn from the frozen vocabulary,PASS,"['13.1', '13.2.1', '13.2.2', '13.2.3']"
+E18,every row carries representation_id = RAW and schema_version = 1.0,PASS,all 17864 rows
+E18,"E17 rows carry scope CV_AGGREGATE, class macro and route 13.1",PASS,96 E17 rows
+E18,all 16 datasets appear in every per-dataset record type,PASS,E09/E10/E12 each cover 16 datasets
+E18,traceability: every E10 FINAL row carries its config_id and feature_set_sha,PASS,1344 E10 rows
+E18,"findings/EXPERIMENT_SUMMARY.md written BEFORE the manifest, so it is itself hashed",PASS,present
+E18,"the manifest holds one row per file, sorted byte-wise on path, excluding FROZEN.txt and itself",PASS,249 artefacts
+E18,every artefact has a recorded producing step,PASS,18 distinct steps
+E18,"root_sha256 binds the SET MEMBERSHIP; the manifest binds each file CONTENT - two distinct, non-circular quantities",PASS,59d366a55effe077fc9441e9...
+E18,every input E19 reads exists INSIDE results/ - no file from elsewhere in the workspace is needed,PASS,13 required inputs all present
+E18,results_long.csv is the join key for E19 and carries both representations schema,PASS,representation_id + step + dataset_id + algorithm + scope + metric + class
+E18,"every collected artefact is byte-identical to its source - no stale, truncated or partial copy",PASS,247 of 247 copies verified by digest
+E18,every stage audit postdates the artefacts that stage consumed - the real dependency ordering holds,PASS,E11..E17 all ordered after their inputs
+E18,every PASS condition held before FROZEN.txt was written,PASS,FROZEN.txt is written LAST and only on a clean run

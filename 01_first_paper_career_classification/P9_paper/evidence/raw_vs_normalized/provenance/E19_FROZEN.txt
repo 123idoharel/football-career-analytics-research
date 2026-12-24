@@ -1,0 +1,38 @@
+utc: 2026-10-20T19:53:30Z
+stage: E19
+stage_label: RAW versus NORMALIZED representation comparison (H3)
+researcher: Sagi Horowitz
+n_artefacts: 97
+root_sha256: 1a88227d3c1448276a398bb9e2e034fbc4eaa0549b894d084590c9b662d19d41
+supersedes_root: b0c07bee4939a78813a01e08ad24832ad3c9d64c9982a1f97aec9fd8fe2e53a4
+direction_definition: DELTA = NORMALIZED - RAW
+h3_label: mixed / partial evidence
+source_raw_freeze_root_sha256: 01075d5141587b274587cbe5fc5ebe3c87b9e6cb1a545c69fea7f6307960b4a5
+source_normalized_freeze_root_sha256: 5b236cb66fb2f9d13eada19f9e6028d5bb938279d042494176e5fd65e071e10f
+raw_artefacts_verified: 249/249, 0 mismatches
+normalized_artefacts_verified: 168/168, 0 mismatches
+pre_execution_gates: 38 PASS / 0 FAIL / 2 NOTE
+validation_gates: 20 PASS / 0 FAIL
+harmonization_validator: 40 PASS / 0 FAIL
+inferential_representation_test: NONE (PLAN 19.4 registers none; none was added)
+schema_version: 1.0
+
+This directory is the authoritative H3 result set. It is a read-only comparison of two
+already-frozen representation-specific result sets. Nothing inside either
+e18_freeze/results/ tree was modified, re-run, re-tuned or re-evaluated in producing it,
+and no E19 artefact was written inside either freeze.
+
+Sealing E19 does not alter, supersede or reopen either representation-specific freeze.
+Each arm's H1, H2 and H2B verdicts stand exactly as frozen in its own article master.
+
+supersedes_root holds the chain of every root this sealed set has had, newest-first, so the
+lineage back to the original seal stays auditable across this and any future amendment. The
+amendment register below records why each superseded root was replaced.
+
+AMENDMENT REGISTER
+
+2026-10-21  [documentation-only]
+Corrected misleading `league-season reference` terminology in E19_ARTICLE_MASTER.md (section 2.1 representation row, and limitation L4). The NORMALIZED reference population is, for a given coarse position and calendar season, the qualifying same-position player-season rows of that season pooled across the eight universe competitions; there are no league-specific normalization parameters. The replaced wording could be read as implying that normalization parameters were computed separately within each league x season. No scientific quantity changed: no metric, no paired delta, no Table J value, no figure, no feature-selection or SHAP comparison, no misclassification count and not the H3 verdict. Supersedes root b0c07bee...e53a4. Added in the same amendment: E19_DELIVERABLE_CROSSWALK.md, a documentation-only reconciliation of the deliverable names anticipated by EXECUTION_FROM_POOLS.md with the delivered files.
+
+To re-verify: recompute each manifest entry's sha256, then hash the concatenation of
+"<path>\0<size_bytes>\0<sha256>\n" lines in manifest order and compare with root_sha256.

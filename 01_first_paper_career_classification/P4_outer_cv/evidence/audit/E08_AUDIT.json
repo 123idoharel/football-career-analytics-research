@@ -1,0 +1,224 @@
+{
+  "cells_valid": 608,
+  "cells_expected": 608,
+  "tuning_fits": 304000,
+  "tuning_fits_expected": 304000,
+  "outer_refits": 608,
+  "partial": [],
+  "corrupt": [],
+  "recomputation_comparisons": 7904,
+  "recomputation_mismatches": 0,
+  "resampled_cells": [
+    "DEF_RS1|XGB|f0",
+    "FWD_RS1_3|XGB|f1",
+    "FWD_RS1_3|XGB|f7",
+    "DEF_RS1_3|XGB|f5",
+    "GK_RS1_2|RF|f7",
+    "DEF_RS1_2|XGB|f3",
+    "MID_RS1_5|LOGREG|f5",
+    "MID_RS1_5|RF|f2",
+    "FWD_RS1|XGB|f4",
+    "FWD_RS1_3|XGB|f0"
+  ],
+  "accepted_cells": 608,
+  "done_markers": 608,
+  "bundles": 608,
+  "leftover_tmp_files": 0,
+  "cells_completed_by_multiple_shards": 0,
+  "cells_logged_complete_more_than_once": 0,
+  "recycle_events": 37,
+  "recycle_violations": 0,
+  "worker_restart_events": 0,
+  "recycle_equivalence": [
+    {
+      "label": "pre-recycle",
+      "cell": "GK_RS1_2|XGB|f5",
+      "winner": "XGB:00209",
+      "checksum_identical": true,
+      "outer_macro_roc_auc_bundle": 0.8092592592592593,
+      "outer_macro_roc_auc_rerun": 0.8092592592592593,
+      "abs_diff": 0.0,
+      "tolerance": 1e-09,
+      "agrees": true
+    },
+    {
+      "label": "post-recycle",
+      "cell": "FWD_RS1_5|XGB|f9",
+      "winner": "XGB:00089",
+      "checksum_identical": true,
+      "outer_macro_roc_auc_bundle": 0.8972261432636509,
+      "outer_macro_roc_auc_rerun": 0.8972261432636509,
+      "abs_diff": 0.0,
+      "tolerance": 1e-09,
+      "agrees": true
+    }
+  ],
+  "assertions": [
+    {
+      "assertion": "608 / 608 valid research cells",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "304000 / 304000 tuning fits",
+      "pass": true,
+      "detail": "304000"
+    },
+    {
+      "assertion": "608 / 608 outer refits",
+      "pass": true,
+      "detail": "608 (one per completed cell)"
+    },
+    {
+      "assertion": "0 partial cells marked complete",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "assertion": "0 corrupt completion bundles",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "assertion": "every grid evaluated completely, 0 configuration failures",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "assertion": "every winning configuration belongs to its frozen grid",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "both imbalance arms present in the LOGREG grid",
+      "pass": true,
+      "detail": "['smote', 'weight']"
+    },
+    {
+      "assertion": "both imbalance arms present in the RF grid",
+      "pass": true,
+      "detail": "['smote', 'weight']"
+    },
+    {
+      "assertion": "both imbalance arms present in the XGB grid",
+      "pass": true,
+      "detail": "['smote', 'weight']"
+    },
+    {
+      "assertion": "both imbalance arms present in the MLP grid",
+      "pass": true,
+      "detail": "['smote', 'weight']"
+    },
+    {
+      "assertion": "every persisted fold/inner-split size and id set equals E05",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "0 TEST identifiers anywhere in E08 output",
+      "pass": true,
+      "detail": "0 offenders"
+    },
+    {
+      "assertion": "every SMOTE k_neighbors equals the E05 plan",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "every K equals the E05 cv_plan",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "all probability-integrity gates passed",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "probability dtypes recorded",
+      "pass": true,
+      "detail": "{'float64': 304, 'float32': 304}"
+    },
+    {
+      "assertion": "every cell started from its exact horizon-specific candidate count",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "AUDIT 07-A recorded PASS (no E07 modeling dependency)",
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "assertion": "exactly 608 accepted cells",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "no MISSING cell: accepted set covers the full plan",
+      "pass": true,
+      "detail": "missing 0, unexpected 0"
+    },
+    {
+      "assertion": "one .done marker per accepted cell, no extras",
+      "pass": true,
+      "detail": "608 markers vs 608 accepted"
+    },
+    {
+      "assertion": "one bundle per accepted cell, no extras",
+      "pass": true,
+      "detail": "608 bundles vs 608 accepted"
+    },
+    {
+      "assertion": "no leftover .tmp files (atomic writes all completed)",
+      "pass": true,
+      "detail": "0 tmp"
+    },
+    {
+      "assertion": "no accepted cell was completed by more than one shard (no duplicate-worker overlap)",
+      "pass": true,
+      "detail": "0 cells with multiple shards: []"
+    },
+    {
+      "assertion": "COMPLETE logged at most once per cell across all shards and incarnations",
+      "pass": true,
+      "detail": "0 cells logged more than once: []"
+    },
+    {
+      "assertion": "every RECYCLE immediately follows a COMPLETE for the same cell (recycling strictly between completed atomic cells)",
+      "pass": true,
+      "detail": "37 recycles, 0 violations []"
+    },
+    {
+      "assertion": "no RECYCLE row claims to have completed a cell",
+      "pass": true,
+      "detail": "37 recycle rows"
+    },
+    {
+      "assertion": "pre/post-recycle equivalence: identical winner, identical selected-feature checksum, inner/outer score within tolerance",
+      "pass": true,
+      "detail": "pre-recycle GK_RS1_2|XGB|f5 ck=True diff=0.00e+00; post-recycle FWD_RS1_5|XGB|f9 ck=True diff=0.00e+00"
+    },
+    {
+      "assertion": "worker RESTART events (TF-init MemoryError) recorded separately",
+      "pass": true,
+      "detail": "0 worker-restart events"
+    },
+    {
+      "assertion": "RECYCLE events recorded separately from failures",
+      "pass": true,
+      "detail": "37 recycle events"
+    },
+    {
+      "assertion": "hard-label metrics recomputed from saved predictions, ALL cells",
+      "pass": true,
+      "detail": "7904 comparisons, 0 mismatches"
+    },
+    {
+      "assertion": "full deterministic re-execution of a 10-cell sample reproduces all metrics and selected sets",
+      "pass": true,
+      "detail": "0 mismatches []"
+    }
+  ],
+  "all_pass": true
+}

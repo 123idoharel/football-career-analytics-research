@@ -1,0 +1,17 @@
+E06 leakage mutation test
+========================================================================
+fit rows      : indices 0..99 of the fixture
+perturbed     : indices 100..121 - every feature x1e6, labels rotated
+compared      : imputer medians, selector medians, selector F scores,
+                selected feature set, scaler mean_ and scale_
+
+LOGREG smote   identical=True
+LOGREG weight  identical=True
+MLP    smote   identical=True
+MLP    weight  identical=True
+RF     smote   identical=True
+RF     weight  identical=True
+XGB    smote   identical=True
+XGB    weight  identical=True
+
+VERDICT: PASS - no fitted statistic changed

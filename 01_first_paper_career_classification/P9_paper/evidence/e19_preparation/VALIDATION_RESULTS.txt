@@ -1,0 +1,103 @@
+====================================================================================================
+                            METRIC HARMONIZATION VALIDATION (read-only)                             
+====================================================================================================
+
+--- 1. integrity of both frozen spines ---
+  PASS the RAW manifest reproduces the root recorded in its FROZEN.txt  ->  01075d5141587b274587cbe5fc5ebe3c87b9e6cb1a545c69fea7f6307960b4a5
+  PASS the NORMALIZED manifest reproduces the root in its FROZEN.txt  ->  5b236cb66fb2f9d13eada19f9e6028d5bb938279d042494176e5fd65e071e10f
+  PASS RAW results_long.csv matches its manifest digest
+  PASS NORMALIZED results_long.csv matches its manifest digest
+  PASS the NORMALIZED root is the accepted 5b236cb6... and is UNCHANGED  ->  5b236cb66fb2f9d1...
+  NOTE the RAW freeze carries a serialization amendment  ->  supersedes_root retains the predecessor chain
+  PASS the RAW FROZEN.txt retains its predecessor root in supersedes_root
+    RAW spine rows 17800    NORMALIZED spine rows 19612
+
+--- 2. duplicate scientific coordinates (the correction) ---
+  PASS RAW has no duplicated scientific coordinate  ->  17800 rows, 17800 distinct coordinates
+    RAW         per step: {'E09': 15456, 'E10': 1344, 'E11': 256, 'E12': 480, 'E13': 168, 'E17': 96}
+  PASS NORMALIZED has no duplicated scientific coordinate  ->  19612 rows, 19612 distinct coordinates
+    NORMALIZED  per step: {'E09': 15456, 'E10': 1344, 'E11': 448, 'E12': 1440, 'E13': 828, 'E17': 96}
+  PASS RAW E11 holds 256 rows (320 before the serialization correction)  ->  256
+
+--- 3. the crosswalk table ---
+  PASS the crosswalk holds exactly 33 mappings  ->  33
+  PASS every mapping_id is unique
+  PASS the per-stage mapping counts are E11 7, E12 12, E13 8, E17 6  ->  {'E11': 7, 'E12': 12, 'E13': 8, 'E17': 6}
+  PASS every required documentation column is present
+  PASS no required field is blank on any mapping
+  PASS every equivalence class is from the frozen vocabulary
+    equivalence classes: {'EXACT_SEMANTIC_EQUIVALENCE': 25, 'EQUIVALENT_AFTER_EXPLICIT_TRANSFORMATION': 8}
+  PASS no mapping is left UNPROVEN or AMBIGUOUS
+  PASS no mapping is a GENUINE_METHODOLOGICAL_DIFFERENCE
+
+--- 4. route disambiguation (a name alone is not a key) ---
+    RAW names serving more than one estimand: 4
+      E12 average_precision_rank  ->  E12-06 @FINAL/13.1, E12-08 @OVERALL/13.2.3
+      E12 roc_auc_rank  ->  E12-05 @FINAL/13.1, E12-07 @OVERALL/13.2.2
+      E13 <base>_delta_RS1_to_<H> where base=average_precision  ->  E13-03 @PER_POSITION/13.1, E13-04 @OVERALL/13.2.3
+      E13 <base>_delta_RS1_to_<H> where base=roc_auc  ->  E13-01 @PER_POSITION/13.1, E13-02 @OVERALL/13.2.2
+  PASS every reused RAW name is separated by (scope, metric_route)
+  PASS every reused RAW name carries an explicit disambiguation rule
+
+--- 5. independent re-join of all 33 mappings ---
+  PASS every published raw_rows / normalized_rows_matched count is correct
+  PASS zero ambiguous (one-to-many) joins across all 33 mappings
+  PASS zero unmatched RAW rows across all 33 mappings
+  PASS all 1000 governed RAW rows have exactly one counterpart  ->  1000 governed, 1000 matched
+
+    stage   RAW rows  matched  ambiguous  unmatched
+    E11          256      256          0          0
+    E12          480      480          0          0
+    E13          168      168          0          0
+    E17           96       96          0          0
+    TOTAL       1000     1000          0          0
+
+--- 6. join-key sufficiency ---
+  PASS within every mapping the full key is unique for each RAW row
+  PASS the key constrains dataset, position, horizon, algorithm, scope, class AND metric_route  ->  dimensions enforced: dataset_id, position, horizon, algorithm, scope, class + metric_route
+
+--- 7. stage-by-stage coverage, including NORMALIZED-only rows ---
+    E11  RAW names  7  NORM names 11  maps  7 | RAW rows  256  NORM rows  448 | matched  256  unmatched 0  NORM-only  192  amb 0
+    E12  RAW names 10  NORM names 17  maps 12 | RAW rows  480  NORM rows 1440 | matched  480  unmatched 0  NORM-only  960  amb 0
+    E13  RAW names 18  NORM names 16  maps  8 | RAW rows  168  NORM rows  828 | matched  168  unmatched 0  NORM-only  660  amb 0
+    E17  RAW names  6  NORM names  6  maps  6 | RAW rows   96  NORM rows   96 | matched   96  unmatched 0  NORM-only    0  amb 0
+  PASS every RAW derived-stage row is covered
+  PASS the governed RAW rows equal the sum of the stage counts
+
+--- 8. the additional NORMALIZED granularity ---
+    additional NORMALIZED rows across the four stages: 1812
+    E11  of which per-class rows:  336
+    E12  of which per-class rows:  960
+    E13  of which per-class rows:  468
+  NOTE RAW computed the same per-class stratified components  ->  e11_overall_horizon/position_stratified_{auc,ap}.csv - present in the RAW delivery but NOT published into the frozen spine
+  NOTE RAW computed per-class algorithm ranks for the two co-primary metrics  ->  e12_algorithm_comparison/algorithm_ranking_by_class.csv - outside the frozen spine
+  NOTE RAW published per-class E10 values but never differenced them  ->  NORMALIZED per-class E13 deltas are a genuinely NEW derived quantity, derivable from RAW values already in its spine
+  PASS the macro stratified value exists on both sides for all 16 cells  ->  32
+  NOTE direction of derivability  ->  macro = unweighted mean of the 3 per-class values (verified on both sides); a per-class value is NOT recoverable from the macro, so the NORMALIZED per-class rows are finer MEASUREMENTS, not a re-presentation
+
+--- 9. the E09 / E10 paired alignment (no crosswalk needed) ---
+  PASS E09 has an identical key set on both sides  ->  15456 keys; only-RAW 0 only-NORM 0
+  PASS E10 has an identical key set on both sides  ->  1344 keys; only-RAW 0 only-NORM 0
+
+--- 10. the pre-registered E19 comparisons (PLAN 19.3) ---
+  PASS exactly 4 mappings are marked as pre-registered E19 inputs  ->  ['E11-03', 'E11-05', 'E11-06', 'E11-07']
+      E11-03  f1                                     -> pooled_f1                                YES at class=macro - SECONDARY, PL
+      E11-05  roc_auc_macro_stratified               -> macro_roc_auc_strat                      YES - CO-PRIMARY, PLAN 19.3 overal
+      E11-06  average_precision_macro_stratified     -> macro_average_precision_strat            YES - CO-PRIMARY, PLAN 19.3 overal
+      E11-07  average_precision_macro_baseline       -> macro_average_precision_baseline_strat   YES - CO-PRIMARY baseline, mandato
+  PASS CO-PRIMARY matched cells: roc_auc complete 64/64 on both sides, identical name, NO crosswalk  ->  64 / 64
+  PASS CO-PRIMARY matched cells: average_precision complete 64/64 on both sides, identical name, NO crosswalk  ->  64 / 64
+  PASS E19 E11-03: 16/16 on both sides and uniquely joinable  ->  RAW 16 keys (fan-out 0) / NORM 16
+  PASS E19 E11-05: 16/16 on both sides and uniquely joinable  ->  RAW 16 keys (fan-out 0) / NORM 16
+  PASS E19 E11-06: 16/16 on both sides and uniquely joinable  ->  RAW 16 keys (fan-out 0) / NORM 16
+  PASS E19 E11-07: 16/16 on both sides and uniquely joinable  ->  RAW 16 keys (fan-out 0) / NORM 16
+  PASS SECONDARY matched cells: all 12 metric x class combinations complete 64/64 on both sides  ->  12
+  PASS CV mean/SD per cell: all 4 combinations complete on both sides  ->  4
+  PASS no pre-registered E19 comparison lacks a comparable metric  ->  co-primary x2, secondary x2, per-position and CV all resolved
+  NOTE E12, E13 and E17 are NOT in the PLAN 19.3 comparison table  ->  29 of the 33 mappings are within-representation descriptives; they are documented for the joint manuscript but introduce no E19 comparison
+  NOTE H2B is outside the current E19 scope  ->  per the frozen spec h2b.e19_relation; unchanged by this package
+
+====================================================================================================
+  40 PASS · 0 FAIL · 7 notes
+  VERDICT: HARMONIZATION VALIDATED
+====================================================================================================

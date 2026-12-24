@@ -1,0 +1,99 @@
+{
+  "stage": "E12",
+  "title": "Algorithm comparison",
+  "n_assertions": 15,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E12",
+      "assertion": "E10 per-dataset metrics read: 384 macro + 960 by-class rows",
+      "verdict": "PASS",
+      "detail": "384 / 960"
+    },
+    {
+      "stage": "E12",
+      "assertion": "E11 overall-horizon metrics read",
+      "verdict": "PASS",
+      "detail": "112 rows"
+    },
+    {
+      "stage": "E12",
+      "assertion": "per-dataset ranking covers 16 datasets x 6 metrics x 4 algorithms = 384 rows",
+      "verdict": "PASS",
+      "detail": "384"
+    },
+    {
+      "stage": "E12",
+      "assertion": "per-class ranking covers 16 x 2 co-primary x 3 classes x 4 algorithms = 384 rows",
+      "verdict": "PASS",
+      "detail": "384"
+    },
+    {
+      "stage": "E12",
+      "assertion": "overall-horizon ranking covers 4 horizons x 6 metrics x 4 algorithms = 96 rows",
+      "verdict": "PASS",
+      "detail": "96"
+    },
+    {
+      "stage": "E12",
+      "assertion": "routes never mixed inside a ranking (asserted per ranking group)",
+      "verdict": "PASS",
+      "detail": "route checked for every (horizon, metric) group"
+    },
+    {
+      "stage": "E12",
+      "assertion": "win summary covers all four algorithms with position and horizon breakdowns",
+      "verdict": "PASS",
+      "detail": "LOGREG AUC=1 AP=2 both=1; RF AUC=11 AP=6 both=6; XGB AUC=2 AP=4 both=2; MLP AUC=2 AP=4 both=2"
+    },
+    {
+      "stage": "E12",
+      "assertion": "leader counts sum to 16 on each co-primary metric",
+      "verdict": "PASS",
+      "detail": "ROC AUC 16, AP 16"
+    },
+    {
+      "stage": "E12",
+      "assertion": "every per-dataset ranking value is byte-equal to its Table D source",
+      "verdict": "PASS",
+      "detail": "0 mismatches"
+    },
+    {
+      "stage": "E12",
+      "assertion": "every overall-horizon ranking value is byte-equal to its Table D2 source",
+      "verdict": "PASS",
+      "detail": "0 mismatches"
+    },
+    {
+      "stage": "E12",
+      "assertion": "Table E1 holds 16 dataset rows + 4 overall-horizon rows = 20",
+      "verdict": "PASS",
+      "detail": "20"
+    },
+    {
+      "stage": "E12",
+      "assertion": "2 comparison figures written, one per co-primary metric",
+      "verdict": "PASS",
+      "detail": "algo_comparison_{roc_auc,average_precision}.png"
+    },
+    {
+      "stage": "E12",
+      "assertion": "no model was retrained, re-tuned or re-selected at this step",
+      "verdict": "PASS",
+      "detail": "recorded metrics only; E10 artefacts untouched"
+    },
+    {
+      "stage": "E12",
+      "assertion": "\"best-performing\" is a post-hoc descriptive label only (PLAN 13.5)",
+      "verdict": "PASS",
+      "detail": "leaders are reported, never used to select or alter a model"
+    },
+    {
+      "stage": "E12",
+      "assertion": "all four algorithms reported for every cell, none dropped",
+      "verdict": "PASS",
+      "detail": "4 algorithms"
+    }
+  ]
+}

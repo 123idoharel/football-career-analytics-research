@@ -1,0 +1,93 @@
+{
+  "stage": "E17",
+  "title": "Friedman / Holm / Nemenyi over the shared outer folds",
+  "n_assertions": 14,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E17",
+      "assertion": "inputs are E08 outer-fold metrics and the E05 cv_plan - NOT the test set",
+      "verdict": "PASS",
+      "detail": "12768 metric rows, 16 datasets"
+    },
+    {
+      "stage": "E17",
+      "assertion": "no TEST artefact is read by this step",
+      "verdict": "PASS",
+      "detail": "outer_fold_metrics.csv and cv_plan.csv only"
+    },
+    {
+      "stage": "E17",
+      "assertion": "only the per-fold macro values of f1 and roc_auc are used",
+      "verdict": "PASS",
+      "detail": "1216 (dataset, algorithm, fold, metric) values"
+    },
+    {
+      "stage": "E17",
+      "assertion": "both metric families analysed for all 16 datasets: 2 x 16 = 32 rows",
+      "verdict": "PASS",
+      "detail": "32"
+    },
+    {
+      "stage": "E17",
+      "assertion": "the blocks are the persisted outer validation folds; the SAME fold rows are used for all four algorithms in every matrix",
+      "verdict": "PASS",
+      "detail": "one matrix per (metric, dataset); rows are folds, columns are the four algorithms in frozen order"
+    },
+    {
+      "stage": "E17",
+      "assertion": "block counts equal the E05 cv_plan K minus dropped rows",
+      "verdict": "PASS",
+      "detail": "GK K=8, others K=10; dropped total 0"
+    },
+    {
+      "stage": "E17",
+      "assertion": "BOTH raw and Holm-adjusted p-values are reported for every computable dataset",
+      "verdict": "PASS",
+      "detail": "32 computable"
+    },
+    {
+      "stage": "E17",
+      "assertion": "the two metric families are corrected SEPARATELY",
+      "verdict": "PASS",
+      "detail": "Holm applied within each family over that family computable datasets only"
+    },
+    {
+      "stage": "E17",
+      "assertion": "every dropped row and every non-computable dataset is recorded with its reason",
+      "verdict": "PASS",
+      "detail": "0 non-computable"
+    },
+    {
+      "stage": "E17",
+      "assertion": "no additional primary family of tests was introduced",
+      "verdict": "PASS",
+      "detail": "exactly two families: Macro F1 and Macro ROC AUC"
+    },
+    {
+      "stage": "E17",
+      "assertion": "Nemenyi was run ONLY where the Holm-adjusted omnibus p < 0.05",
+      "verdict": "PASS",
+      "detail": "1 significant -> 1 Nemenyi matrices"
+    },
+    {
+      "stage": "E17",
+      "assertion": "a critical-difference diagram accompanies every Nemenyi matrix",
+      "verdict": "PASS",
+      "detail": "1 CD figures"
+    },
+    {
+      "stage": "E17",
+      "assertion": "nothing was fitted at this step",
+      "verdict": "PASS",
+      "detail": "recorded fold metrics only"
+    },
+    {
+      "stage": "E17",
+      "assertion": "Table I holds both families x 16 datasets with raw and adjusted p",
+      "verdict": "PASS",
+      "detail": "32"
+    }
+  ]
+}

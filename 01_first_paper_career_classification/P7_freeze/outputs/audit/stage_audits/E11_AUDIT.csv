@@ -1,0 +1,14 @@
+stage,assertion,verdict,detail
+E11,cross-position probability guard refuses a pooled vector (synthetic test),PASS,cross_position_guard_test.log
+E11,ASSERT 10-A..10-D pass for all 16 (horizon x algorithm) combinations,PASS,"64 assertions, 0 failed"
+E11,"16 pooled prediction files written, one per (horizon, algorithm)",PASS,16
+E11,pooled hard-label metrics: 16 cells x (3 metrics x 3 classes + 3 macro + accuracy) = 208 rows,PASS,208
+E11,every pooled confusion matrix totals 421 players,PASS,16 matrices
+E11,position-stratified AUC: 16 cells x 3 classes x 4 positions = 192 rows,PASS,192
+E11,position-stratified AP: 16 cells x 3 classes x 4 positions = 192 rows,PASS,192
+E11,every AP row carries its mandatory baseline_strat,PASS,all 192 rows
+E11,every metric column carries its route label,PASS,routes 13.2.1 / 13.2.2 / 13.2.3 only
+E11,"per-position components published: n_pos, n_neg, w, AUC, prevalence, AP",PASS,complete
+E11,"undefined-metric accounting present (empty is written, never omitted)",PASS,0 undefined position-class components
+E11,no route-13.2.2/13.2.3 value was computed from a pooled vector,PASS,"every call passed through single_position_scores, which refuses multi-position input"
+E11,"Table D2 holds 16 rows, one per (horizon, algorithm), every column route-labelled",PASS,16

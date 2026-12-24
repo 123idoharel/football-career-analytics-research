@@ -1,0 +1,65 @@
+{
+  "purpose": "Infrastructure and process-management events of the E10 run, recorded separately from research-cell failures and from methodology. Nothing here can change a research result.",
+  "events": [
+    {
+      "utc": "2026-10-10T17:58:36Z",
+      "kind": "recycle_threshold_tightened",
+      "detail": "Host memory fell to 0.25 GB available (14.55 GB total, ~10 GB held by Chrome, claude.exe and VS Code; our four workers held 3.62 GB at 905 MB each, still under the 1,100 MB limit so they had not yet recycled). INC-01 - an XGBoost bad_malloc - occurred in this environment at 0.4 GB free, so this is a known-dangerous level. E10_RSS_LIMIT_MB lowered from 1100 to 800 for newly launched workers, reducing our bounded peak from ~4.4 GB to ~3.2 GB.",
+      "how_applied": "The RUNNER ONLY was stopped and relaunched with the new environment. The four in-flight workers were left untouched and kept their current units, so no work was lost. Each will recycle after its current unit completes - it is already above the new bound - and its replacement starts with the tighter limit.",
+      "classification": "threshold adjustment within the already-accepted INC-06 bounded-worker-lifetime policy. Not a new mechanism and not an execution-architecture change: the same policy with a smaller number.",
+      "research_impact": "NONE. Recycling occurs only between completed units, which is separately verified (4 recycles, 0 contract violations). The grid, its order, seeds, the final inner split, the tie-break and all estimator settings are untouched."
+    },
+    {
+      "utc": "2026-10-10T21:05:00Z",
+      "kind": "defect_in_my_own_audit_code_float32_json_serialisation",
+      "detail": "e10_test.py crashed with \"Object of type float32 is not JSON serializable\" when writing audit/E10_PROBABILITY_INTEGRITY.json. The dtype-aware tolerance max(1e-9, 10*np.finfo(dtype).eps) is a numpy float32 scalar for the float32 arms, and json.dumps cannot encode it.",
+      "when_it_happened": "AFTER every one of the 64 evaluations had completed and been persisted. The crash was in the final summary write, outside the per-cell loop.",
+      "what_was_NOT_affected": "Nothing. All 64 prediction files, all 64 confusion matrices, the 960-row by-class and 384-row macro metric tables, TABLE_D and all 64 write-once log rows were already on disk. The per-cell integrity assertion ran inside the loop, so all 64 cells had passed the gate - a failure would have raised before that cell was persisted.",
+      "resolution": "The evaluation was NOT re-run - the write-once contract forbids it and re-running would have been a second evaluation. Instead scripts/e10_verify.py recomputes the integrity record from the PERSISTED prediction files, which is a stronger artefact than the lost in-memory one because it audits exactly what E11-E18 will consume. It records the in-memory pass and the from-disk recomputation as two separate, clearly distinguished claims.",
+      "classification": "B - defect in my own audit/reporting code; no methodological content",
+      "research_impact": "NONE. No prediction, metric, model or configuration was altered."
+    }
+  ],
+  "classification_of_execution_time_occurrences": {
+    "legend": "A = execution/infrastructure detail with no methodological effect; B = stale or incomplete documentation of an already-frozen method; C = genuine methodological divergence",
+    "items": [
+      {
+        "item": "separate pre-TEST module and gate architecture",
+        "class": "A",
+        "why": "The frozen procedure is unchanged. Splitting steps (a)-(d) from (e)-(f) into two modules, with a TEST-id guard in the first and a gate re-run in the second, only makes the existing ordering requirement - AUDIT 09-A before TEST - structurally enforced instead of merely intended.",
+        "documented_in": "EXECUTION_FROM_POOLS.md E10 section 12-13 (B edit)"
+      },
+      {
+        "item": "deterministic cost-balanced worker sharding",
+        "class": "A",
+        "why": "Scheduling only. Which worker runs a unit cannot change that unit result: grid, grid order, seeds, the final inner split and the tie-break are frozen, and E08 output was proven byte-identical across concurrency levels 2 through 6. A plain index-modulo assignment would have put all 23,040 RF fits on one worker; the cost-balanced walk gives exactly 8,000 per shard and a provably exact 64-unit partition, so a unit still belongs to exactly one shard and the atomic resume contract holds.",
+        "documented_in": "this file; e10_lib.shard_of_unit docstring"
+      },
+      {
+        "item": "recycle-threshold adjustment 1100 -> 800 MB mid-run",
+        "class": "A",
+        "why": "The INC-06 bounded-worker-lifetime policy with a smaller number, not a new mechanism. Applied by restarting only the runner, so no in-flight unit was lost. All 8 recycles occurred strictly between completed units, 0 contract violations.",
+        "documented_in": "this file, event 1"
+      },
+      {
+        "item": "float32 JSON serialisation failure in e10_test.py summary write",
+        "class": "A",
+        "why": "A defect in my own reporting code, not in the research path. It raised AFTER all 64 evaluations had been persisted, outside the per-cell loop. No prediction, metric, model or configuration was affected.",
+        "documented_in": "this file, event 2"
+      },
+      {
+        "item": "decision not to re-run TEST, and to verify the persisted outputs independently from disk instead",
+        "class": "A",
+        "why": "Re-running would itself have been a second test evaluation, which PLAN 13.4 makes an audit failure. Recomputing the integrity record from the persisted prediction files is both permitted and stronger, because it audits exactly the artefacts E11-E18 will consume. The record distinguishes two separate claims: that the in-memory gate passed for all 64 cells at evaluation time (established by construction, since the per-cell assertion precedes that cell persistence), and that the persisted files independently satisfy the same gate when read back.",
+        "documented_in": "EXECUTION_FROM_POOLS.md E10 section 12-13; E10_POSTTEST_VERIFICATION.json; e10_verify.py docstring"
+      },
+      {
+        "item": "a vacuous representation-identity check in the E08/E09 methodology reconciliation script, and my misattribution of it to the E10 gate",
+        "class": "A",
+        "why": "The check lived in 02_raw_E08_E09/scripts/doc_reconcile.py section 11 and passed unconditionally through an \"else True\" fallback on a non-existent path. It is a defect in my own audit tooling, not in any research path: the fact it failed to verify - that this run is the RAW representation - is independently recorded in RUN_IDENTITY.json and was never in doubt. Replaced with a real check; that reconciliation re-runs at 48 checks, ALL MATCH. I separately misattributed this check to e10_gate.py, which never contained one; corrected in E10_GATE_PROVENANCE.json.",
+        "documented_in": "E10_GATE_PROVENANCE.json; COMPLETE_RESEARCH_PLAN.md section 26"
+      }
+    ],
+    "category_C_divergences": "none"
+  }
+}

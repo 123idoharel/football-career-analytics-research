@@ -1,0 +1,111 @@
+{
+  "stage": "E13",
+  "title": "H1 - the horizon analysis",
+  "n_assertions": 17,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E13",
+      "assertion": "E11 overall-horizon inputs present for all 16 (horizon, algorithm)",
+      "verdict": "PASS",
+      "detail": "112 rows read"
+    },
+    {
+      "stage": "E13",
+      "assertion": "overall performance: 4 horizons x 4 algorithms x (2 co-primary + 4 pooled secondary) = 96 rows",
+      "verdict": "PASS",
+      "detail": "96"
+    },
+    {
+      "stage": "E13",
+      "assertion": "every AP row carries its no-skill baseline",
+      "verdict": "PASS",
+      "detail": "16 AP rows"
+    },
+    {
+      "stage": "E13",
+      "assertion": "per-position performance: 4 positions x 4 horizons x 4 algorithms x (6 macro + 6 per-class) = 768 rows",
+      "verdict": "PASS",
+      "detail": "768"
+    },
+    {
+      "stage": "E13",
+      "assertion": "the cohort caveat is attached to EVERY per-position row",
+      "verdict": "PASS",
+      "detail": "768 rows"
+    },
+    {
+      "stage": "E13",
+      "assertion": "deltas cover every (level, algorithm, metric, contrast): 168 rows",
+      "verdict": "PASS",
+      "detail": "168"
+    },
+    {
+      "stage": "E13",
+      "assertion": "direction consistency summarised for both levels, both co-primary metrics, all three contrasts",
+      "verdict": "PASS",
+      "detail": "12"
+    },
+    {
+      "stage": "E13",
+      "assertion": "monotonicity observed and recorded as DESCRIPTIVE for overall and per-position, both co-primary metrics",
+      "verdict": "PASS",
+      "detail": "40 rows; monotone in 19"
+    },
+    {
+      "stage": "E13",
+      "assertion": "co-primary disagreement flagged for every (level, algorithm, contrast)",
+      "verdict": "PASS",
+      "detail": "60 rows; overall disagreements 2/12, per-position 3/48"
+    },
+    {
+      "stage": "E13",
+      "assertion": "E04 cohort-change counts carried into E13 for the caveat",
+      "verdict": "PASS",
+      "detail": "16 rows, total players differing from the RS1 cohort: 557"
+    },
+    {
+      "stage": "E13",
+      "assertion": "Figures E2 (3 panels) and E3 (2 metrics x 4 positions) written",
+      "verdict": "PASS",
+      "detail": "5 figures"
+    },
+    {
+      "stage": "E13",
+      "assertion": "the strata caveat is printed on every overall figure and the cohort caveat on every per-position figure",
+      "verdict": "PASS",
+      "detail": "drawn into the figure canvas, not only in the CSV"
+    },
+    {
+      "stage": "E13",
+      "assertion": "H1 verdict drawn from exactly one of the three frozen labels",
+      "verdict": "PASS",
+      "detail": "consistent evidence supporting H1"
+    },
+    {
+      "stage": "E13",
+      "assertion": "every underlying delta is published beside the verdict",
+      "verdict": "PASS",
+      "detail": "168 delta rows in horizon_deltas.csv"
+    },
+    {
+      "stage": "E13",
+      "assertion": "no significance test was applied to H1",
+      "verdict": "PASS",
+      "detail": "no p-value, no confidence interval, no inferential procedure"
+    },
+    {
+      "stage": "E13",
+      "assertion": "the H1 label is a documented qualitative reading of both co-primary metrics, with its basis published beside it, not an arithmetic counting rule",
+      "verdict": "PASS",
+      "detail": "4 published basis statements in H1_FINDINGS.md"
+    },
+    {
+      "stage": "E13",
+      "assertion": "materiality was assessed in MAGNITUDE terms, which is descriptive and not an inferential test",
+      "verdict": "PASS",
+      "detail": "worst negative 0.0071 vs smallest full-span gain 0.0607"
+    }
+  ]
+}

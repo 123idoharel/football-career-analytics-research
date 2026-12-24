@@ -1,0 +1,238 @@
+{
+  "utc_pretest_gate_passed": "2026-10-20T08:01:38Z",
+  "n_assertions_before_seal_broke": 32,
+  "n_pass_before_seal_broke": 32,
+  "n_fail_before_seal_broke": 0,
+  "seal_state_assertions": [
+    "SEAL STATE: test_evaluation_log.csv does not exist yet",
+    "SEAL STATE: no TEST prediction file exists yet"
+  ],
+  "utc_first_test_read": "2026-10-20T08:01:38Z",
+  "note": "written ONCE, immediately before the first TEST row was read, and never overwritten. audit/E10_PRETEST_GATE.json is regenerated on every gate run and, after the seal is broken, shows the SEAL assertions correctly flipping; this file preserves the historical count.",
+  "assertions_before_seal_broke": [
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest SAGI_E11_E18_EXECUTION_INSTRUCTIONS.md",
+      "expected": "16bc89335479bbbc",
+      "observed": "16bc89335479bbbc",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest SAGI_H2B_EXECUTION_INSTRUCTIONS.md",
+      "expected": "d1b20d082fbb052c",
+      "observed": "d1b20d082fbb052c",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest docs/COMPLETE_RESEARCH_PLAN.md",
+      "expected": "32b20e5ee506e4b3",
+      "observed": "32b20e5ee506e4b3",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest docs/EXECUTION_FROM_POOLS.md",
+      "expected": "41eaacdd14187993",
+      "observed": "41eaacdd14187993",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest spec/e10_e18_frozen_spec.json",
+      "expected": "0b99a8d73e6df6a9",
+      "observed": "0b99a8d73e6df6a9",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest spec/validate_e10.py",
+      "expected": "9dee0f117132584d",
+      "observed": "9dee0f117132584d",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest spec/validate_e11_e18.py",
+      "expected": "356dd93b7979e246",
+      "observed": "356dd93b7979e246",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "package digest spec/validate_h2b.py",
+      "expected": "51e28d1e9c35fb37",
+      "observed": "51e28d1e9c35fb37",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "local copy COMPLETE_RESEARCH_PLAN.md replaced by the E10 package version",
+      "expected": "32b20e5ee506e4b3",
+      "observed": "32b20e5ee506e4b3",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PACKAGE",
+      "assertion": "local copy EXECUTION_FROM_POOLS.md replaced by the E10 package version",
+      "expected": "41eaacdd14187993",
+      "observed": "41eaacdd14187993",
+      "verdict": "PASS"
+    },
+    {
+      "group": "INPUT",
+      "assertion": "E00-E07 inputs unchanged vs CHECKPOINT_MANIFEST.csv",
+      "expected": "38/38",
+      "observed": "38/38 identical",
+      "verdict": "PASS"
+    },
+    {
+      "group": "INPUT",
+      "assertion": "INNER_SPLIT_FINAL covers all 16 datasets with both roles",
+      "expected": "16",
+      "observed": "16",
+      "verdict": "PASS"
+    },
+    {
+      "group": "INPUT",
+      "assertion": "no TEST id in INNER_SPLIT_FINAL (any dataset, any role)",
+      "expected": "0",
+      "observed": "0",
+      "verdict": "PASS"
+    },
+    {
+      "group": "INPUT",
+      "assertion": "INNER_TRAIN union INNER_VAL == manifest TRAIN, every dataset",
+      "expected": "0 violations",
+      "observed": "0",
+      "verdict": "PASS"
+    },
+    {
+      "group": "INPUT",
+      "assertion": "E07 sets and checksums cover all 16 datasets; checksum == sha256(sorted(set))",
+      "expected": "16",
+      "observed": "16 sets, 16 checksums",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "all 64 Phase A pairs complete: bundle + marker re-validate FROM DISK",
+      "expected": "64/64",
+      "observed": "64/64",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "tuning-grid persistence: 64 files, row count == grid_size, positions 0..n-1, no gap / duplicate",
+      "expected": "64 complete",
+      "observed": "64 files; 0 violations []",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "every grid file carries the frozen columns (config_id, imbalance, hyperparameters, inner score)",
+      "expected": "0",
+      "observed": "0 violations",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "every persisted row decodes to the frozen configuration; every inner score finite in [0,1]",
+      "expected": "0",
+      "observed": "0 violations []",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "total persisted final-tuning evaluations == 32,000",
+      "expected": "32,000",
+      "observed": "32,000",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "ALL 64 winners re-derived from the persisted grids by min(-score, tie_break_key, grid_position)",
+      "expected": "64/64",
+      "observed": "64/64",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "AUDIT 09-A members_match (same members, SAME ORDER) for all 64",
+      "expected": "64/64",
+      "observed": "64/64",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "AUDIT 09-A checksum_match sha256(sorted(selected_)) == E07 checksum for all 64",
+      "expected": "64/64",
+      "observed": "64/64",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "the final inner split used equals INNER_SPLIT_FINAL.csv exactly, all 16 datasets x 4 algorithms",
+      "expected": "0",
+      "observed": "0 violations []",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "no TEST id reachable from any Phase A artefact (fit rows == manifest TRAIN; guard active; leakage checks)",
+      "expected": "0",
+      "observed": "0 violations []",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "no Phase A grid file carries a player id column",
+      "expected": "0",
+      "observed": "0",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "every final estimator reports classes_ == [0, 1, 2]",
+      "expected": "64/64",
+      "observed": "64/64",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "every persisted pipeline reloads faithfully (bit-identical; RF <= 1e-12 + identical labels)",
+      "expected": "0",
+      "observed": "0 failures []",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "k_D used == e05_folds/smote_neighborhood.csv for every pair",
+      "expected": "0",
+      "observed": "0 violations",
+      "verdict": "PASS"
+    },
+    {
+      "group": "PRE-TEST",
+      "assertion": "no leftover .tmp / .lock files",
+      "expected": "0",
+      "observed": "0",
+      "verdict": "PASS"
+    },
+    {
+      "group": "SEAL",
+      "assertion": "SEAL STATE: test_evaluation_log.csv does not exist yet",
+      "expected": "absent",
+      "observed": "absent",
+      "verdict": "PASS"
+    },
+    {
+      "group": "SEAL",
+      "assertion": "SEAL STATE: no TEST prediction file exists yet",
+      "expected": "0",
+      "observed": "0",
+      "verdict": "PASS"
+    }
+  ]
+}

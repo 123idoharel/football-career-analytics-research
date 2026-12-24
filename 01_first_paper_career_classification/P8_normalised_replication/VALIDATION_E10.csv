@@ -1,0 +1,58 @@
+stage,gate,verdict,detail
+INPUT,expected cell universe is 64,PASS,64
+INPUT,E04 split readable; TRAIN and TEST non-empty and disjoint,PASS,TRAIN 1680 TEST 421 overlap 0
+INPUT,SPLIT_MANIFEST gives a TEST id set for all 16 datasets,PASS,16 datasets
+INPUT,INNER_SPLIT_FINAL readable for all 16 datasets,PASS,16 datasets
+INPUT,no TEST id appears in INNER_SPLIT_FINAL,PASS,violations 0
+INPUT,smote_neighborhood readable for 16 datasets,PASS,16
+INPUT,E07 final_feature_sets.json covers 16 datasets,PASS,16
+INPUT,E07 feature_set_checksums covers 16 datasets,PASS,16
+INPUT,E02 X readable for all 16 datasets,PASS,16
+E10,file present: final_configurations.csv,PASS,
+E10,file present: test_metrics_by_class.csv,PASS,
+E10,file present: test_metrics_macro.csv,PASS,
+E10,file present: audit_09A.csv,PASS,
+E10,file present: test_evaluation_log.csv,PASS,
+E10,file present: TABLE_D_test_performance.csv,PASS,
+E10,file present: undefined_metric_folds_e10.csv,PASS,
+E10,final_configurations covers every cell exactly once,PASS,rows 64 · missing 0 · extra 0
+E10,"config_id == ""{ALGO}:{grid_position:05d}"" in every final_configurations row",PASS,64 rows consistent
+E10,"test_evaluation_log holds EXACTLY 64 rows, one per cell",PASS,"64 rows, 64 distinct cells"
+E10,final_tuning_grid/ present with 64 files,PASS,64
+E10,every grid file holds exactly grid_size rows,PASS,0 violations []
+E10,grid_position contiguous 0..n-1 in every grid file,PASS,0 violations
+E10,every evaluated configuration decodes to the frozen grid,PASS,0 violations []
+E10,"every inner score finite and in [0,1]",PASS,0 violations
+E10,"total persisted final-tuning evaluations == 32,000",PASS,"32,000 of 32,000"
+E10,"ALL 64 final configurations RE-DERIVED by min(-score, tie_break, grid_pos)",PASS,64 / 64 reproduced; 0 differ []
+E10,audit_09A covers every cell exactly once,PASS,64 rows
+E10,AUDIT 09-A members_match true for all 64,PASS,0 failures
+E10,AUDIT 09-A checksum_match true for all 64,PASS,0 failures
+E10,the e07_sha256 recorded in audit_09A matches YOUR E07 checksums,PASS,0 mismatches []
+E10,final_sha256 == e07_sha256 in every audit_09A row,PASS,0 mismatches
+E10,n_selected_e07 equals your E07 set size,PASS,0 mismatches
+E10,final_configurations.feature_set_sha matches your E07 checksum,PASS,0 mismatches
+E10,predictions/ present with 64 files,PASS,64
+E10,every prediction file has the exact frozen schema,PASS,0 violations []
+E10,every prediction file id set == the manifest TEST set of that dataset,PASS,0 violations []
+E10,no duplicate prediction row in any file,PASS,0 violations
+E10,"probability rows finite, in range, and summing to 1 within the dtype bound",PASS,0 violations []
+E10,"y_true and y_pred are drawn from {0,1,2} only",PASS,0 violations
+E10,total test rows predicted,RECORDED,"6,736"
+E10,test_metrics_by_class uses only the frozen metric tokens,PASS,[]
+E10,test_metrics_by_class uses only the frozen class tokens,PASS,[]
+E10,test_metrics_by_class covers every cell,PASS,64
+E10,"every recorded metric value lies in [0,1] or is NaN",PASS,0 violations []
+E10,per-class n_support sums to the TEST size in every cell,PASS,0 violations []
+E10,"TABLE_D covers the same (cell, class) keys as test_metrics_by_class",PASS,0 keys missing from TABLE_D
+E10,models/* count == 64,PASS,64
+E10,confusion_matrices/*.csv count == 64,PASS,64
+E10,confusion_matrices/*.csv names cover every cell (<DATASET_ID>_<ALGO> or __),PASS,missing 0 unexpected 0 []
+E10,checkpoints/*.json count == 64,PASS,64
+E10,checkpoints/*.json names cover every cell (<DATASET_ID>_<ALGO> or __),PASS,missing 0 unexpected 0 []
+E10,checkpoints/*.done count == 64,PASS,64
+E10,checkpoints/*.done names cover every cell (<DATASET_ID>_<ALGO> or __),PASS,missing 0 unexpected 0 []
+E10,audit record present: E10_PRETEST_GATE.json,PASS,
+E10,audit record present: E10_POSTTEST_VERIFICATION.json,PASS,
+E10,audit record present: E10_GATE_PROVENANCE.json,PASS,
+STOP,NO E11+ artefact present in the E10 run directory,PASS,none

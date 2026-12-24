@@ -1,0 +1,192 @@
+{
+  "audit_07a": {
+    "static_artefact_references": 0,
+    "runtime_e07_file_opens": 0,
+    "checkpoint_files_opened": [
+      "e02_modeling_data/modeling/GK_RS1_X.csv",
+      "e02_modeling_data/modeling/GK_RS1_y.csv",
+      "e04_split/SPLIT_MANIFEST.csv",
+      "e05_folds/INNER_SPLITS_CV.csv",
+      "e05_folds/OUTER_FOLDS.csv",
+      "e05_folds/cv_plan.csv",
+      "e05_folds/smote_neighborhood.csv"
+    ],
+    "verdict": "PASS",
+    "method": "static scan of executable lines for E07 artefact names plus a runtime trace of every file opened during a complete research cell"
+  },
+  "prelaunch_assertions": [
+    {
+      "assertion": "grid LOGREG has exactly 8 configurations",
+      "pass": true,
+      "detail": "8"
+    },
+    {
+      "assertion": "grid LOGREG positions are 0..n-1 in frozen order",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid LOGREG contains BOTH imbalance arms",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid RF has exactly 1440 configurations",
+      "pass": true,
+      "detail": "1440"
+    },
+    {
+      "assertion": "grid RF positions are 0..n-1 in frozen order",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid RF contains BOTH imbalance arms",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid XGB has exactly 480 configurations",
+      "pass": true,
+      "detail": "480"
+    },
+    {
+      "assertion": "grid XGB positions are 0..n-1 in frozen order",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid XGB contains BOTH imbalance arms",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid MLP has exactly 72 configurations",
+      "pass": true,
+      "detail": "72"
+    },
+    {
+      "assertion": "grid MLP positions are 0..n-1 in frozen order",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "grid MLP contains BOTH imbalance arms",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "assertion": "total configurations per tuning event == 2000",
+      "pass": true,
+      "detail": "2000"
+    },
+    {
+      "assertion": "tie-break key is a TOTAL order on grid LOGREG",
+      "pass": true,
+      "detail": "8 distinct of 8"
+    },
+    {
+      "assertion": "tie-break key is a TOTAL order on grid RF",
+      "pass": true,
+      "detail": "1440 distinct of 1440"
+    },
+    {
+      "assertion": "tie-break key is a TOTAL order on grid XGB",
+      "pass": true,
+      "detail": "480 distinct of 480"
+    },
+    {
+      "assertion": "tie-break key is a TOTAL order on grid MLP",
+      "pass": true,
+      "detail": "72 distinct of 72"
+    },
+    {
+      "assertion": "E05 cv_plan loaded: K structure",
+      "pass": true,
+      "detail": "K values [8, 10]"
+    },
+    {
+      "assertion": "E05 outer folds loaded for every (dataset, fold)",
+      "pass": true,
+      "detail": "152 fold entries"
+    },
+    {
+      "assertion": "E05 inner CV splits loaded for every (dataset, fold)",
+      "pass": true,
+      "detail": "152 entries"
+    },
+    {
+      "assertion": "E05 SMOTE plan loaded for all 16 datasets",
+      "pass": true,
+      "detail": "k values [4, 5]"
+    },
+    {
+      "assertion": "realized outer folds total 152",
+      "pass": true,
+      "detail": "152"
+    },
+    {
+      "assertion": "every dataset starts from its exact horizon-specific candidate count",
+      "pass": true,
+      "detail": "mismatches: none"
+    },
+    {
+      "assertion": "TEST ids appear in NO outer or inner assignment, all 152 folds",
+      "pass": true,
+      "detail": "violations: 0"
+    },
+    {
+      "assertion": "research cells == 608",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "tuning fits == 304000",
+      "pass": true,
+      "detail": "304000"
+    },
+    {
+      "assertion": "outer refits == 608",
+      "pass": true,
+      "detail": "608"
+    },
+    {
+      "assertion": "total fitted models == 304608",
+      "pass": true,
+      "detail": "304608"
+    }
+  ],
+  "all_pass": true,
+  "downstream_chain_smoke_test": {
+    "utc": "2026-10-10T01:55:00Z",
+    "purpose": "Exercise e08_collect.py and e09_results.py on the partially complete bundle set BEFORE E08 finishes, so that any defect in the finalisation chain surfaces now rather than after the last cell lands.",
+    "isolation": "Run entirely outside the research tree. A mirror of scripts/ and e08_outer_cv/checkpoints/ was copied to a short temporary path (Windows MAX_PATH made the session scratchpad root too long), with a directory junction to the real 01_execution_checkpoint_E00_E07 for read-only input. Nothing was written into 02_raw_E08_E09 or 01_execution_checkpoint_E00_E07. The junction was removed with rmdir as a link, never recursively, and the accepted checkpoint file count was verified identical before and after.",
+    "input": "417 completed cells (.done markers) of 608",
+    "e08_collect_result": {
+      "status": "CLEAN",
+      "collected_cells": 417,
+      "missing_or_invalid": 191,
+      "metric_rows": 8757,
+      "fold_feature_set_rows": 12027,
+      "undefined_metric_rows": 0
+    },
+    "e09_results_result": {
+      "status": "ran the full aggregation path and every CSV writer, then stopped at the by-dataset figure loop",
+      "artefacts_produced": [
+        "cv_summary.csv",
+        "cv_by_class.csv",
+        "undefined_metric_folds.csv",
+        "macro_crosscheck.csv",
+        "feature_selection_stability.csv",
+        "feature_selection_stability_by_algorithm.csv",
+        "TABLE_C_cv_performance.csv",
+        "TABLE_B2_selection_stability.csv",
+        "4 figures"
+      ],
+      "stop_reason": "KeyError ('FWD_RS1_2','LOGREG','roc_auc','macro') at the by-dataset figure loop, which indexes every dataset x algorithm combination. 14 of the 64 combinations have zero completed cells in the partial set, all of them FWD - precisely the work that remains.",
+      "is_this_a_defect": "NO. The figure legitimately requires complete coverage. At 608/608 every dataset x algorithm combination has its full complement of outer folds, so every key exists. No code change is warranted or made."
+    },
+    "conclusion": "The finalisation chain is validated as far as partial data can validate it: collection, aggregation, mean and SD, per-class and macro metrics, feature-selection stability, Table C and Table B2 all execute correctly. Only the three by-dataset figures and the closing JSON write remain unexercised, and both require complete coverage by design.",
+    "code_changed_as_a_result": "none"
+  }
+}

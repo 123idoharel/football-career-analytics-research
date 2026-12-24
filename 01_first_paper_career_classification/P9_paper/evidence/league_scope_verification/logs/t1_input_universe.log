@@ -1,0 +1,41 @@
+reference benchmark (all-senior-career chronology): 81 Superstars, 294 Elites
+
+=== validation gates ===
+  O5 eligible        1324  expected   1324  PASS
+  O7 eligible        1685  expected   1685  PASS
+  U8 eligible        2101  expected   2101  PASS
+
+=== TABLE A: early-career input coverage ===
+  A: top five only                   eligible  1324   refS  73/81 =  90.1%   refE 222/294 =  75.5%
+  O7: + Eredivisie + Primeira Liga   eligible  1685   refS  75/81 =  92.6%   refE 241/294 =  82.0%
+  B: all eight leagues               eligible  2101   refS  77/81 =  95.1%   refE 248/294 =  84.4%
+  DIFFERENCE B - A                   eligible  +777   refS  +4 =  +4.9pp      refE +26 =  +8.8pp
+
+  reference Superstars recovered by the three additional leagues (4):
+    Alejandro Grimaldo García  DEF   seasons in TOP5=3  in U8=10   via {'Primeira Liga': 7}
+    David Raya Martin          GK    seasons in TOP5=5  in U8=10   via {'Championship': 5}
+    Michael Olise              MID   seasons in TOP5=5  in U8=7   via {'Championship': 2}
+    Vítor Machado Ferreira     MID   seasons in TOP5=5  in U8=6   via {'Primeira Liga': 1}
+
+  reference Elites recovered (26): André Onana; Antoine Semenyo; Bryan Mbeumo; Chancel Mbemba Mangulu; Cody Gakpo; Denzel Dumfries; Donyell Malen; Francisco Evanilson de Lima Barbosa; Gonçalo Bernardino Inácio; Harry Wilson; José Pedro Malheiro de Sá; João Mário Naval da Costa Eduardo; João Pedro Junqueira de Jesus; Lisandro Martínez; Luis Fernando Díaz Marulanda; Marc Guéhi; Marcos Javier Acuña; Matheus Luiz Nunes; Mohammed Kudus; Moussa Dembélé; Noni  Madueke; Nuno Alexandre Tavares Mendes; Ryan Gravenberch; Teun Koopmeiners; Tijani Reijnders; Viktor Gyökeres
+
+=== earlier observed qualifying seasons, within the U8 population ===
+  U8 population                                         2101
+  with an EARLIER first qualifying season under U8        435  (20.7%)
+  with NO qualifying top-five season at all               332  (15.8%)
+  distribution of the shift (seasons earlier): {1: 100, 2: 100, 3: 92, 4: 66, 5: 35, 6: 21, 7: 12, 8: 7, 9: 2}
+  mean shift among those moved: 2.99 seasons; total 1299 season-years
+
+=== RS1-5 input seasons supplied by each added league (U8 clock) ===
+  league              players    seasons     is_RS1
+  Eredivisie              248        884        227
+  Primeira Liga           205        738        173
+  Championship            517       1687        377
+
+=== the same, restricted to reference high-level players (S or E) ===
+  reference high-level players inside the U8 population: 325
+  Eredivisie       players  20   RS1-5 seasons  55   is RS1 for  20
+  Primeira Liga    players  23   RS1-5 seasons  55   is RS1 for  17
+  Championship     players  35   RS1-5 seasons  63   is RS1 for  28
+
+wrote t1_table_a.csv, t1_earlier_first_season.csv, t1_recovered_reference_players.csv

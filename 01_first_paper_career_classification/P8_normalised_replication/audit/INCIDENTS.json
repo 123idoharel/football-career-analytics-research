@@ -1,0 +1,21 @@
+{
+  "incidents": [
+    {
+      "id": "E10-PHASE-A-INTERRUPTION",
+      "stage": "E10 Phase A",
+      "what": "The first Phase A session (started 2026-10-17T17:47Z, 3 workers) stopped at about 2026-10-17T18:21Z with 4/64 pairs complete; the three RF pairs then running (DEF_RS1__RF, MID_RS1_2__RF, MID_RS1__RF) were ~85% through their grids. No worker was alive afterwards (most likely the machine slept or the session closed).",
+      "impact": "None on results. Partial pairs have no bundle/marker and were rerun FROM THE BEGINNING (instructions 5.7). The 4 completed pairs re-validated from disk. The stale .lock files were removed by the resume scan after confirming their PIDs were not running.",
+      "resolution": "Phase A resumed 2026-10-18T16:26Z with 3 workers; pre-flight 39/39 PASS; resume scan: 4 completed pairs re-validated, 0 partial/corrupt deleted.",
+      "is_stop": false
+    },
+    {
+      "id": "E10-PHASE-A-MEMORY-KILL",
+      "stage": "E10 Phase A",
+      "what": "The second Phase A session (3 workers) was terminated at about 2026-10-18T17:20Z with 13/64 pairs complete: the host tool (Claude Code) reaped the background run under low system memory. The three pairs then running (GK_RS1__RF, GK_RS1_2__RF, GK_RS1_3__RF) were partial.",
+      "impact": "None on results. Partial pairs have no bundle/marker and were rerun from the beginning (instructions 5.7); the 13 completed pairs re-validated from disk; stale .lock files removed by the resume scan.",
+      "resolution": "Phase A resumed 2026-10-19T08:08Z with 2 workers (about 2 GB RAM free) to bound memory.",
+      "is_stop": false
+    }
+  ],
+  "utc": "2026-10-20T08:51:14Z"
+}

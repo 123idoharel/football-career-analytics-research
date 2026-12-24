@@ -1,0 +1,87 @@
+{
+  "stage": "E11",
+  "title": "Overall horizon results",
+  "n_assertions": 13,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E11",
+      "assertion": "cross-position probability guard refuses a pooled vector (synthetic test)",
+      "verdict": "PASS",
+      "detail": "cross_position_guard_test.log"
+    },
+    {
+      "stage": "E11",
+      "assertion": "ASSERT 10-A..10-D pass for all 16 (horizon x algorithm) combinations",
+      "verdict": "PASS",
+      "detail": "64 assertions, 0 failed"
+    },
+    {
+      "stage": "E11",
+      "assertion": "16 pooled prediction files written, one per (horizon, algorithm)",
+      "verdict": "PASS",
+      "detail": "16"
+    },
+    {
+      "stage": "E11",
+      "assertion": "pooled hard-label metrics: 16 cells x (3 metrics x 3 classes + 3 macro + accuracy) = 208 rows",
+      "verdict": "PASS",
+      "detail": "208"
+    },
+    {
+      "stage": "E11",
+      "assertion": "every pooled confusion matrix totals 421 players",
+      "verdict": "PASS",
+      "detail": "16 matrices"
+    },
+    {
+      "stage": "E11",
+      "assertion": "position-stratified AUC: 16 cells x 3 classes x 4 positions = 192 rows",
+      "verdict": "PASS",
+      "detail": "192"
+    },
+    {
+      "stage": "E11",
+      "assertion": "position-stratified AP: 16 cells x 3 classes x 4 positions = 192 rows",
+      "verdict": "PASS",
+      "detail": "192"
+    },
+    {
+      "stage": "E11",
+      "assertion": "every AP row carries its mandatory baseline_strat",
+      "verdict": "PASS",
+      "detail": "all 192 rows"
+    },
+    {
+      "stage": "E11",
+      "assertion": "every metric column carries its route label",
+      "verdict": "PASS",
+      "detail": "routes 13.2.1 / 13.2.2 / 13.2.3 only"
+    },
+    {
+      "stage": "E11",
+      "assertion": "per-position components published: n_pos, n_neg, w, AUC, prevalence, AP",
+      "verdict": "PASS",
+      "detail": "complete"
+    },
+    {
+      "stage": "E11",
+      "assertion": "undefined-metric accounting present (empty is written, never omitted)",
+      "verdict": "PASS",
+      "detail": "0 undefined position-class components"
+    },
+    {
+      "stage": "E11",
+      "assertion": "no route-13.2.2/13.2.3 value was computed from a pooled vector",
+      "verdict": "PASS",
+      "detail": "every call passed through single_position_scores, which refuses multi-position input"
+    },
+    {
+      "stage": "E11",
+      "assertion": "Table D2 holds 16 rows, one per (horizon, algorithm), every column route-labelled",
+      "verdict": "PASS",
+      "detail": "16"
+    }
+  ]
+}

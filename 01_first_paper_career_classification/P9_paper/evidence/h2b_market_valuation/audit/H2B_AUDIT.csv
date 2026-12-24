@@ -1,0 +1,32 @@
+assertion,verdict,detail
+E15 within-cell ranks read for all 48 cells,PASS,1452 rank rows over 48 cells
+the focal family is one of the seven frozen PLAN 17.4 families,PASS,"MARKET_VALUATION, 5 declared members"
+"MARKET_VALUATION has the same 5 eligible members in every position, so no position is structurally excluded",PASS,"{'GK': 5, 'DEF': 5, 'MID': 5, 'FWD': 5}"
+"no model was refitted, no SHAP recomputed, TEST never opened",PASS,every number below derives from frozen E07/E09/E14/E15 output
+every MARKET_VALUATION rank row comes from a cell where the feature was eligible (in the pool AND in that cell final set),PASS,177 MKT rank rows
+MARKET_VALUATION percentile distribution recorded over every eligible cell,PASS,n=177 mean 0.6241 median 0.7143 IQR 0.3235-0.9545
+per-cell MARKET_VALUATION summary covers all 48 cells,PASS,48 cells
+"Top-3 and Top-5 prominence reported with BOTH the cell-level frequency and the per-eligible-member rate, per position and pooled",PASS,"k=3 pooled: 47 of 48 cells, rate 0.305084745763; k=5 pooled: 47 of 48 cells, rate 0.361581920904"
+the E15 family Top-k table is reused unchanged for the cross-family comparison,PASS,48 rows (6 families x 4 positions x 2 k)
+"selection frequency recorded per position x member, with the E09 per-fold retention rate",PASS,20 rows; E15 family-level rows for MKT: 4
+"MARKET_VALUATION mean percentile reported overall and at every position, horizon and algorithm level - nothing omitted",PASS,12 level rows
+the member analysis is complete at every scope: all 5 members x (pooled + 4 positions + 4 horizons + 3 algorithms),PASS,60 member rows
+"every pooled member row carries selection and retention, its share of the family observations, and an ARITHMETIC leave-one-out of the family mean - no model ablation was performed",PASS,mv_log_last_horizon share=0.271 shift=-0.1331; mv_vs_prior_peak_horiz share=0.101 shift=-0.0010; prior_max_paid_transfe share=0.254 shift=0.01311; mv_recent_change_horiz share=0.169 shift=0.03472; prior_paid_transfers_h share=0.203 shift=0.07454
+"every member position row carries its rank among ALL eligible features of that position, taken from the frozen E15 within-position ranking rather than recomputed",PASS,20 position rows with an eligible cell
+"all 5 MARKET_VALUATION members analysed individually, including any that weaken H2B",PASS,mv_log_last_horizon 0.982; mv_vs_prior_peak_horizon 0.634; prior_max_paid_transfer_fe 0.586; mv_recent_change_horizon 0.454; prior_paid_transfers_horiz 0.332
+"every (member x position) combination published, including empty ones",PASS,20 rows
+"MKT vs TRADITIONAL contrast computed only over cells where BOTH families have an eligible member, at cell and all aggregate levels",PASS,48 cell rows + 12 aggregates
+MKT vs ADVANCED contrast computed on the same rule,PASS,48 cell rows + 12 aggregates
+sign consistency of BOTH contrasts across algorithms and horizons within each position,PASS,16 rows
+"EVERY family is ranked within every position scope and pooled, so MARKET_VALUATION is placed against the full landscape",PASS,"MKT family rank of 6: GK 1, DEF 1, MID 2, FWD 2, POOLED 1"
+the recomputed family landscape agrees with E15 own family_rank_percentile_summary to 1e-9 - the framework is identical,PASS,"30 of 30 shared cells compared, 0 mismatches"
+"uniform superiority over ADVANCED_PERFORMANCE is NOT treated as a necessary condition, because it does not follow from the H2B wording",PASS,the ADVANCED contrast is recorded as an important secondary comparison and a scope qualification
+"the verdict rests on the complete prominence package, analogous to H2: family standing, percentile level, Top-k, selection stability, consistency, and the focal contrast vs TRADITIONAL_OUTPUT",PASS,5 of 5 components consistent
+"no numeric threshold was introduced - every component is ordinal or directional, and 0.5 is the percentile scale definitional midpoint",PASS,"rank among seven, contrast sign, Top-k presence, above/below the scale midpoint"
+"the per-position ADVANCED comparison is recorded in the verdict context and not only in the CSVs, whichever way it points - under the 17-member advanced definition it is positive in all four positions, where the 6-member definition gave negatives in GK and DEF",PASS,"GK +0.1459, DEF +0.0379, MID +0.3240, FWD +0.2439 | negatives now: none"
+the aggregate-level and strict-subgroup consistency facts are recorded SEPARATELY and never conflated,PASS,"all aggregates positive = True; strict within-position subgroup uniformity = False, exception(s): FWD x horizon (3+/1-)"
+"the two differently weighted overall means are both named, so neither can be read as contradicting the other",PASS,observation-weighted 0.624146 over 177 member-observations; cell-weighted 0.626283 over 48 cells
+"the H2B verdict is one of the three labels, chosen by the SAME logic H2 uses - prominence plus directional uniformity across positions, algorithms and horizons - with no new numerical threshold",PASS,consistent evidence supporting H2B
+no result was suppressed for weakening H2B,PASS,"every member, position, horizon, algorithm, both contrasts and all every family is published, including negative cells"
+three manuscript-ready tables written,PASS,"TABLE_H2B1 prominence, TABLE_H2B2 contrasts, TABLE_H2B3 drivers"
+three figures written,PASS,"H2B_F1 landscape, H2B_F2 contrasts, H2B_F3 drivers"

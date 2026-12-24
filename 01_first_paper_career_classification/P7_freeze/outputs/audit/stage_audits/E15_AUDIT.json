@@ -1,0 +1,393 @@
+{
+  "stage": "E15",
+  "title": "H2 - SHAP family evidence",
+  "n_assertions": 64,
+  "n_failed": 0,
+  "all_pass": true,
+  "assertions": [
+    {
+      "stage": "E15",
+      "assertion": "all 65 distinct candidates are mapped, each to exactly one family",
+      "verdict": "PASS",
+      "detail": "65/65, 0 unmapped, 0 stray entries"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every declared family size matches PLAN 17.4",
+      "verdict": "PASS",
+      "detail": "ADVA=17, TRAD=22, DEVE=13, CONT=6, MARK=5, PHYS=2"
+    },
+    {
+      "stage": "E15",
+      "assertion": "per-position eligible counts match PLAN 17.4 for all four positions",
+      "verdict": "PASS",
+      "detail": "GK 30 / DEF 40 / MID 41 / FWD 39, families as declared"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the ADVANCED vs TRADITIONAL contrast is computable in all four positions",
+      "verdict": "PASS",
+      "detail": "ADV >= 2 and TRAD >= 5 in every position"
+    },
+    {
+      "stage": "E15",
+      "assertion": "E14 importances read for all 48 cells",
+      "verdict": "PASS",
+      "detail": "1452 rows over 48 cells"
+    },
+    {
+      "stage": "E15",
+      "assertion": "no Logistic Regression row appears in the primary comparison",
+      "verdict": "PASS",
+      "detail": "['MLP', 'RF', 'XGB']"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every ranked feature carries exactly one family",
+      "verdict": "PASS",
+      "detail": "1452 rank rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "no feature is ranked in a cell where it was INELIGIBLE (not in that position pool)",
+      "verdict": "PASS",
+      "detail": "0 offenders"
+    },
+    {
+      "stage": "E15",
+      "assertion": "ranks run 1..n_cell within every cell, n_cell = that cell selected set size",
+      "verdict": "PASS",
+      "detail": "48 cells"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Perspective 1 (across horizons within a position, per algorithm) records n_eligible_cells beside every mean",
+      "verdict": "PASS",
+      "detail": "447 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Perspective 2 (across algorithms within a dataset) records n_eligible_algorithms beside every mean",
+      "verdict": "PASS",
+      "detail": "484 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "NO raw column rank is averaged across positions - every cross-cell aggregation uses the percentile",
+      "verdict": "PASS",
+      "detail": "both perspectives aggregate `percentile`; `rank` is never averaged"
+    },
+    {
+      "stage": "E15",
+      "assertion": "summary 1: Top-3 and Top-5 family frequency reported WITH the per-eligible-member rate",
+      "verdict": "PASS",
+      "detail": "48 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "summary 2: percentile distribution by family (mean, median, IQR) per position and pooled",
+      "verdict": "PASS",
+      "detail": "30 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "summary 3: ADVANCED vs TRADITIONAL contrast computed ONLY over cells where BOTH families have >= 1 eligible member, at cell, position, horizon, algorithm and overall levels",
+      "verdict": "PASS",
+      "detail": "48 cell-level + 12 aggregate rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "summary 4: sign consistency of the contrast across the three algorithms and the four horizons, within each position",
+      "verdict": "PASS",
+      "detail": "8 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "summary 5: family selection frequency, with the E09 per-fold retention rate",
+      "verdict": "PASS",
+      "detail": "24 rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every family statistic is PER MEMBER or a rate, never a raw count comparison between families of different size",
+      "verdict": "PASS",
+      "detail": "Top-k uses rate_per_eligible_member; distributions use percentiles; the contrast uses per-family mean/median percentile"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every individual ADVANCED_PERFORMANCE feature analysed, including weak ones and any eligible nowhere",
+      "verdict": "PASS",
+      "detail": "17 of 17 ADV members; Accurate crosses, % 0.327435254804; Accurate long passes,  0.461752758879; Accurate passes, % 0.434073460604; Accurate progressive p 0.692951343877; Accurate short / mediu n/a; Aerial duels won, % 0.466737613122; Defensive duels won, % 0.464899961652; PAdj Interceptions 0.455502082295; PAdj Sliding tackles 0.456352976825; Prevented goals per 90 0.575156325157; Save rate, % 0."
+    },
+    {
+      "stage": "E15",
+      "assertion": "every individual TRADITIONAL_OUTPUT feature analysed, so the advanced indicators face their real conventional competitors",
+      "verdict": "PASS",
+      "detail": "22 of 22 TRAD members"
+    },
+    {
+      "stage": "E15",
+      "assertion": "per-feature breakdowns by position, horizon and algorithm present",
+      "verdict": "PASS",
+      "detail": "629 individual-feature rows across all scopes"
+    },
+    {
+      "stage": "E15",
+      "assertion": "EVERY family of the current taxonomy is represented in the individual-feature layer, not only the two in the H2 contrast",
+      "verdict": "PASS",
+      "detail": "6 families: ADVANCED_PERFORMANCE, TRADITIONAL_OUTPUT, DEVELOPMENT_TREND, CONTEXT_EXPOSURE, MARKET_VALUATION, PHYSICAL_DEMOGRAPHIC"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every one of the 65 frozen candidates appears exactly once at the pooled scope - none omitted, none duplicated",
+      "verdict": "PASS",
+      "detail": "65 of 65 candidates"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 17 declared ADVANCED_PERFORMANCE members are individually reported",
+      "verdict": "PASS",
+      "detail": "17 of 17; xG against per 90 0.729166666667; Accurate progressive passes, % 0.692951343877; Prevented goals per 90 0.575156325157"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 22 declared TRADITIONAL_OUTPUT members are individually reported",
+      "verdict": "PASS",
+      "detail": "22 of 22; Conceded goals per 90 0.806141774892; Shots per 90 0.696140399495; Non-penalty goals per 90 0.623124261222"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 13 declared DEVELOPMENT_TREND members are individually reported",
+      "verdict": "PASS",
+      "detail": "13 of 13; trend_clean_sheet_rate 0.785714285714; trend_save_rate 0.603174603174; trend_dribbles 0.55330882353"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 6 declared CONTEXT_EXPOSURE members are individually reported",
+      "verdict": "PASS",
+      "detail": "6 of 6; tier1_minutes_share_horizon 0.798114926593; minutes_share_horizon 0.57529963618; minutes_per_appearance_horizon 0.568947892957"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 5 declared MARKET_VALUATION members are individually reported",
+      "verdict": "PASS",
+      "detail": "5 of 5; mv_log_last_horizon 0.982011006078; mv_vs_prior_peak_horizon 0.633518929146; prior_max_paid_transfer_fee_lo 0.58568561752"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all 2 declared PHYSICAL_DEMOGRAPHIC members are individually reported",
+      "verdict": "PASS",
+      "detail": "2 of 2; age_at_first_observed_rs 0.853909006467; height_cm 0.265527874322"
+    },
+    {
+      "stage": "E15",
+      "assertion": "candidates that reached NO final set are published explicitly as eligible-nowhere rather than silently dropped",
+      "verdict": "PASS",
+      "detail": "1 of 65 candidates eligible in no cell: Accurate short / medium passes, %"
+    },
+    {
+      "stage": "E15",
+      "assertion": "selection and retention are carried on every pooled row, from the frozen E07 final sets and the E09 stability file",
+      "verdict": "PASS",
+      "detail": "65 pooled rows carry candidate-position count, final-set count and the E09 per-fold retention rate"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the position-wide horizon-robustness view covers EVERY candidate feature of every position, including those selected in no cell",
+      "verdict": "PASS",
+      "detail": "150 rows = GK 30 + DEF 40 + MID 41 + FWD 39"
+    },
+    {
+      "stage": "E15",
+      "assertion": "non-selection is recorded as NA or `not a candidate`, NEVER as a percentile of zero - importance-when-selected and persistence are two separate quantities",
+      "verdict": "PASS",
+      "detail": "75 (feature x horizon) slots marked NA for non-selection"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the coverage denominator is the feature OWN candidate-horizon count, so a Form-A trend feature - a candidate only at the three multi-season horizons - is never penalised for a horizon in which it cannot exist",
+      "verdict": "PASS",
+      "detail": "33 candidate rows have 3 candidate horizons, 113 have 4"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the PROFESSIONAL-ONLY descriptive rank covers exactly the four football-content families and is a re-ranking of the SAME frozen percentiles - the model is unchanged and nothing was recomputed",
+      "verdict": "PASS",
+      "detail": "GK 16 professional of 29 eligible; DEF 27 professional of 40 eligible; MID 28 professional of 41 eligible; FWD 26 professional of 39 eligible"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every coverage class is one of the four frozen labels",
+      "verdict": "PASS",
+      "detail": "PERSISTENT 98; BROAD 36; LIMITED 15; ABSENT 1"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the equal-horizon mean is computed over the horizons where the feature is PRESENT and is reported beside the conditional-on-selection mean, never replacing it",
+      "verdict": "PASS",
+      "detail": "both quantities carried on every row"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the conditional-on-selection within-position rank and mean are retained unchanged for every eligible feature",
+      "verdict": "PASS",
+      "detail": "149 eligible features keep their conditional rank"
+    },
+    {
+      "stage": "E15",
+      "assertion": "within-position individual-feature ranking covers every eligible feature in all four positions",
+      "verdict": "PASS",
+      "detail": "GK 29 features; DEF 40 features; MID 41 features; FWD 39 features"
+    },
+    {
+      "stage": "E15",
+      "assertion": "NO cross-position individual-feature ranking was produced - the E15 rule that no column-level quantity is aggregated across positions is preserved",
+      "verdict": "PASS",
+      "detail": "rankings are within-position only; per-position values are shown side by side, never averaged"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the within-position ranking spans EVERY family over one shared candidate pool per position, so no family is ranked against a narrower comparison set than another",
+      "verdict": "PASS",
+      "detail": "6 families share each position pool"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the strongest ADVANCED and strongest TRADITIONAL individual feature is identified in every position, with its rank among ALL features of that position",
+      "verdict": "PASS",
+      "detail": "GK: ADV xG against per at 8/29 vs TRAD Conceded goals at 2/29; DEF: ADV Accurate progr at 4/40 vs TRAD Progressive pa at 8/40; MID: ADV Defensive duel at 9/41 vs TRAD Shots per 90 at 6/41; FWD: ADV Aerial duels w at 10/39 vs TRAD Shots per 90 at 5/39"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the breadth question is answered per position: how many ADVANCED members are individually above the scale midpoint, and what the published family average would be with the strongest member excluded (an ARITHMETIC leave-one-out, not a model ablation)",
+      "verdict": "PASS",
+      "detail": "GK 3 of 6 members above midpoint; DEF 5 of 10 members above midpoint; MID 2 of 9 members above midpoint; FWD 2 of 8 members above midpoint"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the same breadth decomposition is published for EVERY family, per position and pooled, so a high-ranked family that is carried by one member cannot pass unnoticed",
+      "verdict": "PASS",
+      "detail": "30 rows: 6 pooled + 24 family x position"
+    },
+    {
+      "stage": "E15",
+      "assertion": "no model ablation was performed - the leave-one-out is arithmetic on an already-published average",
+      "verdict": "PASS",
+      "detail": "nothing refitted, no feature removed from any model"
+    },
+    {
+      "stage": "E15",
+      "assertion": "every eligible ADVANCED feature is compared against the strongest individual TRADITIONAL competitor in its own position",
+      "verdict": "PASS",
+      "detail": "33 (advanced x position) comparisons, over 34 declared eligible advanced slots - the difference is advanced candidates that reached no final set anywhere"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the strongest and weakest member of EVERY family is identified in EVERY position where that family has an eligible member, each with its rank among all eligible features of that position",
+      "verdict": "PASS",
+      "detail": "24 (family x position) rows"
+    },
+    {
+      "stage": "E15",
+      "assertion": "cross-family highlights are published: every Top-5 feature of every position, labelled with where its family sits in the pooled family ordering, so a strong member of a weaker family is visible",
+      "verdict": "PASS",
+      "detail": "20 Top-5 slots; 5 of them held by a family ranked 4th or lower overall"
+    },
+    {
+      "stage": "E15",
+      "assertion": "family pooled ordering is taken from the already-published summary 2 percentile means - the lens introduces no second family-level quantity",
+      "verdict": "PASS",
+      "detail": "MARKET_VALUA 0.6241 > PHYSICAL_DEM 0.5902 > CONTEXT_EXPO 0.5326 > TRADITIONAL_ 0.4785 > DEVELOPMENT_ 0.4527 > ADVANCED_PER 0.4442"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the individual lens records the strongest and weakest advanced indicator and the strongest traditional competitor",
+      "verdict": "PASS",
+      "detail": "strongest ADV xG against per 90 0.7292; weakest ADV clean_sheet_rate 0.2929; strongest TRAD Conceded goals per 90 0.8061"
+    },
+    {
+      "stage": "E15",
+      "assertion": "contrary individual evidence is published, not filtered",
+      "verdict": "PASS",
+      "detail": "3 of 17 advanced members are individually above the scale midpoint; all 17 are published either way"
+    },
+    {
+      "stage": "E15",
+      "assertion": "H2 component A (advanced-current) is evaluated on the five frozen evidence dimensions and labelled from the three frozen labels",
+      "verdict": "PASS",
+      "detail": "mixed evidence | mean 0.4442, 3 of 16 members above midpoint, dims {'prominent': False, 'broad': False, 'persistent': True, 'algorithm_consistent': True, 'position_uniform': False}"
+    },
+    {
+      "stage": "E15",
+      "assertion": "H2 component D (development across the window) is restored and evaluated on the SAME five dimensions",
+      "verdict": "PASS",
+      "detail": "mixed evidence | mean 0.4303, 6 of 16 members above midpoint, dims {'prominent': False, 'broad': False, 'persistent': True, 'algorithm_consistent': True, 'position_uniform': True}"
+    },
+    {
+      "stage": "E15",
+      "assertion": "component D membership is exactly the 16 frozen development features of PRE_MODEL 18-21, in four declared sub-domains, and excludes level market value, transfer history, age, height, current minutes share, current tier exposure and injury burden",
+      "verdict": "PASS",
+      "detail": "16 = professional_development 12; role_development 1; market_value_development 2; competition_tier_development 1"
+    },
+    {
+      "stage": "E15",
+      "assertion": "all four development sub-domains are reported separately",
+      "verdict": "PASS",
+      "detail": "development mean 0.4743 (12 members); development mean 0.3574 (1 members); value_development mean 0.5213 (2 members); tier_development mean 0.1640 (1 members)"
+    },
+    {
+      "stage": "E15",
+      "assertion": "the integrated H2 label is a stated conjunction of the two component labels, not a new numeric rule",
+      "verdict": "PASS",
+      "detail": "A=mixed evidence, D=mixed evidence -> H2=mixed evidence"
+    },
+    {
+      "stage": "E15",
+      "assertion": "no ablation, no significance test and no numeric threshold was introduced by the amendment - \"prominent\" is the midpoint of the rank-percentile scale itself",
+      "verdict": "PASS",
+      "detail": "the five dimensions are the ones the frozen rule already used"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Table G retains the ORIGINAL family-level sections unchanged: the Top-5 per cell, both perspectives and all five summaries",
+      "verdict": "PASS",
+      "detail": "8 family-level sections"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Table G ALSO carries the six individual-indicator sections, in the SAME existing table rather than a new file",
+      "verdict": "PASS",
+      "detail": "6 sections"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Table G carries the four all-family landscape sections too - the pooled family ordering, the per-family member decomposition, the strongest member of every family in every position, and the cross-family Top-5 highlights",
+      "verdict": "PASS",
+      "detail": "1847 rows over 18 sections total"
+    },
+    {
+      "stage": "E15",
+      "assertion": "Table G carries the amended two-component H2 evidence and the full development-member listing",
+      "verdict": "PASS",
+      "detail": "2 sections, 1847 rows total"
+    },
+    {
+      "stage": "E15",
+      "assertion": "H2 verdict drawn from exactly one of the three frozen labels",
+      "verdict": "PASS",
+      "detail": "mixed evidence"
+    },
+    {
+      "stage": "E15",
+      "assertion": "no ablation experiment was performed or substituted",
+      "verdict": "PASS",
+      "detail": "H2 rests on SHAP ranks and the frozen family map only"
+    },
+    {
+      "stage": "E15",
+      "assertion": "magnitudes, per-position contrasts, per-member rates and eligible-member counts are all published beside the verdict",
+      "verdict": "PASS",
+      "detail": "see H2_FINDINGS.md and the five summary CSVs"
+    }
+  ]
+}

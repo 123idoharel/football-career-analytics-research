@@ -1,0 +1,32 @@
+n,assertion,observed,verdict
+1,E15 within-cell ranks read for all 48 cells,48,PASS
+2,the focal family is one of the SIX frozen PLAN 17.4 families,MARKET_VALUATION,PASS
+3,MARKET_VALUATION has the same 5 eligible members in every position (no position structurally excluded),"{'GK': 5, 'DEF': 5, 'MID': 5, 'FWD': 5, 'per_dataset_pool': {'GK_RS1': 3, 'GK_RS1_2': 4, 'GK_RS1_3': 5, 'GK_RS1_5': 5, 'DEF_RS1': 3, 'DEF_RS1_2': 4, 'DEF_RS1_3': 5, 'DEF_RS1_5': 5, 'MID_RS1': 3, 'MID_RS1_2': 4, 'MID_RS1_3': 5, 'MID_RS1_5': 5, 'FWD_RS1': 3, 'FWD_RS1_2': 4, 'FWD_RS1_3': 5, 'FWD_RS1_5': 5}}",PASS
+4,"no model refitted, no SHAP recomputed, TEST never opened",reads E07/E09/E14/E15 CSV/JSON artefacts only,PASS
+5,every MARKET_VALUATION rank row comes from a cell where the feature was eligible,0,PASS
+6,the MARKET_VALUATION percentile distribution is recorded over every eligible cell,n=177 mean=0.6263 median=0.6857 q25=0.3750 q75=0.9545 at/above 0.5: 114,PASS
+7,the per-cell MARKET_VALUATION summary covers all 48 cells,48,PASS
+8,"Top-3 and Top-5 with BOTH the cell-level frequency AND the per-eligible-member rate, per position and pooled",10,PASS
+9,the E15 family Top-k table is reused UNCHANGED for the cross-family comparison (and reconciles),60 E15 rows reused; MKT rows reconcile: True,PASS
+10,"selection frequency per position x member, with the E09 per-fold retention rate",20,PASS
+11,"MARKET_VALUATION mean percentile at overall + every position, horizon and algorithm level",12,PASS
+12,member analysis complete: 5 members x (pooled + 4 positions + 4 horizons + 3 algorithms),60,PASS
+13,"every pooled member row carries selection/retention, family share and an ARITHMETIC leave-one-out",5 pooled rows,PASS
+14,every member x position row carries its rank among ALL eligible features of that position (frozen E15 within-position ranking),20 position rows,PASS
+15,"all 5 members analysed individually, INCLUDING any that weaken H2B",5,PASS
+16,"every (member x position) combination published, INCLUDING empty ones","20 rows, 0 empty",PASS
+17,"MKT vs TRADITIONAL only over cells where BOTH have an eligible member, cell + all aggregate levels","60 rows, 48 cells used",PASS
+18,MKT vs ADVANCED on the same rule,"60 rows, 48 cells used",PASS
+19,sign consistency of BOTH contrasts across algorithms and horizons within each position,16,PASS
+20,EVERY family ranked within every position scope and pooled,30,PASS
+21,the recomputed landscape agrees with E15 family_rank_percentile_summary to 1e-9,"30 shared cells, 0 mismatches",PASS
+22,uniform superiority over ADVANCED_PERFORMANCE is NOT treated as a necessary condition,recorded in h2b_secondary_comparison.json and beside the verdict,PASS
+23,the verdict rests on the complete prominence package (5 components),5,PASS
+24,"no numeric threshold introduced - components ordinal/directional, 0.5 is the scale midpoint","rank among families, contrast sign, Top-k presence, retention rates, 0.5 midpoint",PASS
+25,"the per-position ADVANCED comparison is in the verdict context, not only in the CSVs",h2b_context.json secondary + H2B_FINDINGS.md,PASS
+26,"aggregate-level and strict-subgroup consistency recorded SEPARATELY, never conflated",agg_all_positive=True; strict_subgroup_uniform=False; exceptions=1,PASS
+27,both differently weighted overall means named,mean_observation_weighted 0.6263; mean_cell_weighted 0.6287,PASS
+28,"the H2B verdict is one of the three labels, by the SAME logic H2 uses",consistent evidence supporting H2B (5/5 consistent),PASS
+29,no result suppressed for weakening H2B,"all members, scopes, both contrasts published",PASS
+30,three manuscript-ready tables written,5/24/60 rows,PASS
+31,three figures written,3,PASS

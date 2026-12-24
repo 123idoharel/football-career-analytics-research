@@ -1,0 +1,704 @@
+{
+ "overall": "PASS",
+ "n_pass": 109,
+ "n_fail": 0,
+ "n_skipped": 0,
+ "gates": [
+  {
+   "stage": "INPUT",
+   "gate": "E04 TEST id set readable",
+   "verdict": "PASS",
+   "detail": "421 ids"
+  },
+  {
+   "stage": "INPUT",
+   "gate": "E07 final_feature_sets.json readable for 16 datasets",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "E11",
+   "gate": "file present: pooled_hardlabel_metrics.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "file present: position_stratified_auc.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "file present: position_stratified_ap.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "file present: overall_horizon_metrics_macro.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "file present: assert_10A_10D.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "ASSERT 10-A..10-D recorded for all 16 (horizon, algorithm) combos",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "E11",
+   "gate": "every recorded assertion verdict is PASS",
+   "verdict": "PASS",
+   "detail": "0 non-PASS"
+  },
+  {
+   "stage": "E11",
+   "gate": "all four assertion names present per combo",
+   "verdict": "PASS",
+   "detail": "['ASSERT 10-A: pooled wyscout_id is unique', 'ASSERT 10-B: set(pooled ids) == TEST id set in SPLIT_MANIFEST', 'ASSERT 10-C: len(pooled) == number of unique TEST ids', 'ASSERT 10-D: pooled class totals == manifest TEST class totals']"
+  },
+  {
+   "stage": "E11",
+   "gate": "every AP row carries its baseline_strat",
+   "verdict": "PASS",
+   "detail": "0 rows missing a baseline"
+  },
+  {
+   "stage": "E11",
+   "gate": "AP rows are labelled route 13.2.3",
+   "verdict": "PASS",
+   "detail": "['13.2.3']"
+  },
+  {
+   "stage": "E11",
+   "gate": "every AP row names a single position",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E11",
+   "gate": "AUC rows are labelled route 13.2.2",
+   "verdict": "PASS",
+   "detail": "['13.2.2']"
+  },
+  {
+   "stage": "E11",
+   "gate": "w == n_pos * n_neg in every AUC row",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E11",
+   "gate": "pooled hard-label rows are labelled route 13.2.1",
+   "verdict": "PASS",
+   "detail": "['13.2.1']"
+  },
+  {
+   "stage": "E11",
+   "gate": "cross_position_guard_test.log present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E11",
+   "gate": "pooled_predictions holds 16 files",
+   "verdict": "PASS",
+   "detail": "16"
+  },
+  {
+   "stage": "E11",
+   "gate": "every pooled file holds the TEST id set exactly once",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E12",
+   "gate": "per-dataset ranking uses route 13.1 only",
+   "verdict": "PASS",
+   "detail": "['13.1']"
+  },
+  {
+   "stage": "E12",
+   "gate": "per-dataset ranking covers 16 datasets x 4 algorithms per metric",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E12",
+   "gate": "every rank lies in [1,4]",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E12",
+   "gate": "co-primary overall rankings use route 13.2.2 / 13.2.3",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E12",
+   "gate": "no single metric mixes routes",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E12",
+   "gate": "overall-horizon routes in use",
+   "verdict": "RECORDED",
+   "detail": "{'13.2.1': ['pooled_accuracy', 'pooled_f1', 'pooled_precision', 'pooled_recall'], '13.2.2': ['macro_roc_auc_strat'], '13.2.3': ['macro_average_precision_strat']}"
+  },
+  {
+   "stage": "E12",
+   "gate": "win_summary.csv present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "file present: horizon_performance_overall.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "file present: horizon_deltas.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "file present: direction_consistency.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "file present: monotonicity_observed.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "file present: coprimary_disagreement.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E13",
+   "gate": "every delta row carries a direction in {+,-,0}",
+   "verdict": "PASS",
+   "detail": "['+', '-', '0']"
+  },
+  {
+   "stage": "E13",
+   "gate": "three contrasts per (level, algorithm, metric)",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E13",
+   "gate": "every delta RECOMPUTED as v(RS1_x) - v(RS1), within 1e-9",
+   "verdict": "PASS",
+   "detail": "828 recomputed, 0 source rows unavailable"
+  },
+  {
+   "stage": "E13",
+   "gate": "direction agrees with the sign of the recomputed delta",
+   "verdict": "PASS",
+   "detail": "828 rows"
+  },
+  {
+   "stage": "E13",
+   "gate": "every overall AP row carries its baseline",
+   "verdict": "PASS",
+   "detail": "0 AP rows missing a baseline"
+  },
+  {
+   "stage": "E13",
+   "gate": "H1_FINDINGS states exactly one of the three frozen labels",
+   "verdict": "PASS",
+   "detail": "['consistent evidence supporting H1']"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-A recorded for all 48 instances",
+   "verdict": "PASS",
+   "detail": "48 rows"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-A names_match_e07 true for all 48",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-A order_match_e07 true for all 48",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-A checksum_match true for all 48",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E14",
+   "gate": "n_cols equals your E07 set size in every instance",
+   "verdict": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-B recorded for all 48",
+   "verdict": "PASS",
+   "detail": "48"
+  },
+  {
+   "stage": "E14",
+   "gate": "AUDIT 13-B HARD gate passes for all 48",
+   "verdict": "PASS",
+   "detail": "0 failures"
+  },
+  {
+   "stage": "E14",
+   "gate": "diagnostic-band breaches (recorded, NOT a stop)",
+   "verdict": "RECORDED",
+   "detail": "0"
+  },
+  {
+   "stage": "E14",
+   "gate": "the explainer registry covers all 48",
+   "verdict": "PASS",
+   "detail": "48 rows"
+  },
+  {
+   "stage": "E14",
+   "gate": "every registry row records a resolved explainer class",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E14",
+   "gate": "resolved explainer classes",
+   "verdict": "RECORDED",
+   "detail": "{'PermutationExplainer': 48}"
+  },
+  {
+   "stage": "E14",
+   "gate": "shap_importance has no LOGREG row",
+   "verdict": "PASS",
+   "detail": "0 LOGREG rows"
+  },
+  {
+   "stage": "E14",
+   "gate": "importance_sum equals the sum of the three class columns",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E14",
+   "gate": "every explained feature is in that dataset E07 final set",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E14",
+   "gate": "shap_values holds 48 .npz files",
+   "verdict": "PASS",
+   "detail": "48"
+  },
+  {
+   "stage": "E15",
+   "gate": "the family map holds exactly 65 candidates",
+   "verdict": "PASS",
+   "detail": "65"
+  },
+  {
+   "stage": "E15",
+   "gate": "the family map agrees with the frozen taxonomy v2 for all 65",
+   "verdict": "PASS",
+   "detail": "0 disagreements"
+  },
+  {
+   "stage": "E15",
+   "gate": "family sizes are 22 / 17 / 13 / 6 / 5 / 2",
+   "verdict": "PASS",
+   "detail": "{'ADVANCED_PERFORMANCE': 17, 'TRADITIONAL_OUTPUT': 22, 'PHYSICAL_DEMOGRAPHIC': 2, 'CONTEXT_EXPOSURE': 6, 'DEVELOPMENT_TREND': 13, 'MARKET_VALUATION': 5}"
+  },
+  {
+   "stage": "E15",
+   "gate": "Component D membership is exactly the 16 frozen features",
+   "verdict": "PASS",
+   "detail": "16 members; symmetric diff []"
+  },
+  {
+   "stage": "E15",
+   "gate": "all four Component D sub-domains are present",
+   "verdict": "PASS",
+   "detail": "['competition_tier_development', 'market_value_development', 'professional_development', 'role_development']"
+  },
+  {
+   "stage": "E15",
+   "gate": "within-cell ranks cover the 48 (position, horizon, algorithm) cells",
+   "verdict": "PASS",
+   "detail": "48"
+  },
+  {
+   "stage": "E15",
+   "gate": "no LOGREG row in the within-cell ranks",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E15",
+   "gate": "every percentile lies in [0,1]",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E15",
+   "gate": "percentile == 1 - (rank-1)/(n_cell-1), recomputed",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E15",
+   "gate": "no feature is ranked in a cell where it was ineligible",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E15",
+   "gate": "family summary present: family_topk_frequency.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E15",
+   "gate": "family summary present: family_rank_percentile_summary.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E15",
+   "gate": "family summary present: advanced_vs_traditional_contrast.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E15",
+   "gate": "family summary present: contrast_consistency.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E15",
+   "gate": "family summary present: family_selection_frequency.csv",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E15",
+   "gate": "H2_FINDINGS names Component A and Component D (the amended H2)",
+   "verdict": "PASS",
+   "detail": "A True · D True"
+  },
+  {
+   "stage": "E15",
+   "gate": "H2_FINDINGS reports the development sub-domains",
+   "verdict": "PASS",
+   "detail": "sub-domain mentions: 4 of 4"
+  },
+  {
+   "stage": "E15",
+   "gate": "H2_FINDINGS uses only the three frozen labels",
+   "verdict": "PASS",
+   "detail": "['consistent evidence supporting H2', 'mixed evidence', 'no evidence supporting H2']"
+  },
+  {
+   "stage": "E16",
+   "gate": "every error row carries a shape in {A,B,C}",
+   "verdict": "PASS",
+   "detail": "['A', 'B', 'C']"
+  },
+  {
+   "stage": "E16",
+   "gate": "every LOGREG row carries exactly \"SHAP = N/A\"",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E16",
+   "gate": "every RF/XGB/MLP row carries non-empty shap_drivers",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E16",
+   "gate": "every error case is a TEST player",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E16",
+   "gate": "error cases exported",
+   "verdict": "RECORDED",
+   "detail": "401"
+  },
+  {
+   "stage": "E16",
+   "gate": "pct_of_test == 100 * n_cases / n_test in every row",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E17",
+   "gate": "exactly two metric families are tested",
+   "verdict": "PASS",
+   "detail": "['Macro F1', 'Macro ROC AUC']"
+  },
+  {
+   "stage": "E17",
+   "gate": "all 16 datasets appear in each family",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E17",
+   "gate": "every computable dataset reports BOTH raw and Holm-adjusted p",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E17",
+   "gate": "every non-computable dataset records its block count",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E17",
+   "gate": "every adjusted p is >= its raw p",
+   "verdict": "PASS",
+   "detail": "0 violations"
+  },
+  {
+   "stage": "E17",
+   "gate": "significant after Holm at 0.05",
+   "verdict": "RECORDED",
+   "detail": "{'Macro F1': 0, 'Macro ROC AUC': 0}"
+  },
+  {
+   "stage": "E17",
+   "gate": "every block matrix has all four algorithm columns and no surviving NaN",
+   "verdict": "PASS",
+   "detail": "0 violations []"
+  },
+  {
+   "stage": "E18",
+   "gate": "results/FROZEN.txt present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/ARTEFACT_MANIFEST.csv present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/RUN_IDENTITY.json present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/environment_lock.json present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/results_long.csv present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/tables/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/figures/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/predictions/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/shap/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/feature_sets/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/configurations/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/audit/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results/findings/ present",
+   "verdict": "PASS",
+   "detail": ""
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long.csv has the exact 16-column schema in order",
+   "verdict": "PASS",
+   "detail": "got ok"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long rows > 0",
+   "verdict": "PASS",
+   "detail": "19612"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long step drawn only from the frozen vocabulary",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long scope drawn only from the frozen vocabulary",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long class drawn only from the frozen vocabulary",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long metric_route drawn only from the frozen vocabulary",
+   "verdict": "PASS",
+   "detail": "[]"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long declares exactly one representation_id",
+   "verdict": "PASS",
+   "detail": "['NORMALIZED']"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long schema_version is 1.0 on every row",
+   "verdict": "PASS",
+   "detail": "['1.0']"
+  },
+  {
+   "stage": "E18",
+   "gate": "the matched-cell key set is the full 16 x 4 (scope FINAL)",
+   "verdict": "PASS",
+   "detail": "64 of 64 present"
+  },
+  {
+   "stage": "E18",
+   "gate": "the overall-horizon key set is the full 4 x 4",
+   "verdict": "PASS",
+   "detail": "16 combos"
+  },
+  {
+   "stage": "E18",
+   "gate": "results_long rows",
+   "verdict": "RECORDED",
+   "detail": "19612"
+  },
+  {
+   "stage": "E18",
+   "gate": "every manifest row names an existing file",
+   "verdict": "PASS",
+   "detail": "0 missing []"
+  },
+  {
+   "stage": "E18",
+   "gate": "every manifest sha256 matches the file bytes",
+   "verdict": "PASS",
+   "detail": "0 mismatches []"
+  },
+  {
+   "stage": "E18",
+   "gate": "the manifest covers every file under results/ except the two excluded",
+   "verdict": "PASS",
+   "detail": "unlisted 0 · listed-but-absent 0"
+  },
+  {
+   "stage": "E18",
+   "gate": "manifest rows are sorted byte-wise on path",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "E18",
+   "gate": "the RECOMPUTED root_sha256 appears in FROZEN.txt",
+   "verdict": "PASS",
+   "detail": "recomputed 5b236cb66fb2f9d13ead..."
+  },
+  {
+   "stage": "E18",
+   "gate": "n_artefacts in the manifest",
+   "verdict": "RECORDED",
+   "detail": "168"
+  },
+  {
+   "stage": "E18",
+   "gate": "E19 self-sufficiency: every E19 input exists inside results/",
+   "verdict": "PASS",
+   "detail": "all 11 present"
+  },
+  {
+   "stage": "E18",
+   "gate": "Table J is NOT present (it belongs to E19)",
+   "verdict": "PASS",
+   "detail": "ok"
+  },
+  {
+   "stage": "STOP",
+   "gate": "NO E19 / H3 artefact anywhere in the run directory",
+   "verdict": "PASS",
+   "detail": "none"
+  }
+ ]
+}

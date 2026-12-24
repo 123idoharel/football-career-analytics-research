@@ -1,0 +1,53 @@
+paper_requirement,manuscript_section,verdict,evidence
+"population, eligibility, class and horizon definitions",Methods,PRESENT,"Table A, 16 rows"
+train/test split persisted by player id,Methods,PRESENT,"8404 manifest rows (2,101 players x 4 horizons)"
+K and both fold layers,Methods,PRESENT,cv_plan + OUTER_FOLDS + both inner split sets
+SMOTE neighbourhood plan,Methods,PRESENT,smote_neighborhood.csv
+"feature methodology: ANOVA scores, correlation decisions, provenance",Methods,PRESENT,three provenance artefacts
+final selected feature sets with checksums,Methods / Results,PRESENT,"Table B, 16 sets + checksums"
+every winning configuration,Methods,PRESENT,64 final configurations
+environment recorded and run identity,Methods / Reproducibility,PRESENT,environment_lock.json + RUN_IDENTITY.json
+feature-selection stability across folds,Results,PRESENT,"Table B2, 559 rows"
+"cross-validation performance, mean +/- SD, per class and macro",Results,PRESENT,"Table C, 64 rows"
+"final held-out TEST performance, per class and macro",Results,PRESENT,"Table D, 256 rows"
+overall horizon performance with all three metric routes,Results,PRESENT,"Table D2, 16 rows"
+AP no-skill baseline beside every overall AP,Results,PRESENT,baseline present on all 16 Table D2 rows
+both co-primary metrics at every level,Results,PRESENT,ROC AUC and AP on all 16 Table D2 rows
+route labels on every metric column,Results,PRESENT,13.2.1 / 13.2.2 / 13.2.3
+the 64 per-cell and 16 pooled prediction files,Results,PRESENT,64 + 16
+algorithm comparison on both co-primary metrics,Results,PRESENT,"Table E1, 20 rows"
+H1 verdict from the three frozen labels,Results / H1,PRESENT,H1_FINDINGS.md
+every underlying H1 delta published,Results / H1,PRESENT,deltas table in H1_FINDINGS.md
+the cohort and strata caveats accompany H1,Results / H1,PRESENT,both caveats present in H1_FINDINGS.md
+"H1 overall figures, both co-primary + F1 secondary",Figures,PRESENT,Figure E2 x3
+H1 per-position figures,Figures,PRESENT,Figure E3
+SHAP importances for all 48 RF/XGB/MLP cells,Results / SHAP,PRESENT,shap_importance.csv
+the complete raw SHAP arrays retained,Reproducibility,PRESENT,48 .npz
+resolved explainer class recorded for all 48,Methods / SHAP,PRESENT,48 registry rows
+AUDIT 13-A feature-name audit,Audits,PRESENT,48 rows
+AUDIT 13-B additivity audit,Audits,PRESENT,48 rows
+"SHAP Top-3 figures, 3 algorithms x 4 positions",Figures,PRESENT,Figure F x12
+Top-5 interpretation and both rank perspectives,Results / H2,PRESENT,Table G + both perspectives
+"the frozen feature-family map, 65 features",Methods / H2,PRESENT,65 mapped features
+all five family summaries,Results / H2,PRESENT,five summary CSVs
+H2 verdict from the three frozen labels,Results / H2,PRESENT,H2_FINDINGS.md
+extreme misclassification for all four algorithms,Results / Errors,PRESENT,"Table H, 192 rows"
+error counts as a percentage of the realized test set,Figures,PRESENT,Figure H2
+Friedman raw and Holm-adjusted p for both families x 16 datasets,Results / Statistics,PRESENT,"Table I, 32 rows"
+both raw AND adjusted p reported for every computable dataset,Results / Statistics,PRESENT,32 computable
+critical-difference diagram wherever Nemenyi was triggered,Figures,PRESENT,1 CD figures
+"AUDIT 09-A, all 64 cells",Audits,PRESENT,64 rows
+"ASSERT 10-A..10-D, all 16 combinations",Audits,PRESENT,64 assertions
+the cross-position probability guard refusal test,Audits,PRESENT,cross_position_guard_test.log
+"the write-once TEST evaluation log, exactly 64 rows",Audits,PRESENT,64 rows
+macro cross-check at 1e-12,Audits,PRESENT,320 rows
+all four undefined-metric registers,Audits,PRESENT,"E08, E09, E10, E11 registers"
+E06 machinery validation: leakage mutation and weight routing,Audits,PRESENT,both logs
+E03 invariant fingerprints and E05 assignment hashes,Reproducibility,PRESENT,required for the E19 cross-representation check
+every stage audit retained,Audits,PRESENT,7 stage audits
+incident and infrastructure record,Limitations / Provenance,PRESENT,both records
+machine-readable joinable result set,Reproducibility,PRESENT,"results_long.csv, 17864 rows"
+artefact manifest with per-file digests,Reproducibility,PRESENT,249 artefacts
+freeze marker with the root hash,Reproducibility,PRESENT,FROZEN.txt
+experiment summary,Results,PRESENT,EXPERIMENT_SUMMARY.md
+"Table J and H3_FINDINGS.md are ABSENT, pending NORMALIZED",H3 (blocked),PRESENT,correctly absent - E19 has not run and must not

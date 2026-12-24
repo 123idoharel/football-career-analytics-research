@@ -1,0 +1,16 @@
+stage,assertion,verdict,detail
+E12,E10 per-dataset metrics read: 384 macro + 960 by-class rows,PASS,384 / 960
+E12,E11 overall-horizon metrics read,PASS,112 rows
+E12,per-dataset ranking covers 16 datasets x 6 metrics x 4 algorithms = 384 rows,PASS,384
+E12,per-class ranking covers 16 x 2 co-primary x 3 classes x 4 algorithms = 384 rows,PASS,384
+E12,overall-horizon ranking covers 4 horizons x 6 metrics x 4 algorithms = 96 rows,PASS,96
+E12,routes never mixed inside a ranking (asserted per ranking group),PASS,"route checked for every (horizon, metric) group"
+E12,win summary covers all four algorithms with position and horizon breakdowns,PASS,LOGREG AUC=1 AP=2 both=1; RF AUC=11 AP=6 both=6; XGB AUC=2 AP=4 both=2; MLP AUC=2 AP=4 both=2
+E12,leader counts sum to 16 on each co-primary metric,PASS,"ROC AUC 16, AP 16"
+E12,every per-dataset ranking value is byte-equal to its Table D source,PASS,0 mismatches
+E12,every overall-horizon ranking value is byte-equal to its Table D2 source,PASS,0 mismatches
+E12,Table E1 holds 16 dataset rows + 4 overall-horizon rows = 20,PASS,20
+E12,"2 comparison figures written, one per co-primary metric",PASS,"algo_comparison_{roc_auc,average_precision}.png"
+E12,"no model was retrained, re-tuned or re-selected at this step",PASS,recorded metrics only; E10 artefacts untouched
+E12,"""best-performing"" is a post-hoc descriptive label only (PLAN 13.5)",PASS,"leaders are reported, never used to select or alter a model"
+E12,"all four algorithms reported for every cell, none dropped",PASS,4 algorithms

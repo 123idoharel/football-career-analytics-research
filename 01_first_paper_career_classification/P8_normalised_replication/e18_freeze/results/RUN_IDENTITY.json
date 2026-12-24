@@ -1,0 +1,7 @@
+{
+  "representation_id": "NORMALIZED",
+  "representation_label": "context-adjusted representation",
+  "researcher": "Sagi Horowitz",
+  "pool_source": "Season-relative normalization of the PRE layer, applied BEFORE the frozen PRE->POOL aggregation (pre_agg/build_pool_from_pre_agg.py, unchanged). Each normalized football statistic was standardized as (T(x) - season median) / (season IQR / 1.349), where the reference is all players of the same coarse position (8 approved competitions, >= 450 minutes) in the same calendar season, from Combined Data; T is chosen per feature and position (identity, log1p, sqrt, logit, or the Haldane-Anscombe count-based empirical logit). Statistics that serve as PRE->POOL aggregation weights (percentage partners and the GK event weight) were kept raw, as were all common non-performance features (age, height, minutes, market value, transfers, injuries, tier and their trends). Specifications: FWD EDA/FWD_NORMALIZATION_FINAL_SPEC.md, MID/DEF/GK normalization research/*_NORMALIZATION_FINAL_SPEC.md; the resulting scope (19 candidate features never adjusted, 5 adjusted in some positions only) is intended. Inputs: sagi_pool/ = byte-for-byte copy of pool_season_normalized/*_RAW.csv.",
+  "created_utc": "2026-10-11T12:44:43Z"
+}

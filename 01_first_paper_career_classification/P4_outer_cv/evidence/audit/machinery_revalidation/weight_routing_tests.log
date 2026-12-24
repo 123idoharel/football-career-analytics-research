@@ -1,0 +1,24 @@
+E06 weight-routing tests WR-1 .. WR-6
+========================================================================
+PASS  WR-1: the XGB weighting arm receives NON-UNIFORM sample weights
+      len=122 distinct=3 values=[np.float64(0.451852), np.float64(1.694444), np.float64(5.083333)]
+PASS  WR-1b: the XGB SMOTE arm receives NO sample weights
+      captured=None
+PASS  WR-2: the MLP weighting arm receives compute_sample_weight("balanced")
+      ctor class_weight='balanced'; class_weight removed from _fit_kwargs=True; max|captured-expected|=1.5894571969710114e-07
+PASS  WR-2b: the MLP SMOTE arm carries no class_weight and no sample_weight
+      ctor=None captured=None
+PASS  WR-3: weights are RECOMPUTED when y_fit changes
+      full-fixture distinct=[np.float64(0.4519), np.float64(1.6944), np.float64(5.0833)] vs subset distinct=[np.float64(0.5667), np.float64(1.1333), np.float64(2.8333)]
+PASS  WR-4: perturbing HELD-OUT labels leaves every realized weight unchanged
+      identical=True
+PASS  WR-5: SMOTE and weighting are MUTUALLY EXCLUSIVE in all eight pipelines
+      violations: none
+PASS  WR-5b: no SMOTE-arm fit passed any sample_weight or class_weight
+      verified for XGB and MLP SMOTE arms by capture
+PASS  WR-6: the tuned imbalance ARM is preserved at both refit scopes
+      all eight arms identical at the outer-refit and final-refit scopes
+
+observed XGB weight vector (first 6): [0.451852, 0.451852, 0.451852, 0.451852, 0.451852, 0.451852]
+expected compute_sample_weight("balanced", y) (first 6): [0.451852, 0.451852, 0.451852, 0.451852, 0.451852, 0.451852]
+observed Keras sample_weight (first 6): [0.451852, 0.451852, 0.451852, 0.451852, 0.451852, 0.451852]

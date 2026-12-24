@@ -1,0 +1,164 @@
+{
+  "gate": "E10 pre-TEST",
+  "all_pass": false,
+  "post_test_state_with_only_seal_assertions_failing": true,
+  "n_assertions": 31,
+  "n_failed": 2,
+  "assertions": [
+    {
+      "assertion": "exactly 64 units accepted",
+      "pass": true,
+      "detail": "64"
+    },
+    {
+      "assertion": "the accepted set is exactly the 64 planned units",
+      "pass": true,
+      "detail": "missing 0, unexpected 0"
+    },
+    {
+      "assertion": "one bundle per accepted unit",
+      "pass": true,
+      "detail": "64"
+    },
+    {
+      "assertion": "no leftover .tmp files",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "assertion": "one persisted model per unit",
+      "pass": true,
+      "detail": "64"
+    },
+    {
+      "assertion": "all 64 bundles readable",
+      "pass": true,
+      "detail": "64"
+    },
+    {
+      "assertion": "selector output equals E07 set in MEMBERS AND ORDER, all 64",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "sha256 of the selected set matches the E07 checksum, all 64",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "AUDIT 09-A verdict PASS for all 64 cells",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "re-verified independently against E07 artefacts on disk",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "every estimator reports classes_ == [0, 1, 2]",
+      "pass": true,
+      "detail": "64"
+    },
+    {
+      "assertion": "a grid file exists for all 64 units",
+      "pass": true,
+      "detail": "0 missing []"
+    },
+    {
+      "assertion": "row count equals grid_size in every file",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "grid_position covers exactly 0..grid_size-1, no gap",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "no duplicate grid_position in any file",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "every required column present in every file",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "persisted configurations total 32,000 - the full final-tuning compute",
+      "pass": true,
+      "detail": "32000"
+    },
+    {
+      "assertion": "every persisted row carries an inner score",
+      "pass": true,
+      "detail": "32000 of 32000"
+    },
+    {
+      "assertion": "both imbalance arms appear in the persisted grids",
+      "pass": true,
+      "detail": "['smote', 'weight']"
+    },
+    {
+      "assertion": "re-applying the frozen tie-break to the persisted grid reproduces the recorded winner, all 64",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "every final configuration belongs to its frozen grid",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "every unit evaluated its full grid",
+      "pass": true,
+      "detail": "all 64"
+    },
+    {
+      "assertion": "no configuration failed in any unit",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "assertion": "TEST id universe is non-empty, so this check is not vacuous",
+      "pass": true,
+      "detail": "1684 test ids across 16 datasets"
+    },
+    {
+      "assertion": "no TEST identifier appears in any E10 pre-TEST artefact",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "no test-prediction artefact exists yet (pre-TEST only; expected to FAIL once the seal has been broken)",
+      "pass": false,
+      "detail": "64 prediction file(s) present - the seal HAS been broken, as recorded"
+    },
+    {
+      "assertion": "the write-once test evaluation log does not exist yet (pre-TEST only; expected to FAIL once the seal has been broken)",
+      "pass": false,
+      "detail": "present - the single evaluation has been performed and logged"
+    },
+    {
+      "assertion": "this run is the RAW representation, per RUN_IDENTITY.json",
+      "pass": true,
+      "detail": "RAW (unadjusted representation)"
+    },
+    {
+      "assertion": "INNER_SPLIT_FINAL partitions the TRAIN rows exactly, all 16 datasets",
+      "pass": true,
+      "detail": "exact partition"
+    },
+    {
+      "assertion": "every unit used the full TRAIN rows via that split",
+      "pass": true,
+      "detail": "0 offenders []"
+    },
+    {
+      "assertion": "no E10 pre-TEST script references any E09 artefact",
+      "pass": true,
+      "detail": "no E09 reference in executable lines"
+    }
+  ]
+}

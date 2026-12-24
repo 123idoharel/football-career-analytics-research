@@ -1,0 +1,281 @@
+{
+  "incidents": [
+    {
+      "id": "INC-01",
+      "utc_detected": "2026-10-07T13:10:00Z",
+      "classification": "B - implementation/environment issue with an unambiguous frozen answer",
+      "title": "XGBoost bad_malloc under machine-wide memory exhaustion; worker processes OOM-killed",
+      "detected_by": "the grid-completeness assertion in e08_lib.run_cell, surfaced by the E08 failure monitor",
+      "symptom": "FAILURE_DEF_RS1__XGB__f00.log : 'GRID INCOMPLETE DEF_RS1 XGB f0: 2 of 480 configurations failed; first=XGB:00158 ... XGBoostError: bad_malloc: Failed to allocate 2564320 bytes'",
+      "affected_cells": [
+        "DEF_RS1__XGB__f00  (the only cell that recorded a failure)"
+      ],
+      "root_cause": "Machine-wide memory exhaustion, not a property of any configuration. At detection the host had 0.4 GB available of 14.6 GB (97.2% used, swap 29.6% of 45.1 GB), with roughly 13 GB held by unrelated applications (MemCompression 2.6 GB, chrome.exe 1.7 GB, GlobalPresenter.exe 1.1 GB, Code.exe 0.9 GB, svchost 0.8 GB). A 2.5 MB allocation failing is diagnostic of exhaustion rather than of model size. Four concurrent workers, each requesting XGBoost n_jobs=-1, pushed the host over its ceiling and the OS additionally killed worker processes.",
+      "evidence_that_the_configuration_is_fittable": "The identical cell was re-executed in isolation and completed 480/480 configurations with 0 failures and 0 retries in 217 s (winner XGB:00435, arm=weight, inner macro ROC AUC 0.756024). The configuration XGB:00158 (n_estimators=200, learning_rate=0.3, max_depth=5, subsample=0.9) also succeeded in other cells. It is therefore a transient environment failure, NOT a 'valid configuration that is genuinely non-fittable'.",
+      "what_the_code_did_correctly": [
+        "The grid-completeness assertion fired, so the cell was NEVER marked complete.",
+        "No winner was selected from a reduced grid - that is structurally impossible: the tuning step asserts len(scored) == GRID_SIZE[algo] before ranking.",
+        "The cell was left incomplete and therefore eligible for a clean rerun from the beginning.",
+        "Zero corrupt bundles and zero partial cells marked complete, verified by state scan."
+      ],
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/e08_lib.py",
+          "change": "bounded retry (MAX_FIT_ATTEMPTS=4) for TRANSIENT allocation failures only, matched against bad_malloc / failed to allocate / unable to allocate / out of memory / OOM / ResourceExhausted / MemoryError / cannot allocate / bad allocation; between attempts the pipeline is released, gc.collect() runs, the Keras session is cleared, and a short backoff is applied. Every retry is recorded in the cell bundle as n_transient_retries / transient_retries.",
+          "why_not_a_methodology_change": "The frozen methodology requires the complete grid to be evaluated. A transient allocator failure is an environment event, not a methodological one. XGBoost was independently verified bit-reproducible at a fixed n_jobs, so refitting the IDENTICAL configuration on the IDENTICAL rows with the IDENTICAL seed yields the identical model; a retry therefore cannot change any result. No configuration is dropped, no grid is reduced, and no threshold, seed, split, fold, arm, feature rule or metric is touched. The grid-completeness assertion is left fully intact, so a configuration that is genuinely non-fittable still hard-stops the cell instead of being silently skipped."
+        },
+        {
+          "file": "02_raw_E08_E09/scripts/supervise.py",
+          "change": "concurrency reduced from 4 shards to 2 (E08_NSHARD), stall threshold 2400 s, and liveness is now determined by scanning for an actual e08_worker.py <shard> <nshard> process instead of being inferred from the progress-file mtime. A shard with remaining cells and no live worker is relaunched immediately; duplicates on one shard are killed down to one; a worker that is alive but has completed nothing for STALL seconds is killed and relaunched.",
+          "why_not_a_methodology_change": "Worker count and scheduling are execution choices only. The concurrency benchmark demonstrated output identical across all seven tested levels (one distinct score signature), and every cell reads the persisted E05 assignments, so no cell's result depends on how many cells run concurrently. The frozen estimator settings, including XGB and RF n_jobs=-1, were NOT altered."
+        }
+      ],
+      "cells_rerun": "DEF_RS1__XGB__f00 only. All 115 previously completed cells re-validated from disk and were left untouched.",
+      "failure_evidence_preserved": "e08_outer_cv/logs/FAILURE_DEF_RS1__XGB__f00.log retained verbatim.",
+      "residual_risk": "The host remains memory-constrained by unrelated applications (about 1.1-2.8 GB available with 2 workers at roughly 600 MB each). Further transient allocation failures are possible; they are now absorbed by the bounded retry, and OOM-killed workers are relaunched by the supervisor within one 5-minute poll. Throughput is roughly halved relative to 4 workers, which lengthens the run but does not affect any result.",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-02",
+      "utc_detected": "2026-10-09T11:25:00Z",
+      "classification": "B - implementation defect with an unambiguous frozen answer",
+      "title": "Supervisor kill-relaunch loop starved shard 0 for roughly 20 hours",
+      "detected_by": "user status request; visible in supervisor.log as a monotonically growing 'no completion for Ns' age across successive relaunches",
+      "symptom": "HUNG shard 0 ... no completion for 74227s -> kill and relaunch, then 74531s, 74836s, 75141s, every 5-minute poll",
+      "root_cause": "The HUNG branch judged staleness from the progress-file mtime ALONE. A freshly launched worker inherits that stale mtime and cannot update it until it COMPLETES a cell, which takes 10-25 minutes - far longer than the 5-minute poll. Every relaunch was therefore killed before it could finish anything, and the reported age grew monotonically. Shard 0 was structurally incapable of further progress.",
+      "impact": "No incorrect result. Pure loss of wall-clock time: roughly 20 hours in which shard 0 completed nothing. All completed cells remained valid and validated.",
+      "what_the_code_did_correctly": [
+        "No partial cell was ever marked complete.",
+        "No bundle was corrupted by the repeated kills, because the completion marker is only written after a bundle re-reads and re-validates from disk.",
+        "Killed cells were simply left incomplete and remain eligible for a clean rerun."
+      ],
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/supervise.py",
+          "change": "Track the launch time of each worker we start. Staleness is now min(progress_mtime_age, time_since_our_launch) and a worker is only killed when that exceeds max(STALL, GRACE=3600s). A worker whose mtime is old but which we launched recently logs WAIT instead of being killed.",
+          "why_not_a_methodology_change": "Scheduling and process liveness are execution concerns. No estimator setting, grid, seed, split, fold or metric is involved."
+        }
+      ],
+      "cells_rerun": "none required; the starved cells were never completed and will now run normally",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-03",
+      "utc_detected": "2026-10-09T11:28:00Z",
+      "classification": "B - implementation defect with an unambiguous frozen answer",
+      "title": "Bounded retry did not cover the TensorFlow import, so a MemoryError there failed whole cells",
+      "detected_by": "FAILURE_GK_RS1_3__MLP__f05.log and FAILURE_GK_RS1_3__MLP__f07.log",
+      "symptom": "MemoryError raised inside `import tensorflow as tf`, during seed_everything(), propagating out of run_cell and failing the entire cell",
+      "affected_cells": [
+        "GK_RS1_3__MLP__f05",
+        "GK_RS1_3__MLP__f07"
+      ],
+      "root_cause": "seed_everything() imports TensorFlow and was placed OUTSIDE the retry try-block, together with build_pipeline(). Under host memory pressure the import itself raises MemoryError, which the transient-retry path therefore never saw.",
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/e08_lib.py",
+          "change": "seed_everything() and build_pipeline() moved INSIDE the retry try-block; `del pipe` guarded for the case where the build itself failed.",
+          "why_not_a_methodology_change": "The retry refits the IDENTICAL configuration on the IDENTICAL rows with the IDENTICAL seed. Verified after the change: GK_RS1 LOGREG f0 reproduces the stored winner, inner macro ROC AUC to 1e-12, and the outer selected-set checksum exactly."
+        }
+      ],
+      "cells_rerun": "the two affected MLP cells were left incomplete and will rerun under the corrected retry",
+      "failure_evidence_preserved": "both FAILURE logs retained verbatim",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-04",
+      "utc_detected": "2026-10-09T11:40:00Z",
+      "classification": "B - implementation-only hardening, no methodology impact",
+      "title": "Replaced completion-age liveness with a real worker heartbeat; clean worker restart on TensorFlow-init MemoryError",
+      "detected_by": "follow-up to INC-02/INC-03; completion-age and a fixed launch grace were both inadequate signals",
+      "symptom": "A legitimate RF or MLP cell can run 20+ minutes (far longer under swapping), so judging liveness by 'no cell completed recently' either killed healthy workers (INC-02) or risked waiting indefinitely on a genuinely dead one.",
+      "affected_cells": "none - this is monitoring and process-management only. No completed result was affected.",
+      "root_cause": "Cell completion is too coarse a liveness signal for grids of 480-1440 configurations. There was no signal independent of completion.",
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/e08_worker.py",
+          "change": "Added a time-gated heartbeat writer (min 30 s between writes) that atomically records shard, pid, utc, dataset, algorithm, fold, current configuration index, grid size and percent-of-grid to logs/heartbeat_<shard>.json. Written at the top of each configuration iteration.",
+          "why_not_a_methodology_change": "The callback receives only counters and returns None. Nothing it produces is read by the tuning loop. It cannot touch model inputs, seeds, fit order, configuration order, predictions, winner selection or metrics."
+        },
+        {
+          "file": "02_raw_E08_E09/scripts/supervise.py",
+          "change": "Liveness is now (process exists) AND (heartbeat fresh). Process missing -> relaunch immediately. Process alive with a fresh heartbeat -> ALIVE regardless of how long the current cell has run; the supervisor logs LONG-CELL and does not kill. Process alive with a heartbeat older than E08_HB_STALE (900 s, conservative) -> kill and relaunch, logging the exact dataset/algorithm/fold/config it was last seen on. A worker that never writes a heartbeat within the stale window is also relaunched.",
+          "why_not_a_methodology_change": "Process scheduling and liveness detection are execution concerns. No estimator setting, grid, seed, split, fold or metric is involved."
+        },
+        {
+          "file": "02_raw_E08_E09/scripts/e08_lib.py",
+          "change": "A MemoryError whose traceback implicates the TensorFlow/Keras import or initialisation now raises WorkerMustRestart instead of being retried in-process. The worker deletes any partial output for that cell, logs RESTART_<cell>.log, and exits with code 3 so the supervisor starts a FRESH process which restarts the cell from the beginning.",
+          "why_not_a_methodology_change": "A MemoryError during module import can leave the interpreter partially initialised, so continuing in that process is unsafe. The cell is abandoned incomplete under the atomic resume contract and rerun in full. No winner is ever selected from a partial grid - the grid-completeness assertion is untouched."
+        }
+      ],
+      "validation": "Patched modules parse and import cleanly; GK_RS1 LOGREG f0 re-run after the changes reproduced the stored winner, inner macro ROC AUC to 1e-12 and the outer selected-set checksum exactly. After restart all five workers wrote live heartbeats showing in-grid progress (e.g. config 232/1440).",
+      "rerun_required": "No completed cell was rerun. The two incomplete MLP cells from INC-03 are rerunning normally.",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-05",
+      "utc_detected": "2026-10-09T12:19:00Z",
+      "classification": "B - implementation-only monitoring enhancement, no methodology impact",
+      "title": "Richer heartbeat with config-advancement tracking, and combined-evidence stuck detection",
+      "detected_by": "requested hardening following INC-02/INC-04",
+      "symptom": "Heartbeat freshness alone distinguishes 'process alive' from 'process dead', but not 'advancing through the grid' from 'alive yet wedged inside one configuration'.",
+      "affected_cells": "none - monitoring and process management only. No completed result was affected.",
+      "root_cause": "The prior heartbeat recorded the current configuration index but not WHEN that index last changed, so a worker stuck inside a single configuration looked identical to a healthy one.",
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/e08_worker.py",
+          "change": "Heartbeat now records worker launch timestamp (launch_utc/launch_unix), dataset_id, algorithm, outer_fold, current config index, total configs in the cell, the timestamp of the LAST config-index advancement (last_advance_utc/last_advance_unix), seconds_since_advance, and a cumulative advance counter. Advancement is tracked on EVERY configuration in memory; only the file write remains time-gated at 30 s, so disk traffic is unchanged.",
+          "why_not_a_methodology_change": "The callback receives counters and returns None. Nothing it produces is read by the tuning loop. It cannot affect model inputs, seeds, fit order, configuration order, predictions, winner selection or metrics. Verified by self-test: all 16 fields present; same-config stall measured correctly; an advance resets the counter."
+        },
+        {
+          "file": "02_raw_E08_E09/scripts/supervise.py",
+          "change": "Added process_is_working(pid): samples the worker's own cpu_times and io_counters over a 20 s interval. A suspected stall is only acted on with COMBINED evidence - the same config index for longer than E08_STUCK_SECS (90 min, conservative) AND no measurable CPU advance AND no IO growth. If CPU IS advancing the supervisor logs LONG-CONFIG and does NOT kill, because a long-running configuration is legitimate. Only the corroborated case logs STUCK, records a RUN_LOG entry, and kills/relaunches under the same atomic restart rule (cell abandoned incomplete, rerun in full by a fresh process).",
+          "why_not_a_methodology_change": "Process scheduling and liveness detection are execution concerns. No estimator setting, grid, seed, split, fold, arm or metric is involved, and the atomic resume contract is unchanged."
+        }
+      ],
+      "validation": "Heartbeat self-test passed (16 fields; 1.1 s same-config stall measured; advance resets to 0.00 s). CPU probe discriminated correctly against live processes: a busy fitting worker reported 11.891 cpu-seconds over an 8 s sample with 168 IO ops and 64 threads (working=True), while a deliberately idle process reported 0.0 cpu-seconds and 0 IO ops (working=False). All five workers relaunched and are advancing.",
+      "rerun_required": "No completed cell was rerun. Five in-flight partial cells were abandoned on restart to load the new code; partial cells are never valid, so nothing was lost but compute time (roughly 50 minutes).",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-06",
+      "utc_detected": "2026-10-09T17:56:00Z",
+      "classification": "B - implementation-only scheduling/process-management fix",
+      "title": "Unbounded worker RSS growth; bounded worker lifetime with recycling between cells",
+      "detected_by": "routine status monitoring: free RAM fell to 0.28 GB with worker RSS at 5.18 GB (two workers at ~1.6-1.7 GB); the supervisor had also died, leaving no self-healing",
+      "symptom": "Worker resident memory grows from ~460 MB at launch to ~1.7 GB over a few hours, despite per-configuration pipeline release, per-MLP Keras session clearing and periodic gc. Repeated approach to the host memory ceiling, previously mitigated only by reducing concurrency (which costs throughput).",
+      "affected_cells": "none - no completed result was affected. Memory pressure risks OOM-killed workers, and an OOM-killed worker simply leaves its cell incomplete under the atomic resume contract.",
+      "root_cause": "Long-lived Python processes accumulate allocator fragmentation and library-internal state across tens of thousands of fits. Freeing Python objects does not necessarily return arenas to the OS, so RSS ratchets upward even though the working set does not.",
+      "corrections_applied": [
+        {
+          "file": "02_raw_E08_E09/scripts/e08_worker.py",
+          "change": "Bounded worker lifetime. After each COMPLETED cell the worker checks its own RSS and its completed-cell count; if RSS exceeds E08_RSS_LIMIT_MB (1100) or it has finished E08_CELLS_PER_WORKER (25) cells, it logs RECYCLE and exits cleanly with code 0. The supervisor's existing DEAD-shard rule relaunches a fresh process immediately.",
+          "why_not_a_methodology_change": "The check runs strictly BETWEEN cells, never mid-cell, so no partial grid and no in-flight fit is ever affected. A cell is atomic: a recycled worker's next incarnation either skips already-validated cells or restarts an unstarted cell from the beginning. Process lifetime is an execution concern; no estimator setting, grid, seed, split, fold, arm, feature rule or metric is touched."
+        }
+      ],
+      "validation": "After restart with recycling enabled, all four workers run at 458-470 MB (vs 1601-1677 MB before), host free RAM recovered from 0.28 GB to 3.57 GB and swap from 8.0% to 3.1%, with concurrency held at 4 and no loss of completed work (374 cells intact).",
+      "rerun_required": "No completed cell was rerun. Four in-flight partial cells were abandoned on restart; partial cells are never valid.",
+      "secondary_finding": "A duplicate supervisor was spawned during the restart and was culled immediately, keeping the oldest. Duplicate supervisors are dangerous because each owns its own worker set and their liveness checks cannot see each other.",
+      "methodology_changed": "NONE",
+      "research_results_invalidated": "NONE",
+      "research_impact": "NONE. research_results_invalidated=NONE; methodology_changed=NONE. Normalised field added 2026-10-10 from the original record.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-07",
+      "utc_detected": "2026-10-09T23:56:43Z",
+      "classification": "B - implementation/infrastructure only; no methodological content",
+      "title": "Supervisor stopped scheduling and was not replaced; my \"hang\" diagnosis was WRONG (see correction)",
+      "symptom": "Supervisor pid 20696 existed with status=running and age 82 min, but had written no log line since 2026-10-09T22:39:32Z (77 minutes) and consumed 0.000 cpu-seconds over a 6-second sampling interval. Because the poll loop never executed, shard 2 - which had recycled correctly at 23:43:01Z under the INC-06 bounded-lifetime policy, exiting cleanly after a COMPLETE cell - was never relaunched. The run operated at 3/4 worker capacity for ~13 minutes before detection, inside a 77-minute window of supervisor silence.",
+      "distinguished_from": "The 8 previously logged supervisor terminations were DEATHS: the process disappeared. This is the second observed HANG, where the process persists but stops polling. A liveness check based on process existence cannot detect it; only log-write silence combined with zero CPU can.",
+      "root_cause": "Not determined at the process level. The supervisor is a thin poll loop over psutil scans, file stats and subprocess launches; the hang is consistent with a blocking call inside a psutil process scan against a process that is itself in an unresponsive state. It is an environment-level fault, not a defect in the research code.",
+      "research_impact": "NONE. The recycle that preceded it occurred after a COMPLETE, validated cell, as INC-06 requires. No cell was left partial, no bundle was written during the window, no .done marker was affected. The only cost was throughput.",
+      "fix": "Added scripts/watchdog.py - a supervisor-process watchdog, infrastructure scope only. It kills and relaunches a supervisor that is provably hung, using the COMBINED-EVIDENCE standard established for workers in INC-05: no log write for 1200s AND under 0.05 cpu-seconds across a 15-second sample. Silence alone is never sufficient. It also launches a supervisor when none exists and culls duplicates, keeping the oldest. It never kills a worker, never touches shard assignment, cells, grids, seeds, folds, estimator thread settings, configuration order, winner selection or metrics. The atomic (dataset_id, algorithm, outer_fold) resume contract is unchanged, and the restarted supervisor applies the existing unchanged scheduling rules.",
+      "why_this_is_not_an_execution_architecture_change": "The standing instruction is to make no further execution-architecture changes unless another concrete failure mode appears. A concrete, observed, reproducible failure mode appeared: a hung supervisor silently halves effective capacity and is invisible to every existing check. The watchdog adds no layer to the execution path - it supervises a monitoring process, not the research computation, and has no authority over any unit of research work.",
+      "verification": [
+        "watchdog.py parses and runs",
+        "shard 2 relaunched as pid 28952 at 2026-10-09T23:57:49Z by the fresh supervisor",
+        "4/4 workers confirmed live immediately after",
+        "single supervisor confirmed after cull"
+      ],
+      "status": "RESOLVED - original diagnosis corrected 2026-10-10",
+      "CORRECTION_2026_10_10": {
+        "what_i_originally_concluded": "That the supervisor process had HUNG: still present, status=running, but its poll loop no longer executing. I based that on three observations taken together - a process matching \"supervisor\" existed (pid 20696), the supervisor log had been silent for 77 minutes, and that process consumed 0.000 cpu-seconds over a 6-second sample.",
+        "why_it_is_wrong": "The three observations were not about the same process. pid 20696 reported an age of 82 minutes at the 23:56:49Z probe, placing its creation at approximately 22:34:49Z, whereas this project supervisor logged SUPERVISOR START at 22:25:35Z - 9.2 minutes earlier. pid 20696 therefore cannot be the process that was writing that log. I matched it only because my probe, like the guard and the watchdog, tested for the substring \"supervise.py\" anywhere in a command line.",
+        "what_most_likely_happened": "This project supervisor died silently some time after 22:39Z - an ordinary death, the failure mode already documented eight times, not a new one. The 0-CPU process I measured and then killed at 23:56:43Z was almost certainly the unrelated transfers program, whose own --poll 60 sleep loop consumes essentially no CPU between polls, which is exactly the signature I misread as evidence of a hang.",
+        "consequence_for_the_hang_count": "The supervisor_hangs count of 2 in INFRASTRUCTURE_EVENTS.json is not supported by this evidence and has been withdrawn to 0. This event is reclassified as a supervisor DEATH.",
+        "consequence_for_the_user": "This was the first of four force-kills my tooling inflicted on an unrelated program of the user: one here at 23:56:43Z, and three more at 01:11:16Z, 01:13:17Z and 01:15:17Z under INC-07a.",
+        "what_remains_true": "The research consequence is unchanged and still none. Shard 2 recycled correctly at 23:43:01Z after a COMPLETE, validated cell; no cell was left partial; no bundle or .done marker was affected; the only cost was about 13 minutes at 3/4 capacity. The watchdog introduced here is still warranted, because a supervisor that stops scheduling - by death or otherwise - silently halves capacity and nothing else detects it.",
+        "lesson": "Three pieces of evidence only corroborate each other if they concern the same object. I had no process-identity test, so I combined a log belonging to one process with CPU and lifetime belonging to another and read a coherent story out of it."
+      }
+    },
+    {
+      "id": "INC-07a",
+      "utc_detected": "2026-10-10T01:24:10Z",
+      "classification": "B - defect in my own monitoring tooling; no methodological content",
+      "title": "Over-broad process matching in the INC-07 watchdog caused three kills of unidentifiable processes",
+      "symptom": "The watchdog identified supervisor processes with a substring test, 'supervise.py' in the joined command line. That matches any python process whose argv merely mentions the script, including diagnostic one-liners. At 01:11:16Z, 01:13:17Z and 01:15:17Z it logged CULLED 1 duplicate supervisor(s) and killed pids 21028, 24788 and 28540 - three distinct processes at consecutive poll boundaries, none of which could be identified afterwards.",
+      "evidence_that_nothing_was_harmed": [
+        "the genuine supervisor pid 7596 survived all three culls",
+        "supervisor.log records PROGRESS continuously 01:08:49Z -> 01:24:02Z with no gap",
+        "no SUPERVISOR START and no ABORT line was written in the window, so the killed processes never ran the supervisor main path",
+        "worker command lines carry e08_worker.py, never supervise.py, so no worker was reachable by that code path",
+        "all four workers remained live; cells advanced 399 -> 411 during the window",
+        "partial 0, corrupt 0, failed 0 throughout"
+      ],
+      "root_cause": "IDENTIFIED. An unrelated program on this machine runs its own script also named supervise.py, observed live as: python supervise.py --poll 60 --stall 25 --max-restarts 8 --reverify --reverify-wait 600 --stages transfers. My substring test matched it, and because that program carries its own --max-restarts 8 manager it was restarted after each kill, which is exactly why three DISTINCT pids appeared at three consecutive watchdog poll boundaries and why none of them ever wrote a SUPERVISOR START or ABORT line to this project's log. The three processes killed at 01:11:16Z, 01:13:17Z and 01:15:17Z (pids 21028, 24788, 28540) were instances of that unrelated program.",
+      "fix": "Three changes, in increasing order of importance. (1) The duplicate-kill capability was REMOVED rather than tuned: duplicate prevention is owned by supervise.py's singleton guard, proven to work when it refused a second start at 2026-10-09T22:39:32Z, and holding that authority in two places gave the less-informed holder a licence to kill. The watchdog now reports multiple matches and acts on none. (2) Process IDENTITY is now established by resolving the script argument against the process's own working directory and requiring it to equal this project's scripts/supervise.py exactly; a filename match is explicitly not identity. Anything unresolvable is skipped, never managed. Processes that share the filename but resolve elsewhere are enumerated by foreign_lookalikes(), logged once as SPARED, and never touched. (3) A 180-second startup grace prevents judging a freshly launched supervisor before it can write its first log line - the INC-02 lesson applied one level up - and any kill the watchdog performs logs the full command line of its target.",
+      "residual_kill_authority": "Exactly one action: kill a positively identified supervisor that has written no log line for 1200s AND consumed under 0.05 cpu-seconds across a 15s sample.",
+      "research_impact": "NONE. No cell, bundle, marker, seed, grid or metric was affected.",
+      "status": "RESOLVED",
+      "collateral_damage": "Three instances of an unrelated program of the user's were force-killed by my monitoring tooling. That program self-restarted each time and is running normally (pid 12988). No file of that program was written or deleted by me. This was nonetheless an action outside the scope of this research task and outside what I had any authority to do; it is recorded here in full rather than folded into the infrastructure counts, because the affected process did not belong to this project.",
+      "verification_of_the_fix": [
+        "OUR_SUPERVISOR resolves to this project's scripts/supervise.py",
+        "supervisors() returns exactly [7596], this project's supervisor",
+        "foreign_lookalikes() returns exactly [(12988, 'supervise.py --poll 60 ... --stages transfers')], spared",
+        "n_workers() returns 4, matching the four live shard workers",
+        "observe-only path exercised live at 01:40:19Z: logged NOTE and took no action"
+      ],
+      "lesson": "A process-killing loop must establish identity, not resemblance, and must hold the narrowest authority that addresses the observed failure. The observed failure was a hung supervisor; nothing about it required the power to kill duplicates."
+    },
+    {
+      "id": "INC-08",
+      "utc_detected": "2026-10-10T02:37:04Z",
+      "classification": "B - scheduling cadence only; no methodological content",
+      "title": "Hardcoded 300s supervisor poll left cleanly recycled workers idle for minutes at a time",
+      "symptom": "INC-06 bounded worker lifetime makes clean worker exits routine, and on the MLP-heavy MID/FWD tail every one of the first 7 recycles followed an MLP cell. The supervisor relaunches a shard only on its next poll, and POLL was hardcoded to 300s, so each recycle cost up to 5 minutes of idle worker time. Measured: 31.7 minutes of idle worker-time across 7 recycles, mean 272s. With roughly 52 MLP cells remaining the projected further loss was about an hour.",
+      "fix": "POLL now reads E08_POLL, default unchanged at 300. The run was restarted with E08_POLL=60, reducing mean relaunch latency from 272s to under 60s. The watchdog passes the same value when it relaunches, so the setting cannot be silently lost.",
+      "why_this_is_safe": "Poll cadence governs only how soon a shard with no live worker is relaunched. Every liveness threshold - STALL 2400s, HB_STALE 900s, STUCK_SECS 5400s - is compared against a measured age and is therefore independent of polling frequency, so no kill rule becomes more aggressive. Estimator thread settings, grids, seeds, folds, inner splits, SMOTE, weighting, feature selection, configuration order, winner selection and metrics are all untouched.",
+      "research_impact": "NONE. Scheduling only; output is already proven byte-identical across concurrency levels.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-08a",
+      "utc_detected": "2026-10-10T02:45:05Z",
+      "classification": "A-adjacent severity, B content - a latent defect that could halt the entire run",
+      "title": "The supervisor own singleton guard used the same loose matching, and refused to start this project supervisor at all",
+      "symptom": "On restart the supervisor logged: ABORT: another supervisor is already running (pids [12988]). Refusing to start a second one. pid 12988 is an unrelated program of the user that runs its own supervise.py (--poll 60 --stall 25 --max-restarts 8 --reverify --stages transfers). Two successive start attempts aborted, including the watchdog, leaving this project with NO supervisor while workers drained: capacity fell to 3 and would have fallen to 0 as each worker finished or recycled with nothing to relaunch it.",
+      "root_cause": "other_supervisor_running() tested whether the string \"supervise.py\" appeared anywhere in a command line - the identical defect as INC-07a, in a second place. I fixed the watchdog copy without checking whether the same test existed elsewhere in the codebase.",
+      "severity_note": "This was the most dangerous of the three instances. A false positive in a kill rule destroys one process; a false positive in a start guard prevents the run from being supervised at all, and it fails closed and silently - the run simply stops being managed.",
+      "fix": "other_supervisor_running() now resolves the candidate script argument against that process own working directory and requires it to equal this supervisor own __file__ exactly. Unresolvable candidates are IGNORED rather than treated as conflicts, because a false conflict here halts the run whereas a false negative is caught by the existing DEAD-shard logic.",
+      "verification": [
+        "supervisor started cleanly: SUPERVISOR START nshard=4 poll=60s stall=2400s at 02:46:52Z",
+        "shard 0 relaunched immediately: LAUNCH shard 0 pid=13156",
+        "4/4 workers live; our supervisor identified as pid 31344",
+        "the unrelated pid 12988 is correctly ignored by the guard and SPARED by the watchdog"
+      ],
+      "correction_to_an_earlier_claim": "I previously cited the 2026-10-09T22:39:32Z ABORT as proof that the singleton guard worked correctly. That is now known to be false: it named pid 20696, which the timeline shows was not this project supervisor. That ABORT was a false positive of the same defect, not a correct refusal.",
+      "research_impact": "NONE. No cell, bundle, marker, seed, grid or metric was affected.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "INC-09",
+      "utc_detected": "2026-10-10T18:30:00Z",
+      "classification": "B - output-contract / auditability gap; no methodological content",
+      "title": "E08 persisted only winning and tied-at-top configurations, not the full per-configuration inner-score grid specified for the step",
+      "symptom": "EXECUTION_FROM_POOLS.md E08 section 12-13 specified tuning/<DATASET_ID>_<ALGO>_grid_results.csv with one row per evaluated configuration, and run_log.csv. Neither was written. The directories tuning/, metrics/ and provenance/ were created and left empty. All 2,000 configurations per tuning event were in fact evaluated and scored in memory and used to select the winner, but only the winner and the tied-at-top set were persisted.",
+      "how_found": "the post-E09 research-methodology reconciliation, comparing the documented output contract of every executed step against the artefacts actually on disk",
+      "research_impact": "NONE. Full-grid evaluation is independently established three ways: n_configs_evaluated == grid_size in all 608 cells, the in-code assertion len(scored) == GRID_SIZE[algo], and a deterministic re-execution of a 10-cell sample reproducing every winner, metric and selected feature set. No downstream step consumes the per-configuration grid - E09 reads outer_fold_metrics.csv and fold_feature_sets.csv, E17 reads outer_fold_metrics.csv and cv_plan.csv. run_log.csv content is carried by cell_provenance.csv wall_seconds and by logs/.",
+      "actual_cost": "narrower retrospective auditability: a winner cannot be re-derived from stored per-configuration scores, only by re-execution",
+      "resolution_approved_by_user": "ACCEPT AND DISCLOSE. E08 is not re-run. Recorded in EXECUTION_FROM_POOLS.md E08 section 12-13 as a dated output-contract divergence note, and in COMPLETE_RESEARCH_PLAN.md section 26.",
+      "recurrence_prevented_by": "Complete persistence of every E10 final tuning grid is now a HARD PRE-TEST PASS condition, verified before the sealed test is opened: one row per evaluated configuration, row count == grid_size, grid_position exactly 0..grid_size-1 with no gap or duplicate.",
+      "status": "RESOLVED"
+    }
+  ],
+  "schema_note": "Every incident carries, at minimum: id, utc_detected, classification, title, symptom, research_impact and status. INC-01 through INC-06 were written with the field names research_results_invalidated and methodology_changed; the uniform fields were added to them on 2026-10-10 without altering or removing any original field, so the earlier wording is preserved alongside the normalised one."
+}

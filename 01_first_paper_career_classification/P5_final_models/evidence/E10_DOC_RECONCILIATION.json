@@ -1,0 +1,295 @@
+{
+  "n_checks": 48,
+  "n_mismatches": 0,
+  "all_match": true,
+  "checks": [
+    {
+      "doc": "EXEC E10 7",
+      "documented_claim": "the final inner split is READ from E05, never regenerated",
+      "match": true,
+      "executed": "e10_lib reads INNER_SPLIT_FINAL.csv; no split is generated"
+    },
+    {
+      "doc": "PLAN 13.3",
+      "documented_claim": "the split partitions the full TRAIN rows in every cell",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "AppxB INNER_VAL_FRACTION 0.20",
+      "documented_claim": "realized inner-val fraction is ~0.20",
+      "match": true,
+      "executed": "range 0.200-0.204"
+    },
+    {
+      "doc": "PLAN 9.4 / AppxB",
+      "documented_claim": "X_cand width equals the FULL per-dataset candidate count in every cell",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "the candidate width strictly exceeds the E07 reported-set size, so Table B cannot have been the input",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "E07 is read ONLY for the AUDIT 09-A comparison",
+      "match": true,
+      "executed": "e07_sets used only in the audit block"
+    },
+    {
+      "doc": "AppxB GRID SIZES",
+      "documented_claim": "LOGREG 8 / RF 1440 / XGB 480 / MLP 72 in all 64",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "EXEC E10 11",
+      "documented_claim": "every grid walked in full, nothing trimmed",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "AppxB IMBALANCE ARMS",
+      "documented_claim": "exactly two arms present, smote and weight",
+      "match": true,
+      "executed": "['smote', 'weight']"
+    },
+    {
+      "doc": "EXEC E10 (b)",
+      "documented_claim": "persisted configurations total 32,000",
+      "match": true,
+      "executed": "32000"
+    },
+    {
+      "doc": "AppxB TUNING OBJECTIVE",
+      "documented_claim": "a single criterion - inner macro ROC AUC OvR",
+      "match": true,
+      "executed": "range 0.4557-0.9190"
+    },
+    {
+      "doc": "PLAN 13.2 / AppxB WINNER",
+      "documented_claim": "min over (-score, tie_break_key, grid_position) reproduces the winner from the persisted grid, all 64",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "PLAN 13.2",
+      "documented_claim": "a tie-break is recorded wherever the top score tied",
+      "match": true,
+      "executed": "10 of 64 cells required a tie-break"
+    },
+    {
+      "doc": "PLAN 13.3",
+      "documented_claim": "the refit used ALL TRAIN rows of that dataset, all 64",
+      "match": true,
+      "executed": "0 offenders []"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "the selector REFITS at the final fit (its output is recorded per cell, not copied from E07)",
+      "match": true,
+      "executed": "selector output read from the fitted final pipeline"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "members AND order match E07 for all 64 cells",
+      "match": true,
+      "executed": "64/64"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "sha256(sorted(selected_)) matches checksum[D], all 64",
+      "match": true,
+      "executed": "64/64"
+    },
+    {
+      "doc": "PLAN 9.4",
+      "documented_claim": "re-verified independently against the E07 artefacts",
+      "match": true,
+      "executed": "0 offenders"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "audit_09A.csv holds 64 rows, every verdict PASS",
+      "match": true,
+      "executed": "64 rows, 64 PASS"
+    },
+    {
+      "doc": "PLAN 9.4 / EXEC E10 (d)",
+      "documented_claim": "the audit preceded the test evaluation",
+      "match": true,
+      "executed": "all unit .done markers predate the write-once log"
+    },
+    {
+      "doc": "EXEC E10 14",
+      "documented_claim": "the hard gate is written into the execution document",
+      "match": true,
+      "executed": "present in E10 PASS block"
+    },
+    {
+      "doc": "EXEC E10 14",
+      "documented_claim": "the gate that authorised breaking the seal returned 30 assertions, 0 failed (authoritative historical record)",
+      "match": true,
+      "executed": "30 assertions, 0 failed"
+    },
+    {
+      "doc": "EXEC E10 15",
+      "documented_claim": "the CURRENT gate file is in the expected POST-TEST state: only the two seal-state assertions fail, which permanently prevents a second evaluation",
+      "match": true,
+      "executed": "31 assertions, 2 failed, seal-only=True"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "one grid_results file per cell, 64 files",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "PLAN 13.4",
+      "documented_claim": "the write-once log holds EXACTLY ONE row per cell - 64",
+      "match": true,
+      "executed": "64 rows, 64 unique"
+    },
+    {
+      "doc": "PLAN 13.4",
+      "documented_claim": "every row is timestamped and hashed",
+      "match": true,
+      "executed": "utc + sha256 on all 64 rows"
+    },
+    {
+      "doc": "EXEC E10 14",
+      "documented_claim": "the evaluated id set equals the manifest TEST set",
+      "match": true,
+      "executed": "verified by e10_verify: 0 offenders, 421 distinct players"
+    },
+    {
+      "doc": "EXEC E10 14",
+      "documented_claim": "post-test verification recorded as PASS",
+      "match": true,
+      "executed": "22 assertions, 0 failed"
+    },
+    {
+      "doc": "AppxB PROBABILITY INTEGRITY",
+      "documented_claim": "the gate passed for all 64 cells",
+      "match": true,
+      "executed": "64 cells"
+    },
+    {
+      "doc": "AppxB",
+      "documented_claim": "tolerance is dtype-aware, float32 arms held to 10*eps",
+      "match": true,
+      "executed": "{'LOGREG': 1.000088900582341e-12, 'RF': 1.000088900582341e-12, 'XGB': 8.940700002568747e-08, 'MLP': 1.3473412896480852e-07}"
+    },
+    {
+      "doc": "AppxB NEVER renormalize",
+      "documented_claim": "no probability was renormalized or clipped",
+      "match": true,
+      "executed": "the gate only measures"
+    },
+    {
+      "doc": "EXEC E10 14",
+      "documented_claim": "every estimator reported classes_ == [0, 1, 2]",
+      "match": true,
+      "executed": "64/64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "confusion_matrices/*.csv -> 64 files",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "final_tuning_grid/*.csv -> 64 files",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "models/*.joblib -> 64 files",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "predictions/*.csv -> 64 files",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "test_metrics_by_class.csv -> 960 rows",
+      "match": true,
+      "executed": "960"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "test_metrics_macro.csv -> 384 rows",
+      "match": true,
+      "executed": "384"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "TABLE_D_test_performance.csv -> 256 rows",
+      "match": true,
+      "executed": "256"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "final_configurations.csv -> 64 rows",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "EXEC E10 12-13",
+      "documented_claim": "audit_09A.csv -> 64 rows",
+      "match": true,
+      "executed": "64"
+    },
+    {
+      "doc": "PLAN 14.2",
+      "documented_claim": "per-class support recorded beside every per-class value",
+      "match": true,
+      "executed": "all 960 rows carry n_support"
+    },
+    {
+      "doc": "PLAN 14.2",
+      "documented_claim": "Accuracy recorded, descriptive only",
+      "match": true,
+      "executed": "present in the macro table; never a selection metric"
+    },
+    {
+      "doc": "PLAN 13.5",
+      "documented_claim": "no model file was modified after the test log was written",
+      "match": true,
+      "executed": "0 modified []"
+    },
+    {
+      "doc": "PLAN 13.5",
+      "documented_claim": "no tuning grid was modified after the test log",
+      "match": true,
+      "executed": "0 modified"
+    },
+    {
+      "doc": "PLAN 13.5",
+      "documented_claim": "no unit bundle was modified after the test log",
+      "match": true,
+      "executed": "0 modified"
+    },
+    {
+      "doc": "PLAN 13.5 / 13.4",
+      "documented_claim": "a second evaluation is structurally detectable and is refused",
+      "match": true,
+      "executed": "e10_test.py skips any cell already in the write-once log"
+    },
+    {
+      "doc": "PLAN 13.5",
+      "documented_claim": "all four algorithms retained for every cell, none dropped",
+      "match": true,
+      "executed": "4 algorithms x 16 datasets"
+    }
+  ]
+}

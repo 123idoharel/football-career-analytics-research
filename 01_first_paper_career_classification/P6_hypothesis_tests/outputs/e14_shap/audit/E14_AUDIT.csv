@@ -1,0 +1,18 @@
+stage,assertion,verdict,detail
+E14,all 48 SHAP cells accepted (16 datasets x RF/XGB/MLP),PASS,48 of 48
+E14,Logistic Regression is absent from the SHAP workload (PLAN 17.2),PASS,"['MLP', 'RF', 'XGB']"
+E14,"AUDIT 13-A passes for ALL 48 instances (members, order, checksum)",PASS,48/48 PASS
+E14,AUDIT 13-B hard gate (atol=rtol=1e-2) passes for all 48,PASS,worst max_abs_diff 3.783e-04
+E14,"diagnostic band (atol=1e-6, rtol=1e-5) recorded; a breach warns and is not a stop",PASS,45 of 48 within the diagnostic band
+E14,the resolved explainer class is recorded for all 48 and never overridden,PASS,resolved: ['PermutationExplainer']
+E14,the background is SHAP's own 100-row auto-subsample of the 80% training rows,PASS,100 rows in all 48
+E14,"every cell applied ONLY already-fitted deterministic steps, with every resampler skipped",PASS,"applied sets: [('impute', 'select'), ('impute', 'select', 'scale')]"
+E14,SMOTE was never applied at transform time; it was skipped wherever present,PASS,17 cells had a sampler to skip
+E14,the helper is bit-identical to the literal pipe[:-1].transform on every arm where that call IS legal,PASS,"36 legal, 36 identical"
+E14,"the illegal-slice cells are exactly the RF|smote and XGB|smote shapes, as documented",PASS,"12 illegal-slice cells: ['RF', 'XGB']"
+E14,importance_sum equals the sum of the three class columns in every row,PASS,"1452 rows, 0 offenders"
+E14,"one importance row per (cell, selected feature) across all 48 cells",PASS,1452 rows
+E14,"the complete raw SHAP artefact is retained for E15 and E16 (values, base_values, feature_names, row ids, importance)",PASS,48 .npz files
+E14,Figure F written for every algorithm x position: 3 x 4 = 12 panels covering all four horizons each,PASS,12 figures
+E14,Top-5 per cell recorded for all 48 cells,PASS,240 rows
+E14,no model was refitted and SHAP never informed feature or model selection (PLAN 17.2),PASS,models loaded read-only from E10; selection came from E07/E10 only

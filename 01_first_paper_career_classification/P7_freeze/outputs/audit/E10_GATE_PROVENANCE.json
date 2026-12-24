@@ -1,0 +1,90 @@
+{
+  "record": "E10 pre-TEST gate - assertion-count provenance",
+  "why_this_record_exists": "My E10 completion report stated \"30 assertions, 0 failed\". My later E10 reconciliation stated \"31 assertions / 0 failed at the time\" and attributed a vacuous assertion to the gate. The reconciliation was wrong on both points. This record establishes the sequence from the artefacts and preserves the historical fact.",
+  "authoritative_historical_evidence": {
+    "artefact": "03_raw_E10/audit/E10_DOC_RECONCILIATION.json",
+    "written_utc": "2026-10-10T21:53:29Z",
+    "why_authoritative": "e10_reconcile.py read the then-current E10_PRETEST_GATE.json and copied its counts into its own output. It ran BEFORE e10_gate.py was edited, so its recorded value is the pre-edit, pre-TEST value.",
+    "recorded_value": "30 assertions, 0 failed",
+    "assertion_text": "the pre-TEST gate was executed and recorded as PASS"
+  },
+  "the_exact_sequence": [
+    {
+      "step": 1,
+      "what": "e10_gate.py written with 30 assertions in 8 groups. It contained NO representation-identity assertion of any kind."
+    },
+    {
+      "step": 2,
+      "what": "The pre-TEST gate ran and returned PASS - 30 assertions, 0 failed. This is the gate that stood between the finished pre-TEST work and the sealed test set."
+    },
+    {
+      "step": 3,
+      "what": "e10_test.py re-ran that same 30-assertion gate, required a fresh exit code 0, and only then performed the single TEST evaluation.",
+      "utc": "2026-10-10T20:56:28Z  (test_evaluation_log.csv mtime)"
+    },
+    {
+      "step": 4,
+      "what": "e10_reconcile.py ran and preserved \"30 assertions, 0 failed\" in E10_DOC_RECONCILIATION.json.",
+      "utc": "2026-10-10T21:53:29Z"
+    },
+    {
+      "step": 5,
+      "what": "POST-TEST, I ADDED a 31st assertion to e10_gate.py - a representation-identity check reading RUN_IDENTITY.json - and re-ran the gate, which overwrote E10_PRETEST_GATE.json with 31 assertions and 2 failures. The 2 failures are the two seal-state assertions, which are satisfiable only before the seal is broken and had correctly flipped.",
+      "utc": "2026-10-10T21:58:34Z  (e10_gate.py mtime)"
+    }
+  ],
+  "the_two_errors_in_my_reconciliation": [
+    {
+      "error": "\"31 assertions / 0 failed at the time\"",
+      "correction": "FALSE. 30 assertions ran before the seal was broken, and all 30 passed. 31 is the CURRENT count, after a 32nd-minute addition made AFTER the TEST evaluation. No 31-assertion gate ever ran pre-TEST."
+    },
+    {
+      "error": "that the gate contained a RAW-representation assertion which was vacuous because it referenced a non-existent e00_setup/ENVIRONMENT.json, and was \"only then corrected\"",
+      "correction": "FALSE, and a misattribution. e10_gate.py never contained a representation assertion at all. The vacuous e00_setup/ENVIRONMENT.json check lived in 02_raw_E08_E09/scripts/doc_reconcile.py - the E08/E09 methodology reconciliation, section 11 - where an \"else True\" fallback made it pass unconditionally. That check has now been replaced with a real one reading RUN_IDENTITY.json, and that reconciliation re-runs at 48 checks, ALL MATCH. The RUN_IDENTITY check in e10_gate.py is a NEW post-E10 reconciliation verification, not a repair of anything that ran pre-TEST."
+    }
+  ],
+  "status_of_the_31st_assertion": {
+    "classification": "post-E10 reconciliation verification",
+    "what_it_verifies": "RUN_IDENTITY.json records representation_id = RAW (label: unadjusted representation)",
+    "result": "PASS",
+    "explicitly_NOT": "It is NOT part of the pre-TEST gate that authorised breaking the seal, and must never be described as having passed pre-TEST."
+  },
+  "were_any_of_the_historical_30_vacuous": {
+    "answer": "No.",
+    "evidence": "Every one of the 30 compares a measured quantity against an expected one; none carries an unconditional fallback. The set even includes an explicit non-vacuity guard - \"TEST id universe is non-empty, so this check is not vacuous\" - which precedes and protects the TEST-identifier scan.",
+    "the_30": [
+      "exactly 64 units accepted",
+      "the accepted set is exactly the 64 planned units",
+      "one bundle per accepted unit",
+      "no leftover .tmp files",
+      "one persisted model per unit",
+      "all 64 bundles readable",
+      "selector output equals E07 set in MEMBERS AND ORDER, all 64",
+      "sha256 of the selected set matches the E07 checksum, all 64",
+      "AUDIT 09-A verdict PASS for all 64 cells",
+      "re-verified independently against E07 artefacts on disk",
+      "every estimator reports classes_ == [0, 1, 2]",
+      "a grid file exists for all 64 units",
+      "row count equals grid_size in every file",
+      "grid_position covers exactly 0..grid_size-1, no gap",
+      "no duplicate grid_position in any file",
+      "every required column present in every file",
+      "persisted configurations total 32,000",
+      "every persisted row carries an inner score",
+      "both imbalance arms appear in the persisted grids",
+      "the frozen tie-break on the persisted grid reproduces the winner",
+      "every final configuration belongs to its frozen grid",
+      "every unit evaluated its full grid",
+      "no configuration failed in any unit",
+      "TEST id universe is non-empty, so this check is not vacuous",
+      "no TEST identifier appears in any E10 pre-TEST artefact",
+      "no test-prediction artefact exists yet",
+      "the write-once test evaluation log does not exist yet",
+      "INNER_SPLIT_FINAL partitions the TRAIN rows exactly, all 16",
+      "every unit used the full TRAIN rows via that split",
+      "no E10 pre-TEST script references any E09 artefact"
+    ]
+  },
+  "note_on_re_reading_E10_PRETEST_GATE_json": "That file is regenerated on every gate run and therefore reflects the CURRENT gate, not the historical one. Post-TEST it correctly shows 31 assertions with the 2 seal-state failures. The historical pre-TEST value is the one preserved in E10_DOC_RECONCILIATION.json and in this record.",
+  "methodological_consequence": "NONE. All 30 pre-TEST assertions passed and all 30 were substantive, so the authorisation to break the seal rested on 30 genuine, passing checks. AUDIT 09-A (64/64), complete tuning-grid persistence (32,000 rows), and winner re-derivability from disk were all among them. No prediction, metric, model, configuration or feature set is affected, and TEST is not re-run."
+}

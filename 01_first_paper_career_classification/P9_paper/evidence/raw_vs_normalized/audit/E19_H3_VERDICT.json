@@ -1,0 +1,442 @@
+{
+  "stage": "E19",
+  "hypothesis": "H3 - the context-adjusted (NORMALIZED) representation improves predictive performance relative to the unadjusted (RAW) representation. Directional.",
+  "evidence_basis": "the two co-primary metrics of PLAN 14.1: overall position-stratified Macro ROC AUC and overall position-stratified Macro AP with its prevalence baseline",
+  "interpretation_rule": "PLAN 19.4 - read from BOTH co-primary metrics together; no counting threshold and no inferential test is introduced",
+  "available_labels": [
+    "consistent evidence supporting H3",
+    "mixed / partial evidence",
+    "no evidence supporting H3"
+  ],
+  "operationalisation_of_the_rule": {
+    "consistent evidence supporting H3": "a broadly consistent POSITIVE change in BOTH co-primary metrics: mean delta > 0 for both metrics at both the overall-horizon and matched-cell levels, no co-primary direction disagreement at the overall-horizon level, sign agreement across all four algorithms at every horizon for both metrics (8/8), and a single sign of the mean delta across all four positions for both metrics",
+    "mixed / partial evidence": "a positive representation effect is present somewhere, but the two co-primary metrics, the algorithms, the horizons or the positions disagree materially",
+    "no evidence supporting H3": "the expected positive representation effect is not observed anywhere",
+    "note": "only signs and the PLAN 19.4 agreement counts are used; no new numeric threshold was created"
+  },
+  "criteria_evaluation": {
+    "both_co_primary_metrics_consistently_positive": false,
+    "any_positive_signal_present": true,
+    "material_disagreement_present": true,
+    "mean_delta_overall_horizon_roc_auc_strat": -0.0020401698733795754,
+    "mean_delta_overall_horizon_average_precision_strat": 0.0023431305207809506,
+    "mean_delta_matched_cells_roc_auc": -0.002625754621301115,
+    "mean_delta_matched_cells_average_precision": 0.0033880679295408304,
+    "co_primary_direction_disagreements_overall_horizon_of_16": 7,
+    "co_primary_direction_disagreements_matched_cells_of_64": 17,
+    "horizons_with_all_four_algorithms_agreeing_of_8": 0,
+    "position_mean_delta_signs_roc_auc": {
+      "GK": -1,
+      "DEF": 1,
+      "MID": -1,
+      "FWD": -1
+    },
+    "position_mean_delta_signs_average_precision": {
+      "GK": 1,
+      "DEF": 1,
+      "MID": 1,
+      "FWD": -1
+    },
+    "algorithm_mean_delta_signs_roc_auc": {
+      "LOGREG": 1,
+      "RF": -1,
+      "XGB": 1,
+      "MLP": -1
+    },
+    "algorithm_mean_delta_signs_average_precision": {
+      "LOGREG": -1,
+      "RF": -1,
+      "XGB": 1,
+      "MLP": 1
+    }
+  },
+  "H3_LABEL": "mixed / partial evidence",
+  "inferential_test": "NONE. PLAN 19.4 states the source study supports no inferential test for the representation comparison and that none is registered; none was added. No p-value, confidence interval or effect-size test for the representation contrast exists.",
+  "direction_definition": "DELTA = NORMALIZED - RAW",
+  "evidence": {
+    "overall_horizon": {
+      "roc_auc_strat": {
+        "n": 16,
+        "mean": -0.0020401698733795754,
+        "median": 0.00145333210160925,
+        "min": -0.03487536910399,
+        "max": 0.0191141763305341,
+        "n_positive": 9,
+        "n_zero": 0,
+        "n_negative": 7,
+        "proportion_positive": 0.5625
+      },
+      "average_precision_strat": {
+        "n": 16,
+        "mean": 0.0023431305207809506,
+        "median": -0.0005651827037829,
+        "min": -0.0129743738213531,
+        "max": 0.0275714058893042,
+        "n_positive": 8,
+        "n_zero": 0,
+        "n_negative": 8,
+        "proportion_positive": 0.5
+      }
+    },
+    "matched_cells": {
+      "roc_auc": {
+        "n": 64,
+        "mean": -0.002625754621301115,
+        "median": 0.0017792464160877,
+        "min": -0.0622188874732235,
+        "max": 0.0905467372134039,
+        "n_positive": 33,
+        "n_zero": 0,
+        "n_negative": 31,
+        "proportion_positive": 0.515625
+      },
+      "average_precision": {
+        "n": 64,
+        "mean": 0.0033880679295408304,
+        "median": 0.00033756337820644997,
+        "min": -0.0700488794178675,
+        "max": 0.1011176027614048,
+        "n_positive": 32,
+        "n_zero": 0,
+        "n_negative": 32,
+        "proportion_positive": 0.5
+      }
+    },
+    "coprimary_agreement": {
+      "overall_horizon_16": {
+        "co-primary metrics disagree": 7,
+        "both favour NORMALIZED": 5,
+        "both favour RAW": 4
+      },
+      "matched_cells_64": {
+        "both favour NORMALIZED": 24,
+        "both favour RAW": 23,
+        "co-primary metrics disagree": 17
+      }
+    },
+    "direction_consistency_across_algorithms": {
+      "roc_auc_strat @ RS1": {
+        "signs": "LOGREG:- RF:- XGB:- MLP:+",
+        "all_four_agree": false,
+        "mean_delta": -0.0105257367113628
+      },
+      "roc_auc_strat @ RS1_2": {
+        "signs": "LOGREG:+ RF:+ XGB:+ MLP:-",
+        "all_four_agree": false,
+        "mean_delta": 0.0037548755960308
+      },
+      "roc_auc_strat @ RS1_3": {
+        "signs": "LOGREG:- RF:+ XGB:+ MLP:-",
+        "all_four_agree": false,
+        "mean_delta": -0.0030134539085892
+      },
+      "roc_auc_strat @ RS1_5": {
+        "signs": "LOGREG:+ RF:- XGB:+ MLP:+",
+        "all_four_agree": false,
+        "mean_delta": 0.0016236355304028
+      },
+      "average_precision_strat @ RS1": {
+        "signs": "LOGREG:- RF:- XGB:+ MLP:+",
+        "all_four_agree": false,
+        "mean_delta": 0.0016470596626428
+      },
+      "average_precision_strat @ RS1_2": {
+        "signs": "LOGREG:- RF:- XGB:+ MLP:-",
+        "all_four_agree": false,
+        "mean_delta": -0.0046967003436698
+      },
+      "average_precision_strat @ RS1_3": {
+        "signs": "LOGREG:- RF:- XGB:+ MLP:+",
+        "all_four_agree": false,
+        "mean_delta": 0.0075902887206635
+      },
+      "average_precision_strat @ RS1_5": {
+        "signs": "LOGREG:- RF:+ XGB:+ MLP:+",
+        "all_four_agree": false,
+        "mean_delta": 0.0048318740434872
+      }
+    },
+    "by_position_matched_cells": {
+      "roc_auc": {
+        "GK": {
+          "n": 16,
+          "mean": -0.0021064814814814956,
+          "median": 0.007339800117577849,
+          "min": -0.0591828336272781,
+          "max": 0.0905467372134039,
+          "n_positive": 9,
+          "n_zero": 0,
+          "n_negative": 7,
+          "proportion_positive": 0.5625
+        },
+        "DEF": {
+          "n": 16,
+          "mean": 0.0063819965541605,
+          "median": 0.00615129525582865,
+          "min": -0.0518943478191438,
+          "max": 0.0459429886604323,
+          "n_positive": 13,
+          "n_zero": 0,
+          "n_negative": 3,
+          "proportion_positive": 0.8125
+        },
+        "MID": {
+          "n": 16,
+          "mean": -0.007483900475921825,
+          "median": -0.0048974993953301,
+          "min": -0.0622188874732235,
+          "max": 0.0412293147573448,
+          "n_positive": 6,
+          "n_zero": 0,
+          "n_negative": 10,
+          "proportion_positive": 0.375
+        },
+        "FWD": {
+          "n": 16,
+          "mean": -0.007294633081961637,
+          "median": -0.0104202389956791,
+          "min": -0.0567535475216068,
+          "max": 0.0847516772720975,
+          "n_positive": 5,
+          "n_zero": 0,
+          "n_negative": 11,
+          "proportion_positive": 0.3125
+        }
+      },
+      "average_precision": {
+        "GK": {
+          "n": 16,
+          "mean": 0.01594948656932426,
+          "median": 0.01116805905827955,
+          "min": -0.0431770381032122,
+          "max": 0.1011176027614048,
+          "n_positive": 10,
+          "n_zero": 0,
+          "n_negative": 6,
+          "proportion_positive": 0.625
+        },
+        "DEF": {
+          "n": 16,
+          "mean": 0.012799388376550213,
+          "median": 0.01007085063717415,
+          "min": -0.0238378319343325,
+          "max": 0.0605657722054223,
+          "n_positive": 11,
+          "n_zero": 0,
+          "n_negative": 5,
+          "proportion_positive": 0.6875
+        },
+        "MID": {
+          "n": 16,
+          "mean": 0.005580635015173381,
+          "median": 0.00165690498874775,
+          "min": -0.0248183983395506,
+          "max": 0.0695312961873605,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        },
+        "FWD": {
+          "n": 16,
+          "mean": -0.02077723824288453,
+          "median": -0.01928557115297575,
+          "min": -0.0700488794178675,
+          "max": 0.029577639853107,
+          "n_positive": 3,
+          "n_zero": 0,
+          "n_negative": 13,
+          "proportion_positive": 0.1875
+        }
+      }
+    },
+    "by_algorithm_matched_cells": {
+      "roc_auc": {
+        "LOGREG": {
+          "n": 16,
+          "mean": 0.0006946978304219619,
+          "median": 0.0013572851195707502,
+          "min": -0.0591828336272781,
+          "max": 0.0905467372134039,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        },
+        "RF": {
+          "n": 16,
+          "mean": -0.004067185346994608,
+          "median": -0.00163282207134795,
+          "min": -0.0518943478191438,
+          "max": 0.0245531259345378,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        },
+        "XGB": {
+          "n": 16,
+          "mean": 0.0050852536997779306,
+          "median": 0.0060531057873859,
+          "min": -0.0622188874732235,
+          "max": 0.0847516772720975,
+          "n_positive": 10,
+          "n_zero": 0,
+          "n_negative": 6,
+          "proportion_positive": 0.625
+        },
+        "MLP": {
+          "n": 16,
+          "mean": -0.012215784668409745,
+          "median": -0.012706120410866599,
+          "min": -0.0567535475216068,
+          "max": 0.0412293147573448,
+          "n_positive": 7,
+          "n_zero": 0,
+          "n_negative": 9,
+          "proportion_positive": 0.4375
+        }
+      },
+      "average_precision": {
+        "LOGREG": {
+          "n": 16,
+          "mean": -0.0077264340568139935,
+          "median": -0.0095050682675503,
+          "min": -0.0700488794178675,
+          "max": 0.0474973351185568,
+          "n_positive": 6,
+          "n_zero": 0,
+          "n_negative": 10,
+          "proportion_positive": 0.375
+        },
+        "RF": {
+          "n": 16,
+          "mean": -0.00400938413475529,
+          "median": -0.0043228051041154,
+          "min": -0.0695108178242432,
+          "max": 0.0635198135198134,
+          "n_positive": 6,
+          "n_zero": 0,
+          "n_negative": 10,
+          "proportion_positive": 0.375
+        },
+        "XGB": {
+          "n": 16,
+          "mean": 0.0155954166947459,
+          "median": 0.00967024824038085,
+          "min": -0.0364391997438101,
+          "max": 0.1011176027614048,
+          "n_positive": 11,
+          "n_zero": 0,
+          "n_negative": 5,
+          "proportion_positive": 0.6875
+        },
+        "MLP": {
+          "n": 16,
+          "mean": 0.009692673214986704,
+          "median": 0.00770953412902415,
+          "min": -0.0415581474259437,
+          "max": 0.0925008545808921,
+          "n_positive": 9,
+          "n_zero": 0,
+          "n_negative": 7,
+          "proportion_positive": 0.5625
+        }
+      }
+    },
+    "by_horizon_matched_cells": {
+      "roc_auc": {
+        "RS1": {
+          "n": 16,
+          "mean": -0.00395795805745407,
+          "median": 0.00024912855491799994,
+          "min": -0.0518943478191438,
+          "max": 0.0905467372134039,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        },
+        "RS1_2": {
+          "n": 16,
+          "mean": -0.004729228139980146,
+          "median": -0.0095116676935449,
+          "min": -0.0622188874732235,
+          "max": 0.0847516772720975,
+          "n_positive": 7,
+          "n_zero": 0,
+          "n_negative": 9,
+          "proportion_positive": 0.4375
+        },
+        "RS1_3": {
+          "n": 16,
+          "mean": 0.0016335982669116252,
+          "median": 0.00501672006382155,
+          "min": -0.0567535475216068,
+          "max": 0.0459429886604323,
+          "n_positive": 10,
+          "n_zero": 0,
+          "n_negative": 6,
+          "proportion_positive": 0.625
+        },
+        "RS1_5": {
+          "n": 16,
+          "mean": -0.003449430554681869,
+          "median": 0.0008141188312746502,
+          "min": -0.0591828336272781,
+          "max": 0.0412293147573448,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        }
+      },
+      "average_precision": {
+        "RS1": {
+          "n": 16,
+          "mean": 0.007231012164540137,
+          "median": 0.0025531167631974504,
+          "min": -0.0700488794178675,
+          "max": 0.1011176027614048,
+          "n_positive": 8,
+          "n_zero": 0,
+          "n_negative": 8,
+          "proportion_positive": 0.5
+        },
+        "RS1_2": {
+          "n": 16,
+          "mean": -0.006949775756494082,
+          "median": -0.00843111120959225,
+          "min": -0.0359655173090616,
+          "max": 0.0222156469282217,
+          "n_positive": 6,
+          "n_zero": 0,
+          "n_negative": 10,
+          "proportion_positive": 0.375
+        },
+        "RS1_3": {
+          "n": 16,
+          "mean": 0.00955105253484555,
+          "median": 0.0129674143347049,
+          "min": -0.0353162956903423,
+          "max": 0.0605657722054223,
+          "n_positive": 9,
+          "n_zero": 0,
+          "n_negative": 7,
+          "proportion_positive": 0.5625
+        },
+        "RS1_5": {
+          "n": 16,
+          "mean": 0.0037199827752717176,
+          "median": 0.00808743555870235,
+          "min": -0.0502298381900215,
+          "max": 0.0695312961873605,
+          "n_positive": 9,
+          "n_zero": 0,
+          "n_negative": 7,
+          "proportion_positive": 0.5625
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+stage,gate,verdict,detail
+INPUT,the run own e15_h2/ is reachable (the framework source),PASS,C:\Users\sagih\semesters\year4\sem1\פרויקט גמר - מחקר\SAGI_NORMALIZED_E10_E18\e15_h2
+INPUT,E07 final_feature_sets.json readable for 16 datasets,PASS,16
+H2B,schema exact: data/h2b_mkt_rank_within_cell.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_per_cell_summary.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_percentile_by_level.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_topk_prominence.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_selection_frequency.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_member_drivers.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_member_by_position.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_vs_traditional_contrast.csv,PASS,got ok
+H2B,schema exact: data/h2b_mkt_vs_advanced_contrast.csv,PASS,got ok
+H2B,schema exact: data/h2b_contrast_consistency.csv,PASS,got ok
+H2B,schema exact: data/h2b_family_landscape.csv,PASS,got ok
+H2B,schema exact: data/h2b_prominence_components.csv,PASS,got ok
+H2B,schema exact: tables/TABLE_H2B1_market_valuation_prominence.csv,PASS,got ok
+H2B,schema exact: tables/TABLE_H2B2_market_valuation_contrasts.csv,PASS,got ok
+H2B,schema exact: tables/TABLE_H2B3_member_drivers.csv,PASS,got ok
+H2B,keys present: data/h2b_secondary_comparison.json,PASS,ok
+H2B,keys present: data/h2b_context.json,PASS,ok
+H2B,keys present: audit/H2B_FROZEN_SET_UNTOUCHED.json,PASS,ok
+H2B,present: H2B_MARKET_VALUATION_ANALYSIS.md,PASS,
+H2B,present: H2B_FINDINGS.md,PASS,
+H2B,present: figures/H2B_F1_family_landscape.png,PASS,
+H2B,present: figures/H2B_F2_contrasts.png,PASS,
+H2B,present: figures/H2B_F3_member_drivers.png,PASS,
+H2B,present: audit/H2B_AUDIT.csv,PASS,
+H2B,present: audit/H2B_SELF_AUDIT.csv,PASS,
+H2B,present: audit/H2B_SELF_AUDIT.md,PASS,
+H2B,present: audit/H2B_FROZEN_SET_UNTOUCHED.json,PASS,
+H2B,the cell universe is 48,PASS,48
+H2B,per-cell summary covers all 48 cells,PASS,48 rows
+H2B,level rows == 12 (overall + 4 positions + 4 horizons + 3 algorithms),PASS,12
+H2B,"every level mean_percentile and n_cells RECOMPUTED from the per-cell table, within 1e-9",PASS,12 level rows recomputed
+H2B,"topk rows == 10 (k in {3,5} x 5 scopes)",PASS,10
+H2B,selection rows == 20 (5 members x 4 positions),PASS,20
+H2B,member x scope rows == 60 (5 x (1+4+4+3)),PASS,60
+H2B,"member x position rows == 20, including empty ones",PASS,20
+H2B,vs-TRADITIONAL contrast rows == 60,PASS,60
+H2B,vs-ADVANCED contrast rows == 60,PASS,60
+H2B,consistency rows == 16 (2 contrasts x 4 positions x 2 dimensions),PASS,16
+H2B,family landscape rows == 30 (6 families x 5 scopes),PASS,30
+H2B,prominence components == 5,PASS,5
+H2B,every ranked feature belongs to MARKET_VALUATION,PASS,[]
+H2B,every ranked row is labelled family MARKET_VALUATION,PASS,['MARKET_VALUATION']
+H2B,the focal family has 5 members,PASS,5
+H2B,the same 5 members appear in every position of the selection table,PASS,"{'GK': 5, 'DEF': 5, 'MID': 5, 'FWD': 5}"
+H2B,no LOGREG row anywhere in H2B,PASS,ok
+H2B,every ranked row comes from a cell where the feature was ELIGIBLE,PASS,0 violations []
+H2B,"percentile == 1 - (rank-1)/(n_cell-1), recomputed on every row",PASS,0 violations []
+H2B,"every percentile lies in [0,1]",PASS,0 violations
+H2B,member-observations (eligible cell x member),RECORDED,177
+H2B,vs TRADITIONAL: every row carries n_cells_used,PASS,0 missing
+H2B,"vs TRADITIONAL: every row carries a sign in {+,-,0}",PASS,"['+', '-']"
+H2B,vs TRADITIONAL: n_cells_used >= 1 on every row (both-families-present rule),PASS,0 rows with 0
+H2B,vs TRADITIONAL: all five aggregation levels present,PASS,"['algorithm', 'cell', 'horizon', 'overall', 'position']"
+H2B,vs ADVANCED: every row carries n_cells_used,PASS,0 missing
+H2B,"vs ADVANCED: every row carries a sign in {+,-,0}",PASS,"['+', '-', '0']"
+H2B,vs ADVANCED: n_cells_used >= 1 on every row (both-families-present rule),PASS,0 rows with 0
+H2B,vs ADVANCED: all five aggregation levels present,PASS,"['algorithm', 'cell', 'horizon', 'overall', 'position']"
+H2B,consistency covers both contrasts x 4 positions x 2 dimensions,PASS,16
+H2B,consistency dimensions are algorithm and horizon,PASS,"['algorithm', 'horizon']"
+H2B,"every consistency row carries n_positive, n_negative and n_groups",PASS,0 violations
+H2B,the landscape covers all SIX taxonomy-v2 families,PASS,"['ADVANCED_PERFORMANCE', 'CONTEXT_EXPOSURE', 'DEVELOPMENT_TREND', 'MARKET_VALUATION', 'PHYSICAL_DEMOGRAPHIC', 'TRADITIONAL_OUTPUT']"
+H2B,every family is ranked in every scope (pooled + 4 positions),PASS,"{'TRADITIONAL_OUTPUT': 5, 'ADVANCED_PERFORMANCE': 5, 'DEVELOPMENT_TREND': 5, 'CONTEXT_EXPOSURE': 5, 'MARKET_VALUATION': 5, 'PHYSICAL_DEMOGRAPHIC': 5}"
+H2B,"every family_rank_by_mean lies in [1,6]",PASS,0 violations
+H2B,every landscape row carries n_eligible_members,PASS,0 violations
+H2B,FRAMEWORK IDENTITY: the landscape agrees with the run own E15 family summary to 1e-9,PASS,"30 shared cells compared, 0 mismatches []"
+H2B,shared family x scope cells reconciled against E15,RECORDED,30
+H2B,all 5 members analysed at every scope,PASS,"['mv_log_last_horizon', 'mv_recent_change_horizon', 'mv_vs_prior_peak_horizon', 'prior_max_paid_transfer_fee_log_horizon', 'prior_paid_transfers_horizon']"
+H2B,"every member x position combination published, including empty ones",PASS,20 of 20
+H2B,a pooled row exists for each of the 5 members,PASS,"5 (scope tokens seen: ['ALL_ELIGIBLE', 'algorithm', 'horizon', 'position'])"
+H2B,every pooled member row carries share_of_family_observations,PASS,0 missing []
+H2B,every pooled member row carries family_mean_excluding_this_member,PASS,0 missing []
+H2B,every pooled member row carries shift_if_this_member_excluded,PASS,0 missing []
+H2B,every pooled member row carries n_horizons_in_final_set,PASS,0 missing []
+H2B,every pooled member row carries mean_per_fold_retention,PASS,0 missing []
+H2B,every member row carries n_above_midpoint (the 0.5 scale midpoint),PASS,0 missing
+H2B,the verdict uses one of the three frozen H2B labels,PASS,['consistent evidence supporting H2B']
+H2B,the MANDATORY target-overlap limitation is present,PASS,found
+H2B,the limitation names the market-value route in the target,PASS,ok
+H2B,the secondary comparison is stated as NOT a necessary condition,PASS,ok
+H2B,"both differently weighted means are named, not one ""overall mean""",PASS,ok
+H2B,inferential-language scan (should be absent or explicitly negated),RECORDED,clean
+H2B,the prominence package records consistency for all 5 components,PASS,5 rows
+H2B,components reported consistent,RECORDED,5
+H2B,context: agg_all_positive and strict_subgroup_uniform are recorded SEPARATELY,PASS,ok
+H2B,context: both weighted means recorded,PASS,ok
+H2B,context: the verdict is one of the three labels,PASS,consistent evidence supporting H2B
+H2B,context: the 31-assertion ledger is present,PASS,31 assertions
+H2B,frozen-set guard: root_sha256 unchanged by H2B,PASS,before 5b236cb66fb2f9d1 after 5b236cb66fb2f9d1
+H2B,frozen-set guard: n_artefacts unchanged,PASS,168 -> 168
+H2B,frozen-set guard: ZERO H2B files inside the frozen results tree,PASS,0
+H2B,INDEPENDENT: no H2B-named file exists inside e18_freeze/results/,PASS,clean
+H2B,self-audit has at least the 10 required confirmations,PASS,10 items
+H2B,self-audit NOT CONFIRMED items (each must be explained in the summary),RECORDED,0: []
+H2B,assertion ledger holds at least 31 rows,PASS,31 rows
+H2B,no assertion in the ledger is failing,PASS,0 failing
+STOP,NO E19 / H3 artefact in the H2B directory,PASS,none

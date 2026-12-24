@@ -1,0 +1,34 @@
+{
+  "file": "01_execution_checkpoint_E00_E07/scripts/pipelines.py",
+  "sha256_before_capture_bound_change": "96e6986f775c0ebc717a5f66a8cd2227a25d26de95613d72bc3ae2b3b4aa4937",
+  "sha256_after_capture_bound_change": "0f8e871cc23205fdda9455e1f36f4ddc598032de94bb66270728c28c496ce60f",
+  "bytes_before": 6352,
+  "bytes_after": 6799,
+  "behavioural_change": [
+    "RecordingXGB.fit : added  del XGB_WEIGHT_CAPTURE[:]  before the append",
+    "_recording_fit   : added  del KERAS_WEIGHT_CAPTURE[:]  before the append"
+  ],
+  "why_it_cannot_affect_model_output": [
+    "Both lists are WRITE-ONLY diagnostic sinks. Nothing in a fit, transform, predict or selection path ever reads them.",
+    "The captured array is a defensive .copy() of a value that has ALREADY been passed to the estimator; truncating the history cannot change what the estimator received.",
+    "The estimator receives exactly the same X, y and sample_weight as before.",
+    "No selector, imputer, scaler, resampler or estimator parameter is touched.",
+    "WR-1 and WR-2 read index [-1], which a bounded list of length 1 still provides, so the validation semantics are identical."
+  ],
+  "effect": "bounds diagnostic memory retention only; over ~300k fits the unbounded lists would have retained on the order of hundreds of megabytes",
+  "validation_rerun": "E06 machinery validation re-run after the change: 37 gates, 0 failures (PASS)",
+  "already_generated_artefacts_affected": "none - E00-E07 produced no artefact that depends on the capture lists, and CHECKPOINT_REPORT.md is byte-identical (207,720 bytes)",
+  "frozen_e08_machinery": {
+    "selector.py": {
+      "sha256": "d177f3291122739183628b99a5dbcb4a21ecc0d0980e5c15bcbdb32682b5da51",
+      "bytes": 5530,
+      "copied_from": "01_execution_checkpoint_E00_E07/scripts/selector.py"
+    },
+    "pipelines.py": {
+      "sha256": "0f8e871cc23205fdda9455e1f36f4ddc598032de94bb66270728c28c496ce60f",
+      "bytes": 6799,
+      "copied_from": "01_execution_checkpoint_E00_E07/scripts/pipelines.py"
+    }
+  },
+  "provenance": "The long run imports selector.py and pipelines.py from 02_raw_E08_E09/scripts/, which are byte-identical copies of the post-change checkpoint files. common.py is still imported read-only from the checkpoint for its frozen constants and CSV helpers, and is NOT modified. From this point the accepted checkpoint directory is not written to by E08/E09 except for append-only provenance."
+}

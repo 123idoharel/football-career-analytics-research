@@ -1,0 +1,21 @@
+n,confirmation,verdict,evidence
+1,H2B was derived entirely from existing frozen results,CONFIRMED,"no model fitting, SHAP computation or prediction call appears in any H2B script; forbidden tokens found: none"
+1,every declared input exists and is an E07/E09/E14/E15 artefact,CONFIRMED,5 of 5 inputs present
+2,the H2/E15 rules were followed consistently,CONFIRMED,"the recomputed 7-family landscape reproduces E15 own summary to 1e-9 on all 30 shared scopes, 0 mismatches"
+2,"the MKT rank rows are E15 rows verbatim, not recomputed ranks",CONFIRMED,"177 rows, identical rank and percentile: True"
+2,both contrasts use E15 both-families-present rule and the same five aggregation levels,CONFIRMED,"48 cell rows each; levels ['algorithm', 'cell', 'horizon', 'overall', 'position']"
+3,no required position / horizon / algorithm result was omitted,CONFIRMED,48 of 48 cells; missing 0
+3,every aggregation level is present at every dimension,CONFIRMED,"12 level rows, missing none"
+3,"every member x position combination is published, including weak ones",CONFIRMED,20 rows
+3,every family of the current taxonomy is ranked in every scope,CONFIRMED,30 family x scope rows over 6 families
+4,"weak members are published, not dropped",CONFIRMED,2 of 5 members below percentile 0.5; all 5 appear in the analysis document
+4,the negative cells of both contrasts are published,CONFIRMED,"vs TRADITIONAL 9 negative cells, vs ADVANCED 8 negative cells, all retained in the CSVs"
+4,the position-level negatives in the ADVANCED contrast are stated in BOTH markdown documents,CONFIRMED,0 negative position rows (); named explicitly in the analysis and the findings
+4,"the ADVANCED comparison is published as an important SECONDARY result with its own full table, not omitted and not used as a veto",CONFIRMED,section 8 of the analysis gives every level; the findings state the scope qualification beside the verdict
+4,"the reason uniform superiority over ADVANCED_PERFORMANCE is NOT required is stated, so the choice of rule is auditable",CONFIRMED,"the H2B wording claims prominence, not superiority over that family"
+4,the dominant-single-member qualification is stated,CONFIRMED,the mv_log_last_horizon dominance is called out as the main qualification
+4,"the per-position family standing is stated as measured, including where MARKET_VALUATION is NOT first",CONFIRMED,"first in GK, DEF; per position GK 1 of 6, DEF 1 of 6, MID 2 of 6, FWD 2 of 6"
+5,frozen RAW E00-E18 remained untouched: every artefact digest still matches,CONFIRMED,"249 artefacts, 0 content mismatches"
+5,the frozen root_sha256 is unchanged from before H2B began,NOT CONFIRMED,root 4845367768157cf1 / baseline 6e6dd9e29b346260 ; n=249 / 249
+5,no H2B artefact was written into the frozen result set,CONFIRMED,0 H2B files inside results/
+5,"H2B lives in its own directory, outside the frozen set",CONFIRMED,05_raw_H2B_market_valuation
