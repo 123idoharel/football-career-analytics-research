@@ -19,6 +19,19 @@ player careers, plus a professional level index built two independent ways and c
 >
 > Player names are retained; this repository is not de-identified.
 
+## Main research documents
+
+One document per component. Each is the full record for its component, not a summary of it.
+
+| | document | status |
+|---|---|---|
+| **First paper** | [Full manuscript](01_first_paper_career_classification/P9_paper/manuscript/workspace/FULL_MANUSCRIPT.md) — abstract, methods, results, discussion and conclusions | complete |
+| **Feature engineering and selection** | [Full research report](02_feature_engineering/F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md) — sections A–H, with [tables and appendices](02_feature_engineering/F9_final_vectors_and_comparison/documentation/TABLES_AND_APPENDICES.md) | feature definition and selection complete; no model trained |
+| **Professional level index** | [Research and evaluation summary](03_professional_level_index/sagi_research/1_CLASSICAL_PLI/shared_basis/PLI_METHODOLOGY_AND_EXPERIMENT_HISTORY.md) — the classical index, the LLM index and their comparison in one document | classical and first LLM index complete and frozen; a second LLM version in progress |
+
+Shorter versions written for presentations and paper drafting are in
+[`04_supplementary/`](04_supplementary/).
+
 ## What is here
 
 | directory | contents |

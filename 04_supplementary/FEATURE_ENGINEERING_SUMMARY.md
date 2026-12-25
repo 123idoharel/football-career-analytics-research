@@ -6,7 +6,7 @@ A condensed but technically substantial account of the feature-engineering and f
 research, written so that the objectives, methods, configurations, decisions and findings can be
 used for a presentation, a supervisor discussion or a paper draft **without reading the full
 technical record**. The full record is
-[`../feature_engineering_research/FEATURE_ENGINEERING_RESEARCH.md`](../feature_engineering_research/FEATURE_ENGINEERING_RESEARCH.md);
+[`../02_feature_engineering/F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md`](../02_feature_engineering/F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md);
 section references below point into it.
 
 > **The constraint that governs every number here: no predictive model has been trained in this
@@ -462,14 +462,14 @@ that runs, the innovative and hybrid arms cannot be evaluated downstream.**
 
 | | |
 |---|---|
-| full record | `../feature_engineering_research/FEATURE_ENGINEERING_RESEARCH.md` |
-| generated tables T01–T12 | `../feature_engineering_research/tables/` |
-| selected-feature inventories | `../feature_engineering_research/appendices/` |
-| generator scripts | `../feature_engineering_research/scripts/` |
-| classical arms | `feature_engineering/stage_02_classical/<objective>/` |
-| MALMAS | `feature_engineering/stage_03_advanced/` (`METHODOLOGY_RECORD.md`, `outputs/REGISTRY.csv`) |
-| LLM SELECT | `feature_engineering/stage_03_advanced/LLM_SELECT_*.md`, `outputs/selection/llm_select/` |
-| hybrid | `feature_engineering/hybrid/docs/`, `hybrid/out/`, `hybrid/impl/` |
+| full record | [`../02_feature_engineering/F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md`](../02_feature_engineering/F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md) |
+| generated tables T01–T12 | [`../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/`](../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/) |
+| selected-feature inventories | [`../02_feature_engineering/F9_final_vectors_and_comparison/outputs/appendices/`](../02_feature_engineering/F9_final_vectors_and_comparison/outputs/appendices/) |
+| generator scripts | [`../02_feature_engineering/F9_final_vectors_and_comparison/implementation/`](../02_feature_engineering/F9_final_vectors_and_comparison/implementation/) |
+| classical arms | [`../02_feature_engineering/F3_classical_fe/`](../02_feature_engineering/F3_classical_fe/) and [`../02_feature_engineering/F4_classical_selection/`](../02_feature_engineering/F4_classical_selection/) |
+| MALMAS | [`../02_feature_engineering/F5_malmas_generation/`](../02_feature_engineering/F5_malmas_generation/) — [`documentation/METHODOLOGY_RECORD.md`](../02_feature_engineering/F5_malmas_generation/documentation/METHODOLOGY_RECORD.md); the pool registry is [`../02_feature_engineering/F6_candidate_pools/evidence/REGISTRY.csv`](../02_feature_engineering/F6_candidate_pools/evidence/REGISTRY.csv) |
+| LLM SELECT | [`../02_feature_engineering/F7_llm_select/`](../02_feature_engineering/F7_llm_select/) — `documentation/LLM_SELECT_*.md`, [`outputs/`](../02_feature_engineering/F7_llm_select/outputs/) |
+| hybrid | [`../02_feature_engineering/F8_hybrid_selection/`](../02_feature_engineering/F8_hybrid_selection/) — [`documentation/`](../02_feature_engineering/F8_hybrid_selection/documentation/), [`outputs/`](../02_feature_engineering/F8_hybrid_selection/outputs/), [`implementation/`](../02_feature_engineering/F8_hybrid_selection/implementation/) |
 
 **Two standing hazards.** Never import `s04_select.py` — it executes its whole pipeline at import and
 would overwrite the classical destination-performance evidence. And `reg/REG_*.csv` in the

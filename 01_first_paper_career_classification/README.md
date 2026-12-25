@@ -47,7 +47,7 @@ will misrepresent the study.
 
 A substantive narrative account of the findings, with the reported metrics preserved
 exactly, is in
-[`../04_supplementary/PRELIMINARY_CLASSIFICATION_FINDINGS.md`](../04_supplementary/PRELIMINARY_CLASSIFICATION_FINDINGS.md).
+[`../04_supplementary/FIRST_PAPER_CLASSIFICATION_FINDINGS.md`](../04_supplementary/FIRST_PAPER_CLASSIFICATION_FINDINGS.md).
 
 ## A known confound, recorded by the study itself
 

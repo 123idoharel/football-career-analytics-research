@@ -2,13 +2,19 @@
 
 **Supplementary research document 4.1** · compiled 2026-12-24
 
-**Status, stated at the top because it governs everything below.** The Professional Level Index (PLI)
-is **an approved research design that has not yet been executed.** Its handover package is complete
-and its methodology approved, and the record's own words are *"No blocker remains. The package is
-complete and the research can begin."* **No index has been built, scored or validated.** Nothing in
-this document should be read as evidence that the index works, because no evidence of that kind
-exists yet. What follows is the case for *why the measure is needed* — which is a separate question
-from whether the proposed construction succeeds.
+**Status, stated at the top because it governs everything below.** This document is the case for
+*why* a cross-league professional measure is needed. It was written against the approved research
+design, before any index existed, and it is **not** a report on the index.
+
+**The Professional Level Index has since been built and evaluated.** Two indices are complete and
+frozen: a classical statistical index covering 427,558 player-seasons, and an LLM-scored index
+covering 5,634, built independently and compared on the same player-seasons (Spearman 0.47; 0.53
+excluding goalkeepers). A **second LLM version** — revised prompt, new evaluation sample, 112
+reference players — is **in progress and not approved**; no version 2 scores exist. That research,
+its evaluation and its findings are in
+[`../03_professional_level_index/`](../03_professional_level_index/), and that is where to look for
+what the index does. Nothing *in this document* is evidence that the index works: what follows
+argues the need, which is a separate question from whether the construction succeeds.
 
 ---
 
@@ -73,7 +79,7 @@ would be better.
 
 ### 3.1 Market value dominates career-class prediction — and that is a warning as much as a result
 
-The preliminary career-classification study ran SHAP analyses over 48 non-linear models and ranked
+The first paper on career classification ran SHAP analyses over 48 non-linear models and ranked
 six feature families by mean importance rank percentile:
 
 | feature family | raw | normalized |
@@ -257,7 +263,7 @@ Required reading alongside anything positive above. These are the design's own d
 4. **Price tracks trajectory; career class does not.** The same historical construction family is
    retained at 84.2% for market value and 7.1%–15.4% for career class. (§3.3)
 5. **Economic information is also entangled with how success is defined**, which inflates its apparent
-   importance wherever outcome definitions use it — a confound the preliminary study found and
+   importance wherever outcome definitions use it — a confound the first paper found and
    declared. (§3.1)
 6. **No existing quantity meets the requirement.** Raw metrics are not cross-league comparable,
    within-league percentiles cannot be by construction, league tier describes competitions rather than
@@ -265,9 +271,12 @@ Required reading alongside anything positive above. These are the design's own d
 7. **A measure of demonstrated professional standard, independent of competition and of economics, is
    therefore a genuine gap** — and the gap is widest in exactly the environments where market value is
    least available. (§4.1)
-8. **But the index that would fill it has not been built.** The design is approved and the open
-   questions — above all cross-environment comparability — are not yet answered. **The motivation is
-   well evidenced; the solution is not yet evidence of anything.** (§6)
+8. **The index that fills it has since been built, so what it delivers is now a question for its
+   evaluation rather than for this document.** The classical and first LLM indices are complete,
+   frozen and compared. Cross-environment comparability remains the sharpest open question: for
+   goalkeepers the median 90% interval is still 46 points, and the evaluation recommends reporting
+   them separately. **The motivation is well evidenced here; the evidence about the solution is in
+   [`../03_professional_level_index/`](../03_professional_level_index/).** (§6)
 
 ---
 
@@ -277,12 +286,12 @@ All material is drawn from the project's own approved records; no claim here is 
 
 | | |
 |---|---|
-| construct, boundaries, research problem, contribution | `professional_level/HANDOVER_SAGI/PROFESSIONAL_LEVEL_INDEX_METHODOLOGY.md` §1 |
+| construct, boundaries, research problem, contribution | [`../03_professional_level_index/methodology/PROFESSIONAL_LEVEL_INDEX_METHODOLOGY.md`](../03_professional_level_index/methodology/PROFESSIONAL_LEVEL_INDEX_METHODOLOGY.md) §1 |
 | population (427,558 scoreable player-seasons, 111,935 players) | same, §2.6 |
 | competitive-context adjustment, transfer-calibration limits, composition artefact | same, §4.4, §4.4.1, §4.4.2 |
 | relationship with market value, coverage, interpretation protocol | same, §9.3 |
 | limitations to carry into the write-up | same, §12.3 |
-| population construction and the three traps | `professional_level/HANDOVER_SAGI/DATA_CONSTRUCTION.md` |
-| SHAP feature-family results, H2B and the overlap caveat | `PAPER_WRITING_PACKAGE/MANUSCRIPT_WORKSPACE/CH6_Results_and_Discussion.md` §6.9, `CH7_Conclusions.md` §7.2.4 |
-| professional vs contextual retention by objective | `feature_engineering_research/tables/T10_objective_nature_retention.csv` |
-| historical construction retention by objective | `feature_engineering_research/tables/T12_classical_block_retention.csv` |
+| population construction and the three traps | [`../03_professional_level_index/methodology/DATA_CONSTRUCTION.md`](../03_professional_level_index/methodology/DATA_CONSTRUCTION.md) |
+| SHAP feature-family results, H2B and the overlap caveat | [`../01_first_paper_career_classification/P9_paper/manuscript/workspace/CH6_Results_and_Discussion.md`](../01_first_paper_career_classification/P9_paper/manuscript/workspace/CH6_Results_and_Discussion.md) §6.9, [`CH7_Conclusions.md`](../01_first_paper_career_classification/P9_paper/manuscript/workspace/CH7_Conclusions.md) §7.2.4 |
+| professional vs contextual retention by objective | [`../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/T10_objective_nature_retention.csv`](../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/T10_objective_nature_retention.csv) |
+| historical construction retention by objective | [`../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/T12_classical_block_retention.csv`](../02_feature_engineering/F9_final_vectors_and_comparison/outputs/tables/T12_classical_block_retention.csv) |

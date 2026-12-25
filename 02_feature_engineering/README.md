@@ -35,11 +35,16 @@ F1 population + targets  ->  F2 enrichment
 | [`F3_classical_fe/`](F3_classical_fe/) | classical candidate matrices — 3,568 candidates |
 | [`F4_classical_selection/`](F4_classical_selection/) | classical selected vectors — 2,039 variables |
 | [`F5_malmas_generation/`](F5_malmas_generation/) | MALMAS-generated features — 1,893 features from 751 definitions |
-| [`F6_candidate_pools/`](F6_candidate_pools/) | the shared candidate pool — 3,857 features per cell |
+| [`F6_candidate_pools/`](F6_candidate_pools/) | the shared candidate pools — 3,857 candidate features in total across the 32 units |
 | [`F7_llm_select/`](F7_llm_select/) | LLM SELECT vectors — 2,246 variables |
 | [`F8_hybrid_selection/`](F8_hybrid_selection/) | hybrid vectors — 2,093 variables |
 | [`F9_final_vectors_and_comparison/`](F9_final_vectors_and_comparison/) | 12 comparative tables, 3 appendices, the research document (sections A–H) |
 | [`F0_cross_cutting/`](F0_cross_cutting/) | reviews, shared-infrastructure specifications, depth-separation analysis |
+
+Every feature count above is a **total across all 32 experimental units**, not a per-unit
+figure — the totals are the sum over the units, and a single unit's pool holds roughly 40 to 180
+features. The per-unit breakdown is in
+[`F9_final_vectors_and_comparison/outputs/tables/`](F9_final_vectors_and_comparison/outputs/tables/).
 
 Start with
 [`F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md`](F9_final_vectors_and_comparison/documentation/FEATURE_ENGINEERING_RESEARCH.md)
@@ -57,7 +62,7 @@ comparison of *selection behaviour on the same input*, which is what makes it in
 **2. The F7 and F8 matrices are Development-only.** They contain development rows and carry
 **no `split` column**. The classical F4 matrices carry both partitions and a `split` column.
 Recover the split for F7/F8 by joining
-`F1_population_and_targets/outputs/s11_split.parquet` on `pid`. Test materialisation for
+`F1_population_and_targets/outputs/s11_split.parquet` on `research_id`. Test materialisation for
 these two arms remains outstanding; do not treat them as complete Test-ready datasets.
 
 **3. Retention is not performance.** No model has been trained in this stage. Feature

@@ -1,11 +1,13 @@
-# Preliminary career classification research — key findings
+# First paper — career classification research: key findings
 
 **Supplementary research document 4.2** · compiled 2026-12-24
 
-A substantive account of the completed preliminary study that predicts a football player's future
+A substantive account of the completed first paper, which predicts a football player's future
 career status from early-career information. Source of record:
-`research/academic_research/PAPER_WRITING_PACKAGE/MANUSCRIPT_WORKSPACE/` (chapters 1–7 plus the
-appendix; `FULL_MANUSCRIPT.md` is regenerated from them).
+[`../01_first_paper_career_classification/P9_paper/manuscript/workspace/`](../01_first_paper_career_classification/P9_paper/manuscript/workspace/)
+(chapters 1–7 plus the appendix;
+[`FULL_MANUSCRIPT.md`](../01_first_paper_career_classification/P9_paper/manuscript/workspace/FULL_MANUSCRIPT.md)
+is regenerated from them).
 
 > **A distinction maintained throughout this document, because the study's central result depends on
 > it: discrimination, ranking quality and categorical classification accuracy are three different
