@@ -94,10 +94,9 @@ Two limitations carry into any downstream work, and are documented in full in
 
 ## Git LFS
 
-Large binary research data is tracked with Git LFS (`*.parquet`, `*.joblib`, `*.npz`,
-`*.zip`, and the two large source CSVs). `.gitattributes` must be present before any such
-file is added. To clone without pulling ~1.5 GB of data:
+Large research data files and trained models are managed using Git Large File Storage (Git LFS).
 
+The repository can be browsed directly on GitHub. To clone the repository without immediately downloading all large files, use:
 ```
 GIT_LFS_SKIP_SMUDGE=1 git clone <url>
 git lfs pull --include="02_feature_engineering/F9_final_vectors_and_comparison/**"
